@@ -1,0 +1,21 @@
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/jquery/jquery.min.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/primeui/jquery-ui-1.10.3.custom.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/jqgrid/i18n/grid.locale-es.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/jqgrid/jquery.jqGrid.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/scrollbar/jScrollbar.jquery.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/scrollbar/jquery-mousewheel.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyBox/jquery.fancybox.min.js"></script>
+<!-- <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validate.min.js"></script> -->
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/primeui/primeui-1.0.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/uicontextmenu/jquery.ui-contextmenu.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.fancytree-all.min.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validationEngine-es.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validationEngine.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/blockui/jqueryblockUI.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/colorbox/jquery.colorbox.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/alphanum/jquery.alphanum.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/download/jquery-download.js"></script>
+<script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/qtip2/2.2.0/jquery.qtip.min.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/validateFramework.js"></script>
+
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/general.js"></script>
