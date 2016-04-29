@@ -1,0 +1,3 @@
+SET SERVEROUTPUT ON
+@pase/SCRIPT_DML_OSI_04.sql
+commit;

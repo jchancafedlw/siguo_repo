@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+ xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xmlns:jaxws="http://cxf.apache.org/jaxws"
+ xmlns:soap="http://cxf.apache.org/bindings/soap"
+ xmlns:context="http://www.springframework.org/schema/context"
+ xsi:schemaLocation="
+    http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+    http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+    http://cxf.apache.org/bindings/soap http://cxf.apache.org/schemas/configuration/soap.xsd
+    http://cxf.apache.org/jaxws http://cxf.apache.org/schemas/jaxws.xsd">
+
+    <!-- 
+    <import resource="classpath:META-INF/cxf/cxf.xml" />
+    <import resource="classpath:META-INF/cxf/cxf-extension-soap.xml" />
+    <import resource="classpath:META-INF/cxf/cxf-servlet.xml" />
+ -->
+    <context:annotation-config/>
+
+    <context:component-scan base-package="gob.osinergmin.siguoweb.remote"/>
+<!--     <bean id="propertyConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"> -->
+<!--     	<property name="properties"> -->
+<!--     		<props> -->
+<!--      			<prop key="serverPort">http://172.31.255.38:7020</prop> -->
+<!--     			<prop key="serverPort">http://localhost:8080</prop> -->
+<!--     		</props> -->
+<!--     	</property> -->
+<!--     </bean> -->
+
+	<jaxws:client id="documentoAdjuntoClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.DocumentoAdjuntoEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/documentoAdjuntoWS?wsdl" />
+                  
+	<jaxws:client id="direccionEmpresaClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.DireccionEmpSupEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/direccionEmpSupWS?wsdl" />
+                  
+	<jaxws:client id="empresaSupervisadaClient2" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.EmpresaSupervisadaEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/empresaSupervisadaWS?wsdl" />
+                  
+    <jaxws:client id="UbigeoClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.UbigeoEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/ubigeoWS?wsdl" />
+                  
+    <jaxws:client id="ActividadClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.ActividadEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/actividadWS?wsdl" />
+
+	<jaxws:client id="UnidadSupervisadaClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/unidadSupervisadaWS?wsdl" />
+
+	<jaxws:client id="maestroColumnaClient2" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.MaestroColumnaEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/maestroColumnaWS?wsdl" />
+                  
+    <jaxws:client id="empresaContactoClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.EmpresaContactoEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/empresaContactoWS?wsdl" />
+                  
+	<jaxws:client id="maestroColumnaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.MaestroColumnaEndpoint"
+                  address="${serverPort}/siguows/remote/maestroColumnaWS?wsdl" />
+
+    <jaxws:client id="coordenadaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.CoordenadaEndpoint"
+                  address="${serverPort}/siguows/remote/coordenadaWS?wsdl" /> 
+    
+    <jaxws:client id="expedienteClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ExpedienteEndpoint"
+                  address="${serverPort}/siguows/remote/expedienteWS?wsdl" />
+    
+    <jaxws:client id="unidadSupervisadaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.UnidadSupervisadaEndpoint"
+                  address="${serverPort}/siguows/remote/unidadSupervisadaWS?wsdl" />
+    
+    <jaxws:client id="registroHidrocarburoClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.RegistroHidrocarburoEndpoint"
+                  address="${serverPort}/siguows/remote/registroHidrocarburoWS?wsdl" />
+    
+    <jaxws:client id="detalleUnidadSupervisadaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.DetalleUnidadSupervisadaEndpoint"
+                  address="${serverPort}/siguows/remote/detalleUnidadSupervisadaWS?wsdl" />
+                  
+ 	<jaxws:client id="productoXUnidadSupClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ProductoXUnidadSupEndpoint"
+                  address="${serverPort}/siguows/remote/productoXUnidadSupWS?wsdl" />
+	
+    <jaxws:client id="placaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.PlacaEndpoint"
+                  address="${serverPort}/siguows/remote/placaWS?wsdl" />
+                   
+    <jaxws:client id="maestroTablaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.MaestroTablaEndpoint"
+                  address="${serverPort}/siguows/remote/maestroTablaWS?wsdl" />
+                 
+    <jaxws:client id="moduloClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ModuloEndpoint"
+                  address="${serverPort}/siguows/remote/moduloWS?wsdl" />
+                  
+	<jaxws:client id="helloClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.HelloWorld"
+                  address="${serverPort}/siguows/remote/HelloWorld?wsdl" />
+                  
+    <jaxws:client id="unidadMedidaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.UnidadMedidaEndpoint"
+                  address="${serverPort}/siguows/remote/unidadMedidaWS?wsdl" />
+                  
+    <jaxws:client id="regionClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.RegionEndpoint"
+                  address="${serverPort}/siguows/remote/regionWS?wsdl" /> 
+                               
+    <jaxws:client id="polizaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.PolizaEndpoint"
+                  address="${serverPort}/siguows/remote/polizaWS?wsdl" />             
+      
+    <jaxws:client id="localidadClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.LocalidadEndpoint"
+                  address="${serverPort}/siguows/remote/localidadWS?wsdl" />
+                  
+    <jaxws:client id="actividadClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ActividadEndpoint"                                    
+                  address="${serverPort}/siguows/remote/actividadWS?wsdl" />
+                  
+    <jaxws:client id="certificadoConformidadClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.CertificadoConformidadEndpoint"
+                  address="${serverPort}/siguows/remote/certificadoConformidadWS?wsdl" />                
+             
+    <jaxws:client id="contratoComercialClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ContratoComercialEndpoint"
+                  address="${serverPort}/siguows/remote/contratoComercialWS?wsdl" />  
+                  
+    <jaxws:client id="empresaSupervisadaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.EmpresaSupervisadaEndpoint"
+                  address="${serverPort}/siguows/remote/empresaSupervisadaWS?wsdl" />       
+                  
+    <jaxws:client id="empresaBanderaClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.EmpresaBanderaEndpoint"
+                  address="${serverPort}/siguows/remote/empresaBanderaWS?wsdl" />
+                  
+    <jaxws:client id="almacenamientoClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.AlmacenamientoEndpoint"
+                  address="${serverPort}/siguows/remote/almacenamientoWS?wsdl" />
+                  
+    <jaxws:client id="ubigeoClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.UbigeoEndpoint"
+                  address="${serverPort}/siguows/remote/ubigeoWS?wsdl" />
+                  
+    <jaxws:client id="direccionUnidadSupervisadaClient" 
+				  serviceClass="gob.osinergmin.siguocommon.remote.DireccionUnidadSupEnpoint"
+				  address="${serverPort}/siguows/remote/direccionUnidadSupWS?wsdl" />
+				  
+    <jaxws:client id="productoClient" 
+                  serviceClass="gob.osinergmin.siguocommon.remote.ProductoEndpoint"
+                  address="${serverPort}/siguows/remote/productoWS?wsdl" />				 
+</beans>
+ 

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:aop="http://www.springframework.org/schema/aop"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:mvc="http://www.springframework.org/schema/mvc"
+       xmlns:flow="http://www.springframework.org/schema/webflow-config"
+       xmlns:jms="http://www.springframework.org/schema/jms"
+       xmlns:jee="http://www.springframework.org/schema/jee"
+       xmlns:lang="http://www.springframework.org/schema/lang"
+       xmlns:osgi="http://www.springframework.org/schema/osgi"
+       xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xmlns:jaxws="http://cxf.apache.org/jaxws"
+
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+        http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop-3.0.xsd
+        http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context-3.0.xsd
+        http://www.springframework.org/schema/webflow-config http://www.springframework.org/schema/webflow-config/spring-webflow-config-2.0.xsd
+        http://www.springframework.org/schema/jms http://www.springframework.org/schema/jms/spring-jms-3.0.xsd
+        http://www.springframework.org/schema/jee http://www.springframework.org/schema/jee/spring-jee-3.0.xsd
+        http://www.springframework.org/schema/lang http://www.springframework.org/schema/lang/spring-lang-3.0.xsd
+        http://www.springframework.org/schema/osgi http://www.springframework.org/schema/osgi/spring-osgi-3.0.xsd
+        http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx-3.0.xsd
+        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
+        http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd
+        http://cxf.apache.org/jaxws http://cxf.apache.org/schemas/jaxws.xsd">
+
+
+    <context:component-scan base-package="gob.osinergmin.siguoweb.service"/>
+    
+<!--     <context:annotation-config/> -->
+
+<!--     enable the configuration of transactional behavior based on annotations -->
+<!--     <tx:annotation-driven transaction-manager="transactionManager"/> -->
+
+<!--     <bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor"/> -->
+
+<!--     <bean id="dataSource" class="org.springframework.jdbc.datasource.SingleConnectionDataSource"> -->
+<!--         <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" /> -->
+<!--         <property name="url" value="jdbc:oracle:thin:@172.31.255.36:1550:devosidb" /> -->
+<!--         <property name="username" value="PGHPROD01" /> -->
+<!--         <property name="password" value="password" /> -->
+<!--         <property name="suppressClose" value="true" /> -->
+<!--     </bean> -->
+
+<!--     <bean id="jpaVendorAdapter" class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter"> -->
+<!--         <property name="showSql" value="true" /> -->
+<!--         <property name="generateDdl" value="true" /> -->
+<!--         <property name="databasePlatform" value="org.hibernate.dialect.Oracle9iDialect" /> -->
+<!--     </bean> -->
+
+<!--     <bean id="persistenceUnitManager" class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager"> -->
+<!--         Utilizar nombre diferente para evitar que los servidores de aplicaciones JavaEE carguen automaticamente el persistence unit -->
+<!--         <property name="persistenceXmlLocations"> -->
+<!--             <list> -->
+<!--                 <value>classpath*:META-INF/persistence-spring.xml</value> -->
+<!--             </list> -->
+<!--         </property> -->
+<!--         <property name="defaultDataSource" ref="dataSource"/> -->
+<!--     </bean> -->
+
+<!--     <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean"> -->
+<!--         <property name="dataSource" ref="dataSource" /> -->
+<!--         <property name="jpaVendorAdapter" ref="jpaVendorAdapter" /> -->
+<!--         <property name="persistenceUnitManager" ref="persistenceUnitManager" /> -->
+<!--         <property name="persistenceUnitName" value="gob.osinergmin.siguows:default" /> -->
+<!--         <property name="jpaProperties"> -->
+<!--             <props> -->
+<!--                 <prop key="hibernate.connection.isolation">1</prop> -->
+<!--             </props> -->
+<!--         </property> -->
+<!--     </bean> -->
+
+<!--     <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager"> -->
+<!--         <property name="entityManagerFactory" ref="entityManagerFactory"/> -->
+<!--         <property name="dataSource" ref="dataSource"/> -->
+<!--     </bean> -->
+
+	<context:component-scan base-package="gob.osinergmin.siguoweb.remote"/>
+<!-- 	<bean id="propertyConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"> -->
+<!--     	<property name="properties"> -->
+<!--     		<props> -->
+<!--     			<prop key="serverPort">http://172.31.255.38:7020</prop> -->
+<!--      			<prop key="serverPort">http://localhost:8080</prop> --> 
+<!--     		</props> -->
+<!--     	</property> -->
+<!--     </bean> -->
+<!-- 	<jaxws:client id="maestroColumnaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.MaestroColumnaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/maestroColumnaWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="coordenadaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.CoordenadaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/coordenadaWS?wsdl" />  -->
+    
+<!--     <jaxws:client id="expedienteClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ExpedienteEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/expedienteWS?wsdl" /> -->
+    
+<!--     <jaxws:client id="unidadSupervisadaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.UnidadSupervisadaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/unidadSupervisadaWS?wsdl" /> -->
+    
+<!--     <jaxws:client id="mantenimientoUnidadSupervisadaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.MantenimientoUnidadSupervisadaEndpoint" -->
+<!--                   address="${serverPort}/unidadsupervisadaws/remote/mantenimientoUnidadSupervisadaWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="registroHidrocarburoClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.RegistroHidrocarburoEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/registroHidrocarburoWS?wsdl" /> -->
+    
+<!--     <jaxws:client id="detalleUnidadSupervisadaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.DetalleUnidadSupervisadaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/detalleUnidadSupervisadaWS?wsdl" /> -->
+                  
+<!--  	<jaxws:client id="productoXUnidadSupClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ProductoXUnidadSupEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/productoXUnidadSupWS?wsdl" /> -->
+	
+<!--     <jaxws:client id="placaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.PlacaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/placaWS?wsdl" /> -->
+     
+<!--      <jaxws:client id="productoClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ProductoEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/productoWS?wsdl" />   -->
+                              
+<!--     <jaxws:client id="maestroTablaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.MaestroTablaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/maestroTablaWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="moduloClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ModuloEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/moduloWS?wsdl" /> -->
+                  
+<!-- 	<jaxws:client id="helloClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.HelloWorld" -->
+<!--                   address="${serverPort}/siguows/remote/HelloWorld?wsdl" /> -->
+                  
+<!--     <jaxws:client id="unidadMedidaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.UnidadMedidaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/unidadMedidaWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="regionClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.RegionEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/regionWS?wsdl" />  -->
+                               
+<!--     <jaxws:client id="polizaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.PolizaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/polizaWS?wsdl" />              -->
+      
+<!--     <jaxws:client id="localidadClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.LocalidadEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/localidadWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="actividadClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ActividadEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/actividadWS?wsdl" /> -->
+                  
+<!--     <jaxws:client id="certificadoConformidadClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.CertificadoConformidadEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/certificadoConformidadWS?wsdl" />                 -->
+             
+<!--     <jaxws:client id="contratoComercialClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.ContratoComercialEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/contratoComercialWS?wsdl" />   -->
+                  
+<!--     <jaxws:client id="empresaSupervisadaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.EmpresaSupervisadaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/empresaSupervisadaWS?wsdl" />        -->
+                  
+<!--     <jaxws:client id="empresaBanderaClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.EmpresaBanderaEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/empresaBanderaWS?wsdl" /> -->
+                   
+<!--      <jaxws:client id="direccionUnidadSupClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.DireccionUnidadSupEnpoint" -->
+<!--                   address="${serverPort}/siguows/remote/direccionUnidadSupWS?wsdl" />  -->
+                  
+<!--     <jaxws:client id="almacenamientoClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.AlmacenamientoEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/almacenamientoWS?wsdl" />  -->
+                  
+<!--     <jaxws:client id="ubigeoClient"  -->
+<!--                   serviceClass="gob.osinergmin.siguocommon.remote.UbigeoEndpoint" -->
+<!--                   address="${serverPort}/siguows/remote/ubigeoWS?wsdl" />                                -->
+</beans>

@@ -1,0 +1,23 @@
+<ul id="menubar">  
+    <li> <a data-icon="ui-icon-document">Mantenimiento</a>  
+        <ul>   
+            <li><a>Actividades</a></li>   
+            <li><a href="/siguoweb/pages/mantenimientos/modulos/list">Modulos</a></li>
+            <li><a href="/siguoweb/pages/mantenimiento/producto/list">Productos</a></li>
+            <li><a href="/siguoweb/pages/maestroTabla">Tablas Maestras </a></li>
+            <li><a >Unidades Medida</a>
+            	<ul>  
+                    <li><a href="/siguoweb/pages/mantenimiento/unidadMedida/create">Crear</a></li>  
+                    <li><a href="/siguoweb/pages/mantenimiento/unidadMedida/list">Buscar</a></li>  
+                </ul>
+            </li>
+            <li><a >Localidades</a>
+            	<ul>  
+                    <li><a href="/siguoweb/pages/mantenimiento/localidad/create">Crear</a></li>  
+                    <li><a href="/siguoweb/pages/mantenimiento/localidad/list">Buscar</a></li>  
+                </ul>
+            </li>
+        </ul>  
+    </li>  
+</ul>
+
