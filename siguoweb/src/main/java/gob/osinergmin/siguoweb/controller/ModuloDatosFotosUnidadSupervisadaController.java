@@ -89,35 +89,42 @@ public class ModuloDatosFotosUnidadSupervisadaController {
 	    // /////////////////////////////////////////////////////////
 	   //session.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, new Long(4));
 	    // /////////////////////////////////////////////////////////
-	    Long idUnidadSupervisada = getIdUnidadSupervisada(session);
-	    unidadDTO.setIdUnidadSupervisada(new Long(idUnidadSupervisada));
-	    filtro.setIdUnidadSupervisada(unidadDTO.getIdUnidadSupervisada());
-	    filtro.setEstado(Constantes.CONSTANTE_BOOLEANO_TRUE);	   
-	    listaDocumentoAdjunto = documentoAdjuntoUnidadSupService.listarDocumentoAdjuntoUnidadesSup(filtro);
-	    
-	    List<MaestroColumnaViewDTO> listaTipoCargaFotos = maestroColumnaService.buscarTodos(Constantes.DOMINIO_TIPO_PROCESO);
-	    listaDocumentoViewAdjunto= documentoAdjuntoUnidadSupService.obtenerListaDocumentoAdjunto(listaTipoCargaFotos, listaDocumentoAdjunto);
-	    
-	    setListDocumentoAdjuntoViewDTO(session, listaDocumentoViewAdjunto);
-	    Long contador = new Long(listaDocumentoViewAdjunto.size());
-	    int indiceInicial = (page - 1) * rows;
-	    int indiceFinal = indiceInicial + rows;
+	    Long idUnidadSupervisada = null;
+	    log.info("session unidad supervisada : --> "+getIdUnidadSupervisada(session));
+	    if(getIdUnidadSupervisada(session)!=null){
+	    	idUnidadSupervisada = getIdUnidadSupervisada(session);
+	    	
+	    	unidadDTO.setIdUnidadSupervisada(new Long(idUnidadSupervisada));
+		    filtro.setIdUnidadSupervisada(unidadDTO.getIdUnidadSupervisada());
+		    filtro.setEstado(Constantes.CONSTANTE_BOOLEANO_TRUE);	   
+		    listaDocumentoAdjunto = documentoAdjuntoUnidadSupService.listarDocumentoAdjuntoUnidadesSup(filtro);
+		    
+		    List<MaestroColumnaViewDTO> listaTipoCargaFotos = maestroColumnaService.buscarTodos(Constantes.DOMINIO_TIPO_PROCESO);
+		    listaDocumentoViewAdjunto= documentoAdjuntoUnidadSupService.obtenerListaDocumentoAdjunto(listaTipoCargaFotos, listaDocumentoAdjunto);
+		    
+		    setListDocumentoAdjuntoViewDTO(session, listaDocumentoViewAdjunto);
+		    Long contador = new Long(listaDocumentoViewAdjunto.size());
+		    int indiceInicial = (page - 1) * rows;
+		    int indiceFinal = indiceInicial + rows;
 
-	    List<DocumentoAdjuntoViewDTO> listaDocumentoAdjuntoPaginada = listaDocumentoViewAdjunto
-		    .subList(
-			    indiceInicial,
-			    indiceFinal > listaDocumentoViewAdjunto
-				    .size() ? listaDocumentoViewAdjunto
-				    .size() : indiceFinal);
+		    List<DocumentoAdjuntoViewDTO> listaDocumentoAdjuntoPaginada = listaDocumentoViewAdjunto
+			    .subList(
+				    indiceInicial,
+				    indiceFinal > listaDocumentoViewAdjunto
+					    .size() ? listaDocumentoViewAdjunto
+					    .size() : indiceFinal);
 
-	    Long numeroFilas = (contador / rows);
-	    if ((contador % rows) > 0) {
-		numeroFilas = numeroFilas + 1L;
+		    Long numeroFilas = (contador / rows);
+		    if ((contador % rows) > 0) {
+			numeroFilas = numeroFilas + 1L;
+		    }
+		    listaResultado.put("total", numeroFilas);
+		    listaResultado.put("pagina", page);
+		    listaResultado.put("registros", contador);
+		    listaResultado.put("filas", listaDocumentoAdjuntoPaginada);
 	    }
-	    listaResultado.put("total", numeroFilas);
-	    listaResultado.put("pagina", page);
-	    listaResultado.put("registros", contador);
-	    listaResultado.put("filas", listaDocumentoAdjuntoPaginada);
+	    
+	    
 
 	} catch (Exception e) {
 	    e.printStackTrace();

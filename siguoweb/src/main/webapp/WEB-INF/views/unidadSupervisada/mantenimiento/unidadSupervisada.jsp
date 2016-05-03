@@ -32,45 +32,90 @@
 				background-position: -124px -43px;
 			}			
 			div.stepsClass li:nth-child(4) a:before{
-				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" >
- 					background-position: -123px -471px;
- 				</c:if> 
- 				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" >
-					background-position: -5px -1050px;
-				</c:if>
+				<c:choose>
+				    <c:when test="${actividadConfiguracion.tipoActividad == 'LOCAL'}">
+				        background-position: -123px -471px; 
+				    </c:when>    
+				    <c:otherwise>
+				        background-position: -5px -1050px;
+				    </c:otherwise>
+				</c:choose>
+
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" > */
+/*  					background-position: -123px -471px; */
+/*  				</c:if>  */
+/*  				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" > */
+/* 					background-position: -5px -1050px; */
+/* 				</c:if> */
 			}			
 			div.stepsClass li:nth-child(5) a:before{
-				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" >
-					background-position: -3px -289px;
-				</c:if>
-				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" >
-					background-position: -63px -105px;
-				</c:if>
+				<c:choose>
+				    <c:when test="${actividadConfiguracion.tipoActividad == 'LOCAL'}">
+				        background-position: -3px -289px; 
+				    </c:when>    
+				    <c:otherwise>
+				        background-position: -63px -105px;
+				    </c:otherwise>
+				</c:choose>
+				
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" > */
+/* 					background-position: -3px -289px; */
+/* 				</c:if> */
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" > */
+/* 					background-position: -63px -105px; */
+/* 				</c:if> */
 				
 			}			
 			div.stepsClass li:nth-child(6) a:before{
-				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" >
-					background-position: -1px -990px;
-				</c:if>
-				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" >
-					background-position: -123px -471px;
-				</c:if>
+				<c:choose>
+				    <c:when test="${actividadConfiguracion.tipoActividad == 'LOCAL'}">
+				        background-position: -1px -990px; 
+				    </c:when>    
+				    <c:otherwise>
+				        background-position: -123px -471px;
+				    </c:otherwise>
+				</c:choose>
+				
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" > */
+/* 					background-position: -1px -990px; */
+/* 				</c:if> */
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" > */
+/* 					background-position: -123px -471px; */
+/* 				</c:if> */
 			}			
 			div.stepsClass li:nth-child(7) a:before{
-				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" >
-					background-position: -65px -990px;
-				</c:if>
-				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" >
-					background-position: -3px -289px;
-				</c:if>
+				<c:choose>
+				    <c:when test="${actividadConfiguracion.tipoActividad == 'LOCAL'}">
+				        background-position: -65px -990px; 
+				    </c:when>    
+				    <c:otherwise>
+				        background-position: -3px -289px;
+				    </c:otherwise>
+				</c:choose>
+				
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" > */
+/* 					background-position: -65px -990px; */
+/* 				</c:if> */
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" > */
+/* 					background-position: -3px -289px; */
+/* 				</c:if> */
 			}			
 			div.stepsClass li:nth-child(8) a:before{
-				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" >
-					background-position: -127px -990px;
-				</c:if>
-				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" >
-					background-position: -1px -990px;
-				</c:if>
+				<c:choose>
+				    <c:when test="${actividadConfiguracion.tipoActividad == 'LOCAL'}">
+				        background-position: -127px -990px;
+				    </c:when>    
+				    <c:otherwise>
+				        background-position: -1px -990px;
+				    </c:otherwise>
+				</c:choose>
+				
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'LOCAL'}" > */
+/* 					background-position: -127px -990px; */
+/* 				</c:if> */
+/* 				<c:if test="${actividadConfiguracion.tipoActividad == 'TRANSPORTE'}" > */
+/* 					background-position: -1px -990px; */
+/* 				</c:if> */
 			}
 			div.stepsClass li:nth-child(9) a:before{
 				background-position: -65px -990px;

@@ -34,6 +34,7 @@ var fotos = ( function(){
 		
 			$( "#lstFotos" ).empty();
 //			$( "#lstFotos" ).append("<li><img src='http://www.diariolaprimeraperu.com/online/images/2011/mayo/21/mnc1.jpg' width='500' height='313' alt='INTERIOR DEL LOCAL' title='INTERIOR'/></li>");
+//			$( "#lstFotos" ).append("<li><img src='/siguoweb/images/grifo.jpg' width='500' height='313' alt='INTERIOR DEL LOCAL' title='INTERIOR'/></li>");
 			if(actividadConfiguracion.tipoActividad == 'LOCAL'){
 				$( "#lstFotos" ).append("<li><img src='/siguoweb/images/grifo.jpg' width='500' height='313' alt='INTERIOR DEL LOCAL' title='INTERIOR'/></li>");
 			}else if(actividadConfiguracion.tipoActividad == 'TRANSPORTE' ){

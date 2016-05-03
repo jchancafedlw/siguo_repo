@@ -889,20 +889,38 @@ public class UnidadSupervisadaController {
     }
 
     private ActividadConfiguracionDTO obtenerActividadConfiguracion(HttpSession sesion, Long idActividad) {
-		ActividadConfiguracionDTO actividadConfiguracion = new ActividadConfiguracionDTO();
-		if (idActividad.equals(1701L)) {
-		    actividadConfiguracion.setNameTipoDireccion("Dirección Establecimiento");
-		    actividadConfiguracion.setTieneDireccion(true);
-		    actividadConfiguracion.setIdActividad(idActividad);
-		    actividadConfiguracion.setGuardarDireccion(true);
-		    actividadConfiguracion.setTipoActividad("LOCAL");
-		} else if (idActividad.equals(1816L)) {
-			actividadConfiguracion.setNameTipoDireccion("");
-		    actividadConfiguracion.setTieneDireccion(false);
-		    actividadConfiguracion.setIdActividad(idActividad);
-		    actividadConfiguracion.setGuardarDireccion(false);
-		    actividadConfiguracion.setTipoActividad("TRANSPORTE");
-		} /*else if (idActividad.equals(XXXXL)) {
+	System.out.println("-- inicio - obtenerActividadConfiguracion --");
+	System.out.println("-- idActividad = "+idActividad);	
+	ActividadConfiguracionDTO actividadConfiguracion = null;
+	try{
+	    actividadConfiguracion = unidadSupervisadaService.obtenerActividadConfiguracion(idActividad);
+	    if(actividadConfiguracion == null){
+		actividadConfiguracion = new ActividadConfiguracionDTO();
+		actividadConfiguracion.setGuardarDireccion(true);
+		actividadConfiguracion.setIdActividad(idActividad);
+		actividadConfiguracion.setNameTipoDireccion("Dirección");
+		actividadConfiguracion.setTieneDireccion(true);
+		actividadConfiguracion.setTipoActividad("LOCAL");
+	    }
+	    
+	}catch(Exception ex){
+	    ex.printStackTrace();
+	}
+	System.out.println("-- fin - obtenerActividadConfiguracion --");
+//		if (idActividad.equals(1701L)) {
+//		    actividadConfiguracion.setNameTipoDireccion("Dirección Establecimiento");
+//		    actividadConfiguracion.setTieneDireccion(true);
+//		    actividadConfiguracion.setIdActividad(idActividad);
+//		    actividadConfiguracion.setGuardarDireccion(true);
+//		    actividadConfiguracion.setTipoActividad("LOCAL");
+//		} else if (idActividad.equals(1816L)) {
+//			actividadConfiguracion.setNameTipoDireccion("");
+//		    actividadConfiguracion.setTieneDireccion(false);
+//		    actividadConfiguracion.setIdActividad(idActividad);
+//		    actividadConfiguracion.setGuardarDireccion(false);
+//		    actividadConfiguracion.setTipoActividad("TRANSPORTE");
+//		} 
+		/*else if (idActividad.equals(XXXXL)) {
 			// AQUI LA LOGICA PARA ACTIVIDADES CON DIRECCION DE PERNOCTACION			
 			actividadConfiguracion.setNameTipoDireccion("Dirección de Pernoctación ");
 		    actividadConfiguracion.setTieneDireccion(true);

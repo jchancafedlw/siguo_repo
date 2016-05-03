@@ -91,6 +91,7 @@ public class ModuloDatosTecnicosTransporteController {
 	Map<String, Object> map = new HashMap<String, Object>();
 	try {
 	    Long idActividad = getIdActividad(session);
+	    log.info("Id Actividad(Obtener Unidad Medida) : --> "+idActividad);
 	    UnidadMedidaViewDTO unidadMedida = datosTecnicosTransporteService.obtenerUnidadMedida(idActividad);
 	    map.put("unidadMedida", unidadMedida);
 	    map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_EXITO);

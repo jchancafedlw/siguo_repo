@@ -463,24 +463,24 @@ var moduloDatosEmpresa = ( function(){
 		return link;
 	}
 	function procesarGridDireccionesEmpresa(){
-//		var colNames = ['id','Tipo Dirección','Dirección','Departamento','Provincia','Distrito','Ubicación geográfica','Activo','indice','idDireccion','Tiene Coordenada','index'];
-		var colNames = ['id','Dirección','Activo'];
+		var colNames = ['id','Tipo Dirección','Dirección','Departamento','Provincia','Distrito','Ubicación geográfica','Activo','idDireccion','Tiene Coordenada','index'];
+//		var colNames = ['id','Dirección','Activo'];
 		var colModel = [		    
 		    {name:"idDireccion", width:50, sortable:false, hidden:true, align:"center"},
-//		    {name:"tipoDireccion.descripcion", width:100, sortable:false, hidden:false, align:"rigth"},            
+		    {name:"tipoDireccion.descripcion", width:100, sortable:false, hidden:false, align:"rigth"},            
 	        {name:"direccionCompleta", width:300, sortable:false, hidden:false, align:"rigth"},
-//	        {name:"departamento.nombre", width:100, sortable:false, hidden:false, align:"rigth"},
-//	        {name:"provincia.nombre", width:100, sortable:false, hidden:false, align:"rigth"},
-//	        {name:"distrito.nombre", width:150, sortable:false, hidden:false, align:"rigth"},
-//	        {name:"coordenadaTexto", width:150, sortable:false, hidden:false, align:"center", formatter: coordenadaFormat},
+	        {name:"departamento.nombre", width:100, sortable:false, hidden:false, align:"rigth"},
+	        {name:"provincia.nombre", width:100, sortable:false, hidden:false, align:"rigth"},
+	        {name:"distrito.nombre", width:150, sortable:false, hidden:false, align:"rigth"},
+	        {name:"coordenadaTexto", width:150, sortable:false, hidden:false, align:"center", formatter: coordenadaFormat},
 //	        {name:"coordenadaTexto", width:150, sortable:false, hidden:false, align:"left"},
 	  	  	{name:"estado", width:50, sortable:false, hidden:true, align:"center"},
 //	  	  	{name:"index", width:50, sortable:false, hidden:true, align:"center"},
-//	  	  	{name:"idDireccionEmpresaSup", width:50, sortable:false, hidden:true, align:"center"},
-//	  	  	{name:"tieneCoordenada", width:100, sortable:false, hidden:true, align:"rigth"},
-//	  	  	{name:"index", width:100, sortable:false, hidden:true, align:"rigth"}
+	  	  	{name:"idDireccionEmpresaSup", width:50, sortable:false, hidden:true, align:"center"},
+	  	  	{name:"tieneCoordenada", width:100, sortable:false, hidden:true, align:"rigth"},
+	  	  	{name:"index", width:100, sortable:false, hidden:true, align:"rigth"}
 	  	];
-		var url = baseURL + path + pathMod +"/findDireccionesEmpresa";
+		var url = baseURL + path + pathMod +"/findDireccionesEmpresa2";
 		var grid = jqgridRemotePost("gridDireccionesEmpresa", false, null, colNames, colModel, url, null, "index", "", null);
 		grid.jqGrid('setGridParam', 
 			{ onRightClickRow: function(rowid, iRow, iCol, e){ 				

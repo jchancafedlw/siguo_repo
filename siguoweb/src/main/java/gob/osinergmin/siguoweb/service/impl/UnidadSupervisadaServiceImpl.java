@@ -25,17 +25,20 @@ import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
+import gob.osinergmin.siguoweb.domain.PghActividadConfiguracion;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghDetalleUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghDocuUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghPlaca;
+import gob.osinergmin.siguoweb.domain.builder.ActividadConfiguracionBuilder;
 import gob.osinergmin.siguoweb.domain.builder.AlmacenamientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.CompartimientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DocuUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.PlacaBuilder;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
+import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
@@ -628,5 +631,26 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 			throw new UnidadSupervisadaException(ex);
 		}		
 		return datosUnidad;
+	}
+	
+	@Override
+	@Transactional(readOnly=true)
+	public ActividadConfiguracionDTO obtenerActividadConfiguracion(Long idActividad) throws UnidadSupervisadaException {
+		LOG.info("inicio obtenerActividadConfiguracion");
+		ActividadConfiguracionDTO actividadConfiguracion = null;
+		try{
+		    Map<String, Object> parameters = new HashMap<String, Object>();
+		    parameters.put("idActividad", idActividad);
+		    List<PghActividadConfiguracion> listaPghActividadConfiguracion = crud.findByNamedQuery("PghActividadConfiguracion.findByIdActividad",parameters);
+		    if(!listaPghActividadConfiguracion.isEmpty()){
+			actividadConfiguracion = ActividadConfiguracionBuilder.getPghAlmacenamientoMerged(listaPghActividadConfiguracion.get(0));
+		    }
+		    LOG.info("fin obtenerActividadConfiguracion");
+		}catch(Exception ex){
+		    LOG.error("error obtenerActividadConfiguracion", ex);
+		    //throw new UnidadSupervisadaException(ex);
+		    ex.printStackTrace();
+		}
+		return actividadConfiguracion;
 	}
 }

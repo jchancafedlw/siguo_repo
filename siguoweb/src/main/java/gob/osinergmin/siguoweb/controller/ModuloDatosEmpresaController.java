@@ -270,13 +270,19 @@ public class ModuloDatosEmpresaController {
 		//TODO corregir
 	    ActividadConfiguracionDTO actividadConfiguracion = (ActividadConfiguracionDTO)sesion.getAttribute(Constantes.SESION_ACTIVIDAD_CONFIGURACION);
 	    MaestroColumnaViewDTO tipoDireccion = new MaestroColumnaViewDTO();
-	    if(actividadConfiguracion.getTipoActividad().equals("LOCAL")){
+	    if(actividadConfiguracion != null){
+		if(actividadConfiguracion.getTipoActividad().equals("LOCAL")){
+			tipoDireccion.setIdMaestroColumna(new Long(510));
+			tipoDireccion.setDescripcion("ESTABLECIMIENTO");
+		    }else if(actividadConfiguracion.getTipoActividad().equals("TRANSPORTE")){
+			tipoDireccion.setIdMaestroColumna(new Long(511));
+			tipoDireccion.setDescripcion("PECNOCTACION");
+		    }
+	    }else{
 		tipoDireccion.setIdMaestroColumna(new Long(510));
 		tipoDireccion.setDescripcion("ESTABLECIMIENTO");
-	    }else if(actividadConfiguracion.getTipoActividad().equals("TRANSPORTE")){
-		tipoDireccion.setIdMaestroColumna(new Long(511));
-		tipoDireccion.setDescripcion("PECNOCTACION");
 	    }
+	    
 	    
 	    direccionUnidadSupervisadaView.setIdDireccion(new Long((listaDireccionUnidadSupervisadaView.size() + 1) * -1));
 	    direccionUnidadSupervisadaView.setBlockChalet(direccionPrincipal.getBlockChalet());
@@ -749,12 +755,54 @@ public class ModuloDatosEmpresaController {
 				if ((contador % rows) > 0){
 					numeroFilas = numeroFilas + 1L;
 				}
+				
+				map.put("total", numeroFilas);
+				map.put("pagina", page);
+				map.put("registros", contador);
+				map.put("filas",listaDireccionesEmpresaSupervisadaPaginada);//listaDireccionesEmpresaSupervisadaPaginada
+				
+			} catch (Exception e){
+				e.printStackTrace();
+				log.error(e.getMessage(), e);
+			} 
+		}
+		return map;
+	}
+	
+	@RequestMapping(value = "/findDireccionesEmpresa2", method = {RequestMethod.POST})
+	public @ResponseBody
+	Map<String, Object> findDireccionesEmpresa2(int rows, int page, String sidx, String sord, HttpSession session) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		List<DireccionEmpSupViewDTO> listaDireccionesEmpresaSupervisada = null;
+		/*UsuarioOsinerg user = (UsuarioOsinerg) session.getAttribute("usuarioOsinerg");*/
+		if (true) {//user != null) {
+			try {
+				log.info("procesando GET para RequestMapping de /findDireccionesEmpresa");
+				log.debug("buscando direcciones de empresa con filtros: " +
+						"rows = " + rows + ", " +
+						"page = " + page + ", " +
+						"sidx = " + sidx + ", " +
+						"sord = " + sord);
+				
+				//recuperamos la lista direcciones de sesion
+				listaDireccionesEmpresaSupervisada = getListDireccionEmpresaSupDTOView(session);
+				
+				Long contador = new Long(listaDireccionesEmpresaSupervisada.size());
+				int indiceInicial = (page - 1) * rows;
+				int indiceFinal= indiceInicial + rows;
+				List<DireccionEmpSupViewDTO> listaDireccionesEmpresaSupervisadaPaginada = listaDireccionesEmpresaSupervisada.subList(indiceInicial , indiceFinal > listaDireccionesEmpresaSupervisada.size() ? listaDireccionesEmpresaSupervisada.size() : indiceFinal); 
+				Long numeroFilas = (contador/rows);
+				if ((contador % rows) > 0){
+					numeroFilas = numeroFilas + 1L;
+				}
+//				listaDireccionesEmpresaSupervisadaPaginada = null;
 				map.put("total", numeroFilas);
 				map.put("pagina", page);
 				map.put("registros", contador);
 				map.put("filas", listaDireccionesEmpresaSupervisadaPaginada);
 				
 			} catch (Exception e){
+				e.printStackTrace();
 				log.error(e.getMessage(), e);
 			} 
 		}

@@ -480,5 +480,59 @@ comment on column  MDI_REGISTRO_SUSPEN_HABILI.USUARIO_ACTUALIZACION    is 'Usuar
 comment on column  MDI_REGISTRO_SUSPEN_HABILI.FECHA_ACTUALIZACION      is 'Fecha en la que se modificó el registro por última vez.';
 comment on column  MDI_REGISTRO_SUSPEN_HABILI.TERMINAL_ACTUALIZACION   is 'Terminal de modificación';
 
+-------------------------------------------------------------------------
+-- Create table: PGH_ACTIVIDAD_CONFIGURACION    
+-------------------------------------------------------------------------
+
+CREATE TABLE PGH_ACTIVIDAD_CONFIGURACION
+(
+	ID_ACTIVIDAD_CONFIGURACION NUMBER(10) NOT NULL ,
+	TIPO_ACTIVIDAD       VARCHAR2(50) NULL ,
+	HABILITAR_DIRECCION  CHAR(1) NULL ,
+	HABILITAR_GUARDAR_DIRECCION CHAR(1) NULL ,
+	ETIQUETA             VARCHAR2(50) NULL ,
+	ESTADO               CHAR(1) NOT NULL ,
+	USUARIO_CREACION     VARCHAR2(38) NOT NULL ,
+	FECHA_CREACION       DATE NOT NULL ,
+	TERMINAL_CREACION    VARCHAR(38) NOT NULL ,
+	USUARIO_ACTUALIZACION VARCHAR2(38) NULL ,
+	FECHA_ACTUALIZACION  DATE NULL ,
+	TERMINAL_ACTUALIZACION VARCHAR2(38) NULL ,
+	ID_ACTIVIDAD         NUMBER(10) NULL 
+);
+
+
+-------------------------------------------------------------------------
+-- Add comments to the columns 
+-------------------------------------------------------------------------
+
+COMMENT ON TABLE PGH_ACTIVIDAD_CONFIGURACION IS 'Tabla que almacena la configuración de las actividades.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.ID_ACTIVIDAD_CONFIGURACION IS 'Identificador de la Actividad Configuración';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.TIPO_ACTIVIDAD IS 'Tipo de Actividad.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.HABILITAR_DIRECCION IS 'Flag para habilitar la dirección.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.HABILITAR_GUARDAR_DIRECCION IS 'Flag para guardar la dirección.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.ETIQUETA IS 'Etiqueta a mostrar.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.ESTADO IS 'Indica si el registro se encuentra vigente: 1, no se encuentra vigente: 0.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.USUARIO_CREACION IS 'Usuario creador del registro.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.FECHA_CREACION IS 'Fecha en la que se creó el registro (Formato: DD/MM/YYYY hh:mm:ss).';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.TERMINAL_CREACION IS 'Terminal de creación.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.USUARIO_ACTUALIZACION IS 'Usuario que modificó el registro por última vez.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.FECHA_ACTUALIZACION IS 'Fecha en la que se modificó el registro por última vez (Formato: DD/MM/YYYY hh:mm:ss).';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.TERMINAL_ACTUALIZACION IS 'Terminal que modificó el registro por última vez.';
+COMMENT ON COLUMN PGH_ACTIVIDAD_CONFIGURACION.ID_ACTIVIDAD IS 'Identificador del registro en la entidad / tabla. Secuencia: MDI_ACTIVIDAD_SEQ';
+
+-------------------------------------------------------------------------
+-- Create/Recreate primary, unique and foreign key constraints 
+-------------------------------------------------------------------------
+
+CREATE UNIQUE INDEX PGH_ACTI_CONF_IDX ON PGH_ACTIVIDAD_CONFIGURACION
+(ID_ACTIVIDAD_CONFIGURACION   ASC);
+
+ALTER TABLE PGH_ACTIVIDAD_CONFIGURACION
+	ADD CONSTRAINT  PGH_ACTI_CONF_PK PRIMARY KEY (ID_ACTIVIDAD_CONFIGURACION);
+
+ALTER TABLE PGH_ACTIVIDAD_CONFIGURACION
+	ADD (CONSTRAINT MDI_ACTI_CONF_ACTI_FK FOREIGN KEY (ID_ACTIVIDAD) REFERENCES MDI_ACTIVIDAD (ID_ACTIVIDAD) ON DELETE SET NULL);
+
 -- Fin de Script
   

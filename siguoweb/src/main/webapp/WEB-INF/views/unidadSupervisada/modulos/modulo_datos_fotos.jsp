@@ -162,9 +162,9 @@
 								</td>
 							</tr>
 							<tr>
-								<td><label>Fecha Captura:</label></td>
+								<td><label>Fecha Captura(*):</label></td>
 								<td>
-									<input id="new_dtpFechaCaptura" name="fechaCaptura" type="text"/>
+									<input id="new_dtpFechaCaptura" name="fechaCaptura" type="text" validate="[O]"/>
 								</td>
 								<td><label>Foto Principal:</label></td>
 								<td>
@@ -250,9 +250,9 @@
 								</td>
 							</tr>
 							<tr>
-								<td><label>Fecha Captura:</label></td>
+								<td><label>Fecha Captura(*):</label></td>
 								<td>
-									<input id="edt_dtpFechaCaptura" name="fechaCaptura" type="text"/>
+									<input id="edt_dtpFechaCaptura" name="fechaCaptura" type="text" validate="[O]"/>
 								</td>
 								<td><label>Foto Principal:</label></td>
 								<td>
@@ -325,7 +325,7 @@
 								</td>
 							</tr>
 							<tr>
-								<td><label>Fecha Captura:</label></td>
+								<td><label>Fecha Captura(*):</label></td>
 								<td>
 									<input id="vw_dtpFechaCaptura" name="fechaCaptura" type="text" disabled="disabled" value="${fechaCaptura} }"/>
 								</td>

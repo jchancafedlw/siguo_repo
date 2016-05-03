@@ -1,6 +1,7 @@
 package gob.osinergmin.siguoweb.service;
 
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
+import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.CoordenadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DetalleUnidadSupervisadaDTO;
@@ -39,4 +40,5 @@ public interface UnidadSupervisadaService {
 	 * devuelve los datos de la unidad supervisada 
 	 */
 	public Map<String, Object> getDatosUnidad(Long idUnidadSupervisada) throws UnidadSupervisadaException;
+	public ActividadConfiguracionDTO obtenerActividadConfiguracion(Long idActividad) throws UnidadSupervisadaException;
 }
