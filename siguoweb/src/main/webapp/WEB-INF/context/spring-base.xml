@@ -48,23 +48,24 @@
    	<bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor" />
    	
    	<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
-		<property name="locations" value="classpath:properties/siguoweb.properties"/>		
-	</bean>
+    	<property name="locations">
+            <list>
+				<value>file:/data/properties/siguoweb.properties</value>
+            </list>
+        </property>
+         
+        <property name="properties">
+            <props>
+                <prop key="jpaVendorAdapter.showSql">true</prop>
+                <prop key="jpaVendorAdapter.generateDdl">false</prop>
+                <prop key="jpaVendorAdapter.databasePlatform">org.hibernate.dialect.Oracle10gDialect</prop>                
+            </props>
+        </property>
+    </bean>
    	    
-   	<bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource"
-		destroy-method="close">
-		<property name="driverClass" value="${dataSource.driverClassName}" />
-		<property name="jdbcUrl" value="${dataSource.url}" />
-		<property name="user" value="${dataSource.username}" />
-		<property name="password" value="${dataSource.password}" />
-		<property name="acquireIncrement" value="${dataSource.acquireIncrement}" />
-		<property name="initialPoolSize" value="${dataSource.initialPoolSize}" />
-		<property name="maxPoolSize" value="${dataSource.maxPoolSize}" />
-		<property name="minPoolSize" value="${dataSource.minPoolSize}" />
-		<property name="maxIdleTime" value="${dataSource.maxIdleTime}" />
-		<property name="idleConnectionTestPeriod" value="${dataSource.idleConnectionTestPeriod}" />
-		<property name="checkoutTimeout" value="5000" />
-	</bean>
+   	<bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+        <property name="jndiName" value="jdbc/osinerg_sglss" />
+    </bean>
 
    	<bean id="jpaVendorAdapter"
 		class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">

@@ -25,9 +25,9 @@
        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
        http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
 
-    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
-		<property name="locations" value="classpath:properties/siguoweb.properties"/>		
-	</bean>
+<!--     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false"> -->
+<!-- 		<property name="locations" value="classpath:properties/siguoweb.properties"/>		 -->
+<!-- 	</bean> -->
     
     <!-- Scans the classpath of this application for @Components to deploy as beans -->
     <context:component-scan base-package="gob.osinergmin.siguoweb.controller" />
