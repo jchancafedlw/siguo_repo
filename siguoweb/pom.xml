@@ -860,7 +860,9 @@
 				<filtering>true</filtering>
 				<includes>
 					<include>**/project.properties</include>
-				</includes>
+                    <include>**/persistence-spring.xml</include>
+                    <include>**/siguoweb.properties</include>
+                </includes>
 			</resource>
 			<!-- <resource> <directory>src/main/resources</directory> <filtering>false</filtering> 
 				<excludes> <exclude>**/project.properties</exclude> </excludes> </resource> -->
