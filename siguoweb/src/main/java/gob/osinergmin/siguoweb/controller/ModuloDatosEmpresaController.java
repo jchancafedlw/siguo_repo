@@ -606,7 +606,7 @@ public class ModuloDatosEmpresaController {
 //	    	List<MaestroColumnaDTO> listaTiposDireccion = getListaTipoDireccion(new Long(-1));
 //		redirectAttributes.addFlashAttribute("listaTiposDireccion",listaTiposDireccion);
 		redirectAttributes.addFlashAttribute("idDialog", "dlgNuevaDireccionEmpresa");
-		redirectAttributes.addFlashAttribute("tituloDialog", "Nueva Dirección Empresa");
+		redirectAttributes.addFlashAttribute("tituloDialog", "Nueva Direcci\u00F3n Empresa");
 		redirectAttributes.addFlashAttribute("listenerJS", "moduloDatosEmpresa.listenerDlgNuevaDireccionEmpresa()");
 		redirectAttributes.addFlashAttribute(Constantes.SESION_CLASE_DIRECCION, DialogCreacionDetalleEdicionDireccionController.DIRECCION_EMPRESA);
         return "redirect:/pages/mantenimiento/direcciones/dialog/creacionDetalleEdicion/initCreacion"; 
