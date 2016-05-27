@@ -69,7 +69,7 @@
 							<select id="bsq_cmbTipoDocumento" style="width: 120px;">
 								<option value="">--Seleccione--</option>
 								<c:forEach items="${listaTiposIdentificacion}" var="tipoIden">
-									<option value="${tipoIden.idMaestroColumna}">${tipoIden.codigo}</option>
+									<option value="${tipoIden.idMaestroColumna}">${tipoIden.descripcion}</option>
 								</c:forEach>
 							</select>
 						</td>

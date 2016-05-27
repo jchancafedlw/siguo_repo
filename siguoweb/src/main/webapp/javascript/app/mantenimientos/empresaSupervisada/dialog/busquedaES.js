@@ -68,7 +68,7 @@ var busquedaEmpresaSupervisada = ( function(){
 	function procesarGridBusquedaEmpresasSupervisadas(postData){
 		var colNames = ['Tipo Documento','Número Documento','Razón Social','Nombre Comercial','Tipo Persona','Activo'];
 		var colModel = [
-            {name : "tipoDocumentoIdentidad.codigo", width : 150, sortable : false, hidden: false, align : "center"},
+            {name : "tipoDocumentoIdentidad.descripcion", width : 150, sortable : false, hidden: false, align : "center"},
 			{name : "nroIdentificacion", width : 150, sortable : false, hidden: false, align : "right"},
 			{name : "razonSocialYNombreCompleto",width :300, sortable : false, hidden: false, align : "left"},
 			{name : "nombreComercial", width : 200, sortable : false, hidden: false, align : "left"},

@@ -166,7 +166,7 @@
 								<select id="baCmbTipoDocumento" style="width: 100%;">
 									<option value="-1">--Seleccione--</option>
 									<c:forEach items="${listaTiposIdentificacion}" var="tipoIden">
-									<option value="${tipoIden.idMaestroColumna}">${tipoIden.codigo}</option>
+									<option value="${tipoIden.idMaestroColumna}">${tipoIden.descripcion}</option>
 								</c:forEach>						
 								</select>
 								<div id="mensajeAlerta"></div>
