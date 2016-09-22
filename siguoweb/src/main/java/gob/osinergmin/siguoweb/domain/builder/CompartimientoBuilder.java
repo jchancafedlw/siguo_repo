@@ -1,15 +1,20 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.util.CollectionUtils;
-
+import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
+import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
-import gob.osinergmin.siguoweb.dto.ProductoCompartimientoViewDTO;
-import gob.osinergmin.siguoweb.service.builderWS.ProductoCompartimientoWSBuilder;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.util.CollectionUtils;
 
 /**
  * Convierte de PghCompartimiento a CompartimientoViewDTO y viceversa
@@ -18,6 +23,111 @@ import gob.osinergmin.siguoweb.service.builderWS.ProductoCompartimientoWSBuilder
  */
 public class CompartimientoBuilder {
 	
+	/* OSINE_SFS-598 - RSIS 11 - Inicio */
+	public static List<CompartimientoDTO> toListCompartimientoDto(List<PghCompartimiento> listaCompartimiento){
+		CompartimientoDTO compartimientoDTO;
+		List<CompartimientoDTO> retorno = new ArrayList<CompartimientoDTO>();
+	    if(listaCompartimiento != null){
+	    	for (PghCompartimiento compartimientoPgh : listaCompartimiento) {
+	    		compartimientoDTO = toCompartimientoDto(compartimientoPgh);
+                retorno.add(compartimientoDTO);
+            }
+	    }
+	    return retorno;
+	}
+	
+	public static CompartimientoDTO toCompartimientoDto(PghCompartimiento compartimientoPgh){
+		CompartimientoDTO compartimientoDTO = null;
+		if(compartimientoPgh!=null){
+			compartimientoDTO = new CompartimientoDTO();
+			compartimientoDTO.setIdCompartimiento(compartimientoPgh.getIdCompartimiento());
+			compartimientoDTO.setExclusivo(compartimientoPgh.getExclusivo());
+			compartimientoDTO.setSistemaRecVapores(compartimientoPgh.getSistemaRecVapores());
+			compartimientoDTO.setCapacidad(compartimientoPgh.getCapacidad());
+			compartimientoDTO.setEstado(compartimientoPgh.getEstado());
+			
+			if(compartimientoPgh.getIdUnidMediCompartimiento()!=null){
+				UnidadMedidaDTO unidad = new UnidadMedidaDTO();
+				unidad.setIdUnidadMedida(compartimientoPgh.getIdUnidMediCompartimiento().getIdUnidadMedida());
+				unidad.setNombreCorto(compartimientoPgh.getIdUnidMediCompartimiento().getAbreviatura());
+				unidad.setNombreLargo(compartimientoPgh.getIdUnidMediCompartimiento().getDescripcion());
+				compartimientoDTO.setIdUnidMediCompartimiento(unidad);
+			}
+			
+			if(compartimientoPgh.getIdAlmacenamiento()!=null){
+				AlmacenamientoDTO almacenamiento = new AlmacenamientoDTO();
+				almacenamiento.setIdAlmacenamiento(compartimientoPgh.getIdAlmacenamiento().getIdAlmacenamiento());
+				almacenamiento.setCapacidad(compartimientoPgh.getIdAlmacenamiento().getCapacidad());
+				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+			}
+			
+			/*if(compartimientoPgh.getPghProductoXCompartimientoList()!=null){
+				almacenamiento.setCantidadCompartimientos((long)almacenamientoPgh.getPghCompartimientoList().size());
+			}*/
+			if(compartimientoPgh.getPghProductoXCompartimientoList()!=null){
+				//List<ProductoXCompartimientoDTO> listaProductoXCompartimientoDTO = new ArrayList<ProductoXCompartimientoDTO>();
+				compartimientoDTO.setProductoXCompartimientoList(new ArrayList<ProductoXCompartimientoDTO>());
+				ProductoXCompartimientoDTO productoXCompartimientoDTO = null;
+				ProductoDTO productoDTO = null;
+				CompartimientoDTO compartimiento = null;
+				
+				for(PghProductoXCompartimiento pc  : compartimientoPgh.getPghProductoXCompartimientoList()){
+					
+					productoXCompartimientoDTO = new ProductoXCompartimientoDTO();
+					productoXCompartimientoDTO.setIdProductoXCompartimiento(pc.getIdProductoXCompartimiento());
+					productoXCompartimientoDTO.setEstado(pc.getEstado());
+					
+					if(pc.getIdCompartimiento()!=null){
+						compartimiento = new CompartimientoDTO();
+						compartimiento.setIdCompartimiento(pc.getIdCompartimiento().getIdCompartimiento());
+					}
+					productoXCompartimientoDTO.setCompartimiento(compartimiento);
+					
+					if(pc.getIdProducto()!=null){
+						productoDTO = new ProductoDTO();
+						productoDTO.setIdProducto(pc.getIdProducto().getIdProducto());
+						productoDTO.setCodigo(pc.getIdProducto().getCodigo());
+						productoDTO.setNombreCorto(pc.getIdProducto().getNombreCorto());
+						productoDTO.setNombreLargo(pc.getIdProducto().getNombreLargo());
+						productoXCompartimientoDTO.setProducto(productoDTO);
+					}
+					productoXCompartimientoDTO.setProducto(productoDTO);
+					
+					compartimientoDTO.getProductoXCompartimientoList().add(productoXCompartimientoDTO);
+				}
+			}
+		}
+		return compartimientoDTO;
+	}
+	
+	public static PghCompartimiento getPghCompartimiento(CompartimientoDTO compartimientoDTO){
+		PghCompartimiento compartimientoPgh = null;
+		if(compartimientoDTO!=null){
+			compartimientoPgh = new PghCompartimiento();
+			compartimientoPgh.setIdCompartimiento(compartimientoDTO.getIdCompartimiento());
+			compartimientoPgh.setExclusivo(compartimientoDTO.getExclusivo());
+			compartimientoPgh.setSistemaRecVapores(compartimientoDTO.getSistemaRecVapores());
+			compartimientoPgh.setCapacidad(compartimientoDTO.getCapacidad());
+			compartimientoPgh.setEstado(compartimientoDTO.getEstado());
+			if(compartimientoDTO.getIdUnidMediCompartimiento()!=null){
+				MdiUnidadMedida unidad = new MdiUnidadMedida();
+				unidad.setIdUnidadMedida(compartimientoDTO.getIdUnidMediCompartimiento().getIdUnidadMedida());
+				unidad.setAbreviatura(compartimientoDTO.getIdUnidMediCompartimiento().getNombreCorto());
+				unidad.setDescripcion(compartimientoDTO.getIdUnidMediCompartimiento().getNombreLargo());
+				compartimientoPgh.setIdUnidMediCompartimiento(unidad);
+			}
+			
+			if(compartimientoDTO.getIdAlmacenamiento()!=null){
+				PghAlmacenamiento almacenamiento = new PghAlmacenamiento();
+				almacenamiento.setIdAlmacenamiento(compartimientoDTO.getIdAlmacenamiento().getIdAlmacenamiento());
+				almacenamiento.setCapacidad(compartimientoDTO.getIdAlmacenamiento().getCapacidad());
+				compartimientoPgh.setIdAlmacenamiento(almacenamiento);
+			}
+			
+		}
+		return compartimientoPgh;
+	}
+	/* OSINE_SFS-598 - RSIS 11 - Fin */
 	/**
 	 * Convierte de PghCompartimiento a CompartimientoViewDTO
 	 * @param pghComp PghCompartimiento a convertir

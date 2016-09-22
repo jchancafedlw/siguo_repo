@@ -11,8 +11,10 @@
 	<jsp:attribute name="headArea">
 		<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/busqueda.js" />" charset="utf-8"></script>
 	   	<style>
-			div.ui-jqgrid.ui-widget.ui-widget-content  {			    
-			    margin-left: 15px;
+			div.ui-jqgrid.ui-widget.ui-widget-content  {	
+				/* OSINE_SFS-598 - RSIS 04 - Inicio */		    
+				/* margin-left: 15px; */
+			    /* OSINE_SFS-598 - RSIS 04 - Fin */		
 			}	   						   				   																
 			#busquedaAvanzadaUnidadSuperisada tr td.celdaNombreLargo {
 				padding-right: 18px;
@@ -39,38 +41,42 @@
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">				    					
   		<fieldset id="busquedaSimpleUnidadSuperisada" class="busqueda">
-			<legend>Mantenimiento de Unidades Supervisadas</legend>
+			<legend>Mantenimiento de Unidades Operativas</legend>
 			<div>                       
 	    		<table class="centerTable">
-	    			<tr class="horizontalTableSpacer">
-	    				<td colspan="2"></td>
-	    			</tr>
+	    			
 	    			<tr>			    			
 	    				<td>
-	    					<label>Código Osinergmin : </label>	    					
+	    					<label>Código Osinergmin: </label>	    					
 	    				</td>
 	    				<td>
-	    					<input id="txtCodigoOsinerg" type="text" style="width: 100px;" />
+	    					<input id="txtCodigoOsinerg" type="text" style="width: 100px;" maxlength="12" />
+	    				</td>
+	    				<td align="right">
+	    					<!-- OSINE_SFS-598 - RSIS 06 - Inicio  -->
+	    					<label>R.U.C.: </label>	    					
+	    					<label style="display:none;">Nro. Placa: </label>
+	    					<!-- OSINE_SFS-598 - RSIS 06 - Fin  -->
 	    				</td>
 	    				<td>
-	    					<label>Nro. Placa : </label>
-	    				</td>
-	    				<td >
-	    					<input id="txtPlaca" type="text" maxlength="8" style="width: 100px;" />
+	    					<!-- OSINE_SFS-598 - RSIS 06 - Inicio  -->
+	    					<input id="txtRuc" type="text" maxlength="11" style="width: 100px;" />
+	    					<input id="txtPlaca" type="text" maxlength="8" style="width: 100px;display:none;" />
+	    					<!-- OSINE_SFS-598 - RSIS 06 - Fin  -->
 	    				</td>
 	    				<td>
 	    					<label>Registro de Hidrocarburos: </label>
 	    				</td>
 	    				<td>
-	    					<input id="txtRho" type="text" style="width: 100px;" />
+	    					<input id="txtRho" type="text" style="width: 120px;" maxlength="20" />
 	    				</td>	    				
 	    			</tr>	
 	    			<tr>
 	    				<td >
-							<label>Razón Social  : </label>
+							<label>Razón Social: </label>
 						</td>	    			
 						<td colspan="5" class="celdaNombreLargo">
-	    					<input id="txtRazonSocialPropietario" type="text" style="width: 100%;"/>
+	    					<input id="txtRazonSocialPropietario" type="text" style="width: 100%;" maxlength="200"/>
 	    				</td>
 	    			</tr>
 	    			<tr>
@@ -78,12 +84,12 @@
 	    					<label>Dirección Operativa: </label>
 	    				</td>
 	    				<td colspan="5" class="celdaNombreLargo">
-	    					<input id="txtFullDireccion" type="text" style="width: 100%;" />
+	    					<input id="txtFullDireccion" type="text" style="width: 100%;" maxlength="200" />
 	    				</td>
 	    			</tr>
 	    			<tr>
 						<td>
-							<label>Departamento : </label>
+							<label>Departamento: </label>
 						</td>
 	    				<td>
 	    					<select id="cmbDepartamento" style="width: 100%;">
@@ -95,8 +101,8 @@
 								
 							</select>
 						</td>
-						<td>
-							<label>Provincia : </label>
+						<td align="right" width="150px">
+							<label>Provincia: </label>
 						</td>							
 	    				<td>
 	    					<select id="cmbProvincia" style="width: 100%;">
@@ -109,7 +115,7 @@
 							</select>
 						</td>
 						<td align="right">
-							<label>Distrito : </label>
+							<label>Distrito: </label>
 						</td>
 						<td>
 	    					<select id="cmbDistrito" style="width: 100%;">
@@ -122,26 +128,57 @@
 						</td>
 					</tr>	    			    				    									    									    
 	    		</table>
-	    		<table class="centerTable">
+	    		<table class="centerTable" cellspacing="5">
 	    			<tr class="horizontalTableSpacer"></tr>
 	    			<tr>
 	    			<td>
-    					<button id="btnBusquedaNormal" class="btnBusquedaNormal" type="button" style="width: 130px;">Buscar</button>
-	                    <button id="btnMostrarDlgBusqAvanzada" class="btnBusquedaNormal" type="button" style="width: 130px;">Búsq. Avanzada</button>
-						<button id="btnLimpiar" class="btnLimpiar" type="button" style="width: 130px;">Limpiar</button>
-	                    <button id="btnNuevaUnidad" class="btnNuevo" type="button" style="width: 130px;">Nueva Unidad</button>
-	                    <button id="btnTrazabilidad" class="btnSimple" type="button" style="width: 130px; display:none" >Trazabilidad</button>
+    					<button id="btnBusquedaNormal" class="btn_small  btnSimple" type="button" >Buscar</button>
+    				</td>
+    				<td>	
+						<button id="btnLimpiar" class="btn_small  btnSimple" type="button">Limpiar</button>
+					</td>
+					<td>	
+						<seg:botonTag code="IN" value="Nuevo" styleClass="btn_small btnSimple" id="btnNuevaUnidad" title="Nuevo" onclick="" />
+					</td>
+					<td>	
+	                    <button id="btnTrazabilidad" class="btn_small" type="button" style="width: 130px; display:none" >Trazabilidad</button>
+	                 </td>
+	                 <td>   
+	                    <!-- OSINE_SFS-598 - RSIS 06 - Inicio  -->
+	                    <button id="btnMostrarDlgBusqAvanzada" class="btnBusquedaNormal" type="button" style="width: 130px;display:none;">Búsq. Avanzada</button>
+	                    <!-- OSINE_SFS-598 - RSIS 06 - Fin -->
     				</td>
 	    			</tr>
 	    			<tr class="horizontalTableSpacer"></tr>
 	    		</table>	
     		</div>
-		</fieldset>				
-		<table id="gridUnidadesSupervisadas"></table>
-		<ul id='contextMenuUnidadesSupervisadas'>
-			<li><a id='linkVerUnidadSupervisada' data-icon='ui-icon-search' title='Detalle'>Detalle</a></li>
-			<li><a id='linkEditarUnidadSupervisada' data-icon='ui-icon-pencil' title='Editar'>Editar</a></li>
-		</ul>			                     
+		</fieldset>	
+		
+		<!-- OSINE_SFS-598 - RSIS 04 - Inicio  -->		
+		<div style="margin: 10px 17px;">		
+			<div id="gridContenedorUnidadesSupervisadas" style="width:100%;margin: 0 auto;"></div>
+			<div id="divContextMenuUnidadSupervisada"></div>
+			<div id="divTagEnlacesUnidadSupervisada" style="display:none;">
+				<div id="divEnlaceTagConsultarUnidadSupervisada">
+					<span class="pui-menuitem-icon ui-icon ui-icon-search"></span>
+		            <seg:enlaceTag id="linkVerUnidadSupervisada" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Consultar</span>
+				</div>
+		       	<div id="divEnlaceTagEditarUnidadSupervisada">
+		       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
+		            <seg:enlaceTag id="linkEditarUnidadSupervisada" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Editar</span>
+		       	</div>
+			</div>		
+			<!--	
+			<table id="gridUnidadesSupervisadas" style="margin:0 auto;"></table>
+			<ul id='contextMenuUnidadesSupervisadas'>
+				<li><a id='linkVerUnidadSupervisada' data-icon='ui-icon-search' title='Detalle'>Detalle</a></li>
+				<li><a id='linkEditarUnidadSupervisada' data-icon='ui-icon-pencil' title='Editar'>Editar</a></li>
+			</ul>	
+			-->
+		</div>	
+		<!-- OSINE_SFS-598 - RSIS 04 - Fin  -->			                     
 		<div id="dlgBusquedaAvanzada" title="Búsqueda Avanzada">
 			<fieldset id="busquedaAvanzadaUnidadSuperisada"
 				style="padding-left: 10px; padding-right: 10px;">  
@@ -160,7 +197,7 @@
 			    		   		
 	    				<tr>
 	    					<td>
-	    						<label>Tipo Documento :</label>
+	    						<label>Tipo Documento:</label>
 							</td>
 							<td>
 								<select id="baCmbTipoDocumento" style="width: 100%;">
@@ -173,7 +210,7 @@
 							</td>
 							
 							<td>
-								<label>Número Documento :</label>
+								<label>Número Documento:</label>
 							</td>
 							<td>
 								<input id="baTxtNumeroDocumento" type="text" style="width: 150px;" />
@@ -198,13 +235,13 @@
 						</tr>						
 						<tr>
 							<td>
-		    					<label>Código Osinergmin : </label>	    					
+		    					<label>Código Osinergmin: </label>	    					
 		    				</td>
 		    				<td>
 		    					<input id="baTxtCodigoOsinerg" type="text" style="width: 150px;" />
 		    				</td>
 		    				<td>
-								<label>Nombre Unidad : </label>
+								<label>Nombre Unidad:</label>
 							</td>	    			
 							<td colspan="3" class="celdaNombreLargo">
 		    					<input id="baTxtRazonSocial" type="text" style="width: 100%;" />
@@ -212,13 +249,13 @@
 						</tr>
 						<tr>
 							<td>
-								<label>Nro. I.T.F. : </label>
+								<label>Nro. I.T.F.: </label>
 							</td>
 							<td>
 								<input id="baTxtNroITF" type="text" style="width: 150px;" />
 							</td>
 							<td>
-								<label>Nro. Expediente : </label>
+								<label>Nro. Expediente: </label>
 							</td>
 							<td>
 								<input id="baTxtNroExpediente" type="text" style="width: 150px;" />
@@ -248,13 +285,13 @@
 						
 						<tr>
 							<td>
-								<label>Nro. Placa : </label>
+								<label>Nro. Placa:</label>
 							</td>
 							<td>
 								<input id="baTxtPlaca" type="text" maxlength="8" />
 							</td>
 			    			<td>
-			    				<label>Actividad : </label>
+			    				<label>Actividad: </label>
 			    			</td>
 			    			<td colspan="3" class="celdaNombreLargo">
 			    				<input id="baTxtCodigoActividad" type="hidden" type="text"></input>
@@ -275,7 +312,7 @@
 			    		</tr>	
 			    		<tr>
 							<td>
-								<label>Departamento : </label>
+								<label>Departamento: </label>
 							</td>
 		    				<td>
 		    					<select id="baCmbDepartamento" style="width: 100%;">
@@ -287,7 +324,7 @@
 								</select>
 							</td>
 							<td>
-								<label>Provincia : </label>
+								<label>Provincia:</label>
 							</td>							
 		    				<td>
 		    					<select id="baCmbProvincia" style="width: 100%;">
@@ -299,7 +336,7 @@
 								</select>
 							</td>
 							<td>
-								<label>Distrito : </label>
+								<label>Distrito: </label>
 							</td>
 							<td>
 		    					<select id="baCmbDistrito" style="width: 100%;">

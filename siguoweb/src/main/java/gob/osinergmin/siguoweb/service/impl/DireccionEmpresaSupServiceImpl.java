@@ -22,7 +22,7 @@ import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.CoordenadaDireccionEmpresaSupException;
 import gob.osinergmin.siguoweb.service.exception.DireccionEmpresaSupException;
 
-@Service
+@Service("DireccionEmpresaSupService")
 public class DireccionEmpresaSupServiceImpl implements DireccionEmpresaSupService{
 	private static final Logger LOG = LoggerFactory.getLogger(DireccionEmpresaSupServiceImpl.class);
 

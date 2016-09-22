@@ -26,9 +26,13 @@ public class ProductoCompartimientoWSBuilder {
 		ProductoCompartimientoViewDTO prodCompView = null;
 		if(prodComp!=null){
 			prodCompView = new ProductoCompartimientoViewDTO();			
-			prodCompView.setIdCompartimiento(prodComp.getPghProductoXCompartimientoPK().getIdCompartimiento());
+			/* OSINE_SFS-598 - RSIS 11 - Inicio NOPK */
+			//prodCompView.setIdCompartimiento(prodComp.getPghProductoXCompartimientoPK().getIdCompartimiento());
+			/* OSINE_SFS-598 - RSIS 11 - Fin NOPK */
 			ProductoViewDTO producto = new ProductoViewDTO();
-			producto.setIdProducto(prodComp.getPghProductoXCompartimientoPK().getIdProducto());
+			/* OSINE_SFS-598 - RSIS 11 - Inicio NOPK */
+			//producto.setIdProducto(prodComp.getPghProductoXCompartimientoPK().getIdProducto());
+			/* OSINE_SFS-598 - RSIS 11 - Fin NOPK */
 			prodCompView.setProducto(producto);			
 		}
 		return prodCompView;
@@ -66,14 +70,18 @@ public class ProductoCompartimientoWSBuilder {
 			if(prodComView.getProducto()!=null){
 				prodComPk.setIdProducto(prodComView.getProducto().getIdProducto());
 			}
-			prodComp.setPghProductoXCompartimientoPK(prodComPk);
+			/* OSINE_SFS-598 - RSIS 11 - Inicio NOPK */
+			//prodComp.setPghProductoXCompartimientoPK(prodComPk);
+			/* OSINE_SFS-598 - RSIS 11 - Fin NOPK */
 			prodComp.setEstado(prodComView.getEstado());
 			prodComp.setCapacidad(prodComView.getCapacidad());
 			
 			if(prodComView.getIdCompartimiento()!=null){
 				PghCompartimiento compartimiento = new PghCompartimiento();
 				compartimiento.setIdCompartimiento(prodComView.getIdCompartimiento());
-				prodComp.setPghCompartimiento(compartimiento);				
+				/* OSINE_SFS-598 - RSIS 11 - Inicio NOPK */
+				//prodComp.setPghCompartimiento(compartimiento);
+				/* OSINE_SFS-598 - RSIS 11 - Fin NOPK */
 			}
 		}
 		return prodComp;

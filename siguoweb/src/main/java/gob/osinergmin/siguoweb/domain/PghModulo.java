@@ -1,21 +1,31 @@
-/*
- * To change this template, choose Tools | Templates
- * and open the template in the editor.
- */
+/**
+* Resumen		
+* Objeto			: PghModulo.java
+* Descripción		: Clase del modelo de dominio PghModulo
+* Fecha de Creación	: 
+* PR de Creación	: 
+* Autor				: lchancayauri
+* ---------------------------------------------------------------------------------------------------
+* Modificaciones
+* Motivo            Fecha           Nombre                      Descripción
+* ---------------------------------------------------------------------------------------------------
+* OSINE_SFS-598     23/07/2016      mdiosesf      				
+* 
+*/ 
 package gob.osinergmin.siguoweb.domain;
-
 import java.util.Date;
 import java.util.List;
-
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.xml.bind.annotation.XmlTransient;
 
 /**
  *
@@ -26,7 +36,7 @@ import javax.persistence.Table;
 @NamedQueries({
     @NamedQuery(name = "PghModulo.findAll", query = "SELECT p FROM PghModulo p")})
 public class PghModulo extends Auditoria {
-    private static final Long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
     @Column(name = "ID_MODULO", nullable = false)
@@ -45,15 +55,29 @@ public class PghModulo extends Auditoria {
     private String observaciones;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "pghModulo")
     private List<PghModuloXActividad> pghModuloXActividadList;
-
+    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idModulo", fetch = FetchType.LAZY)
+    private List<PghOrgaActiModuSecc> pghOrgaActiModuSeccList;
+    /* OSINE_SFS-598 - RSIS 04 - Fin */
+    
     public PghModulo() {
     }
 
     public PghModulo(Long idModulo) {
         this.idModulo = idModulo;
-    }
+    }    
+    
+    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+    public PghModulo(Long idModulo, String ruta, String descripcion, String estado, String observaciones) {
+		this.idModulo = idModulo;
+		this.ruta = ruta;
+		this.descripcion = descripcion;
+		this.estado = estado;
+		this.observaciones = observaciones;
+	}
+    /* OSINE_SFS-598 - RSIS 04 - Fin */
 
-    public PghModulo(Long idModulo, String ruta, String descripcion, Date fechaCreacion, Date fechaActualizacion, String usuarioCreacion, String usuarioActualizacion, String terminalCreacion, String terminalActualizacion, String estado, String observaciones) {
+	public PghModulo(Long idModulo, String ruta, String descripcion, Date fechaCreacion, Date fechaActualizacion, String usuarioCreacion, String usuarioActualizacion, String terminalCreacion, String terminalActualizacion, String estado, String observaciones) {
         this.idModulo = idModulo;
         this.ruta = ruta;
         this.descripcion = descripcion;
@@ -121,6 +145,17 @@ public class PghModulo extends Auditoria {
         hash += (idModulo != null ? idModulo.hashCode() : 0);
         return hash;
     }
+    
+    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+    @XmlTransient
+    public List<PghOrgaActiModuSecc> getPghOrgaActiModuSeccList() {
+        return pghOrgaActiModuSeccList;
+    }    
+   
+    public void setPghOrgaActiModuSeccList(List<PghOrgaActiModuSecc> pghOrgaActiModuSeccList) {
+        this.pghOrgaActiModuSeccList = pghOrgaActiModuSeccList;
+    }
+    /* OSINE_SFS-598 - RSIS 04 - Fin */
 
     @Override
     public boolean equals(Object object) {
@@ -138,6 +173,5 @@ public class PghModulo extends Auditoria {
     @Override
     public String toString() {
         return "gob.osinergming.siguoweb.domain.PghModulo[ idModulo=" + idModulo + " ]";
-    }
-    
+    }    
 }

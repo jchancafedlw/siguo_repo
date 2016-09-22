@@ -4,6 +4,7 @@ import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
 import gob.osinergmin.mdicommon.domain.dto.CoordenadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UbigeoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
@@ -22,6 +23,7 @@ import gob.osinergmin.mdicommon.domain.out.ObtenerDireccionesUnidadSupervisadaOu
 import gob.osinergmin.mdicommon.domain.out.ObtenerProductosOutRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerUnidadSupervisadaOutRO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import gob.osinergmin.mdicommon.domain.ui.UbigeoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
@@ -51,16 +53,17 @@ import gob.osinergmin.siguoweb.dto.EmpresaContactoViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
-import gob.osinergmin.siguoweb.dto.PlacaDTO;
 import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoCompartimientoViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
+import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaService;
+import gob.osinergmin.siguoweb.service.UbigeoService;
 import gob.osinergmin.siguoweb.service.UnidadMedidaService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
 import gob.osinergmin.siguoweb.service.builderWS.ActividadWSBuilder;
@@ -73,6 +76,7 @@ import gob.osinergmin.siguoweb.service.builderWS.EmpresaContactoWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.EmpresaSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.PolizaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.ProductoWSBuilder;
+import gob.osinergmin.siguoweb.service.builderWS.RegistroHidrocarburoBuilderWS;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
@@ -89,6 +93,7 @@ import java.util.Set;
 
 import javax.inject.Inject;
 import javax.persistence.Query;
+import javax.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -115,10 +120,14 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     
     @Inject
     private ProductoEndpoint productoEndpoint;
-        
+    
+    /* OSINE_SFS-598 - RSIS 06 - Inicio */
+    @Inject
+    private UbigeoService ubigeoService;
+    /* OSINE_SFS-598 - RSIS 06 - Fin */
 
     @Override
-    public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad) {
+    public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request) {
 
 		ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
 		List<BusquedaUnidadSupervisadaViewDTO> listaBusquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
@@ -139,15 +148,55 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		filtroWS.setNombreUnidad(filtroUnidad.getNombreUnidad());
 		filtroWS.setNroDoc(filtroUnidad.getNroDoc());
 		filtroWS.setTipoDoc(filtroUnidad.getTipoDoc());
-	
+		/* OSINE_SFS-598 - RSIS 04 - Inicio */
+		filtroWS.setRuc(filtroUnidad.getRuc());
+		filtroWS.setStartIndex(filtroUnidad.getStartIndex());
+		filtroWS.setResultsNumber(filtroUnidad.getResultsNumber());
+		filtroWS.setCodigosActividad(filtroUnidad.getCodigosActividad());
+		/* OSINE_SFS-598 - RSIS 04 - Fin */
+		
 		peticion.setFiltroUnidad(filtroWS);
 		ObtenerUnidadSupervisadaOutRO response = null;
-		response = unidadSupervisadaEndpoint.buscarUnidadSupervisada(peticion);
-	
+		/* OSINE_SFS-598 - RSIS 04 - Inicio */
+		//response = unidadSupervisadaEndpoint.buscarUnidadSupervisada(peticion);
+		response = unidadSupervisadaEndpoint.buscarUnidadOperativa(peticion, cuenta);
+		/* OSINE_SFS-598 - RSIS 04 - Fin */
 		if (BaseConstantesOutBean.SUCCESS.equals(response.getRespuesta().getResultado())) {
 		    List<BusquedaUnidadSupervisadaDTO> listaBusquedaUnidadSupervisadaDTO = response.getListUnidadSupervisadabusqueda();
-		    listaBusquedaUnidadSupervisadaViewDTO = BusquedaUnidadSupervisadaWSBuilder
-			    .listaUnidadSupervisadaViewDTO(listaBusquedaUnidadSupervisadaDTO);
+		    /* OSINE_SFS-598 - RSIS 06 - Inicio */
+		    request.getSession().setAttribute("cuenta", response.getNroRegistro());
+		    //Obtener Departamento, Distrito, Provincia		    
+		    List<BusquedaUnidadSupervisadaDTO> retorno=new ArrayList<BusquedaUnidadSupervisadaDTO>();
+		    for(BusquedaUnidadSupervisadaDTO registro:listaBusquedaUnidadSupervisadaDTO){
+		    	DireccionUnidadSupervisadaDTO direccion=registro.getDireccionUnidadsupervisada();
+		    	if(direccion!=null && direccion.getDepartamento()!=null && direccion.getDepartamento().getIdDepartamento()!=null &&
+		    		direccion.getProvincia()!=null && direccion.getProvincia().getIdProvincia()!=null &&
+		    		direccion.getDistrito()!=null && direccion.getDistrito().getIdDistrito()!=null){
+		    		UbigeoFilter filtroDep=new UbigeoFilter(direccion.getDepartamento().getIdDepartamento(), "00", "00");
+					UbigeoFilter filtroProv=new UbigeoFilter(direccion.getDepartamento().getIdDepartamento(), direccion.getProvincia().getIdProvincia(), "00");
+					UbigeoFilter filtroDist=new UbigeoFilter(direccion.getDepartamento().getIdDepartamento(), direccion.getProvincia().getIdProvincia(), direccion.getDistrito().getIdDistrito());
+					List<UbigeoDTO>ubigeoDepList=ubigeoService.findByIdUbigeoPK(filtroDep);
+					List<UbigeoDTO>ubigeoProvList=ubigeoService.findByIdUbigeoPK(filtroProv);
+					List<UbigeoDTO>ubigeoDistList=ubigeoService.findByIdUbigeoPK(filtroDist);
+					if(ubigeoDepList!=null && ubigeoDepList.size()!=0){
+						UbigeoDTO depDTO=ubigeoDepList.get(0);
+						direccion.setDepartamento(depDTO);
+					}
+					if(ubigeoProvList!=null && ubigeoProvList.size()!=0){
+						UbigeoDTO provDTO=ubigeoProvList.get(0);
+						direccion.setProvincia(provDTO);
+					}
+					if(ubigeoDistList!=null && ubigeoDistList.size()!=0){
+						UbigeoDTO distDTO=ubigeoDistList.get(0);
+						direccion.setDistrito(distDTO);
+					}
+					registro.setDireccionUnidadsupervisada(direccion);
+		    	}
+		    	retorno.add(registro);
+		    }
+		    //listaBusquedaUnidadSupervisadaViewDTO = BusquedaUnidadSupervisadaWSBuilder.listaUnidadSupervisadaViewDTO(listaBusquedaUnidadSupervisadaDTO);
+		    listaBusquedaUnidadSupervisadaViewDTO = BusquedaUnidadSupervisadaWSBuilder.listaUnidadSupervisadaViewDTO(retorno);
+		    /* OSINE_SFS-598 - RSIS 06 - Fin */
 		}
 		return listaBusquedaUnidadSupervisadaViewDTO;
     }
@@ -214,6 +263,33 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		    resultadoUnidadSupervisadaDTO.setRazonSocial(unidadSupervisadaViewDTO.getRazonSocial());
 		    resultadoUnidadSupervisadaDTO.setNroRegistroHidrocarburo(unidadSupervisadaViewDTO.getNroRegistroHidrocarburo());
 		    resultadoUnidadSupervisadaDTO.setActividad(unidadSupervisadaViewDTO.getActividad());
+		    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+		    resultadoUnidadSupervisadaDTO.setIdActividad(unidadSupervisadaViewDTO.getIdActividad());
+		    resultadoUnidadSupervisadaDTO.setRuc(unidadSupervisadaViewDTO.getRuc());
+		    if(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada()!=null && unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getIdDireccion()!=null){
+			   if(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDepartamento()!=null && unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDepartamento().getIdDepartamento()!=null){
+				   DireccionUnidadSupervisadaDTO direccion=new DireccionUnidadSupervisadaDTO();
+				   direccion.setIdDirccionUnidadSuprvisada(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getIdDireccion());
+				   
+				   UbigeoDTO departamento=new UbigeoDTO();
+				   departamento.setIdDepartamento(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDepartamento().getIdDepartamento());
+				   departamento.setNombre(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDepartamento().getNombre());
+				   direccion.setDepartamento(departamento);
+				   
+				   UbigeoDTO provincia=new UbigeoDTO();
+				   provincia.setIdProvincia(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getProvincia().getIdProvincia());
+				   provincia.setNombre(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getProvincia().getNombre());
+				   direccion.setProvincia(provincia);
+				   
+				   UbigeoDTO distrito=new UbigeoDTO();
+				   distrito.setIdDistrito(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDistrito().getIdDistrito());
+				   distrito.setNombre(unidadSupervisadaViewDTO.getDireccionUnidadsupervisada().getDistrito().getNombre());
+				   direccion.setDistrito(distrito);
+				   
+				   resultadoUnidadSupervisadaDTO.setDireccionUnidadsupervisada(direccion);
+			   }
+		   }		    
+		    /* OSINE_SFS-598 - RSIS 04 - Fin */
 	
 		    Long id = unidadSupervisadaViewDTO.getIdUnidadSupervisada();
 		    if (mapPlaca.get(id) != null) {
@@ -308,8 +384,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     public UnidadSupervisadaViewDTO guardarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada,
 	    List<DireccionUnidadSupervisadaViewDTO> listaDireccionUnidadSupervisada, UsuarioViewDTO usuario) {
 		LOG.info("-- guardarUnidadSupervisada --");
-	
-		unidadSupervisada.setEstado("1");
+		/* OSINE_SFS-598 - RSIS 06 - Inicio */
+		unidadSupervisada.setEstado(gob.osinergmin.siguoweb.util.Constantes.CONSTANTE_ACTIVO);
+		/* OSINE_SFS-598 - RSIS 06 - Fin */
 		UnidadSupervisadaDTO unidadSupervisadaWS = UnidadSupervisadaWSBuilder.getUnidadSupervisadaDTO(unidadSupervisada);
 		LOG.info("-- getCodigoOsinergmin = " + unidadSupervisadaWS.getCodigoOsinergmin());
 		LOG.info("-- getIdUnidadSupervisada = " + unidadSupervisadaWS.getIdUnidadSupervisada());
@@ -337,7 +414,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     public UnidadSupervisadaViewDTO actualizarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
 		LOG.info("-- actualizarUnidadSupervisada --");
 	
-		unidadSupervisada.setEstado("1");
+		/* OSINE_SFS-598 - RSIS 06 - Inicio */
+		unidadSupervisada.setEstado(gob.osinergmin.siguoweb.util.Constantes.CONSTANTE_ACTIVO);
+		/* OSINE_SFS-598 - RSIS 06 - Fin */
 		UnidadSupervisadaDTO unidadSupervisadaWS = UnidadSupervisadaWSBuilder.getUnidadSupervisadaDTO(unidadSupervisada);
 		LOG.info("-- getCodigoOsinergmin = " + unidadSupervisadaWS.getCodigoOsinergmin());
 		LOG.info("-- getIdUnidadSupervisada = " + unidadSupervisadaWS.getIdUnidadSupervisada());
@@ -467,7 +546,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 			response = unidadSupervisadaEndpoint.buscarDatosUnidad(request);
 			if(response!=null && BaseConstantesOutBean.SUCCESS.equals(response.getCodigoResultado())){
 				UnidadSupervisadaViewDTO unidadSupervisada = UnidadSupervisadaWSBuilder.getUnidadSupervisadaViewDTO(response.getUnidadSupervisada());
-				datosUnidad.put("unidadSupervisada", unidadSupervisada!=null ? unidadSupervisada: new UnidadSupervisadaViewDTO());
+				datosUnidad.put("unidadSupervisada", unidadSupervisada!=null ? unidadSupervisada: new UnidadSupervisadaViewDTO());			
 				ActividadViewDTO actividad = ActividadWSBuilder.getActividadViewDTO(response.getUnidadSupervisada().getActividad());
 				datosUnidad.put("actividad", actividad!=null ? actividad: new ActividadViewDTO());
 				EmpresaSupViewDTO empresaSupervisada = EmpresaSupervisadaWSBuilder.getEmpresaSupervisadaBO(response.getEmpresa());				
@@ -480,11 +559,18 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 				datosUnidad.put("direccionesUnidad", direccionesUnidad!=null? direccionesUnidad: new ArrayList<DireccionUnidadSupervisadaViewDTO>());
 				List<PolizaViewDTO> polizas = PolizaWSBuilder.getListaPolizaBO(response.getListaPolizas());
 				datosUnidad.put("polizas", polizas!=null? polizas: new ArrayList<PolizaViewDTO>());
+				/* OSINE_SFS-598 - RSIS 06 - Inicio */
+				List<RegistroHidrocarburoViewDTO> RHO = RegistroHidrocarburoBuilderWS.getListaRegistroHidrocarburoDTO(response.getListaRHO());
+				datosUnidad.put("RHO", RHO!=null ? RHO: new ArrayList<RegistroHidrocarburoViewDTO>());
+				/* OSINE_SFS-598 - RSIS 06 - Fin */
 				//traemos las listas locales 
+				/*
 				//documentos 
 				Map<String, Object> parameters = new HashMap<String, Object>();
 				parameters.put("idUnidadSupervisada", idUnidadSupervisada);
 				parameters.put("estado", "1");
+				
+				
 				List<PghDocuUnidadSupervisada> listaDocumentos = crud.findByNamedQuery("PghDocuUnidadSupervisada.findAllByUnidad", parameters);
 				List<DocuUnidadSupervisadaViewDTO> listaDocumentosView = DocuUnidadSupervisadaWSBuilder.getListaDocuUnidadSupervisadaViewDTO(listaDocumentos);
 				if(!CollectionUtils.isEmpty(listaDocumentosView)){
@@ -556,9 +642,11 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 					UnidadMedidaViewDTO unidadMedidaView = null;
 					for(AlmacenamientoViewDTO almView : listaAlmView){
 						if(almView.getUnidadMedida()!=null && almView.getUnidadMedida().getIdUnidadMedida()!=null){
-							unidadMedidaView = mapaUnidades.get(almView.getUnidadMedida().getIdUnidadMedida());
-							if(unidadMedidaView!=null){
-								almView.setUnidadMedida(unidadMedidaView);
+							if(mapaUnidades!=null){
+								unidadMedidaView = mapaUnidades.get(almView.getUnidadMedida().getIdUnidadMedida());
+								if(unidadMedidaView!=null){
+									almView.setUnidadMedida(unidadMedidaView);
+								}
 							}
 						}
 						if(almView.getTipo()!=null && almView.getTipo().getIdMaestroColumna()!=null){
@@ -618,7 +706,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 						throw new UnidadSupervisadaException("Erro al buscar lista de productos");
 					}					
 				}
-				datosUnidad.put("almacenamientos", listaAlmView!=null?listaAlmView: new ArrayList<AlmacenamientoViewDTO>());												
+				datosUnidad.put("almacenamientos", listaAlmView!=null?listaAlmView: new ArrayList<AlmacenamientoViewDTO>()); */										
 			}else{
 				throw new UnidadSupervisadaException("Error al buscar mdi unidad supervisada");
 			}

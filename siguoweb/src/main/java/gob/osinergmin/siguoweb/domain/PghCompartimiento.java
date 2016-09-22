@@ -8,10 +8,12 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
+
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
@@ -39,7 +41,10 @@ import javax.persistence.Table;
     																		  " order by p.fechaCreacion")    
     })
 public class PghCompartimiento extends Auditoria {
-    private static final Long serialVersionUID = 1L;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
     @Column(name = "ID_COMPARTIMIENTO", nullable = false)
@@ -64,11 +69,24 @@ public class PghCompartimiento extends Auditoria {
     @Column(name = "POSICION", nullable = false)
     private Long posicion;
     @JoinColumn(name = "ID_ALMACENAMIENTO", referencedColumnName = "ID_ALMACENAMIENTO", nullable = false)
-    @ManyToOne(optional = false)
+    //@ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PghAlmacenamiento idAlmacenamiento;
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "pghCompartimiento")
+    //@OneToMany(cascade = CascadeType.ALL, mappedBy = "pghCompartimiento")
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idCompartimiento" , fetch = FetchType.LAZY)
     private List<PghProductoXCompartimiento> pghProductoXCompartimientoList;
-
+    /* OSINE_SFS-598 - RSIS 26 - Inicio */
+    @JoinColumn(name = "ID_UNID_MEDI_COMPARTIMIENTO")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MdiUnidadMedida idUnidMediCompartimiento;
+    
+    public MdiUnidadMedida getIdUnidMediCompartimiento() {
+		return idUnidMediCompartimiento;
+	}
+	public void setIdUnidMediCompartimiento(MdiUnidadMedida idUnidMediCompartimiento) {
+		this.idUnidMediCompartimiento = idUnidMediCompartimiento;
+	}
+	/* OSINE_SFS-598 - RSIS 26 - Fin */
     public PghCompartimiento() {
     }
 

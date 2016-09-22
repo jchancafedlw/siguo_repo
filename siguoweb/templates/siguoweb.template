@@ -54,3 +54,5 @@ ruta.descarga.archivo=http://${ruta_siged_rest_old}:${port_siged_rest_old}/siged
 #modulo almacenamiento
 modulo.almacenamiento.tipo.almacenamiento.codigo=TANQ
 modulo.almacenamiento.unidad.medida.abreviatura=LT.
+# OSINE_SFS-598 - Inicio
+archivo.tipo.extensiones.siguo=.pdf

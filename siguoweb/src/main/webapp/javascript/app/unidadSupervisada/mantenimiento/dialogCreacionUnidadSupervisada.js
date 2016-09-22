@@ -16,7 +16,10 @@ var creacionUnidadSupervisada = ( function(){
 //						},
 			 dblclick: function(event, data){
 				 if(!data.node.isFolder()){
-					 redir(baseURL+ path +"/nuevo?idActividad="+data.node.key);
+					 /* OSINE_SFS-598 - RSIS 06 - Inicio */
+					 //redir(baseURL+ path +"/nuevo?idActividad="+data.node.key);
+					 $.redirect(baseURL+'pages/unidadSupervisada/componente', {idUnidad:data.node.key, tipo:'IN'});
+					 /* OSINE_SFS-598 - RSIS 06 - Fin */
 				 }				 
 			 },
 			 extensions: ["menu"],
@@ -41,6 +44,7 @@ var creacionUnidadSupervisada = ( function(){
 			        select: function(event, data){
 //			        	alert("Menu select " + data.menuId + ", " + data.node.title);
 //			        	alert(data.node.key);
+			        	console.info(data.node.key);
 			        	if(data.node.key==="1_1"){
 			        		redir(baseURL+"pages/unidadSupervisada/nuevo?actividad=2");
 			        	}else if(data.node.key==="2_1" || data.node.key==="2_2" || data.node.key==="2_3"){

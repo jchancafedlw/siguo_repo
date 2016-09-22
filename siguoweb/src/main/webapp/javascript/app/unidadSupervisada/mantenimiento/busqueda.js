@@ -41,10 +41,11 @@ var busquedaUnidadSupervisada = ( function(){
 	 
 	 function filtrarCampos(){
 			$("#txtCodigoOsinerg").numeric(numericOptions);
+			$("#txtRuc").alphanum(constant.valida.alphanum.numeros);
 			$("#txtRho").alphanum(codigo);
 			$("#txtPlaca").alphanum(codigo);
-			$("#txtRazonSocialPropietario").alphanum(alphaNumOptions);
-			$("#txtFullDireccion").alphanum(alphaNumOptions);
+			$("#txtRazonSocialPropietario").alphanum(constant.valida.alphanum.descrip);
+			$("#txtFullDireccion").alphanum(constant.valida.alphanum.descrip);
 		}
 	 
 	 function filtrarCamposBusquedaAvanzada(){
@@ -55,13 +56,13 @@ var busquedaUnidadSupervisada = ( function(){
 			
 			$("#baTxtPlaca").alphanum(codigo);
 			$("#baTxtNumeroDocumento").numeric(numericOptions);
-			$("#baTxtRazonSocialPropietario").alphanum(alphaOptions);
-			$("#baTxtRazonSocial").alphanum(alphaOptions);
-			$("#baTxtFullDireccion").alphanum(alphaNumOptions);
+			$("#baTxtRazonSocialPropietario").alphanum(constant.valida.alphanum.nombre);
+			$("#baTxtRazonSocial").alphanum(constant.valida.alphanum.nombre);
+			$("#baTxtFullDireccion").alphanum(constant.valida.alphanum.nombre);
 			
 		}
 			  
-	function  crearNuevaUnidadSupervisada(){
+	function  crearNuevaUnidadSupervisada(){	
 		$("#btnNuevaUnidad").click(function(){
 			var URL = baseURL +path+"/nuevaUnidadSupervisada";
 			$.get(URL,{ index: 0 },function(data){
@@ -77,6 +78,9 @@ var busquedaUnidadSupervisada = ( function(){
 			  $(this).val("");
 			  $(this).trigger("change");
 		});
+		
+		busquedaUnidadSupervisada.gridUnidadesSupervisadas();
+		
 	}	
 	function limpiarAvanzado(){
 		$("#busquedaAvanzadaUnidadSuperisada input[type=text]").each(function( index ) {
@@ -100,6 +104,7 @@ var busquedaUnidadSupervisada = ( function(){
 		function dialogBusquedaAvanzada(){		
 		dialog('dlgBusquedaAvanzada', null, false, 'dialogBusqueda');		
 		$("#btnMostrarDlgBusqAvanzada").click(function(){
+			limpiarAvanzado();	
 			$('#dlgBusquedaAvanzada').dialog("open");
 		});		
 		$("#btnBusquedaRegresar").click(function(){
@@ -153,7 +158,7 @@ var busquedaUnidadSupervisada = ( function(){
 					html += '</option>';
 					$('#cmbProvincia').html(html);
 					html = '<option value="">--Seleccione--</option>';
-					$('#cmbDistritos').html(html);
+					$('#cmbDistrito').html(html);
 				});
 		});
 	}
@@ -243,7 +248,7 @@ var busquedaUnidadSupervisada = ( function(){
 	
 	function actualizarGridUnidadesSupervisadasAvanzada(){
 		var codigoOsinerg=$("#baTxtCodigoOsinerg").val();
-		var nroPlaca=$("#baTxtPlaca").val();
+		var nroPlaca=$("#baTxtPlaca").val();		
 		var registroHidrocarburos=$("#baTxtNroRho").val();
 		var razonSocial=$("#baTxtRazonSocialPropietario").val();
 		var direccionOperativa=$("#baTxtFullDireccion").val();
@@ -304,7 +309,68 @@ var busquedaUnidadSupervisada = ( function(){
 	}
 	
 	function actualizarGridUnidadesSupervisadas(){
-//		alert('actualizarGridUnidadesSupervisadas');
+		/* OSINE_SFS-598 - RSIS 04 - Inicio */
+		busquedaUnidadSupervisada.gridUnidadesSupervisadas();
+		
+	   /* $(window).bind('resize', function() {
+		   $("#gridUnidadesSupervisadas").setGridWidth($(window).width()-40);
+		}).trigger('resize');*/
+//		var codigoOsinerg=$("#txtCodigoOsinerg").val();
+//		var nroPlaca=$("#txtPlaca").val();
+//		var registroHidrocarburos=$("#txtRho").val();
+//		var razonSocial=$("#txtRazonSocialPropietario").val();
+//		var direccionOperativa=$("#txtFullDireccion").val();
+//		var idDepartamento=$("#cmbDepartamento").val();
+//		var idProvincia=$("#cmbProvincia").val();
+//		var idDistrito=$("#cmbDistrito").val();
+//		var expediente="";
+//		var nroITF="";
+//		var nombreUnidad="";
+//	    var estadoHidrocarburo="";
+//	    var codigoActividad="";
+//	    var tipoDoc="";
+//	    var nroDoc="";
+//
+//	    //////////////////////////////////////////////////////////////
+//		$data = { codigoOsinerg: codigoOsinerg,
+//				   nroPlaca:nroPlaca,
+//				   registroHidrocarburos:registroHidrocarburos,
+//				   /* OSINE_SFS-598 - RSIS 04 - Inicio */
+//				   //razonSocial:razonSocial,
+//				   /* OSINE_SFS-598 - RSIS 04 - Fin */
+//				   direccionOperativa:direccionOperativa,
+//				   idDepartamento:idDepartamento,
+//				   idProvincia:idProvincia,
+//				   idDistrito:idDistrito,
+//				   expediente:expediente,
+//				   nroITF:nroITF, 
+//				   /* OSINE_SFS-598 - RSIS 04 - Inicio */
+//				   //nombreUnidad:nombreUnidad,
+//				   nombreUnidad:razonSocial, 
+//				   /* OSINE_SFS-598 - RSIS 04 - Fin */
+//				   estadoHidrocarburo:estadoHidrocarburo, 
+//				   actividad:codigoActividad,
+//				   tipoDoc:tipoDoc,
+//				   nroDoc:nroDoc};
+//		
+//		$.post(baseURL  + path + "/findUnidadSupervisada", $data, function(data) {
+//			if (data.resultado === 0) {
+//				$("#gridUnidadesSupervisadas").trigger("reloadGrid");
+//			} else {
+//				mensajeGrowl("error", "Error", data.mensaje);
+//			}
+//		});	
+
+//		$("#gridUnidadesSupervisadas").jqGrid('setGridParam',{ postData: { codigoOsinerg: codigoOsinerg,nroPlaca:nroPlaca,registroHidrocarburos:registroHidrocarburos,razonSocial:razonSocial,direccionOperativa:direccionOperativa,idDepartamento:idDepartamento,idProvincia:idProvincia,idDistrito:idDistrito
+//			,expediente:expediente,nroITF:nroITF, nombreUnidad:nombreUnidad, estadoHidrocarburo:estadoHidrocarburo, actividad:codigoActividad,tipoDoc:tipoDoc,nroDoc:nroDoc} });
+//		$("#gridUnidadesSupervisadas").trigger("reloadGrid");
+		/* OSINE_SFS-598 - RSIS 04 - Fin */
+	}	
+	
+
+	
+	function gridUnidadesSupervisadas(){	
+		/* OSINE_SFS-598 - RSIS 06 - Inicio */		
 		var codigoOsinerg=$("#txtCodigoOsinerg").val();
 		var nroPlaca=$("#txtPlaca").val();
 		var registroHidrocarburos=$("#txtRho").val();
@@ -313,84 +379,113 @@ var busquedaUnidadSupervisada = ( function(){
 		var idDepartamento=$("#cmbDepartamento").val();
 		var idProvincia=$("#cmbProvincia").val();
 		var idDistrito=$("#cmbDistrito").val();
-		var expediente="";
-		var nroITF="";
-		var nombreUnidad="";
-	    var estadoHidrocarburo="";
-	    var codigoActividad="";
-	    var tipoDoc="";
-	    var nroDoc="";
-
-	    //////////////////////////////////////////////////////////////
-		$data = { codigoOsinerg: codigoOsinerg,
+		var ruc=$("#txtRuc").val();
+		
+		var data = {  
+				   codigoOsinerg: codigoOsinerg,
 				   nroPlaca:nroPlaca,
 				   registroHidrocarburos:registroHidrocarburos,
-				   razonSocial:razonSocial,
 				   direccionOperativa:direccionOperativa,
 				   idDepartamento:idDepartamento,
 				   idProvincia:idProvincia,
-				   idDistrito:idDistrito,
-				   expediente:expediente,
-				   nroITF:nroITF, 
-				   nombreUnidad:nombreUnidad, 
-				   estadoHidrocarburo:estadoHidrocarburo, 
-				   actividad:codigoActividad,
-				   tipoDoc:tipoDoc,
-				   nroDoc:nroDoc};
-		
-		$.post(baseURL  + path + "/findUnidadSupervisada", $data, function(data) {
-			if (data.resultado === 0) {
-				$("#gridUnidadesSupervisadas").trigger("reloadGrid");
-			} else {
-				mensajeGrowl("error", "Error", data.mensaje);
-			}
-		});		
-		
-//		$("#gridUnidadesSupervisadas").jqGrid('setGridParam',{ postData: { codigoOsinerg: codigoOsinerg,nroPlaca:nroPlaca,registroHidrocarburos:registroHidrocarburos,razonSocial:razonSocial,direccionOperativa:direccionOperativa,idDepartamento:idDepartamento,idProvincia:idProvincia,idDistrito:idDistrito
-//			,expediente:expediente,nroITF:nroITF, nombreUnidad:nombreUnidad, estadoHidrocarburo:estadoHidrocarburo, actividad:codigoActividad,tipoDoc:tipoDoc,nroDoc:nroDoc} });
-//		$("#gridUnidadesSupervisadas").trigger("reloadGrid");
-	}	
-	function gridUnidadesSupervisadas(){		 	    
-	    			
-		var colNames = ['Id', 'CÓDIGO OSINERGMIN','REGISTRO DE HIDROCARBURO', 'PLACA', 'ACTIVIDAD', 'RAZÓN SOCIAL','DIRECCION OPERATIVA'];
-	    var colModel = [
-	        { name : "idUnidadSupervisada", width : 20, sortable : false, hidden:true, align : "center" },
-			{ name : "codigoOsinergmin", width : 100, sortable : false, align : "center" },
-			{ name : "nroRegistroHidrocarburo", width : 100, sortable : false, align : "center" },
-			{ name : "nroPlaca", width : 50, sortable : false, align : "left" },
-			{ name : "actividad", width : 300, sortable : false, align : "left" },
-			{ name : "razonSocial", width : 150, sortable : false, align : "left" },
-			{ name : "direccion", width : 150, sortable : false, align : "left" }
+				   idDistrito:idDistrito,				   
+				   nombreUnidad:razonSocial,
+				   ruc:ruc
+				};
+		var nombres = ['Id', 'C&Oacute;DIGO OSINERGMIN','REGISTRO DE HIDROCARBURO', 'PLACA', 'ACTIVIDAD', 'R.U.C.', 'RAZ&Oacute;N SOCIAL','DIRECCI&Oacute;N OPERATIVA', 'UBIGEO'];
+	    var columnas = [
+	        { name : "idUnidadSupervisada", sortable : false, hidden:true, align : "center" },
+			{ name : "codigoOsinergmin", width : 90, sortable : false, align : "center" },
+			{ name : "nroRegistroHidrocarburo", width : 110, sortable : false, align : "center" },
+			{ name : "nroPlaca", hidden:true, sortable : false, align : "left" },
+			{ name : "actividad", width : 190, sortable : false, align : "left" },
+			{ name : "ruc", width : 80, sortable : false, align : "center" },
+			{ name : "nombreUnidad", width : 260, sortable : false, align : "left" },
+			{ name : "direccion", width : 280, sortable : false, align : "left" },
+			{ name : "Ubigeo", width : 220, sortable : false, align : "center", formatter:"concatenarUbigeo" }
 	    ];
-
-	    var url = baseURL +path+"/find";
-	    var grid = jqgridRemote("gridUnidadesSupervisadas", true, 10, colNames, colModel, url, null, "indice", "Unidad Supervisada", null);
-		grid.jqGrid('setGridParam', 
-			{ onRightClickRow: function(rowid, iRow, iCol, e){
-				fila = grid.getRowData(rowid);
+	    var nombreGrid="UnidadesSupervisadas";
+	    var url = baseURL +path+"/findUnidadSupervisada";
+	    $("#gridContenedor"+nombreGrid).html("");
+        var grid = $("<table>", {
+            "id": "grid"+nombreGrid
+        });
+        var pager = $("<div>", {
+            "id": "paginacion"+nombreGrid
+        });
+        $("#gridContenedor"+nombreGrid).append(grid).append(pager);
+        
+        grid.jqGrid({
+            url: url,
+            datatype: "json",
+            postData: data,
+            hidegrid: false,
+            rowNum: 10,
+            mtype:'POST',
+            pager: "#paginacion"+nombreGrid,
+            emptyrecords: "No se encontraron resultados",
+            recordtext: "{0} - {1}",
+            loadtext: "Cargando",
+            colNames: nombres,
+            colModel: columnas,
+            width: "100%",
+            height: "auto",
+            viewrecords: true,
+            caption: "LISTADO DE UNIDADES OPERATIVAS",
+            jsonReader: { root: "filas", page: "pagina", total: "total", records: "registros", repeatitems: false, id: "idUnidadSupervisada" },
+            onSelectRow: function(rowid, status) {
+            },
+            onRightClickRow: function(rowid, iRow, iCol, e) {
+            	fila = grid.getRowData(rowid);
 				$("#linkVerUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.verUnidadSupervisada("+fila.idUnidadSupervisada+")");
 	        	$("#linkEditarUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.editarUnidadSupervisada("+fila.idUnidadSupervisada+")");
-			} } );
-		$('#contextMenuUnidadesSupervisadas').puicontextmenu({  
-	    	   target:$('#gridUnidadesSupervisadas')  
-	    });	    
+	                        
+                if($('#divEnlaceTagConsultarUnidadSupervisada input').html()!=null){
+                    $('#contextMenuUnidadSupervisada li a[value="CO-UNIDADOPERATIVA"]').html($('#divEnlaceTagConsultarUnidadSupervisada').html());
+                } else {  
+                    $('#contextMenuUnidadSupervisada li a[value="CO-UNIDADOPERATIVA"]').remove();
+                }
+                
+                if($('#divEnlaceTagEditarUnidadSupervisada input').html()!=null){
+                    $('#contextMenuUnidadSupervisada li a[value="MO-UNIDADOPERATIVA"]').html($('#divEnlaceTagEditarUnidadSupervisada').html());
+                } else {  
+                    $('#contextMenuUnidadSupervisada li a[value="MO-UNIDADOPERATIVA"]').remove();
+                }
+                if($("#contextMenuUnidadSupervisada a").length==0){
+            		$('#contextMenuUnidadSupervisada').parent().css('opacity',0);
+            	}
+            },
+            loadComplete: function(data){
+            	$('#contextMenuUnidadSupervisada').parent().css('opacity',1);
+            	$('#contextMenuUnidadSupervisada').parent().remove();
+                $('#divContextMenuUnidadSupervisada').html("<ul id='contextMenuUnidadSupervisada'>"
+                		+"<li><a id='linkVerUnidadSupervisada' value='CO-UNIDADOPERATIVA' data-icon='ui-icon-search' title='Consultar Unidad Operativa'>Consultar</a></li>"
+            			+"<li><a id='linkEditarUnidadSupervisada' value='MO-UNIDADOPERATIVA' data-icon='ui-icon-pencil' title='Editar Unidad Operativa'>Editar</a></li>"
+                    + "</ul>");
+                $('#contextMenuUnidadSupervisada').puicontextmenu({
+                    target: $('#grid'+nombreGrid)
+                });
+                
+                $(window).bind('resize', function() {
+             	   $("#gridUnidadesSupervisadas").setGridWidth($(window).width()-40);             	   
+             	}).trigger('resize');
+            }
+        });
 	}	
+
 	function verUnidadSupervisada(idUnidadSupervisada){
-		redir(baseURL+"pages/unidadSupervisada/detalle?unidadSupervisada="+idUnidadSupervisada);
-//		if(idUnidadSupervisada%2==0){
-//			redir(baseURL+"pages/unidadSupervisada/detalle?unidadSupervisada=2");
-//		}else{
-//			redir(baseURL+"pages/unidadSupervisada/detalle?unidadSupervisada=1");
-//		}
+		/* OSINE_SFS-598 - RSIS 04 - Inicio */
+		$.redirect(baseURL+'pages/unidadSupervisada/componente', {idUnidad:idUnidadSupervisada, tipo:'CO'});
+		//redir(baseURL+"pages/unidadSupervisada/detalle?unidadSupervisada="+idUnidadSupervisada);
+		/* OSINE_SFS-598 - RSIS 04 - Fin */
 	}	
 	function editarUnidadSupervisada(idUnidadSupervisada){
-		redir(baseURL+"pages/unidadSupervisada/editar?unidadSupervisada="+idUnidadSupervisada);
-//		if(idUnidadSupervisada%2==0){
-//			redir(baseURL+"pages/unidadSupervisada/editar?unidadSupervisada=2");
-//		}else{
-//			redir(baseURL+"pages/unidadSupervisada/editar?unidadSupervisada=1");
-//		}
-	}	
+		/* OSINE_SFS-598 - RSIS 04 - Inicio */
+		$.redirect(baseURL+'pages/unidadSupervisada/componente', {idUnidad:idUnidadSupervisada, tipo:'MO'});
+		//redir(baseURL+"pages/unidadSupervisada/editar?unidadSupervisada="+idUnidadSupervisada);
+		/* OSINE_SFS-598 - RSIS 04 - Fin */		
+	}
+	
 	function formularioBusqueda(){
 		/*$("#txtFullDireccion").autocomplete({
 	      source: baseURL +"pages/unidadSupervisada//findDireccionesUnidadAutocomplete",
@@ -438,10 +533,34 @@ var busquedaUnidadSupervisada = ( function(){
 		trazabilidad:trazabilidad,
 		obtenerUnidadSupervisada:obtenerUnidadSupervisada,
 		filtrarCampos:filtrarCampos,
-		filtrarCamposBusquedaAvanzada:filtrarCamposBusquedaAvanzada
+		filtrarCamposBusquedaAvanzada:filtrarCamposBusquedaAvanzada,
 
 	};		
 })();
+
+/* OSINE_SFS-598 - RSIS 06 - Inicio */
+jQuery.extend($.fn.fmatter, { 
+	concatenarUbigeo: function(cellvalue, options, rowdata) {    	
+		var html ="";
+		if(rowdata.direccionUnidadsupervisada!=null){
+			var departamento=rowdata.direccionUnidadsupervisada.departamento.nombre;
+			var provincia=rowdata.direccionUnidadsupervisada.provincia.nombre;
+			var distrito=rowdata.direccionUnidadsupervisada.distrito.nombre;
+			if(departamento!=null){
+				html=departamento;
+				if(provincia!=null){
+					html+=" - " + provincia;
+					if(distrito!=null){
+						html+=" - " + distrito;
+					}
+				}
+			}
+		}
+		return html; 
+    }
+}); 
+/* OSINE_SFS-598 - RSIS 06 - Fin */
+
 $(function(){		
 	busquedaUnidadSupervisada.gridUnidadesSupervisadas();
 	busquedaUnidadSupervisada.botonesLimpiar();
@@ -456,5 +575,4 @@ $(function(){
 	busquedaUnidadSupervisada.filtrarCampos();
 	busquedaUnidadSupervisada.filtrarCamposBusquedaAvanzada();
     busquedaUnidadSupervisada.trazabilidad();
-	
 });

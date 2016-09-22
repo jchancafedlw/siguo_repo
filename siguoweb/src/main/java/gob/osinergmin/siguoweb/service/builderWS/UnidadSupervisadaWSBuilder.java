@@ -3,6 +3,7 @@ package gob.osinergmin.siguoweb.service.builderWS;
 import gob.osinergmin.mdicommon.domain.dto.ActividadDTO;
 import gob.osinergmin.mdicommon.domain.dto.EmpresaSupDTO;
 import gob.osinergmin.mdicommon.domain.dto.EtapaDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.PlantaEnvasadoraDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.PlantaEnvasadoraViewDTO;
@@ -37,6 +38,14 @@ public class UnidadSupervisadaWSBuilder {
 		unidadSupervisadaDTO.setZona(unidadSupervisadaView.getZona());
 		unidadSupervisadaDTO.setEstado(unidadSupervisadaView.getEstado());
 		unidadSupervisadaDTO.setObservacion(unidadSupervisadaView.getObservaciones());
+		/* OSINE_SFS-598 - RSIS 06 - Inicio */
+		unidadSupervisadaDTO.setRuc(unidadSupervisadaView.getRuc());
+		unidadSupervisadaDTO.setNombreComercial(unidadSupervisadaView.getNombreComercial());
+		MaestroColumnaDTO tipoEstablecimiento=new MaestroColumnaDTO();
+		tipoEstablecimiento.setIdMaestroColumna(unidadSupervisadaView.getTipoEstablecimiento());
+		unidadSupervisadaDTO.setTipoEstablecimiento(tipoEstablecimiento);
+		unidadSupervisadaDTO.setObservacion(unidadSupervisadaView.getObservaciones());
+		/* OSINE_SFS-598 - RSIS 06 - Fin */		
 		return unidadSupervisadaDTO;
     }
 
@@ -79,6 +88,13 @@ public class UnidadSupervisadaWSBuilder {
     		unidadView.setUtm(unidadDto.getUtm());
     		unidadView.setResolucionDirectoral(unidadDto.getResolucionDirectoral());    	
     		unidadView.setObservaciones(unidadDto.getObservacion());
+    		/* OSINE_SFS-598 - RSIS 06 - Inicio */
+    		unidadView.setRuc(unidadDto.getRuc());
+    		if(unidadDto.getTipoEstablecimiento()!=null && unidadDto.getTipoEstablecimiento().getIdMaestroColumna()!=null){
+    			unidadView.setTipoEstablecimiento(unidadDto.getTipoEstablecimiento().getIdMaestroColumna());
+    		}
+    		unidadView.setNombreComercial(unidadDto.getNombreComercial());
+    		/* OSINE_SFS-598 - RSIS 06 - Fin */
     	}
     	return unidadView;
     }

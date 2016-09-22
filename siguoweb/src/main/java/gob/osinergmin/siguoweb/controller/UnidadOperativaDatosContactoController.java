@@ -1,0 +1,227 @@
+/**
+* Resumen
+* Objeto			: UnidadOperativaDatosContactoController.java
+* Descripción		: Objeto Controller para el mantenimiento de Datos de Contacto.
+* Fecha de Creación	: 01/08/2016.
+* PR de Creación	: OSINE_SFS-598.
+* Autor				: Daniel Cuse
+* ---------------------------------------------------------------------------------------------------
+* Modificaciones
+* Motivo            Fecha           Nombre                      Descripción
+* --------------------------------------------------------------------------------------------------- 
+* 
+*/
+package gob.osinergmin.siguoweb.controller;
+
+import java.net.Inet4Address;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import gob.osinergmin.mdicommon.domain.dto.EmpresaContactoDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.service.EmpresaContactoService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.util.Constantes;
+import gob.osinergmin.siguoweb.util.ConstantesWeb;
+
+import javax.inject.Inject;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+@Controller
+@RequestMapping("/datosContacto")
+public class UnidadOperativaDatosContactoController {
+	
+	private static final Logger log = LoggerFactory.getLogger(UnidadOperativaDatosContactoController.class);
+	
+	@Inject
+	EmpresaContactoService empresaContactoService ;
+	
+	@Inject
+	private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
+	
+	@RequestMapping(value = "/obtenerDatosContacto", method = RequestMethod.GET)
+	public  String obtenerBalonesGLP( Long idUnidadSupervisada,Model model, HttpSession sesion) {
+		try{ 
+			model.addAttribute("idUnidadSupervisada", idUnidadSupervisada);
+		
+		} catch (Exception ex) {
+			log.error("error en tiempo de ejecucion", ex);
+		}
+		
+		return ConstantesWeb.Navegacion.PAGE_MANTENIMIENTO_DATOS_CONTACTO;
+	}
+	
+	@RequestMapping(value = "/listarDatosContacto", method = RequestMethod.GET)
+    public @ResponseBody Map<String, Object> listarDatosContacto( Long idUnidadSupervisada,int rows,  int page,
+    														   String sidx,  String sort,  
+    														   HttpSession session) {
+		Map<String, Object> map = new HashMap<String, Object>();
+		List<EmpresaContactoDTO> listaDTO = new ArrayList<EmpresaContactoDTO>();
+		
+		try {
+			log.info("Controlador: Entrando al listar.....");
+			Long idTipoContacto = null;
+	        List<MaestroColumnaDTO>  listTipoContacto = null; 
+	        
+		    listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
+			
+		    if((listTipoContacto != null) && (listTipoContacto.size()>0)){
+				   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+					   idTipoContacto = maestroColumnaDTO.getIdMaestroColumna();
+				   }	   
+			   }
+		    
+		    listaDTO= empresaContactoService.listarDatosContactoTipoRepresentante(idUnidadSupervisada, idTipoContacto);
+		    
+		    Long contador = new Long(listaDTO.size());
+			int indiceInicial = (page - 1) * rows;
+			int indiceFinal = indiceInicial + rows;
+			
+			List<EmpresaContactoDTO> listaDTOPaginada = new ArrayList<EmpresaContactoDTO>();
+			
+			listaDTOPaginada = listaDTO.subList( indiceInicial, indiceFinal > listaDTO.size() ? listaDTO.size() : indiceFinal );
+			
+			Long numeroFilas = (contador / rows);
+			if ((contador % rows) > 0) {
+			    numeroFilas = numeroFilas + 1L;
+			}
+			
+			map.put("total", numeroFilas);
+			map.put("pagina", page);
+			map.put("registros", contador);
+			map.put("filas", listaDTOPaginada);
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+        }
+        return map;
+	}
+
+
+	@RequestMapping(value = "/guardarDatosContacto", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object> guardarDatosContacto(EmpresaContactoDTO datosContactoDto, HttpServletRequest request,
+															HttpSession session, Model model){
+		Map<String, Object> retorno = new HashMap<String, Object>(); 
+		log.info("Inicio guardarDatosContacto ");
+		try{
+			UsuarioDTO usuarioDTO = new UsuarioDTO();
+	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+	        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
+	        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
+	        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
+	        empresaDTO.setNombre(datosContactoDto.getNombre());
+	        empresaDTO.setCargo(datosContactoDto.getCargo());
+	        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
+	        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
+	        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
+	        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
+	        
+	        // seteamos el tipo de contacto
+	        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
+	        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
+	        
+		   if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
+			   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+				  
+				   empresaDTO.setTipoContacto(maestroColumnaDTO);
+				  
+			   }
+		   }
+	        
+	        
+		 retorno= empresaContactoService.gabarEmpresaContacto(empresaDTO, usuarioDTO);
+	     log.info("Fin guardarDatosContacto ");
+		}
+		catch(Exception ex)
+		{
+			ex.printStackTrace();
+			log.error("Error guardarDatosContacto ", ex);
+		}
+		
+		return retorno;
+	}
+	
+	@RequestMapping(value = "/editarDatosContacto", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object>editarDatosContacto(EmpresaContactoDTO datosContactoDto, HttpServletRequest request,
+														HttpSession session, Model model){
+		log.info("Inicio editarDatosContacto ");
+		Map<String, Object> salida = new HashMap<String, Object>();
+		try{
+			
+			UsuarioDTO usuarioDTO = new UsuarioDTO();
+	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+			
+	        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
+	        empresaDTO.setIdEmpresaContacto(datosContactoDto.getIdEmpresaContacto());
+	        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
+	        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
+	        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
+	        empresaDTO.setNombre(datosContactoDto.getNombre());
+	        empresaDTO.setCargo(datosContactoDto.getCargo());
+	        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
+	        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
+	        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
+	        
+	        
+	        // seteamos el tipo de contacto
+	        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
+	        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
+	        
+		    if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
+			   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+				   empresaDTO.setTipoContacto(maestroColumnaDTO);
+				  
+			   }
+		    }
+	        
+	     salida= empresaContactoService.actualizarEmpresaContacto(empresaDTO, usuarioDTO);
+	     log.info("Fin editarDatosContacto ");
+		}
+		catch(Exception ex)
+		{
+			ex.printStackTrace();
+			log.error("Error editarDatosContacto ", ex);
+		}
+		
+		return salida;
+	}
+
+	@RequestMapping(value = "/eliminarDatosContacto", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object>eliminarBalonGLP(Long idEmpresaContacto, HttpServletRequest request,
+														HttpSession session, Model model){
+		log.info("Inicio eliminarDatosContacto ");	
+		Map<String, Object> salida = new HashMap<String, Object>();
+		try{
+			EmpresaContactoDTO empresaContacto = new EmpresaContactoDTO();
+			
+			UsuarioDTO usuarioDTO = new UsuarioDTO();
+	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+	        empresaContacto.setIdEmpresaContacto(idEmpresaContacto);
+	        salida= empresaContactoService.eliminarEmpresaContacto(empresaContacto, usuarioDTO);
+	    log.info("Fin eliminarDatosContacto ");	    
+		}
+		catch(Exception ex)
+		{
+			ex.printStackTrace();
+			log.error("Error eliminarDatosContacto ", ex);
+		}
+		
+		return salida;
+	}
+}

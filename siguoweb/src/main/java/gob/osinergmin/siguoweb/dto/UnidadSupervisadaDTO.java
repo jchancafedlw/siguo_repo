@@ -1,6 +1,9 @@
 package gob.osinergmin.siguoweb.dto;
 
+import gob.osinergmin.mdicommon.domain.dto.RociadorDTO;
+
 import java.util.Date;
+import java.util.List;
 
 public class UnidadSupervisadaDTO {
 
@@ -32,8 +35,18 @@ public class UnidadSupervisadaDTO {
     private Long idZona;
     private Long idTipoDireccionActividad;
     private Long idEtapa;
+    private List<RociadorDTO> listaRociador;
+    
+    
+    public List<RociadorDTO> getListaRociador() {
+		return listaRociador;
+	}
 
-    public Date getFechaActualizacion() {
+	public void setListaRociador(List<RociadorDTO> listaRociador) {
+		this.listaRociador = listaRociador;
+	}
+
+	public Date getFechaActualizacion() {
         return fechaActualizacion;
     }
 
@@ -240,4 +253,6 @@ public class UnidadSupervisadaDTO {
     public void setUsuarioCreacion(String usuarioCreacion) {
         this.usuarioCreacion = usuarioCreacion;
     }
+    
+    
 }

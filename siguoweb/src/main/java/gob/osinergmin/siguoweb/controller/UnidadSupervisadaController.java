@@ -1,7 +1,11 @@
 package gob.osinergmin.siguoweb.controller;
-
 import gob.osinergmin.common.util.StringUtil;
+import gob.osinergmin.mdicommon.domain.dto.PersonalDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadOrganicaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
+import gob.osinergmin.mdicommon.domain.ui.PersonalFilter;
+import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
 //import gob.osinergmin.siguoweb.domain_old.dto.InformeTecnicoDTOview;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
@@ -19,18 +23,26 @@ import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.ModuloXActividadViewDTO;
-import gob.osinergmin.siguoweb.dto.PlacaDTO;
+import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
 import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
 import gob.osinergmin.siguoweb.dto.ProvinciaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
+import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.ActividadService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaService;
+import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
+import gob.osinergmin.siguoweb.service.PersonalService;
 import gob.osinergmin.siguoweb.service.UbigeoService;
+import gob.osinergmin.siguoweb.service.UnidadOrganicaService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
+import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
+import gob.osinergmin.siguoweb.service.exception.PersonalException;
+import gob.osinergmin.siguoweb.service.exception.UnidadOrganicaException;
+import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util_old.Constantes;
 import java.util.ArrayList;
@@ -38,14 +50,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.inject.Inject;
+import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
-
-import org.apache.http.HttpRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.CollectionUtils;
@@ -54,10 +63,8 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
-//@Scope("session")
 @RequestMapping("/unidadSupervisada")
 public class UnidadSupervisadaController {
-
 	private static final Logger log = LoggerFactory.getLogger(UnidadSupervisadaController.class);
 
 	@Inject
@@ -71,168 +78,360 @@ public class UnidadSupervisadaController {
 
 	@Inject
 	private UbigeoService ubigeoService;
-		
-
-	// Cambiar la funcionalidad para obtener los modulos por la actividad
-	// seleccionada
-//	@Autowired
-//	private ActividadService actividadService_old;
-
-	// ////////////////////////////////////////
-
+	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	@Inject
+	OrgaActiModuSeccService orgaActiModuSeccService;
+	
+	@Inject
+	PersonalService personalService;
+	
+	@Inject
+	UnidadOrganicaService unidadOrganicaService;
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
+	
 	@RequestMapping(method = RequestMethod.GET)
-	public String busqueda(Integer tipoBusqueda, Model model, HttpSession sesion) {
+	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
+		String retorno = null;
+		
 		try {
-
-			List<MaestroColumnaViewDTO> listaTiposIdentificacion = maestroColumnaService
-					.buscarTodos(Constantes.DOMINIO_TIPO_IDENTIFICACION);
-			model.addAttribute("listaTiposIdentificacion",
-					listaTiposIdentificacion);
-
-			List<MaestroColumnaViewDTO> listaEstadoProcesoRH = maestroColumnaService
-					.buscarTodos(Constantes.DOMINIO_ESTADO_RHO);
+			
+			List<MaestroColumnaViewDTO> listaTiposIdentificacion = maestroColumnaService.buscarTodos(Constantes.DOMINIO_TIPO_IDENTIFICACION);
+			model.addAttribute("listaTiposIdentificacion", listaTiposIdentificacion);
+			List<MaestroColumnaViewDTO> listaEstadoProcesoRH = maestroColumnaService.buscarTodos(Constantes.DOMINIO_ESTADO_RHO);
 			model.addAttribute("listaEstadoProcesoRH", listaEstadoProcesoRH);
 
-			List<DepartamentoViewDTO> listaDepartamento = ubigeoService
-					.obtenerDepartamentos();
+			List<DepartamentoViewDTO> listaDepartamento = ubigeoService.obtenerDepartamentos();
 			model.addAttribute("listaDepartamentos", listaDepartamento);
-
+			
+			boolean sessionUser=getSesion(model, request, response, session);
+			
+			if(sessionUser){
+				retorno= ConstantesWeb.Navegacion.PAGE_UNIDAD_SUPERVISADA_BUSQUEDA;
+			}else{
+				retorno=ConstantesWeb.Navegacion.PAGE_SIGUO_VISTA_DESAUTORIZADA;
+			}
+			
 		} catch (Exception ex) {
 			log.error("", ex);
 		}
-		return "unidadSupervisada/mantenimiento/busqueda";
+		
+		return retorno;
 	}
 	
-    @RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
-    public @ResponseBody
-    Map<String, Object> buscarUnidadSupervisada(FiltroUnidadSupervisada filtro, HttpSession session, Model model) {
-	Map<String, Object> map = new HashMap<String, Object>();
-	List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
-	try {
-	    log.info("procesando GET para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
+	public boolean getSesion(Model model,HttpServletRequest request,ServletResponse response,HttpSession session) throws PersonalException, UnidadOrganicaException{
+		log.info("Controlador getSesion");
+		PersonalDTO personal=null;
+		PersonalFilter filtro=new PersonalFilter();
+		
+		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA, null);
+		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_UNIDAD_SUPERVISADA, null);
+		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION, null);
+		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ACTIVIDAD, null);	
+		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD, null);	
+		
+        String username=  gob.osinergmin.siguoweb.util.Constantes.getUsuario(request);
+        log.info("username: "+username);
+        model.addAttribute("usuario", gob.osinergmin.siguoweb.util.Constantes.getUsuario(request));
+        model.addAttribute("fecha", gob.osinergmin.siguoweb.util.Constantes.getFecha());
+        
+        List<PersonalDTO> listPersona=personalService.findPersonal(new PersonalFilter(username,null));
+        
+        if(listPersona.size()>0){
+            personal=listPersona.get(0);
+            log.info("listPersona: "+listPersona.size());
+        }
+        
+        if(personal!=null && personal.getRol()!=null && personal.getRol().getIdentificadorRol()!=null){
+            request.getSession().setAttribute("idPersonal", personal.getIdPersonal());
+            request.getSession().setAttribute("idPersonalSiged", personal.getIdPersonalSiged());
+            request.getSession().setAttribute("identificadorRol", personal.getRol().getIdentificadorRol());
+            model.addAttribute("nombreRol", personal.getRol().getNombreRol());
+            log.info("idPersonal: "+personal.getIdPersonal());
+            log.info("idPersonalSiged: "+personal.getIdPersonalSiged());
+            log.info("identificadorRol: "+personal.getRol().getIdentificadorRol());
+            
+            filtro.setIdPersonal(personal.getIdPersonal());
+            filtro.setFlagDefault(gob.osinergmin.siguoweb.util.Constantes.CONSTANTE_ACTIVO);
+            List<PersonalDTO> personalUnidOrgDefault = personalService.findPersonal(filtro);
+            if(personalUnidOrgDefault!=null && personalUnidOrgDefault.size()>0 
+                    && personalUnidOrgDefault.get(0).getPersonalUnidadOrganicaDefault()!=null 
+                    && personalUnidOrgDefault.get(0).getPersonalUnidadOrganicaDefault().getUnidadOrganica()!=null){
+                
+                List<UnidadOrganicaDTO> unidadUO=unidadOrganicaService.findUnidadOrganica(new UnidadOrganicaFilter(personalUnidOrgDefault.get(0).getPersonalUnidadOrganicaDefault().getUnidadOrganica().getIdUnidadOrganica(),null));
+                List<UnidadOrganicaDTO> subDivUO=unidadOrganicaService.findUnidadOrganica(new UnidadOrganicaFilter(unidadUO.get(0).getIdUnidadOrganicaSuperior(),null));
+                List<UnidadOrganicaDTO> divUO=unidadOrganicaService.findUnidadOrganica(new UnidadOrganicaFilter(subDivUO.get(0).getIdUnidadOrganicaSuperior(),null));
 
-	    List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
-	    List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
-//	    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTOPaginada = new ArrayList<BusquedaUnidadSupervisadaDTO>();
-	    List<DocuUnidadSupervisadaViewDTO> listaDocuUnidadSupervisada = new ArrayList<DocuUnidadSupervisadaViewDTO>();
-	    List<DetalleUnidadSupervisadaDTO> listaDetalleUnidadSupervisada = new ArrayList<DetalleUnidadSupervisadaDTO>();
-	    String cadIdUnidadSupervisada = "";
-
-	    if (!StringUtil.isEmpty(filtro.getNroITF())) {
-		log.info("Busqueda DetalleUnidadSupervisada");
-
-		listaDetalleUnidadSupervisada = unidadSupervisadaService
-			.buscarDetalleUnidadSupervisada(filtro);
-
-		for (DetalleUnidadSupervisadaDTO detalleUnidadSupervisadaDTO : listaDetalleUnidadSupervisada) {
-
-		    cadIdUnidadSupervisada += detalleUnidadSupervisadaDTO
-			    .getIdUnidadSupervisada() + ",";
-		}
-
-		if (!cadIdUnidadSupervisada.isEmpty()) {
-
-		    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
-			    cadIdUnidadSupervisada.length() - 1);
-		    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
-		    listaUnidadSupervisada = unidadSupervisadaService
-			    .buscarUnidadSupervisada(filtro);
-		}
-
-	    } else if (!StringUtil.isEmpty(filtro.getExpediente())) {
-
-		log.info("Busqueda buscarDocxUnidadSupervisada");
-
-		listaDocuUnidadSupervisada = unidadSupervisadaService
-			.buscarDocxUnidadSupervisada(filtro);
-
-		for (DocuUnidadSupervisadaViewDTO docuUnidadSupervisadaDTO : listaDocuUnidadSupervisada) {
-
-		    cadIdUnidadSupervisada += docuUnidadSupervisadaDTO
-			    .getIdUnidadSupervisada() + ",";
-		}
-
-		if (!cadIdUnidadSupervisada.isEmpty()) {
-
-		    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
-			    cadIdUnidadSupervisada.length() - 1);
-		    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
-		    listaUnidadSupervisada = unidadSupervisadaService
-			    .buscarUnidadSupervisada(filtro);
-		}
-	    }
-
-	    else if (!StringUtil.isEmpty(filtro.getNroPlaca())) {
-
-		log.info("Busqueda buscarPlacaxUnidadSupervisada");
-
-		listaPlacaDTO = unidadSupervisadaService
-			.buscarPlacaxUnidadSupervisada(filtro);
-
-		for (PlacaViewDTO placaDTO : listaPlacaDTO) {
-
-		    cadIdUnidadSupervisada += placaDTO.getIdUnidadSupervisada()
-			    + ",";
-
-		}
-
-		if (!cadIdUnidadSupervisada.isEmpty()) {
-
-		    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
-			    cadIdUnidadSupervisada.length() - 1);
-		    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
-		    listaUnidadSupervisada = unidadSupervisadaService
-			    .buscarUnidadSupervisada(filtro);
-		}
-
-	    } else {
-		log.info("Busqueda buscarUnidadSupervisada");
-
-		listaUnidadSupervisada = unidadSupervisadaService
-			.buscarUnidadSupervisada(filtro);
-
-		for (BusquedaUnidadSupervisadaViewDTO unidadSupervisadaDTO : listaUnidadSupervisada) {
-		    cadIdUnidadSupervisada += unidadSupervisadaDTO
-			    .getIdUnidadSupervisada() + ",";
-		}
-
-		if (!cadIdUnidadSupervisada.isEmpty()) {
-		    filtro.setCadIdUnidadSupervisada(cadIdUnidadSupervisada
-			    .substring(0, cadIdUnidadSupervisada.length() - 1));
-		    listaPlacaDTO = unidadSupervisadaService
-			    .buscarPlacaxUnidadSupervisada(filtro);
-		}
-
-	    }
-
-	    listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService.obtenerDatosUnidadSupervisada(listaUnidadSupervisada, listaPlacaDTO);
-	    setListUnidadSupervisadaViewDTO(session, listaResultadoUnidadSupervisadaDTO);
-	    map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_EXITO);
-	} catch (Exception e) {
-	    e.printStackTrace();
-	    log.error(e.getMessage(), e);
-	    map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+                request.getSession().setAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION, divUO.get(0).getIdUnidadOrganica());
+                request.getSession().setAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_SIGLA_UNIDAD_ORGANICA_DIVISION, divUO.get(0).getSigla());
+                request.getSession().setAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_DESCRIPCION_UNIDAD_ORGANICA_DIVISION, divUO.get(0).getDescripcion());
+                request.getSession().setAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_DESCRIPCION_UNIDAD_ORGANICA, unidadUO.get(0).getDescripcion());
+                log.info("idUnidadOrganica: "+divUO.get(0).getIdUnidadOrganica());
+                log.info("División: "+divUO.get(0).getDescripcion());
+                log.info("Unidad: "+unidadUO.get(0).getDescripcion());
+                log.info("identificadorRol: "+personal.getRol().getIdentificadorRol());
+            }
+            return true;
+        } else {
+        	log.info("Usuario no existe");
+        	return false;
+        }
 	}
-	return map;
+	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
+    public @ResponseBody Map<String, Object> buscarUnidadSupervisada(FiltroUnidadSupervisada filtro, int rows, int page, HttpSession session, Model model, HttpServletRequest request) {
+		Map<String, Object> retorno = new HashMap<String, Object>();
+		List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
+		try {
+		    log.info("procesando GET para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
+	
+		    List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
+		    List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+		    List<DocuUnidadSupervisadaViewDTO> listaDocuUnidadSupervisada = new ArrayList<DocuUnidadSupervisadaViewDTO>();
+		    List<DetalleUnidadSupervisadaDTO> listaDetalleUnidadSupervisada = new ArrayList<DetalleUnidadSupervisadaDTO>();
+		    String cadIdUnidadSupervisada = "";
+		    
+		    int inicio;
+	        inicio=rows*page-rows;
+	        
+	        filtro.setStartIndex(inicio);
+	        filtro.setResultsNumber(rows);
+	        
+	        int[] auxiliar=new int[1];
+	        auxiliar[0]=0;	    
+		    
+		    MaestroColumnaViewDTO EstadoProcesoRH = maestroColumnaService.buscarCodigo(gob.osinergmin.siguoweb.util.Constantes.DOMINIO_ESTADO_RHO, gob.osinergmin.siguoweb.util.Constantes.CODIGO_VIGENTE_ESTADO_RHO);
+		    if(EstadoProcesoRH!=null){
+		    	filtro.setEstadoHidrocarburo(EstadoProcesoRH.getIdMaestroColumna());
+		    }
+		    
+		    String codigosActividad="";
+		    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(new OrgaActiModuSeccFilter());
+			for(OrgaActiModuSeccDTO registroOrga : listaComponentes){
+				String codigo="";
+				if(registroOrga.getIdActividad()!=null && registroOrga.getIdActividad().getCodigo()!=null){
+					codigo=registroOrga.getIdActividad().getCodigo();
+				   
+			   }
+			   if(codigosActividad.indexOf(codigo)==-1){
+				   codigosActividad+=codigo+",";
+			   }
+			}
+			codigosActividad=codigosActividad.substring(0,codigosActividad.length() - 1);
+			filtro.setCodigosActividad(codigosActividad);
+		    
+	
+		    if (!StringUtil.isEmpty(filtro.getNroITF())) {
+				log.info("Busqueda DetalleUnidadSupervisada");
+		
+				listaDetalleUnidadSupervisada = unidadSupervisadaService.buscarDetalleUnidadSupervisada(filtro);
+		
+				for (DetalleUnidadSupervisadaDTO detalleUnidadSupervisadaDTO : listaDetalleUnidadSupervisada) {
+				    cadIdUnidadSupervisada += detalleUnidadSupervisadaDTO.getIdUnidadSupervisada() + ",";
+				}
+		
+				if (!cadIdUnidadSupervisada.isEmpty()) {		
+				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,cadIdUnidadSupervisada.length() - 1);
+				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+				    listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
+				}
+	
+		    } else if (!StringUtil.isEmpty(filtro.getExpediente())) {	
+				log.info("Busqueda buscarDocxUnidadSupervisada");		
+				listaDocuUnidadSupervisada = unidadSupervisadaService.buscarDocxUnidadSupervisada(filtro);		
+				for (DocuUnidadSupervisadaViewDTO docuUnidadSupervisadaDTO : listaDocuUnidadSupervisada) {
+				    cadIdUnidadSupervisada += docuUnidadSupervisadaDTO.getIdUnidadSupervisada() + ",";
+				}
+	
+				if (!cadIdUnidadSupervisada.isEmpty()) {		
+				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,cadIdUnidadSupervisada.length() - 1);
+				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+				    listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
+				}
+		    }
+	
+		    else if (!StringUtil.isEmpty(filtro.getNroPlaca())) {
+				log.info("Busqueda buscarPlacaxUnidadSupervisada");		
+				listaPlacaDTO = unidadSupervisadaService.buscarPlacaxUnidadSupervisada(filtro);		
+				for (PlacaViewDTO placaDTO : listaPlacaDTO) {		
+				    cadIdUnidadSupervisada += placaDTO.getIdUnidadSupervisada() + ",";		
+				}
+	
+				if (!cadIdUnidadSupervisada.isEmpty()) {		
+				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0, cadIdUnidadSupervisada.length() - 1);
+				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+				    listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
+				}
+	
+		    } else {
+				log.info("Busqueda buscarUnidadSupervisada");		
+				listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
+		
+				for (BusquedaUnidadSupervisadaViewDTO unidadSupervisadaDTO : listaUnidadSupervisada) {
+				    cadIdUnidadSupervisada += unidadSupervisadaDTO.getIdUnidadSupervisada() + ",";
+				}
+	
+				if (!cadIdUnidadSupervisada.isEmpty()) {
+				    filtro.setCadIdUnidadSupervisada(cadIdUnidadSupervisada.substring(0, cadIdUnidadSupervisada.length() - 1));
+				    listaPlacaDTO = unidadSupervisadaService.buscarPlacaxUnidadSupervisada(filtro);
+				}	
+		    }	
+		    listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService.obtenerDatosUnidadSupervisada(listaUnidadSupervisada, listaPlacaDTO);
+		    	  
+		    setListUnidadSupervisadaViewDTO(session, listaResultadoUnidadSupervisadaDTO);
+		    		  
+		    int total=0;
+		    auxiliar=(int[]) session.getAttribute("cuenta"); 
+		    int cuenta=auxiliar[0];
+            if (cuenta > 0) {
+                total = (int) Math.ceil((double) cuenta / (double) rows);
+            }		    
+            
+		    retorno.put("total", total);
+			retorno.put("pagina", page);
+			retorno.put("registros", cuenta);
+			retorno.put("filas", listaResultadoUnidadSupervisadaDTO);
+		    
+			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_EXITO);
+		} catch (Exception e) {
+		    log.error("error findUnidadSupervisada", e);
+		    retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+		}
+		return retorno;
     }
-    
+
+//    @RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
+//    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+//    public @ResponseBody Map<String, Object> buscarUnidadSupervisada(FiltroUnidadSupervisada filtro, int rows, int page, HttpSession session, Model model, HttpServletRequest request) {
+//    /* OSINE_SFS-598 - RSIS 05 - Inicio */
+//		Map<String, Object> map = new HashMap<String, Object>();
+//		List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
+//		try {
+//		    log.info("procesando GET para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
+//	
+//		    List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
+//		    List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+//	//	    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTOPaginada = new ArrayList<BusquedaUnidadSupervisadaDTO>();
+//		    List<DocuUnidadSupervisadaViewDTO> listaDocuUnidadSupervisada = new ArrayList<DocuUnidadSupervisadaViewDTO>();
+//		    List<DetalleUnidadSupervisadaDTO> listaDetalleUnidadSupervisada = new ArrayList<DetalleUnidadSupervisadaDTO>();
+//		    String cadIdUnidadSupervisada = "";
+//	
+//		    if (!StringUtil.isEmpty(filtro.getNroITF())) {
+//				log.info("Busqueda DetalleUnidadSupervisada");
+//		
+//				listaDetalleUnidadSupervisada = unidadSupervisadaService
+//					.buscarDetalleUnidadSupervisada(filtro);
+//		
+//				for (DetalleUnidadSupervisadaDTO detalleUnidadSupervisadaDTO : listaDetalleUnidadSupervisada) {
+//		
+//				    cadIdUnidadSupervisada += detalleUnidadSupervisadaDTO
+//					    .getIdUnidadSupervisada() + ",";
+//				}
+//		
+//				if (!cadIdUnidadSupervisada.isEmpty()) {
+//		
+//				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
+//					    cadIdUnidadSupervisada.length() - 1);
+//				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+//				    listaUnidadSupervisada = unidadSupervisadaService
+//					    .buscarUnidadSupervisada(filtro, auxiliar, request);
+//				}
+//	
+//		    } else if (!StringUtil.isEmpty(filtro.getExpediente())) {
+//	
+//				log.info("Busqueda buscarDocxUnidadSupervisada");
+//		
+//				listaDocuUnidadSupervisada = unidadSupervisadaService
+//					.buscarDocxUnidadSupervisada(filtro);
+//		
+//				for (DocuUnidadSupervisadaViewDTO docuUnidadSupervisadaDTO : listaDocuUnidadSupervisada) {
+//		
+//				    cadIdUnidadSupervisada += docuUnidadSupervisadaDTO
+//					    .getIdUnidadSupervisada() + ",";
+//				}
+//	
+//				if (!cadIdUnidadSupervisada.isEmpty()) {
+//		
+//				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
+//					    cadIdUnidadSupervisada.length() - 1);
+//				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+//				    listaUnidadSupervisada = unidadSupervisadaService
+//					    .buscarUnidadSupervisada(filtro, auxiliar, request);
+//				}
+//		    }
+//	
+//		    else if (!StringUtil.isEmpty(filtro.getNroPlaca())) {
+//	
+//				log.info("Busqueda buscarPlacaxUnidadSupervisada");
+//		
+//				listaPlacaDTO = unidadSupervisadaService
+//					.buscarPlacaxUnidadSupervisada(filtro);
+//		
+//				for (PlacaViewDTO placaDTO : listaPlacaDTO) {
+//		
+//				    cadIdUnidadSupervisada += placaDTO.getIdUnidadSupervisada()
+//					    + ",";
+//		
+//				}
+//	
+//				if (!cadIdUnidadSupervisada.isEmpty()) {
+//		
+//				    String cadenaIdUS = cadIdUnidadSupervisada.substring(0,
+//					    cadIdUnidadSupervisada.length() - 1);
+//				    filtro.setCadIdUnidadSupervisada(cadenaIdUS);
+//				    listaUnidadSupervisada = unidadSupervisadaService
+//					    .buscarUnidadSupervisada(filtro, auxiliar, request);
+//				}
+//	
+//		    } else {
+//				log.info("Busqueda buscarUnidadSupervisada");
+//		
+//				listaUnidadSupervisada = unidadSupervisadaService
+//					.buscarUnidadSupervisada(filtro, auxiliar, request);
+//		
+//				for (BusquedaUnidadSupervisadaViewDTO unidadSupervisadaDTO : listaUnidadSupervisada) {
+//				    cadIdUnidadSupervisada += unidadSupervisadaDTO
+//					    .getIdUnidadSupervisada() + ",";
+//				}
+//	
+//				if (!cadIdUnidadSupervisada.isEmpty()) {
+//				    filtro.setCadIdUnidadSupervisada(cadIdUnidadSupervisada
+//					    .substring(0, cadIdUnidadSupervisada.length() - 1));
+//				    listaPlacaDTO = unidadSupervisadaService
+//					    .buscarPlacaxUnidadSupervisada(filtro);
+//				}
+//	
+//		    }
+//	
+//		    listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService.obtenerDatosUnidadSupervisada(listaUnidadSupervisada, listaPlacaDTO);
+//		    	   
+//		    setListUnidadSupervisadaViewDTO(session, listaResultadoUnidadSupervisadaDTO);
+//		    map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_EXITO);
+//		} catch (Exception e) {
+//		    e.printStackTrace();
+//		    log.error(e.getMessage(), e);
+//		    map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+//		}
+//		return map;
+//    }
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
+	
     @SuppressWarnings("unchecked")
-    private List<BusquedaUnidadSupervisadaDTO> getListUnidadSupervisadaViewDTO(HttpSession sesion) {
-	return (List<BusquedaUnidadSupervisadaDTO>) sesion.getAttribute(Constantes.SESION_LISTA_UNIDAD_SUPERVISADA);
+    	private List<BusquedaUnidadSupervisadaDTO> getListUnidadSupervisadaViewDTO(HttpSession sesion) {
+    	return (List<BusquedaUnidadSupervisadaDTO>) sesion.getAttribute(Constantes.SESION_LISTA_UNIDAD_SUPERVISADA);
     }
     
     private void setListUnidadSupervisadaViewDTO(HttpSession sesion, List<BusquedaUnidadSupervisadaDTO> listaUnidadSupervisada) {
-	sesion.setAttribute(Constantes.SESION_LISTA_UNIDAD_SUPERVISADA, listaUnidadSupervisada);
+    	sesion.setAttribute(Constantes.SESION_LISTA_UNIDAD_SUPERVISADA, listaUnidadSupervisada);
     }
 
 	@RequestMapping(value = "/find", method = RequestMethod.GET)
 	public @ResponseBody
-	Map<String, Object> list(int rows,
-			int page,String sidx, String sord, HttpSession session, Model model) {
+	Map<String, Object> list(int rows,int page,String sidx, String sord, HttpSession session, Model model) {
 		Map<String, Object> listaResultado = new HashMap<String, Object>();
-
 		try {
-
+			/* OSINE_SFS-598 - RSIS 04 - Inicio */
 //			List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
 //			List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
 //			List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
@@ -330,50 +529,52 @@ public class UnidadSupervisadaController {
 //
 //			}
 			
-		    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTOPaginada = new ArrayList<BusquedaUnidadSupervisadaDTO>();
-		    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = getListUnidadSupervisadaViewDTO(session);
-		    if(listaResultadoUnidadSupervisadaDTO == null){
-			FiltroUnidadSupervisada filtro = new FiltroUnidadSupervisada();
-			buscarUnidadSupervisada(filtro, session, model); 
-			listaResultadoUnidadSupervisadaDTO = getListUnidadSupervisadaViewDTO(session);
-		    }
-
-//			listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService
-//					.obtenerDatosUnidadSupervisada(listaUnidadSupervisada,
-//							listaPlacaDTO);
-			
-			log.info("buscando  unidad con filtros: " +
-				"rows = " + rows + ", " +
-				"page = " + page + ", " +
-				"sidx = " + sidx + ", " +
-				"sord = " + sord);
-			
-			Long contador = new Long(listaResultadoUnidadSupervisadaDTO.size());
-			int indiceInicial = 0;
-			int indiceFinal = 0;
-			if(contador > rows){
-			    indiceInicial = (page - 1) * rows;    
-			}else{
-			    indiceInicial = 0;
-			}
-			indiceFinal = indiceInicial + rows;
-
-			listaResultadoUnidadSupervisadaDTOPaginada = listaResultadoUnidadSupervisadaDTO
-					.subList(
-							indiceInicial,
-							indiceFinal > listaResultadoUnidadSupervisadaDTO
-									.size() ? listaResultadoUnidadSupervisadaDTO
-									.size() : indiceFinal);
-
-			Long numeroFilas = (contador / rows);
-			if ((contador % rows) > 0) {
-				numeroFilas = numeroFilas + 1L;
-			}
-			listaResultado.put("total", numeroFilas);
-			listaResultado.put("pagina", page);
-			listaResultado.put("registros", contador);
-			listaResultado.put("filas",listaResultadoUnidadSupervisadaDTOPaginada);
-
+//		    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTOPaginada = new ArrayList<BusquedaUnidadSupervisadaDTO>();
+//		    List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = getListUnidadSupervisadaViewDTO(session);
+//		    Map<String, Object> retorno = new HashMap<String, Object>();
+//		    if(listaResultadoUnidadSupervisadaDTO == null){
+//		    	FiltroUnidadSupervisada filtro = new FiltroUnidadSupervisada();				
+//		    	retorno=buscarUnidadSupervisada(filtro, rows, page, session, model, request); 
+//				listaResultadoUnidadSupervisadaDTO = getListUnidadSupervisadaViewDTO(session);
+//		    }
+//
+//			listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService.obtenerDatosUnidadSupervisada(listaUnidadSupervisada, listaPlacaDTO);
+//			
+//			log.info("buscando  unidad con filtros: " +
+//				"rows = " + rows + ", " +
+//				"page = " + page + ", " +
+//				"sidx = " + sidx + ", " +
+//				"sord = " + sord);
+//			
+//			Long contador = new Long(listaResultadoUnidadSupervisadaDTO.size());
+//			int indiceInicial = 0;
+//			int indiceFinal = 0;
+//			if(contador > rows){
+//			    indiceInicial = (page - 1) * rows;    
+//			}else{
+//			    indiceInicial = 0;
+//			}
+//			indiceFinal = indiceInicial + rows;
+//
+//			listaResultadoUnidadSupervisadaDTOPaginada = listaResultadoUnidadSupervisadaDTO
+//					.subList(
+//							indiceInicial,
+//							indiceFinal > listaResultadoUnidadSupervisadaDTO
+//									.size() ? listaResultadoUnidadSupervisadaDTO
+//									.size() : indiceFinal);
+//
+//			Long numeroFilas = (contador / rows);
+//			if ((contador % rows) > 0) {
+//				numeroFilas = numeroFilas + 1L;
+//			}
+//			
+//		    
+//			listaResultado.put("total", numeroFilas);
+//			listaResultado.put("pagina", page);
+//			listaResultado.put("registros", contador);
+//			listaResultado.put("filas",listaResultadoUnidadSupervisadaDTO);
+//
+			/* OSINE_SFS-598 - RSIS 04 - Fin */
 		} catch (Exception ex) {
 			ex.printStackTrace();
 		}
@@ -437,13 +638,46 @@ public class UnidadSupervisadaController {
 	}
 
 	@RequestMapping(value = "/nuevaUnidadSupervisada", method = RequestMethod.GET)
-	public String dialogCreacionUnidadSupervisada(HttpSession session,
-			Model model) {
-		List<ActividadViewDTO> listaActividadPadreDTO = new ArrayList<ActividadViewDTO>();
-		List<ActividadViewDTO> listaActividadHijoDTO = new ArrayList<ActividadViewDTO>();
+	public String dialogCreacionUnidadSupervisada(HttpServletRequest request, HttpSession session,Model model) throws OrgaActiModuSeccException {
+		List<ActividadViewDTO> listaActividadPadreDTO_ = new ArrayList<ActividadViewDTO>();
+		List<ActividadViewDTO> listaActividadHijoDTO_ = new ArrayList<ActividadViewDTO>();
 
-		listaActividadPadreDTO = actividadService.listarActividadPadre();
-		listaActividadHijoDTO = actividadService.listarActividadHijo();
+		listaActividadPadreDTO_ = actividadService.listarActividadPadre();
+		listaActividadHijoDTO_ = actividadService.listarActividadHijo();
+		
+		/* OSINE_SFS-598 - RSIS 05 - Inicio */
+		List<ActividadViewDTO> listaActividadHijoDTO = new ArrayList<ActividadViewDTO>();
+		List<ActividadViewDTO> listaActividadPadreDTO = new ArrayList<ActividadViewDTO>();   
+		
+		OrgaActiModuSeccFilter filtro=new OrgaActiModuSeccFilter();
+		filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
+		filtro.setFlagComponente(true);
+	    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(filtro);
+	    boolean existe=false;
+	    
+	   for(ActividadViewDTO registroActividadHija : listaActividadHijoDTO_){
+		   existe=false;
+		   for(OrgaActiModuSeccDTO registroOrga : listaComponentes){
+			   if(registroOrga.getIdActividad()!=null && registroOrga.getIdActividad().getIdActividad()!=null && registroActividadHija.getIdActividad()!=null && registroActividadHija.getIdActividadPadre()!=null){
+				   if(registroOrga.getIdActividad().getIdActividad().toString().equals(registroActividadHija.getIdActividad().toString())){
+					   existe=true;
+					   break;
+				   }
+			   }
+		   }
+		   if(existe){
+			   listaActividadHijoDTO.add(registroActividadHija);
+			   for(ActividadViewDTO registroActividadPadre : listaActividadPadreDTO_){
+				   if(registroActividadHija.getIdActividadPadre()!=null && registroActividadPadre.getIdActividad()!=null){
+					   if(registroActividadPadre.getIdActividad().toString().equals(registroActividadHija.getIdActividadPadre().toString())){
+						   listaActividadPadreDTO.add(registroActividadPadre);
+						   break;
+					   }
+				   }
+			   }
+		   }
+	   }   
+	   /* OSINE_SFS-598 - RSIS 05 - Fin */
 
 		String arbolActividades = "<li id='0' class='folder'>ACTIVIDADES"
 				+ "<ul>";
@@ -465,7 +699,9 @@ public class UnidadSupervisadaController {
 		arbolActividades += "</li>";
 
 		model.addAttribute("arbolActividades", arbolActividades);
-		return "unidadSupervisada/mantenimiento/dialogCreacionUnidadSupervisada";
+		/* OSINE_SFS-598 - RSIS 06 - Inicio */
+		return ConstantesWeb.Navegacion.PAGE_NUEVA_UNIDAD_SUPERVISADA;		
+		/* OSINE_SFS-598 - RSIS 06 - Fin */
 	}
 
 	@RequestMapping(value = "/nuevo", method = RequestMethod.GET)
@@ -499,6 +735,115 @@ public class UnidadSupervisadaController {
 		}
 		return ConstantesWeb.Navegacion.PAGE_UNIDAD_SUPERVISADA_NUEVO;
     }
+	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	@RequestMapping(value = "/componente", method = RequestMethod.POST)
+	public String componente(Long idUnidad, String tipo, Model model, HttpSession sesion, HttpServletRequest request) {
+		log.info("procesando POST para RequestMapping /componente");
+		UnidadSupervisadaViewDTO unidadSup=null;
+		ActividadViewDTO actividad=new ActividadViewDTO();	
+		RegistroHidrocarburoViewDTO RHO=new RegistroHidrocarburoViewDTO();
+		OrgaActiModuSeccFilter filtro=new OrgaActiModuSeccFilter();
+		Long idUnidadSupervisada=null, idActividad=null;
+		String codigoOsinergmin="", datosUnidadOperativa="";
+		try {
+			if(sesion.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA)!=null && sesion.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION)!=null){
+				idUnidad=(Long) sesion.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+				tipo=(String) sesion.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION);
+			}			
+			if((idUnidad!=null) && !(tipo.equals(gob.osinergmin.siguoweb.util.Constantes.ACCION_TIPO_NUEVO))){
+				Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(idUnidad);
+				unidadSup=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
+				actividad=(ActividadViewDTO)datosUnidad.get("actividad");
+				@SuppressWarnings("unchecked")
+				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
+				if(listaRHO!=null && listaRHO.size()!=0){
+					RHO=listaRHO.get(0);
+				}
+				filtro.setIdActividad(actividad.getIdActividad());
+				idUnidadSupervisada=unidadSup.getIdUnidadSupervisada();
+				codigoOsinergmin=unidadSup.getCodigoOsinergmin();
+				idActividad=actividad.getIdActividad();				
+			} else {
+				
+				actividad=actividadService.getActividad(idUnidad);
+				filtro.setIdActividad(idUnidad);
+				filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
+				idActividad=actividad.getIdActividad();
+			}						
+			filtro.setFlagComponente(true);
+			
+			List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(filtro);
+					
+			model.addAttribute("listaComponenteSeccion", listaComponentes);		
+			model.addAttribute("actividad", actividad);
+			model.addAttribute("IdActividad", idActividad);
+			model.addAttribute("unidadOperativa", unidadSup);
+			model.addAttribute("IdUnidadSupervisada", idUnidadSupervisada);
+			model.addAttribute("codigoOsinergmin", codigoOsinergmin);
+			if(unidadSup!=null && unidadSup.getNombreUnidad()!=null){
+				datosUnidadOperativa="- " + unidadSup.getNombreUnidad();
+				if(unidadSup.getCodigoOsinergmin()!=null){
+					datosUnidadOperativa+=" - " + unidadSup.getCodigoOsinergmin();
+				}
+			}
+			model.addAttribute("datosUnidadOperativa", datosUnidadOperativa);
+			model.addAttribute("tipo", tipo);
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ESTADO_RHO, RHO); 
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD, idActividad); 
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ACTIVIDAD, actividad);
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA, idUnidadSupervisada);
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_UNIDAD_SUPERVISADA, unidadSup);
+			sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION, tipo);			
+			if(listaComponentes!=null && listaComponentes.size()!=0){
+				if(listaComponentes.get(0).getIdModulo()!=null){
+					model.addAttribute("idPrimerModulo", listaComponentes.get(0).getIdModulo().getIdModulo());
+				}
+			}
+		} catch (Exception ex) {
+			log.error("", ex);
+		}
+		return ConstantesWeb.Navegacion.PAGE_CONTENIDO;
+	}
+	
+	@RequestMapping(value = "/limpiarSesion", method = RequestMethod.POST)
+	public @ResponseBody String limpiarSesion(HttpSession sesion){
+		log.info("procesando POST para RequestMapping /limpiarSesion");
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ESTADO_RHO, null); 
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD, null); 
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ACTIVIDAD, null);
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA, null);
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_UNIDAD_SUPERVISADA, null);
+		sesion.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION, null);	
+		return ConstantesWeb.SUCCESS;
+	}
+	
+	@RequestMapping ( value = "/seccion" , method = RequestMethod.POST )
+	public @ResponseBody Map<String, Object> seccion(Long idModulo, Model model, HttpSession session, HttpServletRequest request) throws UnidadSupervisadaException, OrgaActiModuSeccException{
+		log.info("procesando POST para RequestMapping /seccion");
+		Map<String,Object> retorno=new HashMap<String,Object>();
+		List<SeccionDTO> listaSeccion=new ArrayList<SeccionDTO>();
+		OrgaActiModuSeccFilter filtro=new OrgaActiModuSeccFilter();	
+		List<OrgaActiModuSeccDTO> listado=null;
+	
+		filtro.setIdActividad((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD));
+		//filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
+		filtro.setFlagComponente(false);
+		filtro.setIdModulo(idModulo);		
+		listado=orgaActiModuSeccService.listarModulosSeccion(filtro);
+		
+		for(OrgaActiModuSeccDTO registro : listado){
+			listaSeccion.add(registro.getIdSeccion());
+		}		
+		
+		retorno.put("claseModulosUnidad", "seccion");			
+		retorno.put("listaSeccion", listaSeccion);
+		if(listaSeccion!=null && listaSeccion.size()!=0){
+			retorno.put("idPrimerSeccion", listaSeccion.get(0).getIdSeccion());
+		}
+		return retorno;
+	}
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
 	
 	@RequestMapping(value = "/editar", method = RequestMethod.GET)
 	public String editar(Long unidadSupervisada, Model model, HttpSession sesion) {

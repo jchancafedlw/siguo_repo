@@ -51,6 +51,7 @@
     	<property name="locations">
             <list>
 				<value>file:/data/properties/siguoweb.properties</value>
+				<value>file:/data/properties/nps_parametros.properties</value>
             </list>
         </property>
          

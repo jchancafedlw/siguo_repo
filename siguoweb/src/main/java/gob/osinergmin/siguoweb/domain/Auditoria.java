@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.domain;
 
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 
 import java.io.Serializable;
@@ -124,5 +125,19 @@ public abstract class Auditoria implements Serializable {
 	    this.terminalCreacion = usuarioDTO.getTerminal();
 	}
     }
-
+    
+    /* OSINE_SFS-598 - RSIS 18 - Inicio */
+    /**
+     * Establece los datos de auditoria
+     * @param usuarioDTO
+     */
+    public void setDatosAuditoria(UsuarioDTO usuarioDTO){
+        if(usuarioDTO!=null){
+           this.usuarioActualizacion=usuarioDTO.getCodigo();
+           this.terminalActualizacion=usuarioDTO.getTerminal();    	   
+           this.usuarioCreacion=usuarioDTO.getCodigo();
+           this.terminalCreacion=usuarioDTO.getTerminal();       
+        }     
+    }
+    /* OSINE_SFS-598 - RSIS 18 - Fin */
 }

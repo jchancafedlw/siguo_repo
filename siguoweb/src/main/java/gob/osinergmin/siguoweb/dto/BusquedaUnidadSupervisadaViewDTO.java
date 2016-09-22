@@ -1,6 +1,4 @@
 package gob.osinergmin.siguoweb.dto;
-
-
 public class BusquedaUnidadSupervisadaViewDTO {
     
     private String codigoOsinergmin;   
@@ -8,12 +6,36 @@ public class BusquedaUnidadSupervisadaViewDTO {
     private String direccion;
     private String nroRegistroHidrocarburo; 
     private String nroPlaca;
-    private String actividad;
+    private String actividad;       
     private Long idUnidadSupervisada;
     private String nombreUnidad;
+    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+    private Long idActividad; 
+    private String ruc;
+    private DireccionUnidadSupervisadaViewDTO direccionUnidadsupervisada;  
+        
     
-    
-    public String getCodigoOsinergmin() {
+    public DireccionUnidadSupervisadaViewDTO getDireccionUnidadsupervisada() {
+		return direccionUnidadsupervisada;
+	}
+	public void setDireccionUnidadsupervisada(DireccionUnidadSupervisadaViewDTO direccionUnidadsupervisada) {
+		this.direccionUnidadsupervisada = direccionUnidadsupervisada;
+	}
+	public Long getIdActividad() {
+		return idActividad;
+	}
+	public void setIdActividad(Long idActividad) {
+		this.idActividad = idActividad;
+	}
+	public String getRuc() {
+		return ruc;
+	}
+	public void setRuc(String ruc) {
+		this.ruc = ruc;
+	}
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
+	
+	public String getCodigoOsinergmin() {
         return codigoOsinergmin;
     }
     public void setCodigoOsinergmin(String codigoOsinergmin) {
@@ -61,5 +83,4 @@ public class BusquedaUnidadSupervisadaViewDTO {
     public void setNombreUnidad(String nombreUnidad) {
         this.nombreUnidad = nombreUnidad;
     }
-
 }

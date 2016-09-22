@@ -1,12 +1,20 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.util.CollectionUtils;
+import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
+import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.util.CollectionUtils;
 
 /**
  * Convierte de PghAlmacenamiento a AlmacenamientoViewDTO y viceversa
@@ -14,6 +22,107 @@ import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
  *
  */
 public class AlmacenamientoBuilder {
+	
+	/* OSINE_SFS-598 - RSIS 11 - Inicio */
+	public static List<AlmacenamientoDTO> toListAlmacenamientoDto(List<PghAlmacenamiento> listaAlmacenamiento){
+		AlmacenamientoDTO almacenamientoDTO;
+		List<AlmacenamientoDTO> retorno = new ArrayList<AlmacenamientoDTO>();
+	    if(listaAlmacenamiento != null){
+	    	for (PghAlmacenamiento maestro : listaAlmacenamiento) {
+	    		almacenamientoDTO = toAlmacenamientoDto(maestro);
+                retorno.add(almacenamientoDTO);
+            }
+	    }
+	    return retorno;
+	}
+	
+	public static AlmacenamientoDTO toAlmacenamientoDto(PghAlmacenamiento almacenamientoPgh){
+		AlmacenamientoDTO almacenamiento = null;
+		if(almacenamientoPgh!=null){
+			almacenamiento = new AlmacenamientoDTO();
+			almacenamiento.setIdAlmacenamiento(almacenamientoPgh.getIdAlmacenamiento());
+			almacenamiento.setCapacidad(almacenamientoPgh.getCapacidad());
+			almacenamiento.setNumero(almacenamientoPgh.getNumero());
+			almacenamiento.setSistemaRecVapores(almacenamientoPgh.getSistemaRecVapores());			
+			almacenamiento.setIdUnidadSupervisada(almacenamientoPgh.getIdUnidadSupervisada());
+			almacenamiento.setAnioFabricacion(almacenamientoPgh.getAnioFabricacion());
+			almacenamiento.setNumeroSerie(almacenamientoPgh.getNumeroSerie());
+			almacenamiento.setObservaciones(almacenamientoPgh.getObservaciones());
+			almacenamiento.setEstado(almacenamientoPgh.getEstado());
+			almacenamiento.setTipo(almacenamientoPgh.getTipo());
+			if(almacenamientoPgh.getIdMesFabricacion()!=null){
+				MaestroColumnaDTO maestro = new MaestroColumnaDTO();
+				maestro.setIdMaestroColumna(almacenamientoPgh.getIdMesFabricacion().getIdMaestroColumna());
+				maestro.setDescripcion(almacenamientoPgh.getIdMesFabricacion().getDescripcion());
+				maestro.setCodigo(almacenamientoPgh.getIdMesFabricacion().getCodigo());
+				maestro.setDominio(almacenamientoPgh.getIdMesFabricacion().getDominio());
+				almacenamiento.setIdMesFabricacion(maestro);
+			}
+			almacenamiento.setLongitud(almacenamientoPgh.getLongitud());
+			almacenamiento.setIdUnidadMedidaLongitud(almacenamientoPgh.getIdUnidadMedidaLongitud());
+			almacenamiento.setDiametro(almacenamientoPgh.getDiametro());
+			almacenamiento.setIdUnidadMedidaDiametro(almacenamientoPgh.getIdUnidadMedidaDiametro());
+			almacenamiento.setIdUbicacionTanque(almacenamientoPgh.getIdUbicacionTanque());
+			
+			if(almacenamientoPgh.getPghCompartimientoList()!=null && almacenamientoPgh.getPghCompartimientoList().size()>0){
+				long contador=0L;
+				String abreviatura = "";
+				for(PghCompartimiento compartimientoPgh :  almacenamientoPgh.getPghCompartimientoList()){
+					if(compartimientoPgh.getEstado().equals(Constantes.CONSTANTE_ACTIVO) && compartimientoPgh.getCapacidad()!=null){
+						if(contador==0L){
+							abreviatura=compartimientoPgh.getIdUnidMediCompartimiento().getAbreviatura();
+						}
+						contador++;
+					}
+					
+				}
+				almacenamiento.setCantidadCompartimientos(contador);
+				almacenamiento.setCapacidadAlmacenamientoGrilla(almacenamientoPgh.getCapacidad()+" "+abreviatura);
+			}else{
+				almacenamiento.setCantidadCompartimientos(0L);
+				almacenamiento.setCapacidadAlmacenamientoGrilla("0");
+			}
+			
+			almacenamiento.setCapacidad(almacenamientoPgh.getCapacidad());
+			
+		}
+		return almacenamiento;
+	}
+	
+	public static PghAlmacenamiento getPghAlmacenamiento(AlmacenamientoDTO almacenamientoDTO){
+		PghAlmacenamiento almacenamiento = null;
+		if(almacenamientoDTO!=null){
+			almacenamiento = new PghAlmacenamiento();
+			almacenamiento.setIdAlmacenamiento(almacenamientoDTO.getIdAlmacenamiento());
+			almacenamiento.setCapacidad(almacenamientoDTO.getCapacidad());
+			almacenamiento.setNumero(almacenamientoDTO.getNumero());
+			almacenamiento.setSistemaRecVapores(almacenamientoDTO.getSistemaRecVapores());			
+			almacenamiento.setIdUnidadSupervisada(almacenamientoDTO.getIdUnidadSupervisada());
+			
+			almacenamiento.setAnioFabricacion(almacenamientoDTO.getAnioFabricacion());
+			almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie());
+			almacenamiento.setObservaciones(almacenamientoDTO.getObservaciones());
+			almacenamiento.setEstado(almacenamientoDTO.getEstado());
+			almacenamiento.setTipo(almacenamientoDTO.getTipo());
+			
+			if(almacenamientoDTO.getIdMesFabricacion()!=null){
+				MdiMaestroColumna maestro = new MdiMaestroColumna();
+				maestro.setIdMaestroColumna(almacenamientoDTO.getIdMesFabricacion().getIdMaestroColumna());
+				maestro.setDescripcion(almacenamientoDTO.getIdMesFabricacion().getDescripcion());
+				maestro.setCodigo(almacenamientoDTO.getIdMesFabricacion().getCodigo());
+				maestro.setDominio(almacenamientoDTO.getIdMesFabricacion().getDominio());
+				almacenamiento.setIdMesFabricacion(maestro);
+			}
+			almacenamiento.setLongitud(almacenamientoDTO.getLongitud());
+			almacenamiento.setIdUnidadMedidaLongitud(almacenamientoDTO.getIdUnidadMedidaLongitud());
+			almacenamiento.setDiametro(almacenamientoDTO.getDiametro());
+			almacenamiento.setIdUnidadMedidaDiametro(almacenamientoDTO.getIdUnidadMedidaDiametro());
+			almacenamiento.setIdUbicacionTanque(almacenamientoDTO.getIdUbicacionTanque());
+					
+		}
+		return almacenamiento;
+	}
+	/* OSINE_SFS-598 - RSIS 11 - Fin */
 	
 	/**
 	 * Convierte de PghAlmacenamiento a AlmacenamientoViewDTO

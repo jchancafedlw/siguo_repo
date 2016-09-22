@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.service;
 
+import gob.osinergmin.mdicommon.domain.dto.BombaIncendioDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.AudTrazabilidadDTO;
 import gob.osinergmin.siguoweb.dto.CertificadoConformidadViewDTO;
@@ -72,4 +73,12 @@ public interface TrazabilidadService {
     public List<CompartimientoViewDTO> obtenerCompartimientos(Long idAlmacenamiento, Long idActividad);
     
     public List<AudTrazabilidadDTO> obtenerTrazabilidaCompartimiento(Long idCompartimiento);
+    
+    /* OSINE_SFS-598 - RSIS 24 - Inicio */
+    public List<BombaIncendioDTO> obtenerBombaIncendio(Long idBombaIncendio);
+    // YA NO SE USA
+    /* OSINE_SFS-598 - RSIS 24 - Fin */
+
+    
+    
 }

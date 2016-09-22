@@ -1,5 +1,4 @@
 package gob.osinergmin.siguoweb.service;
-
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
@@ -8,21 +7,23 @@ import gob.osinergmin.siguoweb.dto.DetalleUnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
-import gob.osinergmin.siguoweb.dto.PlacaDTO;
 import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
-
 import java.util.List;
 import java.util.Map;
+
+import javax.servlet.http.HttpServletRequest;
 
 import org.springframework.stereotype.Service;
 
 
 @Service
 public interface UnidadSupervisadaService {
-	public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad);	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	//public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad);
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
 	public List<PlacaViewDTO> buscarPlacaxUnidadSupervisada(FiltroUnidadSupervisada unidadSupervisada);	
 	public List<BusquedaUnidadSupervisadaDTO> obtenerDatosUnidadSupervisada(List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisadaViewDTO ,List<PlacaViewDTO> listaPlacaDTO);
 	public List<DocuUnidadSupervisadaViewDTO>buscarDocxUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad);
@@ -41,4 +42,8 @@ public interface UnidadSupervisadaService {
 	 */
 	public Map<String, Object> getDatosUnidad(Long idUnidadSupervisada) throws UnidadSupervisadaException;
 	public ActividadConfiguracionDTO obtenerActividadConfiguracion(Long idActividad) throws UnidadSupervisadaException;
+	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request);
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
 }

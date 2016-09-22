@@ -3,14 +3,13 @@
 <link rel="stylesheet" type="text/css" href='/siguoweb/stylesheets/osinergmin/v1/primeui-1.0-min.css' />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/dialog.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/panel.css"  />
-<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/tabs.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/context.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/ui.jqgrid.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/notify.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/autocomplete.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/accordion.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/tooltip.css"  />
-<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/datepicker.css"  />
+<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/datepicker.css"  /> 
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/picklist.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/paginator.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/progress.css"  />
@@ -37,6 +36,9 @@
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/custom/dialogDetalle.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/custom/dialogConfirmacion.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/validateFramework/validateFramework.css"  />
+<link rel="stylesheet" href="/siguoweb/stylesheets/general.css" type="text/css" />
+<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/tabs.css"  />
+
 
 
 

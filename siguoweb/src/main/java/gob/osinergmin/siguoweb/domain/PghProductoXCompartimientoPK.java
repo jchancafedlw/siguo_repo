@@ -15,9 +15,11 @@ import javax.persistence.Embeddable;
  */
 @Embeddable
 public class PghProductoXCompartimientoPK implements Serializable {
-    @Basic(optional = false)
+	
+	private static final long serialVersionUID = 1L;
+	@Basic(optional = false)
     @Column(name = "ID_COMPARTIMIENTO", nullable = false)
-    private Long idCompartimiento;
+	private Long idCompartimiento;
     @Basic(optional = false)
     @Column(name = "ID_PRODUCTO", nullable = false)
     private Long idProducto;

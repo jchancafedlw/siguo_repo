@@ -34,22 +34,24 @@ div.stepsClass li:last-child a{
 	margin-right: 0;
 }				
 div.stepsClass li a:before{
-	content: '';
+	/* Comentado para poder mostrar el nuevo diseño circular de modulos. */
+  	/*content: '';
 	width: 55px;
 	height: 55px;
 	display: block;
 	background-color: #002C53;
 	background-image: url('/siguoweb/images/icons.png');
 	background-size:190px;
+	background-size:55px 55px;
 	border-radius: 50%;
 	margin: 0 auto 7px auto;
 	z-index: 5;
 	position: relative;
-	border: 2px solid #3B4959;
-}							
+	border: 2px solid #3B4959;*/
+}						
 div.stepsClass li:first-child a:after,
 div.stepsClass li:last-child a:after{
-	content: '';
+	/*content: '';*/
 	display: block;
 	width: 100px;
 	height: 2px;
@@ -64,7 +66,7 @@ div.stepsClass li:last-child a:after{
 	right: 50%; 
 } 
 div.stepsClass li:not(:first-child):not(:last-child) a:after{
-	content: '';
+	/*content: '';*/
 	display: block;
 	width: 150px;
 	height: 2px;
@@ -78,4 +80,39 @@ div.stepsClass li a{
 	font-weight: bold;
 	color: #415B76;
 	display: block;
+}			
+
+/* OSINE_SFS-598 - RSIS 04 - Inicio */
+div.stepsClass li a img:hover, div.stepsClass li.active a img{
+	border-color: #002C53;
+	background-color: #016AA3;
 }	
+
+div.stepsClass li a img {
+  	content: '';
+	width: 55px;
+	height: 55px;
+	display: block;
+	background-color: #002C53;
+	background-size:55px 55px;
+	border-radius: 50%;
+	margin: 0 auto 7px auto;
+	z-index: 5;
+	position: relative;
+	border: 2px solid #3B4959;
+}	
+
+div.stepsClass li a img {
+  	content: '';
+	width: 55px;
+	height: 55px;
+	display: block;
+	background-color: #002C53;
+	background-size:55px 55px;
+	border-radius: 50%;
+	margin: 0 auto 7px auto;
+	z-index: 5;
+	position: relative;
+	border: 2px solid #3B4959;
+}	
+/* OSINE_SFS-598 - RSIS 04 - Fin */

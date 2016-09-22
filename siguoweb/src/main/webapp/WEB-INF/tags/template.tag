@@ -13,7 +13,7 @@
         <jsp:include page ="/WEB-INF/templates/osinergmin/css.jspf"/>
         <jsp:include page ="/WEB-INF/templates/osinergmin/js.jspf"/>
         <jsp:invoke fragment="headArea"/>
- 		<title>SGLSS | ${pageTitle}</title>
+ 		<title>SIGUO | ${pageTitle}</title>
  	</head>
 	<body>
             <div id="overlay_loading" style="display:none;">

@@ -1,32 +1,39 @@
 package gob.osinergmin.siguoweb.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.inject.Inject;
+import javax.persistence.Query;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.in.ObtenerUnidadMedidaInRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerUnidadMedidaOutRO;
+import gob.osinergmin.mdicommon.domain.ui.UnidadMedidaFilter;
 import gob.osinergmin.mdicommon.remote.UnidadMedidaEndpoint;
-import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
+import gob.osinergmin.siguoweb.domain.builder.UnidadMedidaBuilder;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
+import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.UnidadMedidaService;
-import gob.osinergmin.siguoweb.service.builderWS.EmpresaSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadMedidaWSBuilder;
-import gob.osinergmin.siguoweb.service.exception.EmpresaSupervisadaException;
 import gob.osinergmin.siguoweb.service.exception.UnidadMedidaException;
 
-@Service
+@Service("unidadMedidaService")
 public class UnidadMedidaServiceImpl implements UnidadMedidaService{
 	private static final Logger LOG = LoggerFactory.getLogger(UnidadMedidaServiceImpl.class);
 	
 	@Inject
 	private UnidadMedidaEndpoint unidadMedidaEndpoint;
+	
+	@Inject
+	private CrudService crud;
 	
 	@Override
 	public UnidadMedidaViewDTO buscarUnidadMedidaPorAbbr(String abbr) throws UnidadMedidaException {
@@ -81,5 +88,78 @@ public class UnidadMedidaServiceImpl implements UnidadMedidaService{
 		}
 		return umView;
 	}
+	/* OSINE_SFS-598 - RSIS 18 - Inicio */
+	@Override
+	@Transactional
+	public List<UnidadMedidaDTO> listarUnidadMedidaPorNombreLargo(
+			UnidadMedidaFilter nombres) throws UnidadMedidaException {
+		LOG.info("listarUnidadMedidaPorNombreLargo");
+        List<UnidadMedidaDTO> listado=null;
+        try{
+        	Query query = getFindQuery(nombres);
+            
+        	listado= UnidadMedidaBuilder.toListUnidadMedidaDto(query.getResultList());
+        }catch(Exception e){
+            LOG.error("error en listarUnidadMedidaPorNombreLargo",e);
+        }
+        return listado;
+	}
 	
+	private Query getFindQuery(UnidadMedidaFilter filtro){
+		LOG.info("getFindQuery");
+        Query query=null;
+        
+		try{
+			if(filtro.getDescripciones()!=null && !filtro.getDescripciones().equals("")){
+                query = crud.getEm().createNamedQuery("MdiUnidadMedida.findByDescripcion");
+            }
+			
+			if(filtro.getDescripciones()!=null){
+	        	query.setParameter("descripcion",filtro.getDescripciones());
+	        }
+			
+		}catch(Exception e){
+			LOG.error("Error getFindQuery: "+e.getMessage());
+		}
+		
+		return query;
+	}
+
+	@Override
+	@Transactional
+	public List<UnidadMedidaDTO> listarUnidadPorIdentificador(
+			String identificador) throws UnidadMedidaException {
+		LOG.info("listarUnidadPorIdentificador");
+		Query query = null;
+		List<UnidadMedidaDTO> lista =  null;
+		try {
+			query = crud.getEm().createNamedQuery("MdiUnidadMedida.findByIdentificador");
+			query.setParameter("identificador",identificador);
+			lista = UnidadMedidaBuilder.toListUnidadMedidaDto(query.getResultList());
+		} catch (Exception e) {
+			LOG.error(" Error en listar Unidades de medida ", e);
+		}
+		return lista;
+	}
+	
+
+	@Override
+	public List<UnidadMedidaDTO> buscarIdUnidadMedidaPorAbreviatura(String abreviatura)
+			throws UnidadMedidaException {
+		LOG.info("Buscar Unidad por abreviatura");
+		List<UnidadMedidaDTO> listaUnidadMedida = new ArrayList<UnidadMedidaDTO>();
+		Query query = null;
+	    try {
+	    	query = crud.getEm().createNamedQuery("MdiUnidadMedida.findByAbreviatura");
+	    	query.setParameter("abreviatura", abreviatura);
+	    	listaUnidadMedida = UnidadMedidaBuilder.toListUnidadMedidaDto(query.getResultList());
+	    	if( listaUnidadMedida == null){
+	    		return listaUnidadMedida;
+	    	}
+		} catch (Exception e) {
+			LOG.error("Error en buscar Unidad por Abreviatura ", e);
+		}		
+		return listaUnidadMedida;
+	}
+	/* OSINE_SFS-598 - RSIS 24 - Fin */
 }

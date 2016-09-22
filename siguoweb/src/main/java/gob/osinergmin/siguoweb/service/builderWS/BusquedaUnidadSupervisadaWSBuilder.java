@@ -1,8 +1,13 @@
 package gob.osinergmin.siguoweb.service.builderWS;
 
+import gob.osinergmin.mdicommon.domain.dto.DepartamentoDTO;
+import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UbigeoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
+import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
+import gob.osinergmin.siguoweb.dto.UbigeoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.util_old.Constantes;
 
@@ -21,6 +26,9 @@ public class BusquedaUnidadSupervisadaWSBuilder {
 	busquedaUnidadSupervisadaViewDTO.setNombreUnidad(busquedaUnidadSupervisada.getNombreUnidad());
 	busquedaUnidadSupervisadaViewDTO.setNroRegistroHidrocarburo(busquedaUnidadSupervisada.getNroRegistroHidrocarburo());
 	busquedaUnidadSupervisadaViewDTO.setActividad(busquedaUnidadSupervisada.getActividad());
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+    busquedaUnidadSupervisadaViewDTO.setIdActividad(busquedaUnidadSupervisada.getIdActividad());
+    /* OSINE_SFS-598 - RSIS 04 - Fin */
 	return busquedaUnidadSupervisadaViewDTO;
     }
 
@@ -37,6 +45,34 @@ public class BusquedaUnidadSupervisadaWSBuilder {
 	    busquedaUnidadSupervisadaViewDTO.setNombreUnidad(busquedaUnidadSupervisada.getNombreUnidad());
 	    busquedaUnidadSupervisadaViewDTO.setNroRegistroHidrocarburo(busquedaUnidadSupervisada.getNroRegistroHidrocarburo());
 	    busquedaUnidadSupervisadaViewDTO.setActividad(busquedaUnidadSupervisada.getActividad());
+	    /* OSINE_SFS-598 - RSIS 04 - Inicio */
+	    busquedaUnidadSupervisadaViewDTO.setIdActividad(busquedaUnidadSupervisada.getIdActividad());
+	    busquedaUnidadSupervisadaViewDTO.setRuc(busquedaUnidadSupervisada.getRuc());
+	    DireccionUnidadSupervisadaViewDTO direccionView=new DireccionUnidadSupervisadaViewDTO();
+	    DireccionUnidadSupervisadaDTO direccionDTO=busquedaUnidadSupervisada.getDireccionUnidadsupervisada();
+	    if(direccionDTO!=null){
+		    direccionView.setIdDireccion(direccionDTO.getIdDirccionUnidadSuprvisada());
+		    if(direccionDTO.getDepartamento()!=null && direccionDTO.getDepartamento().getIdDepartamento()!=null){
+		    	UbigeoViewDTO departamentoView=new UbigeoViewDTO();
+		    	departamentoView.setIdDepartamento(direccionDTO.getDepartamento().getIdDepartamento());
+		    	departamentoView.setNombre(direccionDTO.getDepartamento().getNombre());
+		    	direccionView.setDepartamento(departamentoView);
+		    }
+		    if(direccionDTO.getProvincia()!=null && direccionDTO.getProvincia().getIdProvincia()!=null){
+		    	UbigeoViewDTO pronviciaView=new UbigeoViewDTO();
+		    	pronviciaView.setIdProvincia(direccionDTO.getProvincia().getIdProvincia());
+		    	pronviciaView.setNombre(direccionDTO.getProvincia().getNombre());
+		    	direccionView.setProvincia(pronviciaView);
+		    }
+		    if(direccionDTO.getDistrito()!=null && direccionDTO.getDistrito().getIdDistrito()!=null){
+		    	UbigeoViewDTO distritoView=new UbigeoViewDTO();
+		    	distritoView.setIdDistrito(direccionDTO.getDistrito().getIdDistrito());
+		    	distritoView.setNombre(direccionDTO.getDistrito().getNombre());
+		    	direccionView.setDistrito(distritoView);
+		    }
+		    busquedaUnidadSupervisadaViewDTO.setDireccionUnidadsupervisada(direccionView);
+	    }
+	    /* OSINE_SFS-598 - RSIS 04 - Fin */
 	    listaBusquedaUnidadSupervisadaViewDTO.add(busquedaUnidadSupervisadaViewDTO);
 	}
 	return listaBusquedaUnidadSupervisadaViewDTO;

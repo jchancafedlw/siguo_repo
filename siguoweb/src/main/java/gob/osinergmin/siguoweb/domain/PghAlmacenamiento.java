@@ -6,21 +6,23 @@ package gob.osinergmin.siguoweb.domain;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.util.Date;
 import java.util.List;
 
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.CascadeType;
 
 /**
  * 
@@ -31,7 +33,7 @@ import javax.persistence.Table;
 @NamedQueries({ @NamedQuery(name = "PghAlmacenamiento.findAll", query = "SELECT p FROM PghAlmacenamiento p"),
 				@NamedQuery(name = "PghAlmacenamiento.findByUnidad", query = "SELECT p FROM PghAlmacenamiento p where p.idUnidadSupervisada=:idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion")})
 public class PghAlmacenamiento extends Auditoria {
-	private static final Long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 	@Id
 	@Basic(optional = false)
 	@Column(name = "ID_ALMACENAMIENTO", nullable = false)
@@ -68,7 +70,24 @@ public class PghAlmacenamiento extends Auditoria {
 	@Basic(optional = false)
 	@Column(name = "TIPO", nullable = false)
 	private Long tipo;
-	@OneToMany(cascade = CascadeType.ALL, mappedBy = "idAlmacenamiento")
+	/* OSINE_SFS-598 - RSIS 11 - Inicio */
+	@JoinColumn(name = "ID_MES_FABRICACION")
+	@ManyToOne(fetch = FetchType.LAZY)
+    private MdiMaestroColumna idMesFabricacion;
+    @Column(name = "LONGITUD")
+    private BigDecimal longitud;
+    @Column(name = "ID_UNIDAD_MEDIDA_LONGITUD")
+    private Long idUnidadMedidaLongitud;
+    @Column(name = "DIAMETRO")
+    private BigDecimal diametro;
+    @Column(name = "ID_UNIDAD_MEDIDA_DIAMETRO")
+    private Long idUnidadMedidaDiametro;
+    @Column(name = "ID_UBICACION_TANQUE")
+    private Long idUbicacionTanque;
+	
+	//@OneToMany(mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
+	/* OSINE_SFS-598 - RSIS 11 - Fin */
 	private List<PghCompartimiento> pghCompartimientoList;
 
 	public PghAlmacenamiento() {
@@ -161,7 +180,56 @@ public class PghAlmacenamiento extends Auditoria {
 	public void setTipo(Long tipo) {
 		this.tipo = tipo;
 	}
+	/* OSINE_SFS-598 - RSIS 11 - Inicio */
+	public MdiMaestroColumna getIdMesFabricacion() {
+        return idMesFabricacion;
+    }
 
+    public void setIdMesFabricacion(MdiMaestroColumna idMesFabricacion) {
+        this.idMesFabricacion = idMesFabricacion;
+    }
+
+    public BigDecimal getLongitud() {
+        return longitud;
+    }
+
+    public void setLongitud(BigDecimal longitud) {
+        this.longitud = longitud;
+    }
+
+    public Long getIdUnidadMedidaLongitud() {
+        return idUnidadMedidaLongitud;
+    }
+
+    public void setIdUnidadMedidaLongitud(Long idUnidadMedidaLongitud) {
+        this.idUnidadMedidaLongitud = idUnidadMedidaLongitud;
+    }
+
+    public BigDecimal getDiametro() {
+        return diametro;
+    }
+
+    public void setDiametro(BigDecimal diametro) {
+        this.diametro = diametro;
+    }
+
+    public Long getIdUnidadMedidaDiametro() {
+        return idUnidadMedidaDiametro;
+    }
+
+    public void setIdUnidadMedidaDiametro(Long idUnidadMedidaDiametro) {
+        this.idUnidadMedidaDiametro = idUnidadMedidaDiametro;
+    }
+
+    public Long getIdUbicacionTanque() {
+        return idUbicacionTanque;
+    }
+
+    public void setIdUbicacionTanque(Long idUbicacionTanque) {
+        this.idUbicacionTanque = idUbicacionTanque;
+    }
+    /* OSINE_SFS-598 - RSIS 11 - Fin */
+    
 	public List<PghCompartimiento> getPghCompartimientoList() {
 		return pghCompartimientoList;
 	}

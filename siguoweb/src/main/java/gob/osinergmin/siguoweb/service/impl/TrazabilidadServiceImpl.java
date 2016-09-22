@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.service.impl;
 
 import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
+import gob.osinergmin.mdicommon.domain.dto.BombaIncendioDTO;
 import gob.osinergmin.mdicommon.domain.dto.DocumentoAdjuntoDTO;
 import gob.osinergmin.mdicommon.domain.dto.PlantaEnvasadoraDTO;
 import gob.osinergmin.mdicommon.domain.dto.PolizaDTO;
@@ -44,6 +45,7 @@ import gob.osinergmin.mdicommon.remote.UnidadMedidaEndpoint;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
 import gob.osinergmin.siguoweb.domain.AudTrazabilidad;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
+import gob.osinergmin.siguoweb.domain.PghBombaIncendio;
 import gob.osinergmin.siguoweb.domain.PghCertificadoConformidad;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghConfiguracion;
@@ -54,6 +56,7 @@ import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghProductoXUnidadSup;
 import gob.osinergmin.siguoweb.domain.builder.AlmacenamientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.AudTrazabilidadBuilder;
+import gob.osinergmin.siguoweb.domain.builder.BombaIncendioBuilder;
 import gob.osinergmin.siguoweb.domain.builder.CertificadoConformidadBuilder;
 import gob.osinergmin.siguoweb.domain.builder.CompartimientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleUnidadSupervisadaBuilder;
@@ -687,6 +690,21 @@ public class TrazabilidadServiceImpl implements TrazabilidadService {
     }
     
     
+    /* OSINE_SFS-598 - RSIS 24 - Inicio */
+
+    public List<AudTrazabilidadDTO> obtenerTrazabilidadBombaIncendio(Long idBombaIncendio){
+    	String nombreTabla = "PGH_BOMBA_INCENDIO";
+    	Query query = getFindQueryTrazabilidad(nombreTabla, idBombaIncendio);
+    	List<AudTrazabilidad> listaAudTrazabilidad = query.getResultList();
+    	List<AudTrazabilidadDTO> listaAudTrazabilidadDTO = AudTrazabilidadBuilder.getListAudTrazabilidad(listaAudTrazabilidad);
+    	return listaAudTrazabilidadDTO;
+    }
+    
+    /* OSINE_SFS-598 - RSIS 24 - Fin */
+
+    
+    
+    
     ///////////////////////////////////////////////////////////////////////////////////////
     // Funciones Trazabilidad Datos Tecnicos Transporte
     ////////////////////////////////////////////////////////////////////////////////////////
@@ -778,9 +796,11 @@ public class TrazabilidadServiceImpl implements TrazabilidadService {
 		compartimientoViewDTO.setUnProducto("0");
 	    }
 	    String cadIdProducto = "";
-	    for (PghProductoXCompartimiento pghProductoXCompartimiento : listaPghProductoXCompartimiento) {
+	    /* OSINE_SFS-598 - RSIS 11 - Inicio NOPK */
+	    /*for (PghProductoXCompartimiento pghProductoXCompartimiento : listaPghProductoXCompartimiento) {
 		cadIdProducto += pghProductoXCompartimiento.getPghProductoXCompartimientoPK().getIdProducto() +",";
-	    }
+	    }*/
+	    /* OSINE_SFS-598 - RSIS 11 - Fin NOPK */
 	    if(!cadIdProducto.isEmpty()){
 		cadIdProducto = cadIdProducto.substring(0, cadIdProducto.length()-1);
 		
@@ -923,5 +943,89 @@ public class TrazabilidadServiceImpl implements TrazabilidadService {
 	}
 	return query;
     }
+
+
+    /* OSINE_SFS-598 - RSIS XX - Inicio */
+    
+    private Query getFindQueryBombaIncendio(Long idUnidadSupervisada){
+    	StringBuilder jpql = new StringBuilder();
+    	jpql.append(" select bi ");
+    	jpql.append(" from PghBombaIncendio  bi");
+    	jpql.append(" where 1=1 ");
+    	if (idUnidadSupervisada != null) {
+			jpql.append(" and bi.idUnidadSupervisada = :idUnidadSupervisada");
+		}
+    	
+    	log.info(" query PghBombaIncendio: " + jpql.toString());
+    	Query query = crudService.getEm().createQuery(jpql.toString());
+    	
+    	if (idUnidadSupervisada != null) {
+			query.setParameter("idUnidadSupervisada", idUnidadSupervisada);
+		}
+    	return query;
+    }
+    
+    @Override
+	public List<BombaIncendioDTO> obtenerBombaIncendio(Long idUnidadSupervisada) {
+		Query query = getFindQueryBombaIncendio(idUnidadSupervisada);
+		List<PghBombaIncendio> listaBomba = query.getResultList();
+		//List<BombaIncendioDTO> listaBombaView = BombaIncendioBuilder.getListBombaIncendioDTO(listaBomba);
+		// YA NO SE USA
+		//return listaBombaView;
+		return null;
+  } 
+    
+    /*
+     *  /*
+     *  ///////////////////////////////////////////////////////////////////////////////////////
+	    // Funciones Trazabilidad Placa
+	    ////////////////////////////////////////////////////////////////////////////////////////
+	  
+ 	public List<PlacaViewDTO> obtenerPlaca(Long idUnidadSupervisada) {
+		Query query = getFindQueryPlaca(idUnidadSupervisada);
+		List<PghPlaca> listaPlaca = query.getResultList();
+		List<PlacaViewDTO> listaPlacaView = PlacaBuilder.getListPlacaViewDTO(listaPlaca);
+		
+		for (PlacaViewDTO placaViewDTO : listaPlacaView) {
+		    List<AudTrazabilidadDTO> listaTrazabilidad = obtenerTrazabilidaPlaca(placaViewDTO.getIdPlaca());
+		    placaViewDTO.setNumTrazabilidad(new Long(listaTrazabilidad.size()));
+		    
+		    ObtenerMaestrosColumnaInRO peticion = new ObtenerMaestrosColumnaInRO();
+		    peticion.setIdMaestroColumna(placaViewDTO.getTipoPlaca().getIdMaestroColumna());
+		    ObtenerMaestrosColumnaOutRO response = maestroColumnaEndpoint.obtenerIdMaestroColumnaById(peticion);
+		    if (response != null && BaseConstantesOutBean.SUCCESS.equals(response.getCodigoResultado())) {
+				MaestroColumnaViewDTO proceso = MaestroColumnaWSBuilder.getMaestroColumnaBO(response.getRegistro());
+				placaViewDTO.getTipoPlaca().setDescripcion(proceso.getDescripcion());
+		    }
+		}    
+		  return listaPlacaView;
+	   }
+     * 
+     * 
+     * 
+    private Query getFindQueryPlaca(Long idUnidadSupervisada) {
+    	StringBuilder jpql = new StringBuilder();
+    	jpql.append(" select p ");
+    	jpql.append(" from PghPlaca p ");
+    	jpql.append("  where 1=1 ");
+    	if (idUnidadSupervisada != null) {
+    	    jpql.append(" and p.idUnidadSupervisada = :idUnidadSupervisada ");
+    	}
+    	log.info("query PghPlaca: " + jpql.toString());
+    	Query query = crudService.getEm().createQuery(jpql.toString());
+
+    	if (idUnidadSupervisada != null) {
+    	    query.setParameter("idUnidadSupervisada", idUnidadSupervisada);
+    	}
+    	return query;
+    }
+    */
+    
+    /* OSINE_SFS-598 - RSIS XX - Fin */
+    
+
+   
+    
+	
     
 }

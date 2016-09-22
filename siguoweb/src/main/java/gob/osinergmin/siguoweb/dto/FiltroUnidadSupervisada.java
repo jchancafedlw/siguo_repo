@@ -17,7 +17,13 @@ public class FiltroUnidadSupervisada {
 	private Long actividad;
 	private String tipoDoc;
 	private String nroDoc;
-	private String cadIdUnidadSupervisada;
+	private String cadIdUnidadSupervisada;	
+	/* OSINE_SFS-480 - RSIS 04 - Inicio */
+	private Integer startIndex; 
+    private Integer resultsNumber; 
+    private String codigosActividad;
+    private String ruc; 
+    /* OSINE_SFS-480 - RSIS 04 - Fin */
 	
 	public String getExpediente() {
 		return expediente;
@@ -117,5 +123,30 @@ public class FiltroUnidadSupervisada {
 	public void setCadIdUnidadSupervisada(String cadIdUnidadSupervisada) {
 		this.cadIdUnidadSupervisada = cadIdUnidadSupervisada;
 	}
-
+	/* OSINE_SFS-480 - RSIS 04 - Inicio */
+	public Integer getStartIndex() {
+		return startIndex;
+	}
+	public void setStartIndex(Integer startIndex) {
+		this.startIndex = startIndex;
+	}
+	public Integer getResultsNumber() {
+		return resultsNumber;
+	}
+	public void setResultsNumber(Integer resultsNumber) {
+		this.resultsNumber = resultsNumber;
+	}
+	public String getCodigosActividad() {
+		return codigosActividad;
+	}
+	public void setCodigosActividad(String codigosActividad) {
+		this.codigosActividad = codigosActividad;
+	}
+	/* OSINE_SFS-480 - RSIS 04 - Fin */
+	public String getRuc() {
+		return ruc;
+	}
+	public void setRuc(String ruc) {
+		this.ruc = ruc;
+	}
 }

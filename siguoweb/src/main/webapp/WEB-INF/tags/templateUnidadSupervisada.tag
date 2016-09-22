@@ -1,5 +1,5 @@
 <%@tag language="java" pageEncoding="UTF-8"%>
-<%@ include file="/common/taglibs.jsp"%>
+<%@include file="/common/taglibs.jsp"%>
 <%@attribute name="pageTitle"%>
 <%@attribute name="scrollPanelTitle"%>
 <%@attribute name="headArea" fragment="true" %>
@@ -19,6 +19,9 @@
  		<title>SIGUO | ${pageTitle}</title>
  	</head>
 	<body>
+		<div id="overlay_loading" style="display:none;">
+            <div class="fancytree-loading"><span class="fancytree-expander"></span></div>
+        </div>
 		<jsp:include page ="/WEB-INF/templates/osinergmin/header.jspf"/>
 		<div id="notify"></div>
 		<jsp:invoke fragment="bodyArea"/>

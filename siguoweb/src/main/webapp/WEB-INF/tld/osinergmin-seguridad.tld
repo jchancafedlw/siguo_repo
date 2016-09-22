@@ -171,6 +171,13 @@
        <rtexprvalue>true</rtexprvalue>
        <type>java.lang.String</type>
     </attribute>
+    <!-- OSINE_SFS-598 - RSIS 18 - Inicio -->
+    <attribute>
+       <name>id</name>
+       <required>false</required>
+       <rtexprvalue>true</rtexprvalue>
+    </attribute>
+    <!-- OSINE_SFS-598 - RSIS 18 - Fin -->
   </tag>  
   
 </taglib>

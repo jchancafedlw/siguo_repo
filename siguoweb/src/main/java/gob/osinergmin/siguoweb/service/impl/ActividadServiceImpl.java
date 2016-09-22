@@ -8,6 +8,7 @@ import gob.osinergmin.mdicommon.domain.out.ObtenerActividadOutRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerActividadesOutRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerProductosOutRO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
 import gob.osinergmin.mdicommon.remote.ActividadEndpoint;
 import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
 import gob.osinergmin.siguoweb.domain.PghModuloXActividad;
@@ -177,7 +178,7 @@ public class ActividadServiceImpl implements ActividadService {
 //		}
 		return query;
 	}
-
+	
 	@Override
 	@Transactional(readOnly=true)
 	public List<ProductoViewDTO> buscarProductosCompartimiento(Long idActividad, String dedicado) throws ActividadException {

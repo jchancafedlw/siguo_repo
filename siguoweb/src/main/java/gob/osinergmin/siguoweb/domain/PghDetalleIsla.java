@@ -1,54 +1,106 @@
 /*
- * To change this template, choose Tools | Templates
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package gob.osinergmin.siguoweb.domain;
 
-import java.math.BigInteger;
+import java.io.Serializable;
 import java.util.Date;
+import java.util.List;
 
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
+import javax.persistence.OneToMany;
+import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
 
 /**
  *
- * @author lchancayauri
+ * @author cgonzalezt
  */
 @Entity
 @Table(name = "PGH_DETALLE_ISLA")
+@XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PghDetalleIsla.findAll", query = "SELECT p FROM PghDetalleIsla p")})
+    @NamedQuery(name = "PghDetalleIsla.findAll", query = "SELECT p FROM PghDetalleIsla p"),
+    @NamedQuery(name = "PghDetalleIsla.findByIdDetallexIdIsla", query = "SELECT p FROM PghDetalleIsla p WHERE p.idIsla.idIsla = :idIsla and p.estado='1' order by p.idDetalleIsla"),
+    @NamedQuery(name = "PghDetalleIsla.findByIdDetalleIsla", query = "SELECT p FROM PghDetalleIsla p WHERE p.idDetalleIsla = :idDetalleIsla and p.estado='1'"),
+    @NamedQuery(name = "PghDetalleIsla.findByNroManguerasLado1", query = "SELECT p FROM PghDetalleIsla p WHERE p.nroManguerasLado1 = :nroManguerasLado1"),
+    @NamedQuery(name = "PghDetalleIsla.findByUsuarioCreacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.usuarioCreacion = :usuarioCreacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByFechaCreacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.fechaCreacion = :fechaCreacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByTerminalCreacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.terminalCreacion = :terminalCreacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByUsuarioActualizacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.usuarioActualizacion = :usuarioActualizacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByFechaActualizacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.fechaActualizacion = :fechaActualizacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByTerminalActualizacion", query = "SELECT p FROM PghDetalleIsla p WHERE p.terminalActualizacion = :terminalActualizacion"),
+    @NamedQuery(name = "PghDetalleIsla.findByEstado", query = "SELECT p FROM PghDetalleIsla p WHERE p.estado = :estado"),
+    @NamedQuery(name = "PghDetalleIsla.findByNumero", query = "SELECT p FROM PghDetalleIsla p WHERE p.numero = :numero"),
+    @NamedQuery(name = "PghDetalleIsla.findByTipoDespacho", query = "SELECT p FROM PghDetalleIsla p WHERE p.tipoDespacho = :tipoDespacho"),
+    @NamedQuery(name = "PghDetalleIsla.findByEstadoElectrico", query = "SELECT p FROM PghDetalleIsla p WHERE p.estadoElectrico = :estadoElectrico"),
+    @NamedQuery(name = "PghDetalleIsla.findByEstadoMecanico", query = "SELECT p FROM PghDetalleIsla p WHERE p.estadoMecanico = :estadoMecanico"),
+    @NamedQuery(name = "PghDetalleIsla.findByNroManguerasLado2", query = "SELECT p FROM PghDetalleIsla p WHERE p.nroManguerasLado2 = :nroManguerasLado2"),
+    @NamedQuery(name = "PghDetalleIsla.findCantidadTipoDespachoActivos", 
+    query = "SELECT p FROM PghDetalleIsla p "+ 
+    "WHERE p.tipoDespacho.idMaestroColumna = :idtipodespacho "+
+    "and p.idIsla.idIsla = :idisla "+
+    "and p.estado='1'"
+    		)	
+    
+})
+
 public class PghDetalleIsla extends Auditoria {
-    private static final Long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
-    @Column(name = "ID_DETALLE_ISLA", nullable = false)
+    @NotNull
+    @Column(name = "ID_DETALLE_ISLA")
+    @SequenceGenerator(name = "SEQ_GENERATOR", sequenceName = "PGH_DETALLE_ISLA_SEQ", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_GENERATOR")
     private Long idDetalleIsla;
+    
+    @Column(name = "NRO_MANGUERAS_LADO_1")
+    private Long nroManguerasLado1;
+  
     @Basic(optional = false)
-    @Column(name = "NUMERO", nullable = false)
-    private BigInteger numero;
-    @Basic(optional = false)
-    @Column(name = "LADOS_ATENCION", nullable = false)
-    private short ladosAtencion;
-    @Basic(optional = false)
-    //@Column(name = "NUMERO_MANGUERAS", nullable = false)
-    @Column(name = "NRO_MANGUERAS", nullable = false)
-    private BigInteger numeroMangueras;
-    @Basic(optional = false)
-    @Column(name = "ESTADO", nullable = false, length = 2)
+    @NotNull
+    @Column(name = "ESTADO")
     private String estado;
-    @Basic(optional = false)
-    @Column(name = "TIPO_DESPACHO", nullable = false)
-    private Long tipoDespacho;
-    @JoinColumn(name = "ID_ISLA", referencedColumnName = "ID_ISLA", nullable = false)
-    @ManyToOne(optional = false)
+    
+    @Column(name = "NUMERO")
+    private Long numero;
+    
+    @JoinColumn(name = "TIPO_DESPACHO")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MdiMaestroColumna tipoDespacho;
+    
+    @Column(name = "ESTADO_ELECTRICO")
+    private String estadoElectrico;
+    
+    @Column(name = "ESTADO_MECANICO")
+    private String estadoMecanico;
+    
+    @Column(name = "NRO_MANGUERAS_LADO_2")
+    private Long nroManguerasLado2;
+    
+    @OneToMany(mappedBy = "idDetalleIsla", fetch = FetchType.LAZY)
+    private List<PghDetalleIslaXProducto> pghDetalleIslaXProductoList;
+    
+    @JoinColumn(name = "ID_ISLA", referencedColumnName = "ID_ISLA")
+    @ManyToOne(fetch = FetchType.LAZY)
     private PghIsla idIsla;
 
     public PghDetalleIsla() {
@@ -58,19 +110,9 @@ public class PghDetalleIsla extends Auditoria {
         this.idDetalleIsla = idDetalleIsla;
     }
 
-    public PghDetalleIsla(Long idDetalleIsla, BigInteger numero, short ladosAtencion, BigInteger numeroMangueras, String usuarioCreacion, String usuarioActualizacion, Date fechaCreacion, Date fechaActualizacion, String estado, String terminalActualizacion, String terminalCreacion, Long tipoDespacho) {
+    public PghDetalleIsla(Long idDetalleIsla, String estado) {
         this.idDetalleIsla = idDetalleIsla;
-        this.numero = numero;
-        this.ladosAtencion = ladosAtencion;
-        this.numeroMangueras = numeroMangueras;
-        this.usuarioCreacion = usuarioCreacion;
-        this.usuarioActualizacion = usuarioActualizacion;
-        this.fechaCreacion = fechaCreacion;
-        this.fechaActualizacion = fechaActualizacion;
         this.estado = estado;
-        this.terminalActualizacion = terminalActualizacion;
-        this.terminalCreacion = terminalCreacion;
-        this.tipoDespacho = tipoDespacho;
     }
 
     public Long getIdDetalleIsla() {
@@ -81,30 +123,15 @@ public class PghDetalleIsla extends Auditoria {
         this.idDetalleIsla = idDetalleIsla;
     }
 
-    public BigInteger getNumero() {
-        return numero;
+    public Long getNroManguerasLado1() {
+        return nroManguerasLado1;
     }
 
-    public void setNumero(BigInteger numero) {
-        this.numero = numero;
+    public void setNroManguerasLado1(Long nroManguerasLado1) {
+        this.nroManguerasLado1 = nroManguerasLado1;
     }
 
-    public short getLadosAtencion() {
-        return ladosAtencion;
-    }
-
-    public void setLadosAtencion(short ladosAtencion) {
-        this.ladosAtencion = ladosAtencion;
-    }
-
-    public BigInteger getNumeroMangueras() {
-        return numeroMangueras;
-    }
-
-    public void setNumeroMangueras(BigInteger numeroMangueras) {
-        this.numeroMangueras = numeroMangueras;
-    }
-
+    
     public String getEstado() {
         return estado;
     }
@@ -113,12 +140,44 @@ public class PghDetalleIsla extends Auditoria {
         this.estado = estado;
     }
 
-    public Long getTipoDespacho() {
+    public Long getNumero() {
+        return numero;
+    }
+
+    public void setNumero(Long numero) {
+        this.numero = numero;
+    }
+
+    public MdiMaestroColumna getTipoDespacho() {
         return tipoDespacho;
     }
 
-    public void setTipoDespacho(Long tipoDespacho) {
+    public void setTipoDespacho(MdiMaestroColumna tipoDespacho) {
         this.tipoDespacho = tipoDespacho;
+    }
+
+    public String getEstadoElectrico() {
+        return estadoElectrico;
+    }
+
+    public void setEstadoElectrico(String estadoElectrico) {
+        this.estadoElectrico = estadoElectrico;
+    }
+
+    public String getEstadoMecanico() {
+        return estadoMecanico;
+    }
+
+    public void setEstadoMecanico(String estadoMecanico) {
+        this.estadoMecanico = estadoMecanico;
+    }
+
+    public Long getNroManguerasLado2() {
+        return nroManguerasLado2;
+    }
+
+    public void setNroManguerasLado2(Long nroManguerasLado2) {
+        this.nroManguerasLado2 = nroManguerasLado2;
     }
 
     public PghIsla getIdIsla() {
@@ -151,7 +210,7 @@ public class PghDetalleIsla extends Auditoria {
 
     @Override
     public String toString() {
-        return "gob.osinergming.siguoweb.domain.PghDetalleIsla[ idDetalleIsla=" + idDetalleIsla + " ]";
+        return "prueba.PghDetalleIsla[ idDetalleIsla=" + idDetalleIsla + " ]";
     }
     
 }

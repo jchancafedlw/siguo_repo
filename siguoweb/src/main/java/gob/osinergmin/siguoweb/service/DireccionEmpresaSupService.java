@@ -1,6 +1,4 @@
 package gob.osinergmin.siguoweb.service;
-
-import gob.osinergmin.mdicommon.domain.dto.CoordenadaDTO;
 import gob.osinergmin.siguoweb.dto.CoordenadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DireccionEmpSupViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;

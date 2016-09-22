@@ -733,7 +733,7 @@ button.ui-button::-moz-focus-inner {
 }
 .ui-tabs .ui-tabs-nav {
 	margin: 0;
-	padding: .2em .2em 0;
+	padding: .2em .2em .2em;
 }
 .ui-tabs .ui-tabs-nav li {
 	list-style: none;
@@ -759,6 +759,11 @@ button.ui-button::-moz-focus-inner {
 .ui-tabs .ui-tabs-nav li.ui-tabs-loading .ui-tabs-anchor {
 	cursor: text;
 }
+/* OSINE_SFS-598 - RSIS 05 - Inicio */
+.ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor{
+	cursor: pointer;
+}
+/* OSINE_SFS-598 - RSIS 05 - Fin */
 .ui-tabs-collapsible .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor {
 	cursor: pointer;
 }

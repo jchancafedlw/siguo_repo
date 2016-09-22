@@ -1,0 +1,29 @@
+/**
+* Resumen
+* Objeto			: ProductoService.java
+* Descripción		: Objeto con las interfaces del service de Producto.
+* PR de Creación	: OSINE_SFS-598-RSIS-21.
+* Autor				: Hernan Torres Saenz.
+* ---------------------------------------------------------------------------------------------------
+* Modificaciones
+* Motivo            Fecha           Nombre                      Descripción
+* ---------------------------------------------------------------------------------------------------
+* 
+*/
+
+package gob.osinergmin.siguoweb.service;
+
+import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
+import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import java.util.List;
+
+public interface ProductoService {
+	
+	// Lista de Productos
+	public List<ProductoDTO> listarProductos(ProductoFilter producto);
+	
+	/* OSINE_SFS-598 - RSIS 17 - Inicio */
+	public List<ProductoDTO> buscarProducto(ProductoFilter producto);
+	public List<ProductoDTO> buscarProductoCompartimiento(ProductoFilter producto);
+   /* OSINE_SFS-598 - RSIS 17 - Fin */
+}

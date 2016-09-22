@@ -230,9 +230,11 @@
 .ui-widget-content .ui-state-active,
 .ui-widget-header .ui-state-active {
 	border: 1px solid #dddddd;
-	background: #0073EA !important;
-	font-weight: bold;
-	color: #fff !important;
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	/* background: #0073EA !important; */
+	/* color: #fff !important; */
+	/* OSINE_SFS-598 - RSIS 04 - Fin */
+	font-weight: bold;	
 }
 .ui-state-active a,
 .ui-state-active a:link,

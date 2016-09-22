@@ -1,5 +1,4 @@
 package gob.osinergmin.siguoweb.dto;
-
 import java.util.Date;
 
 public class UnidadSupervisadaViewDTO {
@@ -18,8 +17,10 @@ public class UnidadSupervisadaViewDTO {
     private String ruc;
     private String nombreActividad;
     private Long numTrazabilidad;
-    //private String razonSocial;
-    //TODO revisar si sirven esos campos
+    /* OSINE_SFS-598 - RSIS 06 - Inicio */
+    private Long tipoEstablecimiento;
+    private String nombreComercial;
+    /* OSINE_SFS-598 - RSIS 06 - Fin */
     private Date fechaActualizacion;
     private Date fechaCreacion;
     private String usuarioActualizacion;
@@ -27,8 +28,6 @@ public class UnidadSupervisadaViewDTO {
     private String activo;
     private String terminalActualizacion;
     private String terminalCreacion;
-       
-    //Dioses
     private Long idTipoActividad;
     private Long idZona;
     private Long idTipoDireccionActividad;
@@ -43,39 +42,39 @@ public class UnidadSupervisadaViewDTO {
     }
 
     public Long getIdEmpresaSupervisada() {
-	return idEmpresaSupervisada;
+    	return idEmpresaSupervisada;
     }
 
     public void setIdEmpresaSupervisada(Long idEmpresaSupervisada) {
-	this.idEmpresaSupervisada = idEmpresaSupervisada;
+    	this.idEmpresaSupervisada = idEmpresaSupervisada;
     }
 
     public Long getIdActividad() {
-	return idActividad;
+    	return idActividad;
     }
 
     public void setIdActividad(Long idActividad) {
-	this.idActividad = idActividad;
+    	this.idActividad = idActividad;
     }
 
     public Long getIdUnidadSupervisada() {
-	return idUnidadSupervisada;
+    	return idUnidadSupervisada;
     }
 
     public void setIdUnidadSupervisada(Long idUnidadSupervisada) {
-	this.idUnidadSupervisada = idUnidadSupervisada;
+    	this.idUnidadSupervisada = idUnidadSupervisada;
     }
 
     public Long getTipoUnidad() {
-	return tipoUnidad;
+    	return tipoUnidad;
     }
 
     public void setTipoUnidad(Long tipoUnidad) {
-	this.tipoUnidad = tipoUnidad;
+    	this.tipoUnidad = tipoUnidad;
     }
 
     public String getEstado() {
-	return estado;
+    	return estado;
     }
 
     public void setEstado(String estado) {
@@ -83,11 +82,11 @@ public class UnidadSupervisadaViewDTO {
     }
 
     public String getDireccion() {
-	return direccion;
+    	return direccion;
     }
 
     public void setDireccion(String direccion) {
-	this.direccion = direccion;
+    	this.direccion = direccion;
     }
 
     public String getZona() {
@@ -95,158 +94,168 @@ public class UnidadSupervisadaViewDTO {
     }
 
     public void setZona(String zona) {
-	this.zona = zona;
+    	this.zona = zona;
     }
 
     public String getUtm() {
-	return utm;
+    	return utm;
     }
 
     public void setUtm(String utm) {
-	this.utm = utm;
+    	this.utm = utm;
     }
 
     public String getResolucionDirectoral() {
-	return resolucionDirectoral;
+    	return resolucionDirectoral;
     }
 
     public void setResolucionDirectoral(String resolucionDirectoral) {
-	this.resolucionDirectoral = resolucionDirectoral;
+    	this.resolucionDirectoral = resolucionDirectoral;
     }
 
     public String getCodigoOsinergmin() {
-	return codigoOsinergmin;
+    	return codigoOsinergmin;
     }
 
     public void setCodigoOsinergmin(String codigoOsinergmin) {
-	this.codigoOsinergmin = codigoOsinergmin;
+    	this.codigoOsinergmin = codigoOsinergmin;
     }
 
     public String getRuc() {
-	return ruc;
+    	return ruc;
     }
 
     public void setRuc(String ruc) {
-	this.ruc = ruc;
+    	this.ruc = ruc;
     }
 
     public String getNombreUnidad() {
-	return nombreUnidad;
+    	return nombreUnidad;
     }
 
     public void setNombreUnidad(String nombreUnidad) {
-	this.nombreUnidad = nombreUnidad;
+    	this.nombreUnidad = nombreUnidad;
     }
 
-//    public String getRazonSocial() {
-//	return razonSocial;
-//    }
-//
-//    public void setRazonSocial(String razonSocial) {
-//	this.razonSocial = razonSocial;
-//    }
+    /* OSINE_SFS-598 - RSIS 06 - Inicio */
+    public String getNombreComercial() {
+		return nombreComercial;
+	}
 
-    public Date getFechaActualizacion() {
-	return fechaActualizacion;
+	public Long getTipoEstablecimiento() {
+		return tipoEstablecimiento;
+	}
+
+	public void setTipoEstablecimiento(Long tipoEstablecimiento) {
+		this.tipoEstablecimiento = tipoEstablecimiento;
+	}
+
+	public void setNombreComercial(String nombreComercial) {
+		this.nombreComercial = nombreComercial;
+	}
+	/* OSINE_SFS-598 - RSIS 06 - Fin */
+	
+	public Date getFechaActualizacion() {
+		return fechaActualizacion;
     }
 
     public void setFechaActualizacion(Date fechaActualizacion) {
-	this.fechaActualizacion = fechaActualizacion;
+    	this.fechaActualizacion = fechaActualizacion;
     }
 
     public Date getFechaCreacion() {
-	return fechaCreacion;
+    	return fechaCreacion;
     }
 
     public void setFechaCreacion(Date fechaCreacion) {
-	this.fechaCreacion = fechaCreacion;
+    	this.fechaCreacion = fechaCreacion;
     }
 
     public String getUsuarioActualizacion() {
-	return usuarioActualizacion;
+    	return usuarioActualizacion;
     }
 
     public void setUsuarioActualizacion(String usuarioActualizacion) {
-	this.usuarioActualizacion = usuarioActualizacion;
+    	this.usuarioActualizacion = usuarioActualizacion;
     }
 
     public String getUsuarioCreacion() {
-	return usuarioCreacion;
+    	return usuarioCreacion;
     }
 
     public void setUsuarioCreacion(String usuarioCreacion) {
-	this.usuarioCreacion = usuarioCreacion;
+    	this.usuarioCreacion = usuarioCreacion;
     }
 
     public String getActivo() {
-	return activo;
+    	return activo;
     }
 
     public void setActivo(String activo) {
-	this.activo = activo;
+    	this.activo = activo;
     }
 
     public String getTerminalActualizacion() {
-	return terminalActualizacion;
+    	return terminalActualizacion;
     }
 
     public void setTerminalActualizacion(String terminalActualizacion) {
-	this.terminalActualizacion = terminalActualizacion;
+    	this.terminalActualizacion = terminalActualizacion;
     }
 
     public String getTerminalCreacion() {
-	return terminalCreacion;
+    	return terminalCreacion;
     }
 
     public void setTerminalCreacion(String terminalCreacion) {
-	this.terminalCreacion = terminalCreacion;
+    	this.terminalCreacion = terminalCreacion;
     }
 
     public String getNombreActividad() {
-	return nombreActividad;
+    	return nombreActividad;
     }
 
     public void setNombreActividad(String nombreActividad) {
-	this.nombreActividad = nombreActividad;
+    	this.nombreActividad = nombreActividad;
     }
 
     public Long getNumTrazabilidad() {
-	return numTrazabilidad;
+    	return numTrazabilidad;
     }
 
     public void setNumTrazabilidad(Long numTrazabilidad) {
-	this.numTrazabilidad = numTrazabilidad;
+    	this.numTrazabilidad = numTrazabilidad;
     }
 
     public String getObservaciones() {
-	return observaciones;
+    	return observaciones;
     }
 
     public void setObservaciones(String observaciones) {
-	this.observaciones = observaciones;
+    	this.observaciones = observaciones;
     }
 
     public Long getIdTipoActividad() {
-	return idTipoActividad;
+    	return idTipoActividad;
     }
 
     public void setIdTipoActividad(Long idTipoActividad) {
-	this.idTipoActividad = idTipoActividad;
+    	this.idTipoActividad = idTipoActividad;
     }
 
     public Long getIdZona() {
-	return idZona;
+    	return idZona;
     }
 
     public void setIdZona(Long idZona) {
-	this.idZona = idZona;
+    	this.idZona = idZona;
     }
 
     public Long getIdTipoDireccionActividad() {
-	return idTipoDireccionActividad;
+    	return idTipoDireccionActividad;
     }
 
     public void setIdTipoDireccionActividad(Long idTipoDireccionActividad) {
-	this.idTipoDireccionActividad = idTipoDireccionActividad;
+    	this.idTipoDireccionActividad = idTipoDireccionActividad;
     }
 }
