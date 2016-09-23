@@ -14,7 +14,7 @@
     <import resource="classpath:META-INF/cxf/cxf.xml" />
     <import resource="classpath:META-INF/cxf/cxf-extension-soap.xml" />
     <import resource="classpath:META-INF/cxf/cxf-servlet.xml" />
- -->
+ 	-->
  	<import resource="classpath:META-INF/cxf/cxf.xml"/>
     <context:annotation-config/>
 
@@ -28,19 +28,19 @@
 <!--     	</property> -->
 <!--     </bean> -->
 
-<jaxws:client id="rhoClient" 
+	<jaxws:client id="rhoClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.RegistroHidrocarburoEndpoint"
                   address="${serverPortMDI}/mdiws/remote/rhoWS?wsdl" />
 
-<jaxws:client id="unidadMedidaClient" 
+	<jaxws:client id="unidadMedidaClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.UnidadMedidaEndpoint"
                   address="${serverPortMDI}/mdiws/remote/unidadMedidaWS?wsdl" />
                   
-<jaxws:client id="productoClient" 
+	<jaxws:client id="productoClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.ProductoEndpoint"
                   address="${serverPortMDI}/mdiws/remote/productoWS?wsdl" />
                   
-<jaxws:client id="documentoAdjuntoClient" 
+	<jaxws:client id="documentoAdjuntoClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.DocumentoAdjuntoEndpoint"
                   address="${serverPortMDI}/mdiws/remote/documentoAdjuntoWS?wsdl" />
                   
@@ -75,6 +75,9 @@
     <jaxws:client id="polizaClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.PolizaEndpoint"
                   address="${serverPortMDI}/mdiws/remote/polizaWS?wsdl" />
-                  
+    
+    <jaxws:client id="unidadOrganicaClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.UnidadOrganicaEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/unidadOrganicaWS?wsdl" />
 </beans>
  

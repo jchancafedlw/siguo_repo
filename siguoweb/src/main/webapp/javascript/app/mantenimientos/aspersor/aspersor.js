@@ -144,7 +144,7 @@ var aspersorView = (function(){
             beforeSend:loading.open,
             success:function(data){
                 loading.close();
-                $("#dialogMantAspersor").html(data);
+                $("#dialogMantAspersor").html(data);                
                 $("#dialogMantAspersor").dialog({
                     resizable: false,
                     draggable: true,
@@ -158,6 +158,7 @@ var aspersorView = (function(){
         				$(this).empty();
         			}
                 });
+                
                 if(accion=='consultar'){
                 	$("#formMantAspersor :input").prop("disabled", true);
                 	if(rowdata["tanque.idTanque"]==""){

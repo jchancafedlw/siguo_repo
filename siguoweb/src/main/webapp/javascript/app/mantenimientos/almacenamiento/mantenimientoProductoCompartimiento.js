@@ -41,6 +41,7 @@ function abrirBusquedaProductoCompartimiento() {
                 autoOpen: true,
                 height:"auto",
                 width: "auto",
+                position: ['center', 'top+100'],
                 modal: true,
                 dialogClass: 'dialog',
                 title: "Buscar Producto",

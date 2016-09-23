@@ -206,6 +206,7 @@ var valvulaActuacionView = (function(){
 	                    autoOpen: true,
 	                    height:"auto",
 	                    width: "900",
+	                    position: ['center', 'top+60'],
 	                    modal: true,
 	                    dialogClass: 'dialogModal',
 	                    title: title,

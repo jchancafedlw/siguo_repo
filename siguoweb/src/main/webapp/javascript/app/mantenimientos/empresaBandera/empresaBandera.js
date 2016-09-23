@@ -134,6 +134,7 @@ var empresaBandera = (function(){
                     autoOpen: true,
                     height:"auto",
                     width: "900",
+                    position: ['center', 'top+80'],
                     modal: true,
                     dialogClass: 'dialog',
                     title: title,

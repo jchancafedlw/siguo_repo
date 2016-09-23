@@ -120,8 +120,7 @@
                 </div>
 			</form>
 		</div>
-			<div class="txt-obligatorio">(*) Campos obligatorios</div>
-        	<p>&nbsp;</p>
+			<div class="txt-obligatorio">(*) Campos obligatorios</div>        	
 	        <div style="text-align: center;">
 	        	<div id="botonGuardarAlmacenamiento" class="botones" style="display:inline-block;">
 	        		<div  >

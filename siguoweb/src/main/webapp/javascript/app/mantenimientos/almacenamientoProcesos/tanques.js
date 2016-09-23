@@ -107,7 +107,7 @@ var mantenimientoCertificadosTanque ={
 		            grid.resetSelection();
 		        },
 		        onRightClickRow: function(rowid, iRow, iCol, e) {
-		        	if(accion!=constant.accion.consultar){
+		        	if(accion!=constant.accion.consultar){		        		
 			            $('#linkConsultar'+nombreGrid).attr('onClick', 'mantenimientoCertificadosTanque.abrirMantenimientoCertificadosTanque("consultar","'+rowid +'","grid'+nombreGrid+'","'+tipoCertificado+'")');
 			            $('#linkEditar'+nombreGrid).attr('onClick', 'mantenimientoCertificadosTanque.abrirMantenimientoCertificadosTanque("modificar","'+rowid +'","grid'+nombreGrid+'","'+tipoCertificado+'")');
 			            $('#linkEliminar'+nombreGrid).attr('onClick', 'mantenimientoCertificadosTanque.validarEliminarCertificadoTanque("'+ rowid +'","'+nombreGrid+'")');
@@ -457,6 +457,7 @@ var mantenimientoTanque ={
                     autoOpen: true,
                     height:"auto",
                     width: "auto",
+                    position: ['center', 'top+60'],
                     modal: true,
                     dialogClass: 'dialogModal',
                     title: title,
@@ -520,13 +521,21 @@ var mantenimientoTanque ={
 
 jQuery.extend($.fn.fmatter, {
     descargarFileCertificado: function(cellvalue, options, rowdata) {
-        var nombre=rowdata.idDocumentoAdjunto.nombreArchivo;
-        var ruta=rowdata.idDocumentoAdjunto.rutaAlfresco;
+        var nombreArchivo=rowdata.idDocumentoAdjunto.nombreArchivo;
+        var rutaAlfresco=rowdata.idDocumentoAdjunto.rutaAlfresco;
+        var aplicationSpace='SIGUO';
+        var enlaceCertificado=baseURL + 'pages/tanque/descargaArchivoAlfresco';
         var sel = '';
-        if (nombre != null && nombre != '' && nombre != undefined){
-          sel = '<a class="link" href="'+baseURL + 'pages/tanque/descargaArchivoAlfresco?aplicacionSpace=SIGUO&nombreArchivo='+nombre+'&rutaAlfresco='+ruta+'">'+
-          '<img class="vam" width="17" height="18" src="'+baseURL+'images/stickers.png">'+
-        '</a>';
+        if (nombreArchivo != null && nombreArchivo != '' && nombreArchivo != undefined){
+        	 sel='<form method="post" action="'+enlaceCertificado+'">'+        	 
+             		'<input type="hidden" name="nombreArchivo" value="'+nombreArchivo +'"></input>'+
+             		'<input type="hidden" name="rutaAlfresco" value="'+rutaAlfresco +'"></input>'+
+             		'<input type="hidden" name="aplicacionSpace" value="'+aplicationSpace +'"></input>'+
+             		'<input type="submit" value="submit" style="display:none;"></input>'+
+             		'<a class="link" href="javascript:;" onclick="parentNode.submit();">'+
+             			'<img class="vam" width="17" height="18" src="'+baseURL+'images/stickers.png">'+
+             		'</a>';
+        	 	'</form>';
         }
         return sel;
     }
@@ -534,11 +543,9 @@ jQuery.extend($.fn.fmatter, {
 
 $(function(){
 	$('#btnNuevoTanque').click(function() {mantenimientoTanque.abrirMantenimientoTanques(constant.accion.insertar,"",'gridTanques');});
-	
 	confirmer.start();
 	boton.closeDialog();
-	mantenimientoTanque.procesarGridTanques(constant.nombreGridAlmacenamientoProcesos.tanque);
-	
+	mantenimientoTanque.procesarGridTanques(constant.nombreGridAlmacenamientoProcesos.tanque);	
 	
 });
 

@@ -531,7 +531,7 @@ public class AlmacenamientoProcesosTanquesController {
         return retorno;
     }
     
-    @RequestMapping(value="/descargaArchivoAlfresco",method= RequestMethod.GET)
+    @RequestMapping(value="/descargaArchivoAlfresco",method= {RequestMethod.GET,RequestMethod.POST})
     public void descargaArchivoAlfresco( DocumentoAdjuntoDTO filtro, HttpServletResponse response) {
         log.info("procesando descargaArchivoAlfresco--->"+filtro.getNombreArchivo());        
         log.info("procesando descargaArchivoAlfresco--->"+filtro.getRutaAlfresco());        
