@@ -120,10 +120,10 @@ public class BalonesGLPServiceImpl implements BalonesGLPService{
         	crudService.update(registro);
 			retorno.put("BalonGLP",BalonGLPBuilder.getBalonGLPDTO(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
         }catch(Exception ex){
         	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
         	log.error("",ex);
         }
 		return retorno;
