@@ -35,7 +35,7 @@
                 <input type="hidden" id="idDocumentoAdjunto" name="idDocumentoAdjunto" value="${certificado.idDocumentoAdjunto.idDocumentoAdjunto}">
                 <input type="hidden" id="tipoCertificadoTanque" name="tipoCertificadoTanque" value="${tipoCertificadoTanque}">
                 <div class="filaForm" style="margin-bottom:10px;">
-                    <div class="lbl-tnq-large"><label >N° de Certificado:</label></div>
+                    <div class="lbl-tnq-large"><label >N° de Certificado(*):</label></div>
                     
                     <div>
                     	<input type="text" id="idNumeroCertificado" name="idNumeroCertificado" maxlength=38 class="ipt-tnq-small" validate="[O]" value="${certificado.numeroCertificado}" />

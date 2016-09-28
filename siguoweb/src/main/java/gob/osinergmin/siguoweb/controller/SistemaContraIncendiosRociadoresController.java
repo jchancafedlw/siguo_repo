@@ -87,7 +87,7 @@ public class SistemaContraIncendiosRociadoresController {
 			List<RociadorDTO> listaRociador = new ArrayList<RociadorDTO>();
 			 listaRociador = listarRociador(idUnidadSupervisada);
 			 if(listaRociador!=null){
-				 Collections.sort(listaRociador);       
+				 //Collections.sort(listaRociador);       
 			  Long numeroRociador = 0L;
 			  for (RociadorDTO rociadorDTO : listaRociador) {
 				numeroRociador++;

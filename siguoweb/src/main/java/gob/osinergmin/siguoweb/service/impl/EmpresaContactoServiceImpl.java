@@ -140,6 +140,7 @@ public class EmpresaContactoServiceImpl implements EmpresaContactoService{
 	@Transactional(readOnly=true)
 	public List<EmpresaContactoDTO> listarDatosContacto(Long idUnidadSupervisada)
 			throws EmpresaContactoException {
+		LOG.info("Inicio listarDatosContacto");
 		List<EmpresaContactoDTO> retorno =new ArrayList<EmpresaContactoDTO>();
 		try{
 		
@@ -150,6 +151,7 @@ public class EmpresaContactoServiceImpl implements EmpresaContactoService{
 		List<MdiEmpresaContacto> listaMdiEmpresaContacto = new ArrayList<MdiEmpresaContacto>();
 		listaMdiEmpresaContacto = crudService.findByNamedQuery("MdiEmpresaContacto.findByIdUnidadSupervisada", parameters);
 		retorno=EmpresaContactoBuilder.getListEmpresaContactoDTO(listaMdiEmpresaContacto);
+		LOG.info("Fin listarDatosContacto");
 		}catch(Exception ex){
 			LOG.error("error listarDatosContacto", ex);
 			throw new EmpresaContactoException(ex);
@@ -198,11 +200,11 @@ public class EmpresaContactoServiceImpl implements EmpresaContactoService{
         	
 			retorno.put("DatosContacto",EmpresaContactoBuilder.getDatosContactoDTO(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
 			LOG.info("Fin editarEmpresaContacto");
         }catch(Exception ex){
         	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
         	LOG.error("error editarEmpresaContacto",ex);
         }
 		return retorno;
@@ -215,7 +217,7 @@ public class EmpresaContactoServiceImpl implements EmpresaContactoService{
 	@Transactional
 	
 	public Map<String, Object> eliminarEmpresaContacto(EmpresaContactoDTO empresaContactoDTO,
-			UsuarioDTO usuario) {
+			UsuarioDTO usuario) throws EmpresaContactoException {
 		LOG.info("Inicio eliminarEmpresaContacto");
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
@@ -240,6 +242,7 @@ public class EmpresaContactoServiceImpl implements EmpresaContactoService{
 	@Transactional(readOnly=true)
 	public List<EmpresaContactoDTO> listarDatosContactoTipoRepresentante(Long idUnidadSupervisada, Long tipoContacto)
 			throws EmpresaContactoException {
+		LOG.info("Inicio listarDatosContactoTipoRepresentante");
 		List<EmpresaContactoDTO> retorno =new ArrayList<EmpresaContactoDTO>();
 		try{
 		

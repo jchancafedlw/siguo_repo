@@ -74,7 +74,7 @@ var direccionAgente = (function(){
             caption: "Listado de Direcci\u00F3n Agente",
             jsonReader: { root: "filas", page: "pagina", total: "total", records: "registros", repeatitems: false, id: "idDireccionUnidadSupervisada" },
             onSelectRow: function(rowid, status) {
-                //grid.resetSelection();
+                grid.resetSelection();
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
                 $('#linkConsultarDireccionUnidadSupervisada').attr('onClick', 'direccionAgente.abrirDireccionAgente("consultar","'+rowid+'")');
@@ -113,7 +113,7 @@ var direccionAgente = (function(){
             				+"<li><a value='CO-DireccionUnidadSupervisada'></a></li>"
             				+ "</ul>");
             	}
-                $('#contextMenuDireccionUnidadSupervisada').puicontextmenu({
+                $('#contextMenuDireccionUnidadSupervisada').puicontextmenu({           
                     target: $('#grid'+nombreGrid)
                 });
             }
@@ -177,7 +177,8 @@ var direccionAgente = (function(){
 	
 	function validarActualizarDireccionUnidadSupervisada (accion, rowid){
 		if(accion=='eliminar'){
-			confirmer.open("¿Ud. est&aacute; seguro de eliminar este registro?","direccionAgente.procesarActualizarDireccionUnidadSupervisada('"+accion+"','"+rowid+"')");
+			pregunta = constant.preguntaConfirmacion.remove;
+			confirmer.open(pregunta,"direccionAgente.procesarActualizarDireccionUnidadSupervisada('"+accion+"','"+rowid+"')");
 		} 
 	}
 	

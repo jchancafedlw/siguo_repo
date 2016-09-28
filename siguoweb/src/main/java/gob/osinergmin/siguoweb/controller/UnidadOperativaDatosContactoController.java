@@ -24,6 +24,7 @@ import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.service.EmpresaContactoService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.exception.EmpresaContactoException;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
@@ -117,38 +118,48 @@ public class UnidadOperativaDatosContactoController {
 		Map<String, Object> retorno = new HashMap<String, Object>(); 
 		log.info("Inicio guardarDatosContacto ");
 		try{
-			UsuarioDTO usuarioDTO = new UsuarioDTO();
-	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
-	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-	        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
-	        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
-	        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
-	        empresaDTO.setNombre(datosContactoDto.getNombre());
-	        empresaDTO.setCargo(datosContactoDto.getCargo());
-	        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
-	        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
-	        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
-	        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
-	        
-	        // seteamos el tipo de contacto
-	        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
-	        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
-	        
-		   if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
-			   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
-				  
-				   empresaDTO.setTipoContacto(maestroColumnaDTO);
-				  
-			   }
-		   }
-	        
-	        
-		 retorno= empresaContactoService.gabarEmpresaContacto(empresaDTO, usuarioDTO);
-	     log.info("Fin guardarDatosContacto ");
+			if(datosContactoDto != null && datosContactoDto.getIdUnidadSupervisada() != null){
+				UsuarioDTO usuarioDTO = new UsuarioDTO();
+		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+		        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+		        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
+		        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
+		        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
+		        empresaDTO.setNombre(datosContactoDto.getNombre());
+		        empresaDTO.setCargo(datosContactoDto.getCargo());
+		        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
+		        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
+		        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
+		        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
+		        
+		        // seteamos el tipo de contacto
+		        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
+		        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
+		        
+				   if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
+					   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+						  
+						   empresaDTO.setTipoContacto(maestroColumnaDTO);
+						  
+					   }
+				   }
+		        
+		        
+				retorno= empresaContactoService.gabarEmpresaContacto(empresaDTO, usuarioDTO);
+			}
+			else{
+				retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+	        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+	        	log.error("Error guardarDatosContacto - No se identificó la Unidad Supervisada.");
+			}
+		 
+		 log.info("Fin guardarDatosContacto ");
+		
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
 			log.error("Error guardarDatosContacto ", ex);
 		}
 		
@@ -162,39 +173,48 @@ public class UnidadOperativaDatosContactoController {
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
 			
-			UsuarioDTO usuarioDTO = new UsuarioDTO();
-	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
-	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+			if(datosContactoDto != null && datosContactoDto.getIdUnidadSupervisada() != null){
 			
-	        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
-	        empresaDTO.setIdEmpresaContacto(datosContactoDto.getIdEmpresaContacto());
-	        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
-	        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
-	        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
-	        empresaDTO.setNombre(datosContactoDto.getNombre());
-	        empresaDTO.setCargo(datosContactoDto.getCargo());
-	        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
-	        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
-	        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
-	        
-	        
-	        // seteamos el tipo de contacto
-	        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
-	        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
-	        
-		    if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
-			   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
-				   empresaDTO.setTipoContacto(maestroColumnaDTO);
-				  
-			   }
-		    }
-	        
-	     salida= empresaContactoService.actualizarEmpresaContacto(empresaDTO, usuarioDTO);
+				UsuarioDTO usuarioDTO = new UsuarioDTO();
+		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+		        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+				
+		        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
+		        empresaDTO.setIdEmpresaContacto(datosContactoDto.getIdEmpresaContacto());
+		        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
+		        
+		        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
+		        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
+		        empresaDTO.setNombre(datosContactoDto.getNombre());
+		        empresaDTO.setCargo(datosContactoDto.getCargo());
+		        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
+		        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
+		        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
+		        
+		        
+		        // seteamos el tipo de contacto
+		        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
+		        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.DATO_CONTACTO);
+		        
+			    if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
+				   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+					   empresaDTO.setTipoContacto(maestroColumnaDTO);
+					  
+				   }
+			    }
+		        
+			    salida= empresaContactoService.actualizarEmpresaContacto(empresaDTO, usuarioDTO);
+			}else{
+					salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+					salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
+		        	log.error("Error editarDatosContacto - No se identificó la Unidad Supervisada.");
+				 }
 	     log.info("Fin editarDatosContacto ");
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
 			log.error("Error editarDatosContacto ", ex);
 		}
 		
@@ -202,11 +222,13 @@ public class UnidadOperativaDatosContactoController {
 	}
 
 	@RequestMapping(value = "/eliminarDatosContacto", method = RequestMethod.POST)
-	public @ResponseBody Map<String, Object>eliminarBalonGLP(Long idEmpresaContacto, HttpServletRequest request,
+	public @ResponseBody Map<String, Object>eliminarDatosContacto(Long idEmpresaContacto, HttpServletRequest request,
 														HttpSession session, Model model){
 		log.info("Inicio eliminarDatosContacto ");	
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
+			if (idEmpresaContacto !=null){
+			
 			EmpresaContactoDTO empresaContacto = new EmpresaContactoDTO();
 			
 			UsuarioDTO usuarioDTO = new UsuarioDTO();
@@ -214,11 +236,18 @@ public class UnidadOperativaDatosContactoController {
 	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
 	        empresaContacto.setIdEmpresaContacto(idEmpresaContacto);
 	        salida= empresaContactoService.eliminarEmpresaContacto(empresaContacto, usuarioDTO);
-	    log.info("Fin eliminarDatosContacto ");	    
+			}
+		    else{
+		    	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+				log.error("Error eliminarDatosContacto - Identificador de Empresa Constacto no valido.");
+		    }
+	        log.info("Fin eliminarDatosContacto ");	    
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
 			log.error("Error eliminarDatosContacto ", ex);
 		}
 		

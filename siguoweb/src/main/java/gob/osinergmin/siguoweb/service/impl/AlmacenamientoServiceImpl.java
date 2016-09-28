@@ -128,11 +128,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	}else{
 	        	registro.setAnioFabricacion(almacenamiento.getAnioFabricacion());
 	        	registro.setNumeroSerie(almacenamiento.getNumeroSerie());
-	        	
-	            if(almacenamiento.getIdMesFabricacion()!=null){
+	            if(almacenamiento.getIdMesFabricacion()!=null && almacenamiento.getIdMesFabricacion().getIdMaestroColumna()!=null){
 	                MdiMaestroColumna maestroMes=new MdiMaestroColumna();
 	                maestroMes.setIdMaestroColumna(almacenamiento.getIdMesFabricacion().getIdMaestroColumna());
 	                registro.setIdMesFabricacion(maestroMes);
+	            }else{
+	                registro.setIdMesFabricacion(null);
 	            }
 	            
 	            registro.setLongitud(almacenamiento.getLongitud());

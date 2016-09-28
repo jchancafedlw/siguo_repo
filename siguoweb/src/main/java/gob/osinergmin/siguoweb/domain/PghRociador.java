@@ -42,7 +42,7 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "PghRociador.findByFactorK", query = "SELECT p FROM PghRociador p WHERE p.factorK = :factorK"),
     @NamedQuery(name = "PghRociador.findByEstadoUbicacion", query = "SELECT p FROM PghRociador p WHERE p.estadoUbicacion = :estadoUbicacion"),
     @NamedQuery(name = "PghRociador.findByIdUnidadSupervisada", query = "SELECT p FROM PghRociador p WHERE p.estado = '1' and p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada order by p.idRociador"),
-    @NamedQuery(name = "PghRociador.findByUnidadSupervisada", query = "SELECT p FROM PghRociador p WHERE p.estado = '1' and p.estadoUbicacion=1 and p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada order by p.idRociador")})
+    @NamedQuery(name = "PghRociador.findByUnidadSupervisada", query = "SELECT p FROM PghRociador p WHERE p.estado = '1' and p.estadoUbicacion=1 and p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada order by p.idTipoUbicacionRociador ASC")})
 
 public class PghRociador extends Auditoria {
     private static final long serialVersionUID = 1L;

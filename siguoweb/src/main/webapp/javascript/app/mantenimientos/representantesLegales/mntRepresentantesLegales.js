@@ -286,11 +286,13 @@ var mantenimientoRepresentantesLegales = {
 			URL, 
 			$("#RepresentantesLegalesForm").serialize(), 
 			function(data) {
-				var mensaje_grabar_exito = constant.confirm.save;
-				mensajeGrowl("success", mensaje_grabar_exito, " ");	
-				$('#dialogMantenimientoRepresentantesLegales').dialog("close");
-				mantenimientoRepresentantesLegales.procesarGridRepresentantesLegales('RepresentantesLegales');
-				
+				if(data.resultado=="SUCCESS"){
+					mensajeGrowl("success", data.mensaje, " ");	
+					$('#dialogMantenimientoRepresentantesLegales').dialog("close");
+					mantenimientoRepresentantesLegales.procesarGridRepresentantesLegales('RepresentantesLegales');
+				} else {
+	                mensajeGrowl("error", data.mensaje, "");
+	            }
 			}
 		);
 	},
@@ -302,11 +304,13 @@ var mantenimientoRepresentantesLegales = {
 			URL, 
 			$("#RepresentantesLegalesForm").serialize(), 
 			function(data) {
-				var mensaje_editar_exito = constant.confirm.edit;
-				mensajeGrowl("success", mensaje_editar_exito, "");	
-				$('#dialogMantenimientoRepresentantesLegales').dialog("close");
-				mantenimientoRepresentantesLegales.procesarGridRepresentantesLegales('RepresentantesLegales');
-				
+				if(data.resultado=="SUCCESS"){
+					mensajeGrowl("success",data.mensaje, "");	
+					$('#dialogMantenimientoRepresentantesLegales').dialog("close");
+					mantenimientoRepresentantesLegales.procesarGridRepresentantesLegales('RepresentantesLegales');
+				} else {
+	                mensajeGrowl("error", data.mensaje, "");
+	            }
 			}
 		);
 	},
@@ -330,8 +334,7 @@ var mantenimientoRepresentantesLegales = {
 			success:function(data){
 				ocultaLoading();
 				if( data.resultado=="SUCCESS"){
-					var mensaje_eliminar_exito = constant.confirm.anular;
-					mensajeGrowl("success", mensaje_eliminar_exito, "");
+					mensajeGrowl("success", data.mensaje, "");
 					mantenimientoRepresentantesLegales.procesarGridRepresentantesLegales('RepresentantesLegales');
 				}else{
 					mensajeGrowl("error", data.mensaje, "");

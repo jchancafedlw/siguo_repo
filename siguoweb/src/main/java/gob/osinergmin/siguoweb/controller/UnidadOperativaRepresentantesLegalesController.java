@@ -120,6 +120,8 @@ public class UnidadOperativaRepresentantesLegalesController {
 		Map<String, Object> retorno = new HashMap<String, Object>(); 
 		log.info("Inicio guardarReprentanteLegal ");
 		try{			
+			if(datosContactoDto != null && datosContactoDto.getIdUnidadSupervisada() != null){	
+			
 				UsuarioDTO usuarioDTO = new UsuarioDTO();
 				
 		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
@@ -161,11 +163,19 @@ public class UnidadOperativaRepresentantesLegalesController {
 				   }
 			        
 			   retorno= empresaContactoService.gabarEmpresaContacto(empresaDTO, usuarioDTO);
+			}
+			else{
+				retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+	        	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+				
+	        	log.error("Error guardarReprentanteLegal - No se identificó la Unidad Supervisada.");
+			}
 			   log.info("Fin guardarReprentanteLegal ");
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
 			log.error("Error guardarReprentanteLegal ", ex);
 		}
 		
@@ -178,50 +188,58 @@ public class UnidadOperativaRepresentantesLegalesController {
 		log.info("Inicio editarReprentanteLegal ");
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
-			
-			UsuarioDTO usuarioDTO = new UsuarioDTO();
-	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
-	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-			
-	        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
-	        empresaDTO.setIdEmpresaContacto(datosContactoDto.getIdEmpresaContacto());
-	        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
-	        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
-	        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
-	        empresaDTO.setNombre(datosContactoDto.getNombre());
-	        empresaDTO.setCargo(datosContactoDto.getCargo());
-	        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
-	        empresaDTO.setTelefonoPersonal(datosContactoDto.getTelefonoPersonal());
-	        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
-	        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
-	        empresaDTO.setNumeroDocIdentidad(datosContactoDto.getNumeroDocIdentidad());
-	        
-	        MaestroColumnaDTO tipoDocumento = new MaestroColumnaDTO();
-	        tipoDocumento.setIdMaestroColumna(datosContactoDto.getTipoDocumentoIdentidad().getIdMaestroColumna());
-	        empresaDTO.setTipoDocumentoIdentidad(tipoDocumento);
-	        
-	        if(datosContactoDto.getIdTipoContacto() != null && datosContactoDto.getIdTipoContacto().getIdMaestroColumna() != null){
-	        MaestroColumnaDTO tipoContacto = new MaestroColumnaDTO();
-	        tipoContacto.setIdMaestroColumna(datosContactoDto.getIdTipoContacto().getIdMaestroColumna());
-	        empresaDTO.setIdTipoContacto(tipoContacto);
-	        }
-	        // seteamos el tipo de contacto
-	        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
-	        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.REPRESENTANTE_LEGAL);
-	        
-		   if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
-			   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
-				   empresaDTO.setTipoContacto(maestroColumnaDTO);
-				   log.info("listTipoContacto"+maestroColumnaDTO.getIdMaestroColumna());
+			if(datosContactoDto != null && datosContactoDto.getIdUnidadSupervisada() != null){
+				UsuarioDTO usuarioDTO = new UsuarioDTO();
+		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+		        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+				
+		        EmpresaContactoDTO empresaDTO=new EmpresaContactoDTO();
+		        empresaDTO.setIdEmpresaContacto(datosContactoDto.getIdEmpresaContacto());
+		        empresaDTO.setIdUnidadSupervisada(datosContactoDto.getIdUnidadSupervisada());
+		        empresaDTO.setApellidoMaterno(datosContactoDto.getApellidoMaterno());
+		        empresaDTO.setApellidoPaterno(datosContactoDto.getApellidoPaterno());
+		        empresaDTO.setNombre(datosContactoDto.getNombre());
+		        empresaDTO.setCargo(datosContactoDto.getCargo());
+		        empresaDTO.setCorreoElectronico(datosContactoDto.getCorreoElectronico());
+		        empresaDTO.setTelefonoPersonal(datosContactoDto.getTelefonoPersonal());
+		        empresaDTO.setTelefonoContacto(datosContactoDto.getTelefonoContacto());
+		        empresaDTO.setPrincipal(Constantes.ID_PRINCIPAL_DATO_CONTACTO);
+		        empresaDTO.setNumeroDocIdentidad(datosContactoDto.getNumeroDocIdentidad());
+		        
+		        MaestroColumnaDTO tipoDocumento = new MaestroColumnaDTO();
+		        tipoDocumento.setIdMaestroColumna(datosContactoDto.getTipoDocumentoIdentidad().getIdMaestroColumna());
+		        empresaDTO.setTipoDocumentoIdentidad(tipoDocumento);
+		        
+		        if(datosContactoDto.getIdTipoContacto() != null && datosContactoDto.getIdTipoContacto().getIdMaestroColumna() != null){
+		        MaestroColumnaDTO tipoContacto = new MaestroColumnaDTO();
+		        tipoContacto.setIdMaestroColumna(datosContactoDto.getIdTipoContacto().getIdMaestroColumna());
+		        empresaDTO.setIdTipoContacto(tipoContacto);
+		        }
+		        // seteamos el tipo de contacto
+		        List<MaestroColumnaDTO>  listTipoContacto = new ArrayList<MaestroColumnaDTO>(); 
+		        listTipoContacto = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_REPRESENTANTE, Constantes.APPLICACION,Constantes.REPRESENTANTE_LEGAL);
+		        
+			   if((listTipoContacto != null) && (listTipoContacto.size() > Constantes.TAMANO_MINIMO)){
+				   for(MaestroColumnaDTO maestroColumnaDTO: listTipoContacto){
+					   empresaDTO.setTipoContacto(maestroColumnaDTO);
+					   log.info("listTipoContacto"+maestroColumnaDTO.getIdMaestroColumna());
+				   }
 			   }
-		   }
-	        
-	        salida= empresaContactoService.actualizarEmpresaContacto(empresaDTO, usuarioDTO);
+		        
+		        salida= empresaContactoService.actualizarEmpresaContacto(empresaDTO, usuarioDTO);
+			}
+			else{
+				salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
+				
+	        	log.error("Error guardarReprentanteLegal - No se identificó la Unidad Supervisada.");
+			}
 	     log.info("Fin editarReprentanteLegal ");
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
 			log.error("Error editarReprentanteLegal ", ex);
 		}
 		
@@ -234,18 +252,27 @@ public class UnidadOperativaRepresentantesLegalesController {
 		log.info("Inicio eliminarReprentanteLegal ");	
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
-			EmpresaContactoDTO empresaContacto = new EmpresaContactoDTO();
-			
-			UsuarioDTO usuarioDTO = new UsuarioDTO();
-	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
-	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-	        empresaContacto.setIdEmpresaContacto(idEmpresaContacto);
-	        salida= empresaContactoService.eliminarEmpresaContacto(empresaContacto, usuarioDTO);
+			if (idEmpresaContacto !=null){
+				EmpresaContactoDTO empresaContacto = new EmpresaContactoDTO();
+				
+				UsuarioDTO usuarioDTO = new UsuarioDTO();
+		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+		        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+		        empresaContacto.setIdEmpresaContacto(idEmpresaContacto);
+		        salida= empresaContactoService.eliminarEmpresaContacto(empresaContacto, usuarioDTO);
+			}
+		    else{
+		    	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+				log.error("Error eliminarReprentanteLegal - Identificador de Empresa Constacto no valido.");
+		    }
+		        
 	    log.info("Fin eliminarReprentanteLegal ");	    
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
 			log.error("Error eliminarReprentanteLegal ", ex);
 		}
 		

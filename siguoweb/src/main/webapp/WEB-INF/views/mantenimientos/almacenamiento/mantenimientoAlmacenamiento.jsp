@@ -51,7 +51,8 @@
                 <div class="filaForm" style="margin-bottom:10px;">                    
                     <div class="lbl-tnq-medium"><label>Mes Fabricaci&oacute;n</label></div>
                     <div>
-                        <select id="idMesFabricacion" name="idMesFabricacion" class="slct-medium" validate="[O]">
+
+                        <select id="idMesFabricacion" name="idMesFabricacion" class="slct-medium">
                             <option value="">--Seleccione--</option>
                             <c:forEach items="${listadoMesesFabricacion}" var="mf">
                                 <option value='${mf.idMaestroColumna}' <c:if test="${almacenamiento.idMesFabricacion.idMaestroColumna==mf.idMaestroColumna}">selected</c:if>>${mf.descripcion}</option>
@@ -73,7 +74,8 @@
                     
                     <div class="lbl-tnq-medium"><label>Unidad Medida de Longitud:</label></div>
                     <div>
-                        <select id="idUMLongitudAlmacenamiento" name="idUMLongitudAlmacenamiento" class="slct-medium" validate="[O]">
+
+                        <select id="idUMLongitudAlmacenamiento" name="idUMLongitudAlmacenamiento" class="slct-medium">
                             <option value="">--Seleccione--</option>
                             <c:forEach items="${listadoUMLongitud}" var="ml">
                                 <option value='${ml.idUnidadMedida}' <c:if test="${(almacenamiento.idUnidadMedidaLongitud==ml.idUnidadMedida) || (ml.nombreCorto == longitudDiametroInicial)}">selected</c:if>>${ml.nombreLargo}</option>
@@ -90,7 +92,8 @@
                     
                     <div class="lbl-tnq-medium"><label>Unidad Medida de Di&aacute;metro:</label></div>
                     <div>
-                        <select id="idUMDiametroAlmacenamiento" name="idUMDiametroAlmacenamiento" class="slct-medium" validate="[O]">
+                        
+                        <select id="idUMDiametroAlmacenamiento" name="idUMDiametroAlmacenamiento" class="slct-medium">
                             <option value="">--Seleccione--</option>
                             <c:forEach items="${listadoUMDiametro}" var="md">
                                 <option value='${md.idUnidadMedida}' <c:if test="${(almacenamiento.idUnidadMedidaDiametro==md.idUnidadMedida) || (md.nombreCorto == longitudDiametroInicial)}">selected</c:if>>${md.nombreLargo}</option>
@@ -102,7 +105,8 @@
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium"><label>Ubicaci&oacute;n:</label></div>
                     <div>
-                        <select id="idUMUbicacionAlmacenamiento" name="idUMUbicacionAlmacenamiento" class="slct-medium" validate="[O]">
+
+                        <select id="idUMUbicacionAlmacenamiento" name="idUMUbicacionAlmacenamiento" class="slct-medium">
                             <option value="">--Seleccione--</option>
                             <c:forEach items="${listadoUbicacion}" var="ua">
                                 <option value='${ua.idMaestroColumna}' <c:if test="${(almacenamiento.idUbicacionTanque==ua.idMaestroColumna) || (ua.descripcion== ubicacionInicial)}">selected</c:if>>${ua.descripcion}</option>

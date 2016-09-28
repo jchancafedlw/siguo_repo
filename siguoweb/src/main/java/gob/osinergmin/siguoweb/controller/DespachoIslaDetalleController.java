@@ -122,7 +122,11 @@ public class DespachoIslaDetalleController {
         			retorno = detalleislaservice.actualizarDetalleIsla(registro, usuarioDTO);
         			 if(retorno.get(ConstantesWeb.VV_RESULTADO).equals(ConstantesWeb.SUCCESS)){
      	                retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-     	                retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+     	                if(accion.equals("modificar")){
+     	                	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
+     	                }else{
+     	                	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+     	                }
      	            }else{
      	                log.error("Error en detalleislaeditar");
      	                retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);

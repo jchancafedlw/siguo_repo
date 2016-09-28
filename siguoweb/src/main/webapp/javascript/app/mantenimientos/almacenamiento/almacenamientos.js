@@ -237,12 +237,11 @@ var mantenimientoAlmacenamiento ={
 	        { name : "idAlmacenamiento.idAlmacenamiento", width : 55, sortable : false, hidden: true, align : "center" },
 		    { name : "numero", width : 120, sortable : false, hidden: false, align : "center" },
 	        { name : "exclusivo", width : 100, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionExclusivo"},
-	        { name : "sistemaRecVapores", width : 135, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
+	        { name : "sistemaRecVapores", width : 200, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
 	        { name : "idUnidMediCompartimiento.nombreCorto", width : 120, sortable : false, hidden: false, align : "center",formatter: "descripcionCapacidadCompartimiento"},
-	        { name : "capacidad", width : 120, sortable : false, hidden: true, align : "center"},
+	        { name : "capacidad", width : 130, sortable : false, hidden: true, align : "center"},
 	        { name : "estado", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUnidMediCompartimiento.idUnidadMedida", width : 50, sortable : false, hidden: true, align : "center" }
-		    
 	  	];
 	    
 	    var url = "/siguoweb/pages/almacenamiento/findCompartimientos";
@@ -284,6 +283,7 @@ var mantenimientoAlmacenamiento ={
             onSelectRow: function(rowid, status) {
             	var row=$('#grid'+nombreGrid).jqGrid("getRowData",rowid);
             	mantenimientoAlmacenamiento.procesarGridConsultaProductosAlmacenamiento('ProductoAlmacenamiento',idAlmacenamiento,rowid,row.numero);
+            	grid.resetSelection();
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
             	if(accion!='consultar'){
@@ -380,7 +380,7 @@ var mantenimientoAlmacenamiento ={
                 id: "idProductoXCompartimiento"
             },
             onSelectRow: function(rowid, status) {
-                grid.resetSelection();
+
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
             	
@@ -401,9 +401,9 @@ var mantenimientoCompartimiento ={
 	        { name : "idAlmacenamiento", width : 55, sortable : false, hidden: true, align : "center" },
 		    { name : "numero", width : 120, sortable : false, hidden: false, align : "center" },
 	        { name : "exclusivo", width : 100, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionExclusivo"},
-	        { name : "sistemaRecVapores", width : 135, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
+	        { name : "sistemaRecVapores", width : 200, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
 	        { name : "idUnidMediCompartimiento.nombreCorto", width : 120, sortable : false, hidden: false, align : "center",formatter: "descripcionCapacidadCompartimiento"},
-	        { name : "capacidad", width : 120, sortable : false, hidden: true, align : "center"},
+	        { name : "capacidad", width : 130, sortable : false, hidden: true, align : "center"},
 	        { name : "estado", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUnidMediCompartimiento.idUnidadMedida", width : 50, sortable : false, hidden: true, align : "center" }
 		    
@@ -892,6 +892,7 @@ var mantenimientoProducto ={
             onSelectRow: function(rowid, status) {
             	$('#idProductoSeleccionado').val(rowid);
             	$('#idProductoSeleccionadoMC').val(rowid);
+            	
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
                 
@@ -1061,7 +1062,9 @@ var mantenimientoProducto ={
 };
 
 $(function(){
-	$('#btnNuevoAlmacenamiento').click(function() {mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamiento('insertar',"",'gridAlmacenamiento');});
+	$('#btnNuevoAlmacenamiento').click(function() {
+		mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamiento('insertar',"",'gridAlmacenamiento');
+		});
 	
 	confirmer.start();
 	boton.closeDialog();

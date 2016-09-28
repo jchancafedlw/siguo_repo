@@ -70,7 +70,7 @@ completar registrar islas 13/08/2016      Cristian Gonzalez Torres
 			</div>
 			<div class="filaForm" id="contenedor_lado1">
 				<div class="labelGrande">
-					<label>Radio de Giro L1 (metros):</label>
+					<label>Radio de Giro L1 (metros): (*)</label>
 				</div>
 				<div> 
 					<select
@@ -85,7 +85,7 @@ completar registrar islas 13/08/2016      Cristian Gonzalez Torres
 			</div>
 			<div class="filaForm" id="contenedor_lado2" style="display: none;margin-bottom:10px;">
 				<div class="labelGrande">
-					<label>Radio de Giro L2 (metros):</label>
+					<label>Radio de Giro L2 (metros): (*)</label>
 				</div>
 				<select
 					id="idTipoRadioGiro2" name="idTipoRadioGiro2" class="divcombo" >

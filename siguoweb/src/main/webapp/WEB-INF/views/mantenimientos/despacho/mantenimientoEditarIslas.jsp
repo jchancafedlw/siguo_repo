@@ -69,7 +69,7 @@
 			</div>
 			<div class="filaForm" id="contenedor_lado1" style="margin-bottom:10px;">
 				<div class="labelGrande">
-					<label>Radio de Giro L1 (metros):</label>
+					<label>Radio de Giro L1 (metros): (*)</label>
 				</div>
 				<div> 
 					<select id="idTipoRadioGiro" name="idTipoRadioGiro" class="divcombo">
@@ -83,7 +83,7 @@
 			</div>
 			<div class="filaForm" id="contenedor_lado2" style="display: none;">
 				<div class="labelGrande">
-					<label>Radio de Giro L2 (metros):</label>
+					<label>Radio de Giro L2 (metros): (*)</label>
 				</div>
 				<select id="idTipoRadioGiro2" name="idTipoRadioGiro2" class="divcombo" >
 					<option value="">--Seleccione--</option>

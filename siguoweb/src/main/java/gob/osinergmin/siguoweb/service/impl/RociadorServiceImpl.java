@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import javax.inject.Inject;
 import javax.persistence.Query;
+
+import org.jfree.util.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -105,18 +107,19 @@ public class RociadorServiceImpl implements RociadorService{
 				pghRociador.setEstado(Constantes.CONSTANTE_ACTIVO);
 				pghRociador.setDatosAuditoria(usuarioDTO); 
 				if(cont==0){
-					if(cuarto.getIdMaestroColumna()!=null){
+					if(rociadorDTO.getIdTipoUbicacionRociador()!=null && rociadorDTO.getIdTipoUbicacionRociador().getCodigo().equals(Constantes.CODIGO_UBICACION_ROCIADOR_CUARTO_BOMBAS_CONTRA_INCENDIO)){
+						pghRociador.setIdTipoUbicacionRociador(cuarto);
+					} else if (rociadorDTO.getIdTipoUbicacionRociador()!=null && rociadorDTO.getIdTipoUbicacionRociador().getCodigo().equals(Constantes.CODIGO_UBICACION_ROCIADOR_PLATAFORMA_ENVASADO)){
+						pghRociador.setIdTipoUbicacionRociador(plataforma);
+					}
+					/*if(cuarto.getIdMaestroColumna()!=null){
 						pghRociador.setIdTipoUbicacionRociador(cuarto);
 						pghRociador.setIdUnidadMedidaTemperatura(idTemperatura);
-						//pghRociador.setEstado(Constantes.ESTADO_ACTIVO);
-						//pghRociador.setEstadoUbicacion(Constantes.ESTADO_ACTIVO);
 						
 					}else if(plataforma.getIdMaestroColumna()!=null){
 						pghRociador.setIdTipoUbicacionRociador(plataforma);
 						pghRociador.setIdUnidadMedidaTemperatura(idTemperatura);
-						//pghRociador.setEstado(Constantes.ESTADO_ACTIVO);
-						//pghRociador.setEstadoUbicacion(Constantes.ESTADO_ACTIVO);
-					}
+					}*/
 				}else if(cont==1){
 					pghRociador.setIdTipoUbicacionRociador(plataforma);
 					pghRociador.setIdUnidadMedidaTemperatura(idTemperatura);
@@ -150,6 +153,7 @@ public class RociadorServiceImpl implements RociadorService{
 				//Lista todos los rociadores con estadoUbicacion=1
 				query = crudService.getEm().createNamedQuery("PghRociador.findByUnidadSupervisada");
 				query.setParameter("idUnidadSupervisada", rociadorFilter.getIdUnidadSupervisadaDTO().getIdUnidadSupervisada());
+				LOG.info("pruebaaaa");
 			} else if(rociadorFilter.getIdRociador()!=null){
 				query = crudService.getEm().createNamedQuery("PghRociador.findByIdRociador");
 				query.setParameter("idRociador", rociadorFilter.getIdRociador());

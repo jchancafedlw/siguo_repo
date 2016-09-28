@@ -92,17 +92,31 @@ public class SistemaContraIncendioEquipoContraIncencioController {
     			listaEquipoContraIncendioDTO  = equipoContraIncendioService.findEquipoContraIncendio(filtro);
     			if(listaEquipoContraIncendioDTO!=null && listaEquipoContraIncendioDTO.size()>0){
     				EquipoContraIncendioDTO registro=listaEquipoContraIncendioDTO.get(0);
-    				registro.setGabineteManguerasClaseI(equipo.getGabineteManguerasClaseI());
-    				registro.setGabineteManguerasClaseIi(equipo.getGabineteManguerasClaseIi());
-    				registro.setGabineteManguerasClaseIii(equipo.getGabineteManguerasClaseIii());
-    				registro.setHidrantesPlanta(equipo.getHidrantesPlanta());
-    				registro.setConexionBomberos(equipo.getConexionBomberos());
-    				registro.setMonitoresAgua(equipo.getMonitoresAgua());
-    				equipo=equipoContraIncendioService.actualizarEquipoContraIncendio(registro, usuarioDTO);
+    				//Validar que exista cambios a modificar
+    				if(!(registro.getGabineteManguerasClaseI().equals(equipo.getGabineteManguerasClaseI()) &&
+    						registro.getGabineteManguerasClaseIi().equals(equipo.getGabineteManguerasClaseIi())	&&
+    						registro.getGabineteManguerasClaseIii().equals(equipo.getGabineteManguerasClaseIii()) &&
+    						registro.getHidrantesPlanta().equals(equipo.getHidrantesPlanta()) &&
+    						registro.getConexionBomberos().equals(equipo.getConexionBomberos()) &&
+    						registro.getMonitoresAgua().equals(equipo.getMonitoresAgua()))){
+    					
+    					registro.setGabineteManguerasClaseI(equipo.getGabineteManguerasClaseI());
+        				registro.setGabineteManguerasClaseIi(equipo.getGabineteManguerasClaseIi());
+        				registro.setGabineteManguerasClaseIii(equipo.getGabineteManguerasClaseIii());
+        				registro.setHidrantesPlanta(equipo.getHidrantesPlanta());
+        				registro.setConexionBomberos(equipo.getConexionBomberos());
+        				registro.setMonitoresAgua(equipo.getMonitoresAgua());
+        				equipo=equipoContraIncendioService.actualizarEquipoContraIncendio(registro, usuarioDTO);
+        				
+        				salida.put("equipo", equipo);
+        				salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+        				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
     				
-    				salida.put("equipo", equipo);
-    				salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-    				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
+    				}else{
+    					salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+        				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
+    				}
+    				
     		    } 
             }
             model.addAttribute("accionMantenimientoEquipo", accion);	            

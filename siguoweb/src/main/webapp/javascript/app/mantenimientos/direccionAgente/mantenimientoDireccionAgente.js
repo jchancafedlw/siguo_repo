@@ -74,9 +74,7 @@ var mantDireccionAgente = (function(){
 		});
 		
 		$(document).ready(function() {			
-			var validarLatitudLongitud = $('#divMensajeValidaFormMantDireccionUnidadSupervisada');
-			validarLatitudLongitud.hide();
-			validarLatitudLongitud.html("");
+			
 			
 			mantDireccionAgente.cargarProvincias();			
 			$('#cmbProvinciaDUS').val($('#idProvinciaDireccionUnidadSupervisada').val());
@@ -268,6 +266,9 @@ var mantDireccionAgente = (function(){
 		$('#txtEastingPunto').val($('#txtEastingPunto').val().trim());
 		
 		var validar = $('#frmMantDireccionUnidadSupervisada').validateAllForm("#divMensajeValidaFormMantDireccionUnidadSupervisada");
+		var validarMensajesError = $('#divMensajeValidaFormMantDireccionUnidadSupervisada');
+		validarMensajesError.hide();
+		validarMensajesError.html("");
 		if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.utm){
 				//Conversión de UTM a Latitud y Longitud
 				latlon = new Array(2);
@@ -276,20 +277,33 @@ var mantDireccionAgente = (function(){
 				zone = $('#txtZonaPunto').val();	
 				
 		        var x, y, zone, southhemi;  
-		        if (isNaN (parseFloat (utmX))) {
-		            alert ("Por favor ingrese un valor valido para el ESTE UTM.");
-		            return false;
-		        }
+
+				if(isNaN (parseFloat (utmX))){
+					validarMensajesError.show();
+					validarMensajesError.html("Por favor ingrese un valor valido para el ESTE UTM");
+					 return false;
+				}else {
+					validarMensajesError.hide();
+					validarMensajesError.html("");
+				}
 		        x = parseFloat (utmX);
 		        if (isNaN (parseFloat (utmY))) {
-		            alert ("Por favor ingrese un valor valido para NORTE UTM.");
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("Por favor ingrese un valor valido para NORTE UTM.");
 		            return false;
-		        }
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
 		        y = parseFloat (utmY);
 		        if (isNaN (parseInt (zone))) {
-		            alert ("Por favor ingrese una zona valida UTM.");
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("Por favor ingrese una zona valida UTM.");
 		            return false;
-		        }
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
 		        zone = parseFloat (zone);
 		        southhemi=true;
 		        UTMXYToLatLon (x, y, zone, southhemi, latlon);
@@ -306,17 +320,25 @@ var mantDireccionAgente = (function(){
 		        
 				
 		        if ((lat < -90.0) || (90.0 < lat)) {
-		            alert ("La latitud ingresada esta fuera de rango.  " +
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("La latitud ingresada esta fuera de rango.  " +
 		                   "Por favor ingrese un valor comprendido entre [-90, 90].");
 		            return;
-		        }
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
 		        lon = parseFloat ( $('#txtPuntoY').val());
 		    	
 		        if ((lon < -180.0) || (180.0 <= lon)) {
-		            alert ("La longitud ingresada esta fuera de rango.  " +
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("La longitud ingresada esta fuera de rango.  " +
 		                   "Por favor ingrese un valor comprendido entre [-180, 180).");
 		            return false;
-		        }
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
 		        
 		        // Compute the UTM zone.
 		        zone1 = Math.floor ((lon + 180.0) / 6) + 1;

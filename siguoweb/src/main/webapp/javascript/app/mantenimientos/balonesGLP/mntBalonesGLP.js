@@ -214,9 +214,14 @@ var mantenimientoGalonesGLP = ( function(){
 		$.post(URL, 
 			$("#balonGlpForm").serialize(), 
 			function(data) {
-				mensajeGrowl("success", "Se grabó correctamente", "");	
+			if(data.resultado=="SUCCESS"){
+				mensajeGrowl("success", data.mensaje, "");	
 				$('#dlgNuevoBalonGLP').dialog("close");
 				gridBombaGLP();
+			} else {
+                mensajeGrowl("error", data.mensaje, "");
+            }
+				
 			}
 		);	
 	}
@@ -229,9 +234,13 @@ var mantenimientoGalonesGLP = ( function(){
 			URL, 
 			$("#balonGlpForm").serialize(), 
 			function(data) {
-				mensajeGrowl("success", "Se actualizó correctamente", "");	
+				if(data.resultado=="SUCCESS"){
+					mensajeGrowl("success", data.mensaje, "");	
 				$('#dlgNuevoBalonGLP').dialog("close");
-				gridBombaGLP();						
+				gridBombaGLP();	
+				} else {
+	                mensajeGrowl("error", data.mensaje, "");
+	            }
 				
 			}
 		);
@@ -256,7 +265,7 @@ var mantenimientoGalonesGLP = ( function(){
 			success:function(data){
 				ocultaLoading();
 				if( data.resultado=="SUCCESS"){
-					mensajeGrowl("success", "Se eliminó correctamente", "");
+					mensajeGrowl("success", "Se eliminó el registro satisfactoriamente", "");
 					gridBombaGLP();
 				}else{
 					mensajeGrowl("error", data.mensaje, "");

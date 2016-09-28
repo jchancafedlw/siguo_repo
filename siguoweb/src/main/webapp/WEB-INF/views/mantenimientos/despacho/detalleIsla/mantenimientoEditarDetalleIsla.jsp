@@ -49,7 +49,7 @@
                 </div>
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
-                        <label>Tipo de Despacho</label>
+                        <label>Tipo de Despacho: (*)</label>
                     </div>
                     <div> 
                         <select

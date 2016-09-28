@@ -60,11 +60,9 @@ public interface EmpresaContactoService {
 	
 	public Map<String, Object> gabarEmpresaContacto(EmpresaContactoDTO contacto, UsuarioDTO usuario) throws EmpresaContactoException;
 
-	Map<String, Object> actualizarEmpresaContacto(EmpresaContactoDTO empresaContactoDTO, UsuarioDTO usuario)
-			throws EmpresaContactoException;
+	Map<String, Object> actualizarEmpresaContacto(EmpresaContactoDTO empresaContactoDTO, UsuarioDTO usuario) throws EmpresaContactoException;
 
-	Map<String, Object> eliminarEmpresaContacto(
-			EmpresaContactoDTO empresaContactoDTO, UsuarioDTO usuario);
+	Map<String, Object> eliminarEmpresaContacto(EmpresaContactoDTO empresaContactoDTO, UsuarioDTO usuario) throws EmpresaContactoException;
 	/* OSINE_SFS-598 - RSIS 8 - Inicio */
 	public List<EmpresaContactoDTO> listarDatosContactoTipoRepresentante(Long idUnidadSupervisada, Long idTipoContacto) throws EmpresaContactoException;
 	/* OSINE_SFS-598 - RSIS 8 - Fin */

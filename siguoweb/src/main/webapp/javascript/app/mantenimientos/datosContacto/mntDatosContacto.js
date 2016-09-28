@@ -197,7 +197,7 @@ var mantenimientoDatosContactos = {
 								    	        }else{
 								    	        	validarTelefono.hide();
 						    	        			validarTelefono.html("");
-						    	        			pregunta = constant.preguntaConfirmacion.save;
+						    	        			pregunta = constant.preguntaConfirmacion.edit;
 						    	        			confirmer.open(pregunta,"mantenimientoDatosContactos.procEditarDatoscontacto()");	
 								    	        			 
 								    	        	}
@@ -219,10 +219,14 @@ var mantenimientoDatosContactos = {
 			URL, 
 			$("#DatosContactoForm").serialize(), 
 			function(data) {
-				var mensaje_grabar_exito = constant.confirm.save;
-				mensajeGrowl("success", mensaje_grabar_exito, "");	
-				$('#dialogMantenimientoDatosContacto').dialog("close");
-				mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
+				ocultaLoading();
+	            if(data.resultado=="SUCCESS"){
+					mensajeGrowl("success", data.mensaje, "");	
+					$('#dialogMantenimientoDatosContacto').dialog("close");
+					mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
+	            } else {
+	                mensajeGrowl("error", data.mensaje, "");
+	            }
 				
 			}
 		);
@@ -235,11 +239,14 @@ var mantenimientoDatosContactos = {
 			URL, 
 			$("#DatosContactoForm").serialize(), 
 			function(data) {
-				var mensaje_editar_exito = constant.confirm.edit;
-				mensajeGrowl("success", mensaje_editar_exito, "");	
-				$('#dialogMantenimientoDatosContacto').dialog("close");
-				mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
-				
+				ocultaLoading();
+	            if(data.resultado=="SUCCESS"){
+					mensajeGrowl("success", data.mensaje, "");	
+					$('#dialogMantenimientoDatosContacto').dialog("close");
+					mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
+	            } else {
+	                mensajeGrowl("error", data.mensaje, "");
+	            }
 			}
 		);
 	},
@@ -263,8 +270,7 @@ var mantenimientoDatosContactos = {
 			success:function(data){
 				ocultaLoading();
 				if( data.resultado=="SUCCESS"){
-					var mensaje_eliminar_exito = constant.confirm.anular;
-					mensajeGrowl("success", mensaje_eliminar_exito, "");
+					mensajeGrowl("success", data.mensaje, "");
 					mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
 				}else{
 					mensajeGrowl("error", data.mensaje, "");
