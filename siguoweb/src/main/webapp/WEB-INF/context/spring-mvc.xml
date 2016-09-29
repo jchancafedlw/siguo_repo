@@ -51,6 +51,17 @@
         <property name="suffix" value=".jsp"/>
         <property name="order" value="1" />
     </bean>
+	<!-- OSINE_SFS-598 - RSIS 18 - Inicio -->
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
+    	<property name="locations">
+            <list>
+				<value>file:/data/properties/siguoweb.properties</value>
+				<value>file:/data/properties/nps_parametros.properties</value>
+            </list>
+        </property>
+   </bean>
+   <!-- OSINE_SFS-598 - RSIS 18 - Fin -->
+
 
     <bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
         <property name="basenames">
