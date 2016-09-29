@@ -1,3 +1,7 @@
 SET SERVEROUTPUT ON
+
 @pase/SCRIPT_DML_OSI_04.sql
+
+@pase/SCRIPT_DML_OSI_05.sql
+
 commit;
