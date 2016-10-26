@@ -107,34 +107,34 @@ function validaCampos(value, tipo) {
     if (tipo.indexOf("[SL]") !== -1) {
     	var expreg = /^$|^([á-úÁ-Ú]|[a-zA-ZÑ]|\s)*$/;
         if (!expreg.test(value)) {
-            mensaje = "Formato de solo letras";
+            mensaje = "Formato de solo letras.";
             return mensaje;
         }
     }
     if (tipo.indexOf("[SN]") !== -1) {
         var expreg = new RegExp("^$|[1-9][0-9]*");
         if (!expreg.test(value)) {
-            mensaje = "Formato de solo Números";
+            mensaje = "Formato de solo Números.";
             return mensaje;
         }
     }
     if (tipo.indexOf("[SN2D]") !== -1) {
         var expreg = new RegExp("(^$)|(^[1-9][0-9]*)(\.[0-9]{1,2})?$");//
         if (!expreg.test(value)) {        	
-            mensaje = "Formato de solo números hasta con 2 decimales";
+            mensaje = "Formato de solo n&uacute;meros hasta con 2 decimales";
             return mensaje;
         }
     }
     if (tipo.indexOf("[CORREO]") !== -1) {
         var expreg = new RegExp("(^$|^.*@.*\..*$)");  
         if (!expreg.test(value)) {
-            mensaje = "Ingrese un formato valido de correo";
+            mensaje = "Ingrese un formato v&aacute;lido de correo.";
             return mensaje;
         }
     }
     if (tipo.indexOf("[YEAR]") !== -1) {
         if(value < 1990 || value > 3000){
-        	mensaje = "Ingrese un valir valido para el Año";
+        	mensaje = "Ingrese un valir v&aacute;lido para el Año.";
             return mensaje;
         }
     }
@@ -142,7 +142,7 @@ function validaCampos(value, tipo) {
         var expreg = /^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/;
         if (!expreg.test(value.trim())) 
         {
-            mensaje = "Ingrese un formato valido para la fecha";
+            mensaje = "Ingrese un formato v&aacute;lido para la fecha.";
             return mensaje;
         }
     }

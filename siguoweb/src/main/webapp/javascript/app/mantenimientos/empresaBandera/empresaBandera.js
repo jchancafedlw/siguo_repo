@@ -133,7 +133,7 @@ var empresaBandera = (function(){
                     draggable: true,
                     autoOpen: true,
                     height:"auto",
-                    width: "900",
+                    width: "1100",
                     position: ['center', 'top+80'],
                     modal: true,
                     dialogClass: 'dialog',

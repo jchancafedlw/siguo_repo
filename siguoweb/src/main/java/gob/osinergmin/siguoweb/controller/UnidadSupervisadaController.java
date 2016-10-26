@@ -201,10 +201,10 @@ public class UnidadSupervisadaController {
 	        int[] auxiliar=new int[1];
 	        auxiliar[0]=0;	    
 		    
-		    MaestroColumnaViewDTO EstadoProcesoRH = maestroColumnaService.buscarCodigo(gob.osinergmin.siguoweb.util.Constantes.DOMINIO_ESTADO_RHO, gob.osinergmin.siguoweb.util.Constantes.CODIGO_VIGENTE_ESTADO_RHO);
-		    if(EstadoProcesoRH!=null){
-		    	filtro.setEstadoHidrocarburo(EstadoProcesoRH.getIdMaestroColumna());
-		    }
+//		    MaestroColumnaViewDTO EstadoProcesoRH = maestroColumnaService.buscarCodigo(gob.osinergmin.siguoweb.util.Constantes.DOMINIO_ESTADO_RHO, gob.osinergmin.siguoweb.util.Constantes.CODIGO_VIGENTE_ESTADO_RHO);
+//		    if(EstadoProcesoRH!=null){
+//		    	filtro.setEstadoHidrocarburo(EstadoProcesoRH.getIdMaestroColumna());
+//		    }
 		    
 		    String codigosActividad="";
 		    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(new OrgaActiModuSeccFilter());
@@ -686,9 +686,9 @@ public class UnidadSupervisadaController {
 			arbolActividades += "<li id='" + actividadPadre.getIdActividad()
 					+ "' class='folder'>" + actividadPadre.getNombre() + "<ul>";
 			for (ActividadViewDTO actividadHijo : listaActividadHijoDTO) {
-				if (actividadPadre.getIdActividad() == actividadHijo
-						.getIdActividadPadre()) {
-
+				/* OSINE_SFS-598 - RSIS 05 - Fin */
+				if (actividadPadre.getIdActividad().toString().equals(actividadHijo.getIdActividadPadre().toString())) {
+				/* OSINE_SFS-598 - RSIS 05 - Fin */
 					arbolActividades += "<li id='"
 							+ actividadHijo.getIdActividad() + "'>"
 							+ actividadHijo.getNombre() + "</li>";

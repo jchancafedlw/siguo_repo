@@ -19,11 +19,15 @@
 		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/empresaBandera/mantenimientoEmpresaBandera.js" />" charset="utf-8"></script>
 		<style>	
 			.contenedorMantEB {overflow:hidden;margin:0 auto;width:100%;}			
-			.divIzqMantEB{float:left; width:33%;text-align:left;padding: 0;}
-			.divDerMantEB{float:right;width:33%;text-align:left;}
-			.divCentMantEB{display:inline-block;width:33%;text-align:left;}
-			.divInfMantEB{float:left;width:100%;}
-			.divBottomBuscarMantEB{margin:0 auto;width:11%;text-align:center;margin-top: 14%;}
+/* 			.divIzqMantEB{float:left; width:33%;text-align:left;padding: 0;} */
+			.divIzqMantEB{float:left; width:350px;text-align:left;padding: 0;}
+/* 			.divDerMantEB{float:right;width:33%;text-align:left;} */
+			.divDerMantEB{float:left;width:350px;text-align:left;}
+/* 			.divCentMantEB{display:inline-block;width:33%;text-align:left;} */
+			.divCentMantEB{float:left;width:350px;text-align:left;}
+/* 			.divInfMantEB{float:left;width:100%;} */
+/* 			.divInfMantEB{width:1000px;} */
+			.divBottomBuscarMantEB{margin:0 auto;width:11%;text-align:center;margin-top: 3%;}
 			.display{display:none;}	
 		</style>
 	</head>
@@ -57,8 +61,8 @@
 					<div class="divIzqMantEB">
 						<div class="filaForm">
 			            	<div class="lbl-small"><label>Departamento:</label></div>
-			                <div class="slct-medium">
-		                    	<select id="cmbDepartamentoEB">
+			                <div class="">
+		                    	<select id="cmbDepartamentoEB" style="width:225px">
 									<option value="">--Seleccione--</option>
 									<c:forEach items="${listaDepartamentos}" var="dep">
 								 		<option value="${dep.idDepartamento}"
@@ -68,11 +72,25 @@
 			                 </div>
 			             </div>	
 			         </div>
+			         <div class="divCentMantEB">
+			             <div class="filaForm">
+			            	<div class="lbl-small"><label>Provincia:</label></div>
+		                	<div class="">
+		                    	<select id="cmbProvinciaEB" style="width:240px">
+									<option value="">--Seleccione--</option>
+									<c:forEach items="${listaProvincias}" var="prov">
+												<option value="${prov.idProvincia}"
+													${empresaBandera.provincia.idProvincia == prov.idProvincia ? 'selected="selected"' : ''}>${prov.nombre}</option>
+									</c:forEach>
+								</select>
+		                 	</div>
+			             </div>	
+			         </div>
 			         <div class="divDerMantEB">
 			         	<div class="filaForm">
 			            	<div class="lbl-small"><label>Distrito:</label></div>
-		                	<div class="slct-medium">
-		                    	<select id="cmbDistritoEB">
+		                	<div class="">
+		                    	<select id="cmbDistritoEB" style="width:225px">
 									<option value="">--Seleccione--</option>
 									<c:forEach items="${listaDistritos}" var="dist">
 												<option value="${dist.idDistrito}"
@@ -82,19 +100,7 @@
 		                 	</div>
 			             </div>		             
 			         </div>
-			         <div class="divCentMantEB">
-			             <div class="filaForm">
-			            	<div class="lbl-small"><label>Provincia:</label></div>
-		                	<div class="slct-medium">
-		                    	<select id="cmbProvinciaEB">
-									<option value="">--Seleccione--</option>
-									<c:forEach items="${listaProvincias}" var="prov">
-												<option value="${prov.idProvincia}"
-													${empresaBandera.provincia.idProvincia == prov.idProvincia ? 'selected="selected"' : ''}>${prov.nombre}</option>
-									</c:forEach>
-								</select>
-		                 	</div>
-			             </div>	
+			         <div style="clear:both;">
 			         </div>
 				</div>
 			</form>

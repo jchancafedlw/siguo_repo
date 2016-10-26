@@ -25,6 +25,8 @@
 			.divcombomin {width: 100px !important;}
 			.divinput {width: 60px !important;}
 			.thead{background:#002c53;color:#fff;font-weight:bold;}
+			.paddingBetweenCols td{ padding:0 5px 0 5px; }
+/* 			.paddingBetweenCols tr{ padding:0 3px 0 3px; } */
 	</style>
 </head>
 <body>
@@ -58,7 +60,7 @@
 	                 <div style="clear:both;"></div>
 	           	</div>           
             	<div class="fila-Form" id="idtabla1">
-           			<table>
+           			<table class="paddingBetweenCols">
            				<thead height="20px">
            					<th style="display: none,"></th>
            					<td class="thead" style="text-align: center;">Cantidad (*)</td>
@@ -129,7 +131,7 @@
 	                    <div style="clear:both;"></div>
 	                </div>
           	 		<div class="fila-Form" id="idtabla2">
-           				<table>
+           				<table class="paddingBetweenCols">
 	           				<thead height="20px">
 	           					<th style="display: none,"></th>
 	           					<td class="thead" style="text-align: center;">Cantidad (*)</td>

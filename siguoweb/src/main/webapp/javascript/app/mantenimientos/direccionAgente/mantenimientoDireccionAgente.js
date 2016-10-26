@@ -280,7 +280,7 @@ var mantDireccionAgente = (function(){
 
 				if(isNaN (parseFloat (utmX))){
 					validarMensajesError.show();
-					validarMensajesError.html("Por favor ingrese un valor valido para el ESTE UTM");
+					validarMensajesError.html("Por favor ingrese un valor válido para el ESTE UTM");
 					 return false;
 				}else {
 					validarMensajesError.hide();
@@ -289,7 +289,7 @@ var mantDireccionAgente = (function(){
 		        x = parseFloat (utmX);
 		        if (isNaN (parseFloat (utmY))) {
 		        	validarMensajesError.show();
-		        	validarMensajesError.html("Por favor ingrese un valor valido para NORTE UTM.");
+		        	validarMensajesError.html("Por favor ingrese un valor válido para NORTE UTM.");
 		            return false;
 		        }else {
 		        	validarMensajesError.hide();
@@ -298,7 +298,7 @@ var mantDireccionAgente = (function(){
 		        y = parseFloat (utmY);
 		        if (isNaN (parseInt (zone))) {
 		        	validarMensajesError.show();
-		        	validarMensajesError.html("Por favor ingrese una zona valida UTM.");
+		        	validarMensajesError.html("Por favor ingrese una zona válida UTM.");
 		            return false;
 		        }else {
 		        	validarMensajesError.hide();
@@ -309,6 +309,30 @@ var mantDireccionAgente = (function(){
 		        UTMXYToLatLon (x, y, zone, southhemi, latlon);
 		        $('#txtPuntoY').val(RadToDeg (latlon[1]));
 		        $('#txtPuntoX').val(RadToDeg (latlon[0]));
+		        
+		        lat = parseFloat ($('#txtPuntoX').val());
+		        
+				
+		        if ((lat < -90.0) || (90.0 < lat)) {  
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("La latitud ingresada esta fuera de rango.  " +
+		                   "Por favor ingrese un valor comprendido entre [-90, 90].");
+		            return false;
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
+		        lon = parseFloat ( $('#txtPuntoY').val());
+		    	
+		        if ((lon < -180.0) || (180.0 <= lon)) {
+		        	validarMensajesError.show();
+		        	validarMensajesError.html("La longitud ingresada esta fuera de rango.  " +
+		                   "Por favor ingrese un valor comprendido entre [-180, 180).");
+		            return false;
+		        }else {
+		        	validarMensajesError.hide();
+		        	validarMensajesError.html("");
+				}
 
 		     } else if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.geo){
 		    
@@ -318,12 +342,11 @@ var mantDireccionAgente = (function(){
 				
 		        lat = parseFloat ($('#txtPuntoX').val());
 		        
-				
-		        if ((lat < -90.0) || (90.0 < lat)) {
+		        if ((lat < -90.0) || (90.0 < lat)) {  
 		        	validarMensajesError.show();
 		        	validarMensajesError.html("La latitud ingresada esta fuera de rango.  " +
 		                   "Por favor ingrese un valor comprendido entre [-90, 90].");
-		            return;
+		            return false;
 		        }else {
 		        	validarMensajesError.hide();
 		        	validarMensajesError.html("");
@@ -350,6 +373,8 @@ var mantDireccionAgente = (function(){
 				$("#txtEastingPunto").val(xy[0]);
 				$("#txtNorthingPunto").val(xy[1]);
 				$("#txtBandaPunto").val("L");
+				
+				
 				}
 		     }
 		

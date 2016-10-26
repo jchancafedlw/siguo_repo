@@ -1623,3 +1623,8 @@ function validaLongitudInput(input) {
     }	
     return valido;
 }
+
+function limpiarMensajesValidacion(objeto){
+	$(objeto).hide();
+	$("input, select, textarea").removeClass("error");
+}

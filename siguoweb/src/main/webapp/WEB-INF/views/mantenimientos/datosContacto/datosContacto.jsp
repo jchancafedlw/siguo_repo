@@ -27,8 +27,8 @@
 	<body>
 		<input type="hidden" id="idUnidadSupervisada" name="idUnidadSupervisada" value="${idUnidadSupervisada}">
     	<input type="hidden" id="accion" value="${accion}">
-    	<div style="width: 1090px;margin-left:1%;">			
-			<div style="width: 622px;">
+    	<div style="width: 1240px;margin-left:1%;">			
+			<div style="width:772px;">
 				<div id="botonesDerechaBomba" style="margin-bottom:10px;text-align:right;">
 					<table>
 		    			<tr class="horizontalTableSpacer"></tr>
@@ -64,7 +64,7 @@
 				   <input type="hidden" id="idUnidadSupervisada" name="idUnidadSupervisada" value="${idUnidadSupervisada}">
 				   <input type="hidden" id="idEmpresaContacto" name="idEmpresaContacto" value="${idEmpresaContacto}">
 			    	
-			    	<div id="divMensajeValidacion" class="errorMensaje" style="display: none"  tabindex="1"></div>
+			    	<div id="divMensajeValidacionContacto" class="errorMensaje" style="display: none"  tabindex="1"></div>
 			    	<table class="centerTable" id="empresaContactoDtoTable" style="border-spacing:10px;">
 		    		   	<tr>
 							<td>

@@ -143,7 +143,7 @@ var mantValvulaActuacionView = (function(){
 	 function procesarGridDetalleValvulaActuacion(){	
 		// Listar Valvula Actuacion
 		 	index=0;
-		 	var nombres = ['idDetalleValvulaActuacion', 'idValvulaActuacion', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo Instalaci&oacute;n', 'Rociadores Piloto', 'Cantidad(*)', 'Marca(*)', 'Color Bulbo', 'Temperatura(*C)', 'Factor K'];
+		 	var nombres = ['idDetalleValvulaActuacion', 'idValvulaActuacion', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo de Instalaci&oacute;n', 'Rociadores Piloto', 'Cantidad(*)', 'Marca(*)', 'Color Bulbo', 'Temperatura(*C)', 'Factor K'];
 		    var columnas = [
 		        { name : "idDetalleValvulaActuacion", width : 20, sortable : false, hidden:true, align : "left" },
 		        { name : "idValvulaActuacion", width : 20, sortable : false, hidden:true, align : "left" },
@@ -152,7 +152,9 @@ var mantValvulaActuacionView = (function(){
 				{ name : "tanque.numeroTanque", width : 40, sortable : false, align : "center" },
 				{ name : "tanque.serie", width : 70, sortable : false, align : "left" },
 				{ name : "tanque.idTipoTanque.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
-				{ name : "tanque.idTipoTanque.codigo", width : 50, sortable : false, align : "center", formatter:"descripcionTanquePulmon" },
+				//{ name : "tanque.idTipoTanque.codigo", width : 50, sortable : false, align : "center", formatter:"descripcionTanquePulmon" },
+				//{ name : "tanque.idTipoTanque.codigo", width : 50, sortable : false, align : "center", hidden:true },
+				{ name : "tanque.idTipoTanque.descripcion", width : 90, sortable : false, align : "center"},
 				{ name : "tanque.idTipoInstalacion.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
 				{ name : "tanque.idTipoInstalacion.descripcion", width : 90, sortable : false, align : "left" },
 				{ name : "rociadorPiloto", width : 70, sortable : false, align : "center", formatter:"formatoRociadorPilto" },

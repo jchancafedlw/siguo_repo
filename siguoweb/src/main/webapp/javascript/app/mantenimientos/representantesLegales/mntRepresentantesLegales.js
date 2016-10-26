@@ -120,6 +120,8 @@ var mantenimientoRepresentantesLegales = {
 		    });
     },
 	abrirNuevoRepresentantesLegales: function(accion, rowid, idGrid){
+		limpiarMensajesValidacion("#divMensajeValidacion");
+		
 		var row=$('#'+idGrid).jqGrid("getRowData",rowid);
 		switch (accion){
 	        case 'insertar' :
@@ -369,6 +371,9 @@ var mantenimientoRepresentantesLegales = {
 
 
 $(function(){
+	
+	
+	
 	boton.closeDialog();
 	$('#btnNuevoRepresentantesLegales').click(function() {
 	mantenimientoRepresentantesLegales.abrirNuevoRepresentantesLegales('insertar',"",'gridRepresentantesLegales');

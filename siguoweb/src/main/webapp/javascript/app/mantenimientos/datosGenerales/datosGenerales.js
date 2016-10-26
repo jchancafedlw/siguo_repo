@@ -62,7 +62,11 @@ var general = (function(){
 	            	$('#txtRUCUO').val(data.unidadOperativa.ruc);
 	            	$('#tipoDatosGenerales').val(data.tipo);
 	            	$('#menuCircular li').removeClass('disabled');
-	            	$('#tabsSecciones li').removeClass('disabled');	
+	            	$('#tabsSecciones li').removeClass('disabled');
+	            	
+	            	$('#tabsSecciones li a').prop( "disabled", false );
+	            	$('#tabsSecciones li a').removeClass("estiloSeccionBloqueada");
+        		    
 	            	$('#tipo').val('MO');
 	            	$('#IdUnidadSupervisada').val(data.idUnidadSupervisada);
 	            	

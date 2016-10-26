@@ -65,7 +65,7 @@
 	                </div>
 	                <div style="width:110px;">
 	                </div>
-	                <div class="divbomba"><label >Presion Nominal(PSI)(*):</label></div>
+	                <div class="divbomba"><label >Presi&oacute;n Nominal(PSI)(*):</label></div>
 	                    
 	                <div>
 	                  	<input type="text" id="idPresionNominal" name="idPresionNominal" maxlength="4" class="divcaja" value="${bomba.presionNominal}" validate="[O]"/>

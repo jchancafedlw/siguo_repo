@@ -23,7 +23,13 @@
 			.disabled  {
 			   pointer-events:none; 
 			   opacity:0.6; 
+			   cursor: default !important;
 			}		
+			.estiloSeccionBloqueada{
+				color:FFFFFF;
+				cursor: default;
+				background-color:#9BC5DB;
+			}
 		</style>	
 		<input type="hidden" id="tipo" value="${tipo}">
 		<input type="hidden" id="IdUnidadSupervisada" value="${IdUnidadSupervisada}">

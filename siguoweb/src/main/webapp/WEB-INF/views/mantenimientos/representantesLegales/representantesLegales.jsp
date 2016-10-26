@@ -70,7 +70,7 @@
 								<label for="cmbTipoContacto">Tipo Representante(*): </label>
 							</td>
 							<td colspan="2">
-								<select style="width: 240px;" id="cmbTipoContacto" name="idTipoContacto.idMaestroColumna"  validate="[O]">
+								<select style="width: 260px;" id="cmbTipoContacto" name="idTipoContacto.idMaestroColumna"  validate="[O]">
 									<option value="">--Seleccione--</option>
 									<c:forEach items="${listaTipoRepresentante}" var="tb">
 			                        	<option value='${tb.idMaestroColumna}' >${tb.descripcion}</option>
@@ -83,18 +83,18 @@
 								<label for="cmbTipoDcocumento">Tipo Documento(*): </label>									
 							</td>
 							<td>
-								 <select style="width: 240px;" id="cmbtipoDocumentoIdentidad" name="tipoDocumentoIdentidad.idMaestroColumna" validate="[O]">
+								 <select style="width: 260px;" id="cmbtipoDocumentoIdentidad" name="tipoDocumentoIdentidad.idMaestroColumna" validate="[O]">
 		                         <option value="">--Seleccione--</option>
 		                         <c:forEach items="${listaTipoDocumento}" var="tb">
 		                         	<option value='${tb.idMaestroColumna}'>${tb.descripcion}</option>
 		                         </c:forEach>
 	                      </select>
-							</td>					
-							<td>
-								<label for="txtNroDocumentoRl">Numero de Documento(*): </label>
 							</td>
 							<td>
-								<input   id="txtNroDocumentoRl" type="text" maxlength="0"  placeholder=""  validate="[O]" name="numeroDocIdentidad" style="width: 214px;">
+								<label for="txtNroDocumentoRl">Número de Documento(*): </label>
+							</td>
+							<td>
+								<input   id="txtNroDocumentoRl" type="text" maxlength="0"  placeholder=""  validate="[O]" name="numeroDocIdentidad" style="width: 240px;">
 							</td>
 						</tr>
 		    		   	<tr>
@@ -102,7 +102,7 @@
 								<label for="txtNombres">Nombres(*): </label>
 							</td>
 							<td>
-								<input  id="txtNombres" type="text" name="nombre" validate="[O]" maxlength="100" style="width: 214px;"/>
+								<input  id="txtNombres" type="text" name="nombre" validate="[O]" maxlength="100" style="width: 240px;"/>
 							</td>
 						</tr>
 						<tr>
@@ -110,14 +110,14 @@
 								<label for="txtApellidoPaterno">Apellido Paterno(*): </label>
 							</td>
 							<td>
-								<input  id="txtApellidoPaterno" type="text" name="apellidoPaterno"    validate="[O]" maxlength="50" style="width: 214px;"/>
+								<input  id="txtApellidoPaterno" type="text" name="apellidoPaterno"    validate="[O]" maxlength="50" style="width: 240px;"/>
 							</td>
 						
 							<td>
 								<label for="txtApellidoMaterno">Apellido Materno: </label>
 							</td>
 							<td>
-								<input id="txtApellidoMaterno" type="text" name="apellidoMaterno"  maxlength="50" style="width: 214px;"/>
+								<input id="txtApellidoMaterno" type="text" name="apellidoMaterno"  maxlength="50" style="width: 240px;"/>
 							</td>
 						</tr>
 						<tr>
@@ -133,23 +133,22 @@
 								<label for="txtTelefonoPersonal">Tel&eacute;fono Personal: </label>
 							</td>
 							<td>
-								<input  id="txtTelefonoPersonal" type="text" name="telefonoPersonal" placeholder="Número de 9 dígitos"   minlength="9" maxlength="9" style="width: 214px;"/>
+								<input  id="txtTelefonoPersonal" type="text" name="telefonoPersonal" placeholder="Número de 9 dígitos"   minlength="9" maxlength="9" style="width: 240px;"/>
 							</td>
 							<td>
 								<label  for="txtTelefonoContacto">Tel&eacute;fono Contacto(*): </label>
-								
+
 							</td>
 							<td>
-								<input id="txtTelefonoContacto" type="text" name="telefonoContacto" validate="[O]" placeholder="Número de 9 dígitos"  minlength="9"  maxlength="9" style="width: 214px;"/>
+								<input id="txtTelefonoContacto" type="text" name="telefonoContacto" validate="[O]" placeholder="Número de 9 dígitos"  minlength="9"  maxlength="9" style="width: 240px;"/>
 							</td>
 						</tr>
 						<tr>
 							<td>
 								<label for="txtCorreo">Correo Electr&oacute;nico(*): </label>
-								
 							</td>
 							<td colspan="3">
-								<input id="txtCorreo" type="text" name="correoElectronico" style="width: 612px;" validate="[CORREO][O]" placeholder="alguien@ejemplo.com" maxlength="50"/>
+								<input id="txtCorreo" type="text" name="correoElectronico" style="width: 656px;" validate="[CORREO][O]" placeholder="alguien@ejemplo.com" maxlength="50"/>
 							</td>
 						</tr>
 					</table>

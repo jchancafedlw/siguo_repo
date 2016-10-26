@@ -14,7 +14,7 @@
 var nBombas = 0;		
 var mantenimientoBombas = {
 	procesarGridBombas : function(nombreGrid) {
-	    var nombres = ['IdBomba','Bomba N°','Tipo de Bomba','idTipoBomba.idMaestroColumna','Caudal Nominal (GPM)','Presion Nominal(PSI)','Tipo de Motor',
+	    var nombres = ['IdBomba','Bomba N°','Tipo de Bomba','idTipoBomba.idMaestroColumna','Caudal Nominal (GPM)','Presi&oacute;n Nominal(PSI)','Tipo de Motor',
 	                   'idTipoBomba.idMaestroColumna','PotenciaValue','Potencia de Motor','idUnidadMedidaPotencia.idUnidadMedida','Velocidad de Motor (RPM)'];
 		var columnas = [
 		                {name : "idBombaIncendio",width : 50,sortable : false,hidden: true,align : "center"},

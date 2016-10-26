@@ -30,7 +30,8 @@ $(function() {
 	$('#idAnioFabricacion').alphanum(constant.valida.alphanum.numeros);
 	$('#idPresionDisenio').alphanum(constant.valida.alphanum.numeros);
 	$('#idPresionPrueba').alphanum(constant.valida.alphanum.numeros);
-	$('#idPruebaRadiografica').numeric(constant.valida.alphanum.porcentajes);
+	$('#idPruebaRadiografica').alphanum(constant.valida.alphanum.numeros);
+	//$('#idPruebaRadiografica').numeric(constant.valida.alphanum.porcentajes);
 	
 	
 	$('#idDiamentroInterior').numeric(constant.valida.alphanum.decimalTanques);

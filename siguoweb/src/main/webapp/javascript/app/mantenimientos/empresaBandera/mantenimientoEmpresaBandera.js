@@ -73,9 +73,9 @@ var mantEmpresaBandera = (function(){
 	    var columnas = [
 	        { name : "idEmpresaBandera", width : 20, sortable : false, hidden: true, align : "center" },
 		    { name : "idUnidadSupervisada", width : 20, sortable : false, hidden: true, align : "center" },
-	        { name : "rzonScial", width : 200, sortable : false, hidden: false, align : "left"},
-	        { name : "ruc", width : 70, sortable : false, hidden: false, align : "left"},
-	        { name : "direccion", width : 250, sortable : false, hidden: false, align : "left"},
+	        { name : "rzonScial", width : 250, sortable : false, hidden: false, align : "left"},
+	        { name : "ruc", width : 80, sortable : false, hidden: false, align : "left"},
+	        { name : "direccion", width : 360, sortable : false, hidden: false, align : "left"},
 	        { name : "rprsntnteLgalNombre", width : 250, sortable : false, hidden: false, align : "left" },
 	        { name : "telefono", width : 70, sortable : false, hidden: false, align : "left" }
 	  	];

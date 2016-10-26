@@ -24,7 +24,7 @@ var mantenimientoDatosContactos = {
 		                {name : "nombreCompletoArmado",width : 150,sortable : false,hidden: false,align : "left"},
 			            {name : "cargo",width : 150,sortable : false,hidden: false,align : "left" },
 		                {name : "telefonoContacto",width : 150,sortable : false,hidden: false,align : "center"},
-		                {name : "correoElectronico",width : 150,sortable : false,hidden: false,align : "left"}
+		                {name : "correoElectronico",width : 300,sortable : false,hidden: false,align : "left"}
 		                
 			            ];
 		var url = "/siguoweb/pages/datosContacto/listarDatosContacto";
@@ -115,6 +115,7 @@ var mantenimientoDatosContactos = {
         });
     },
 	abrirNuevoDatosContacto: function(accion, rowid, idGrid){
+		limpiarMensajesValidacion("#divMensajeValidacionContacto");
 					switch (accion){
 				        case 'insertar' :
 				        	$('#DatosContactoForm input').attr('disabled', false);
@@ -155,8 +156,8 @@ var mantenimientoDatosContactos = {
 			    		$("#btnGuardarDatosContacto").show();
 			    		$("#btnGuardarDatosContacto").click(function(){
 			    			
-					    	        validar = $('#DatosContactoForm').validateAllForm("#divMensajeValidacion"); 
-					    	        var validarTelefono = $('#divMensajeValidacion');
+					    	        validar = $('#DatosContactoForm').validateAllForm("#divMensajeValidacionContacto"); 
+					    	        var validarTelefono = $('#divMensajeValidacionContacto');
 					    	        if (validar) {
 					    	        	if (($('#txtTelefonoContactoDc').val()).length > 0){						    	        	
 						    	        	if (($('#txtTelefonoContactoDc').val()).length < 9) {
@@ -185,10 +186,10 @@ var mantenimientoDatosContactos = {
 					if(accion=="modificar"){
 								$("#btnEditarDatosContacto").show();	
 								$('#btnEditarDatosContacto').click(	function(){
-										validar = $('#DatosContactoForm').validateAllForm("#divMensajeValidacion");
+										validar = $('#DatosContactoForm').validateAllForm("#divMensajeValidacionContacto");
 							        	if (validar) {
 							        		if (($('#txtTelefonoContactoDc').val()).length > 0){
-							    	        	var validarTelefono = $('#divMensajeValidacion');
+							    	        	var validarTelefono = $('#divMensajeValidacionContacto');
 							    	        	if (($('#txtTelefonoContactoDc').val()).length < 9) {
 							    	        		validarTelefono.show();
 						    	        			validarTelefono.focus();
@@ -284,7 +285,8 @@ var mantenimientoDatosContactos = {
 $(function(){
 	boton.closeDialog();
 	$('#btnNuevoDatosContacto').click(function() {
-	mantenimientoDatosContactos.abrirNuevoDatosContacto('insertar',"",'gridDatosContactos');
+		mantenimientoDatosContactos.abrirNuevoDatosContacto('insertar',"",'gridDatosContactos');
+		limpiarMensajesValidacion("#divMensajeValidacionContacto");
 	});	
 	mantenimientoDatosContactos.procesarGridDatosContactos('DatosContactos');
 	$('#txtNombresDc').alphanum(constant.valida.alphanum.nombreDatosContacto);	

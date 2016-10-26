@@ -210,7 +210,7 @@ var mantAspersorView = (function(){
 	 function procesarGridDetalleAspersor(){	
 		// Listar Valvula Actuacion
 		 	index=0;
-		 	var nombres = ['idAspersor', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo Instalaci&oacute;n', 'Aspersores', 'Cantidad(*)', 'Marca(*)', 'Factor K(*)'];
+		 	var nombres = ['idAspersor', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo de Instalaci&oacute;n', 'Aspersores', 'Cantidad(*)', 'Marca(*)', 'Factor K(*)'];
 		    var columnas = [
 		        { name : "idAspersor", width : 20, sortable : false, hidden:true, align : "left" },
 				{ name : "tanque.idTanque", width : 20, sortable : false, hidden:true, align : "left" },
@@ -218,7 +218,8 @@ var mantAspersorView = (function(){
 				{ name : "tanque.numeroTanque", width : 60, sortable : false, align : "center" },
 				{ name : "tanque.serie", width : 120, sortable : false, align : "left" },
 				{ name : "tanque.idTipoTanque.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
-				{ name : "tanque.idTipoTanque.codigo", width : 70, sortable : false, align : "center", formatter:"descripcionTanquePulmonAS" },
+				//{ name : "tanque.idTipoTanque.codigo", width : 70, sortable : false, align : "center", formatter:"descripcionTanquePulmonAS" },
+				{ name : "tanque.idTipoTanque.descripcion", width : 70, sortable : false, align : "center" },
 				{ name : "tanque.idTipoInstalacion.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
 				{ name : "tanque.idTipoInstalacion.descripcion", width : 140, sortable : false, align : "left" },
 				{ name : "estadoAspersor", width : 80, sortable : false, align : "center", formatter:"formatoEstadoAspersorAS" },

@@ -269,7 +269,7 @@ var mantenimientoCertificadosTanque ={
 var mantenimientoTanque ={
 		procesarGridTanques: function(nombreGrid){
 	    var nombres = ['Id','Tanque N°'
-	                    ,'N° Serie','Tipo de Tanque','idTipoTanque.idMaestroColumna','Tipo Instalación','idTipoInstalacion.idMaestroColumna','Capacidad Nominal (gal.)'
+	                    ,'N° Serie','Tipo de Tanque','idTipoTanque.idMaestroColumna','Tipo de Instalación','idTipoInstalacion.idMaestroColumna','Capacidad Nominal (gal.)'
 	                    ,'estado','idUnidadMedidaCapNom','anioFabricacion','presionDisenio'
 	                    ,'idUnidadMedidaPreDis','presionPrueba','idUnidadMedidaPrePru','pruebaRadiografica'
 	                    ,'idUnidadMedidaPruRad','diametroInterior','idUnidadMedidaDiaInt','diametroExterior'

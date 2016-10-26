@@ -96,7 +96,7 @@
                         <input type="text" id="idPresionDisenio" name="idPresionDisenio" maxlength=10 class="ipt-tnq-small"  value="${tanque.presionDisenio}" />
                     </div>
                     
-                    <div class="lbl-tnq-medium"><label>Presión Prueba (PSI): </label></div>
+                    <div class="lbl-tnq-medium"><label>Presión de Prueba (PSI): </label></div>
                     <div>
                         <input type="text" id="idPresionPrueba" name="idPresionPrueba" maxlength=10 class="ipt-tnq-small"  value="${tanque.presionPrueba}" />
                     </div>
