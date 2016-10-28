@@ -79,6 +79,7 @@ function guardarAlmacenamiento(accion) {
         url:baseURL + "pages/almacenamiento/guardarAlmacenamiento",
         type:'post',
         async:false,
+        dataType:'json',
         data:{
         	accion: accion,
         	

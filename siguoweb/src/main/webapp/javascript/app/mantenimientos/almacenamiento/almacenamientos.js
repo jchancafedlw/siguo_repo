@@ -210,6 +210,7 @@ var mantenimientoAlmacenamiento ={
 	        url:baseURL + "pages/almacenamiento/eliminarAlmacenamiento",
 	        type:'post',
 	        async:false,
+	        dataType:'json',
 	        data:{
 	        	idAlmacenamiento: rowid,
 	        	eliminarCompartimiento: eliminarCompartimiento
@@ -644,6 +645,7 @@ var mantenimientoCompartimiento ={
 	        url:baseURL + "pages/almacenamiento/eliminarCompartimiento",
 	        type:'post',
 	        async:false,
+	        dataType:'json',
 	        data:{
 	        	capacidadAlmacenamiento				: capacidadAlmacenamiento,
 	        	idCompartimiento					: row.idCompartimiento,
@@ -1034,6 +1036,7 @@ var mantenimientoProducto ={
 	        url:baseURL + "pages/almacenamiento/eliminarProductoXCompartimiento",
 	        type:'post',
 	        async:false,
+	        dataType:'json',
 	        data:{
 	        	idProductoXCompartimiento	: row.idProductoXCompartimiento,
 	        	idCompartimiento			: row.idCompartimiento,

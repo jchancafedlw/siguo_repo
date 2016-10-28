@@ -39,6 +39,7 @@ function InsertarProductoBusqueda(idProducto) {
         url:baseURL + "pages/almacenamiento/insertarProducto",
         type:'post',
         async:false,
+        dataType:'json',
         data:{
         	idProdXCompExistente:$('#idExistente').val(),
         	idProducto:$('#idProductoSeleccionado').val(),

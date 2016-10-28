@@ -79,6 +79,7 @@ function guardarCompartimiento(accion) {
         url:baseURL + "pages/almacenamiento/guardarCompartimiento",
         type:'post',
         async:false,
+        dataType:'json',
         data:{
         	accion: accion,
         	capacidadAlmacenamiento						: $('#idCapacidadAlmacenamiento').val(),
