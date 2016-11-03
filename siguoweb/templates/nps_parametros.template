@@ -1,5 +1,4 @@
-#alfresco.host=http://[IP]:[PUERTO]/siged-rest-old
-alfresco.host=http://[IP]:[PUERTO]/siged-rest-old
+alfresco.host=http://${IP}:${PUERTO}/siged-rest-old
 alfresco.download.dir=/remote/alfresco/download
 alfresco.upload.dir=/remote/alfresco/uploadFiles
 alfresco.user=nps_admin
@@ -28,8 +27,8 @@ mail.user=mail.smtp.user,test_gfhl@OSINERGMIN.GOB.PE
 mail.auth=mail.smtp.auth,true
 mail.protocol=mail.transport.protocol,smtp
 mail.password=mail.smtp.password,Passw0rd
-siged.host=http://[IP]:[PUERTO]/siged-rest-old
+siged.host=http://${IP}:${PUERTO}/siged-rest-old
 
 #siged.host.ws=http://srvcertsiged.osinerg.gob.pe:80/siged/
-siged.host.ws=http://[IP]:[PUERTO]/siged/
+siged.host.ws=http://${IP}:${PUERTO}/siged/
 
