@@ -27,7 +27,7 @@ mail.user=mail.smtp.user,test_gfhl@OSINERGMIN.GOB.PE
 mail.auth=mail.smtp.auth,true
 mail.protocol=mail.transport.protocol,smtp
 mail.password=mail.smtp.password,Passw0rd
-siged.host=http://${IP}:${PUERTO}/siged-rest-old
+siged.host=http://${ruta_siged_rest_old}:${port_siged_rest_old}/siged-rest-old
 
 #siged.host.ws=http://srvcertsiged.osinerg.gob.pe:80/siged/
 siged.host.ws=http://${ruta_siged}:${port_siged}/siged/
