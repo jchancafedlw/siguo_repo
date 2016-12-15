@@ -34,6 +34,10 @@ var mantDireccionAgente = (function(){
 		 $("#txtFaxDUS").alphanum(constant.valida.alphanum.numeros);
 		// $("#txtCorreoDUS").alphanum(constant.valida.alphanum.alfanumerico);
 		 
+		 //Ajuste - mdiosesf - Inicio
+		 $('#txtPuntoX').numeric(constant.valida.alphanum.tipoCoordenadaGeo);
+		 $('#txtPuntoY').numeric(constant.valida.alphanum.tipoCoordenadaGeo);
+		 //Ajuste - mdiosesf - Fin
 		 $('#txtNombreViaDUS,#txtnumeroViaDUS,#txtInteriorDUS,#txtLoteDUS,#txtManzanaDUS,#txtKilometroDUS,#txtEtapaDUS,#txtBlockDUS,#txtNumeroDepartamentoDUS,#txtUrbanizacionDUS').keyup(function(){
 			 armarDireccionCompleto('#cmbTipoViaDUS','#txtNombreViaDUS','#txtnumeroViaDUS','#txtInteriorDUS','#txtLoteDUS',
 	        						'#txtManzanaDUS','#txtKilometroDUS','#txtEtapaDUS','#txtBlockDUS',
@@ -115,33 +119,33 @@ var mantDireccionAgente = (function(){
 		//validacion del Tipo Coordenada.
 		  if($('input[name=tipoCoordenada]:checked').attr('codigo')!=undefined){
 		     if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.utm){
-		    	$('#txtPuntoX').removeAttr("validate");  		
-		        $('#txtPuntoX').prop("disabled", true);
-		        $('#txtPuntoX').attr('readonly', true);
-					       
-		        $('#txtPuntoY').removeAttr("validate");     
-		        $('#txtPuntoY').prop("disabled", true); 
-		        $('#txtPuntoY').attr('readonly', true);	
-		        
-		      /*  $('#txtPuntoX').val("");
-		        $('#txtPuntoY').val("");
-		        $('#txtZonaPunto').val("");
-				$('#txtBandaPunto').val("");
-				$('#txtNorthingPunto').val("");
-				$('#txtEastingPunto').val("");*/
-
-		        $('#txtZonaPunto').prop("disabled", false);
-				$('#txtZonaPunto').attr('readonly', false);
-		        $('#txtZonaPunto').attr("validate","[O]");
-		        $('#txtBandaPunto').prop("disabled", false);
-				$('#txtBandaPunto').attr('readonly', false);
-		        $('#txtBandaPunto').attr("validate","[O]");
-		        $('#txtNorthingPunto').prop("disabled", false);
-				$('#txtNorthingPunto').attr('readonly', false);
-		        $('#txtNorthingPunto').attr("validate","[O]");
-		        $('#txtEastingPunto').prop("disabled", false);
-				$('#txtEastingPunto').attr('readonly', false);
-		        $('#txtEastingPunto').attr("validate","[O]");       
+			    	$('#txtPuntoX').removeAttr("validate");  		
+			        $('#txtPuntoX').prop("disabled", true);
+			        $('#txtPuntoX').attr('readonly', true);
+						       
+			        $('#txtPuntoY').removeAttr("validate");     
+			        $('#txtPuntoY').prop("disabled", true); 
+			        $('#txtPuntoY').attr('readonly', true);	
+			        
+			      /*  $('#txtPuntoX').val("");
+			        $('#txtPuntoY').val("");
+			        $('#txtZonaPunto').val("");
+					$('#txtBandaPunto').val("");
+					$('#txtNorthingPunto').val("");
+					$('#txtEastingPunto').val("");*/
+	
+			        $('#txtZonaPunto').prop("disabled", false);
+					$('#txtZonaPunto').attr('readonly', false);
+			        $('#txtZonaPunto').attr("validate","[O]");
+			        $('#txtBandaPunto').prop("disabled", false);
+					$('#txtBandaPunto').attr('readonly', false);
+			        $('#txtBandaPunto').attr("validate","[O]");
+			        $('#txtNorthingPunto').prop("disabled", false);
+					$('#txtNorthingPunto').attr('readonly', false);
+			        $('#txtNorthingPunto').attr("validate","[O]");
+			        $('#txtEastingPunto').prop("disabled", false);
+					$('#txtEastingPunto').attr('readonly', false);
+			        $('#txtEastingPunto').attr("validate","[O]");       
 		     } else if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.geo){
 		       $('#txtPuntoX').prop("disabled", false);
 		        $('#txtPuntoX').attr('readonly', false);
@@ -336,7 +340,7 @@ var mantDireccionAgente = (function(){
 
 		     } else if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.geo){
 		    
-				if( $('#txtPuntoX').val()!="" && $('#txtPuntoY').val()){
+				if($('#txtPuntoX').val()!="" && $('#txtPuntoY').val()!=""){
 				//Conversión de coordenadas de Latitud y Longitud a Coore
 				var xy = new Array(2);
 				

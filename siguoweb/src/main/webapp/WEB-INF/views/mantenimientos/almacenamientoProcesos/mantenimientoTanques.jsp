@@ -86,12 +86,12 @@
                 </div> 
 			</form> 
                 <div class="filaForm">
-                    <div class="lbl-tnq-medium"><label>Año Fabricación: </label></div>
+                    <div class="lbl-tnq-medium"><label>Año de Fabricación: </label></div>
                     <div>
                         <input type="text" id="idAnioFabricacion" name="idAnioFabricacion" maxlength=4 class="ipt-tnq-small" value="${tanque.anioFabricacion}" />
                     </div>
                     
-                    <div class="lbl-tnq-medium"><label>Presión Diseño (PSI): </label></div>
+                    <div class="lbl-tnq-medium"><label>Presión de Diseño (PSI): </label></div>
                     <div>
                         <input type="text" id="idPresionDisenio" name="idPresionDisenio" maxlength=10 class="ipt-tnq-small"  value="${tanque.presionDisenio}" />
                     </div>

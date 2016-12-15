@@ -54,6 +54,9 @@ var constant = {
 			'semimonticulado': 'TINS03',
 			'enterrado': 'TINS04'
 		},
+		codigoRociadorPiloto:{
+			'rociadorPiloto': 'SA01'
+		},
 		estado:{
 			'activo':"1",
 			'inactivo':"0"
@@ -169,6 +172,21 @@ var constant = {
 	            	min					: 1,
 	            	allowMinus: false,
 	            },
+	            //Ajuste - mdiosesf - Inicio
+	            telefono:{
+	            	allowNumeric	   : true,
+	            	allowLatin         : false,
+	            	allowOtherCharSets : false, 
+	            	allowSpace	       : false,
+	            	allow	   		   :'#/*'
+	            }, 
+	            tipoCoordenadaGeo:{
+	            	allowPlus           : true, 
+	                allowMinus          : true,
+	                allowThouSep        : true,
+	                allowDecSep         : true
+	            }
+	            //Ajuste - mdiosesf - Fin
 	        },  
 	    }
 };

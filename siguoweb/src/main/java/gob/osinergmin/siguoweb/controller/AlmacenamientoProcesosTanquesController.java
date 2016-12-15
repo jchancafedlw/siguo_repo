@@ -411,38 +411,24 @@ public class AlmacenamientoProcesosTanquesController {
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
         	
             certificadoTanque.setNumeroCertificado(certificadoTanque.getNumeroCertificado().toUpperCase());
-        	
-            if(accion.equals(Constantes.ACCION_MODIFICAR)){
-            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
-        		salida=tanqueService.actualizarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
-            }
-                        
-            if(accion.equals(Constantes.ACCION_NUEVO)){
-            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
-            	certificadoTanque.setEstado(Constantes.CONSTANTE_ACTIVO);
-            	
-            	List<MaestroColumnaDTO> listaTipos=(List<MaestroColumnaDTO>)sesion.getAttribute(Constantes.DOMINIO_TIPO_CERTIFICADO_TANQUE);
-            	if(listaTipos != null && listaTipos.size()>0){
-            		for(MaestroColumnaDTO maestro : listaTipos){
-                		if(maestro.getCodigo().equals(tipoCertificado)){
-                			certificadoTanque.setIdTipoCertificadoTanque(maestro.getIdMaestroColumna());
-                		}
-                	}
-            	}
-            	
-            	salida=tanqueService.guardarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
-            }
-            
+        	            
             // Inicio - Validacion y envio al Alfresco :  Documento Adjunto.
             GuardarDocumentoAdjuntoOutRO outFileAlfresco=null;
             log.info("-->SI se sube archivo alfresco");
             DocumentoAdjuntoDTO documentoAdjunto = (DocumentoAdjuntoDTO) request.getSession().getAttribute("documentoAdjuntoCertificado");
             log.info("Documento sesion-->"+documentoAdjunto);
             if (documentoAdjunto != null) {
+            	
+            	//Si no se cargo Documento Adjunto.
+            	if(accion.equals(Constantes.ACCION_MODIFICAR)){
+                	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
+            		salida=tanqueService.actualizarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
+                }            	
+            	
                 DocumentoAdjuntoDTO documento =new DocumentoAdjuntoDTO(); 
                 //genera nombre alfresco=rutaAlfrescoBD
                 int lastIndexOf = documentoAdjunto.getNombreArchivo().lastIndexOf(".");
-                String formato = documentoAdjunto.getNombreArchivo().substring(lastIndexOf);
+                //String formato = documentoAdjunto.getNombreArchivo().substring(lastIndexOf);
                 
                 Date today = new Date();
 				
@@ -462,6 +448,23 @@ public class AlmacenamientoProcesosTanquesController {
                 
                 outFileAlfresco=documentoServiceNeg.enviarDatosAlfresco(documento, someFile);
                 if (outFileAlfresco!=null && outFileAlfresco.getMensaje().equalsIgnoreCase("ok")){
+                	//Si se enviarDatosAlfresco con exito
+                    if(accion.equals(Constantes.ACCION_NUEVO)){
+                    	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
+                    	certificadoTanque.setEstado(Constantes.CONSTANTE_ACTIVO);
+                    	
+                    	List<MaestroColumnaDTO> listaTipos=(List<MaestroColumnaDTO>)sesion.getAttribute(Constantes.DOMINIO_TIPO_CERTIFICADO_TANQUE);
+                    	if(listaTipos != null && listaTipos.size()>0){
+                    		for(MaestroColumnaDTO maestro : listaTipos){
+                        		if(maestro.getCodigo().equals(tipoCertificado)){
+                        			certificadoTanque.setIdTipoCertificadoTanque(maestro.getIdMaestroColumna());
+                        		}
+                        	}
+                    	}
+                    	
+                    	salida=tanqueService.guardarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
+                    }
+                	
                 	GuardarDocumentoAdjuntoOutRO saveDoc=null;
                 	GuardarDocumentoAdjuntoInRO registrarDocumento=new GuardarDocumentoAdjuntoInRO();
                     documento.setRutaAlfresco(rutaAlfrescoBD);
@@ -489,7 +492,29 @@ public class AlmacenamientoProcesosTanquesController {
                 }else{
                 	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);  
                 	salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CARGAR_DOCUMENTO);
-                    request.getSession().removeAttribute("documentoAdjuntoCertificado");
+                    //request.getSession().removeAttribute("documentoAdjuntoCertificado");
+                }
+            } else {
+            	//Si no se cargo Documento Adjunto.
+            	if(accion.equals(Constantes.ACCION_MODIFICAR)){
+                	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
+            		salida=tanqueService.actualizarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
+                }
+                            
+                if(accion.equals(Constantes.ACCION_NUEVO)){
+                	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
+                	certificadoTanque.setEstado(Constantes.CONSTANTE_ACTIVO);
+                	
+                	List<MaestroColumnaDTO> listaTipos=(List<MaestroColumnaDTO>)sesion.getAttribute(Constantes.DOMINIO_TIPO_CERTIFICADO_TANQUE);
+                	if(listaTipos != null && listaTipos.size()>0){
+                		for(MaestroColumnaDTO maestro : listaTipos){
+                    		if(maestro.getCodigo().equals(tipoCertificado)){
+                    			certificadoTanque.setIdTipoCertificadoTanque(maestro.getIdMaestroColumna());
+                    		}
+                    	}
+                	}
+                	
+                	salida=tanqueService.guardarCertificado(certificadoTanque, usuarioDTO, tipoCertificado);
                 }
             }
             // Fin - Validacion y envio al Alfresco :  Documento Adjunto.
@@ -598,8 +623,8 @@ public class AlmacenamientoProcesosTanquesController {
             if (!validaFormatoPermitido(extensiones,file.getOriginalFilename())) {            	
                 response.getWriter().write("{\"error\":\"true\",\"mensaje\":\"Formato no permitido. ( Extenciones permitidas: "+strExtensiones+") \"}");
                 return;
-            } else if(file.getSize()>new Long(10485761)){
-                response.getWriter().write("{\"error\":true,\"mensaje\":\"Tamaño maximo permitido 10 MB.\"}");
+            } else if(file.getSize()>new Long(Constantes.CAPACIDAD_ARCHIVO_CERTIFICADO_BYTE)){
+                response.getWriter().write("{\"error\":true,\"mensaje\":\"Tamaño maximo permitido " + Constantes.CAPACIDAD_ARCHIVO_CERTIFICADO_MB + ".\"}");
                 return;
             } else{
 	            

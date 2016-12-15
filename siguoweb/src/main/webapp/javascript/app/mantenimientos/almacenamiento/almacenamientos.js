@@ -1036,7 +1036,6 @@ var mantenimientoProducto ={
 	        url:baseURL + "pages/almacenamiento/eliminarProductoXCompartimiento",
 	        type:'post',
 	        async:false,
-	        dataType:'json',
 	        data:{
 	        	idProductoXCompartimiento	: row.idProductoXCompartimiento,
 	        	idCompartimiento			: row.idCompartimiento,

@@ -686,9 +686,8 @@ public class UnidadSupervisadaController {
 			arbolActividades += "<li id='" + actividadPadre.getIdActividad()
 					+ "' class='folder'>" + actividadPadre.getNombre() + "<ul>";
 			for (ActividadViewDTO actividadHijo : listaActividadHijoDTO) {
-				/* OSINE_SFS-598 - RSIS 05 - Fin */
 				if (actividadPadre.getIdActividad().toString().equals(actividadHijo.getIdActividadPadre().toString())) {
-				/* OSINE_SFS-598 - RSIS 05 - Fin */
+				
 					arbolActividades += "<li id='"
 							+ actividadHijo.getIdActividad() + "'>"
 							+ actividadHijo.getNombre() + "</li>";

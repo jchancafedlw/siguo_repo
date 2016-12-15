@@ -25,13 +25,16 @@ import org.springframework.transaction.annotation.Transactional;
 import gob.osinergmin.siguoweb.domain.PghValvulaActuacion;
 import gob.osinergmin.siguoweb.domain.PghValvulaSistemaApertura;
 import gob.osinergmin.siguoweb.domain.builder.ValvulaActuacionBuilder;
+import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleValvulaActuacionDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.dto.ValvulaActuacionDTO;
 import gob.osinergmin.mdicommon.domain.dto.ValvulaSistemaAperturaDTO;
+import gob.osinergmin.mdicommon.domain.ui.DetalleValvulaActuacionFilter;
 import gob.osinergmin.mdicommon.domain.ui.ValvulaActuacionFilter;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.DetalleValvulaActuacionService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaService;
 import gob.osinergmin.siguoweb.service.ValvulaActuacionService;
 import gob.osinergmin.siguoweb.service.ValvulaSistemaAperturaService;
 import gob.osinergmin.siguoweb.service.exception.ValvulaActuacionException;
@@ -51,6 +54,9 @@ public class ValvulaActuacionServiceImpl implements ValvulaActuacionService{
 	
 	@Inject 
 	private DetalleValvulaActuacionService detalleValvulaActuacionService;
+	
+	@Inject
+	private MaestroColumnaService maestroColumnaService;
 	
 
 	@Override
@@ -273,6 +279,19 @@ public class ValvulaActuacionServiceImpl implements ValvulaActuacionService{
 				valvulaDTO=guardarValvulaActuacionSistemaApertura(valvulaActuacionDTO, usuarioDTO);
 			} else if (accion.equals(Constantes.ACCION_MODIFICAR)){
 				valvulaDTO=actualizarValvulaActuacionSistemaApertura(valvulaActuacionDTO, usuarioDTO);
+				//Eliminar logicamente los detalles de valvula si es que selecciono otra opcion que no sea RADIADOR_PILOTO
+				List<MaestroColumnaViewDTO> listaSistemaActivacion = maestroColumnaService.buscarTodos(Constantes.DOMINIO_SISTEMA_ACTIVACION);
+				for(MaestroColumnaViewDTO maestro : listaSistemaActivacion) {
+					if(maestro.getIdMaestroColumna().toString().equals(valvulaDTO.getIdSistemaActivacion().toString()) && !maestro.getCodigo().equals(Constantes.CODIGO_SISTEMA_ACTIVACION_RADIADOR_PILOTO)){
+						DetalleValvulaActuacionFilter filtro = new DetalleValvulaActuacionFilter();
+						filtro.setIdValvulaActuacion(valvulaDTO.getIdValvulaActuacion());
+						List<DetalleValvulaActuacionDTO> detalleValvulaList = detalleValvulaActuacionService.findDetalleValvulaActuacion(filtro);
+						for(DetalleValvulaActuacionDTO detalle : detalleValvulaList) {
+							detalleValvulaActuacionService.eliminarDetalleValvulaActuacion(detalle.getIdDetalleValvulaActuacion(), usuarioDTO);
+						}
+						break;
+					}
+				}
 			}
 			if(valvulaDTO!=null && detalleValvulaActuacionList!=null && detalleValvulaActuacionList.size()!=0){
 				for(DetalleValvulaActuacionDTO detalle:detalleValvulaActuacionList){

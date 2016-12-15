@@ -74,7 +74,7 @@ var direccionAgente = (function(){
             caption: "Listado de Direcci\u00F3n Agente",
             jsonReader: { root: "filas", page: "pagina", total: "total", records: "registros", repeatitems: false, id: "idDireccionUnidadSupervisada" },
             onSelectRow: function(rowid, status) {
-                grid.resetSelection();
+                //grid.resetSelection();
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
                 $('#linkConsultarDireccionUnidadSupervisada').attr('onClick', 'direccionAgente.abrirDireccionAgente("consultar","'+rowid+'")');

@@ -9,16 +9,31 @@ var mantValvulaActuacionView = (function(){
 		 $("#txtUbicacionPulseadoresVA").alphanum(constant.valida.alphanum.alfanumerico);
 		 twoDigits()
 		 $(document).ready(function() {
-			 mantValvulaActuacionView.procesarGridDetalleValvulaActuacion();
+			 //mantValvulaActuacionView.procesarGridDetalleValvulaActuacion();
+			 mantValvulaActuacionView.mostrarGridDetalleValvula();
 			 if($('#accionValvulaActuacion').val()=='insertar'){
 				 $('#txtValvulaVA').val(correlativoVA);
-			 }
-		 });	
+			 }			 		 
+		 });
 		 
 		 $('#btnGuardarMantValvulaActuacion').click(function() {
 			 mantValvulaActuacionView.validarActualizarMantValvulaAccion();
+		 });	
+		 
+		 $('#cmbSistemaActivacionVA').change(function() {
+			 mantValvulaActuacionView.mostrarGridDetalleValvula();
 		 });
 	 }	 
+	 
+	 function mostrarGridDetalleValvula(){
+		 if($('#cmbSistemaActivacionVA').find(':selected').attr('codigo') != constant.codigoRociadorPiloto.rociadorPiloto){
+			 mantValvulaActuacionView.procesarGridDetalleValvulaActuacion(-1, -1);
+			 $("#formMantGridValvulaActuacion").css("display","none");
+		 } else {
+			 mantValvulaActuacionView.procesarGridDetalleValvulaActuacion($('#idValvulaActuacionMantValvulaActuacion').val(), $('#idUnidadSupervisadaMantValvulaActuacion').val());
+			 $("#formMantGridValvulaActuacion").css("display","");
+		 }
+	 }
 	 
 	 function validarActualizarMantValvulaAccion (){
 		 var checkeado=false;
@@ -140,7 +155,7 @@ var mantValvulaActuacionView = (function(){
 	    });  
 	 } 
 	 
-	 function procesarGridDetalleValvulaActuacion(){	
+	 function procesarGridDetalleValvulaActuacion(idValvulaActuacion, idUnidadSupervisada){	
 		// Listar Valvula Actuacion
 		 	index=0;
 		 	var nombres = ['idDetalleValvulaActuacion', 'idValvulaActuacion', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo de Instalaci&oacute;n', 'Rociadores Piloto', 'Cantidad(*)', 'Marca(*)', 'Color Bulbo', 'Temperatura(*C)', 'Factor K'];
@@ -179,8 +194,10 @@ var mantValvulaActuacionView = (function(){
 	            url: url,
 	            datatype: "json",
 	            postData: {  
-	            	idValvulaActuacion: $('#idValvulaActuacionMantValvulaActuacion').val(),
-	            	idUnidadSupervisada: $('#idUnidadSupervisadaMantValvulaActuacion').val()
+	            	/*idValvulaActuacion: $('#idValvulaActuacionMantValvulaActuacion').val(),
+	            	idUnidadSupervisada: $('#idUnidadSupervisadaMantValvulaActuacion').val()*/
+	            	idValvulaActuacion: idValvulaActuacion,
+	            	idUnidadSupervisada: idUnidadSupervisada
 	            },
 	            hidegrid: false,
 	            //rowNum: 5,
@@ -259,7 +276,8 @@ var mantValvulaActuacionView = (function(){
 		 procesarActualizarMantValvulaAccion:procesarActualizarMantValvulaAccion,
 		 procesarGridDetalleValvulaActuacion:procesarGridDetalleValvulaActuacion,
 		 validacionGrid:validacionGrid,
-		 getparameters:getparameters
+		 getparameters:getparameters,
+		 mostrarGridDetalleValvula:mostrarGridDetalleValvula
 	};		
 })();
 

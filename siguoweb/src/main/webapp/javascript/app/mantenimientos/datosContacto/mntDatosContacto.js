@@ -14,7 +14,7 @@
 		
 var mantenimientoDatosContactos = {
 		procesarGridDatosContactos : function(nombreGrid) {
-	    var nombres = ['idEmpresaContacto','tipoContacto','Nombre','ApPaterno','ApMaterno','Nombres y Apellidos','Cargo','Tel&eacute;fono','Correo Electr&oacute;nico'];
+	    var nombres = ['idEmpresaContacto','tipoContacto','Nombre','ApPaterno','ApMaterno','Apellidos y Nombres','Cargo','Tel&eacute;fono','Correo Electr&oacute;nico'];
 		var columnas = [
 		                {name : "idEmpresaContacto",width : 150,sortable : false,hidden: true,align : "center"},
 		                {name : "tipoContacto.idMaestroColumna",width : 150,sortable : false,hidden: true,align : "center"},
@@ -115,7 +115,6 @@ var mantenimientoDatosContactos = {
         });
     },
 	abrirNuevoDatosContacto: function(accion, rowid, idGrid){
-		limpiarMensajesValidacion("#divMensajeValidacionContacto");
 					switch (accion){
 				        case 'insertar' :
 				        	$('#DatosContactoForm input').attr('disabled', false);

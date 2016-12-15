@@ -83,6 +83,9 @@ public class Constantes {
 	public static final String TIPO_TANQUE_INICIAL="ESTACIONARIO";
 	public static final String TIPO_INSTALACION_INICIAL="EN SUPERFICIE";
 	
+	public static final Long CAPACIDAD_ARCHIVO_CERTIFICADO_BYTE = 41943041L;
+	public static final String CAPACIDAD_ARCHIVO_CERTIFICADO_MB ="40 MB";
+	
 	public static final String UNIDADES_MEDIDA_TANQUES="TANQUES";
 	public static final String UNIDADES_MEDIDA_CERTIFICADOS ="CERTIFICADOS";
 	public static final String UNIDADES_MEDIDA_AREA_PROCESO ="AREA_PROCESO";

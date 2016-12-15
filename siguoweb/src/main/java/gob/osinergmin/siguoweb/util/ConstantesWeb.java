@@ -182,9 +182,9 @@ public class ConstantesWeb {
                 "Si elimina la Isla, se eliminarán estos datos. ¿Ud. est&aacute; seguro de eliminar este registro?";
         public static final String MSG_OPERATION_RESTRICT_DETALLE_PRODUCTOS="El Tipo de Despacho Seleccionado tiene Producto(s) asociados. "+
                 "Si elimina el Tipo de Despacho, tambi&eacute;n se eliminar&aacute;n su(s) Producto(s). ¿Ud. est&aacute; seguro de eliminar este registro?";
-        public static final String MSG_OPERATION_RESTRICT_UPD_ISLAS_DETALLE="La isla a cambiar a Lado1 tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
+        public static final String MSG_OPERATION_RESTRICT_UPD_ISLAS_DETALLE="La isla a cambiar a Un Lado tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
                 "¿Ud. est&aacute; seguro de eliminar todas las <strong>mangueras del Lado2</strong>?";
-        public static final String MSG_OPERATION_RESTRICT_UPD_DETALLE_PRODUCTOS="La isla a cambiar a Lado1 tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
+        public static final String MSG_OPERATION_RESTRICT_UPD_DETALLE_PRODUCTOS="La isla a cambiar a Un Lado tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
                 "¿Ud. est&aacute; seguro de eliminar todas las <strong>mangueras de Lado2 junto con su(s) respectivo(s) Producto(s)</strong>?";
         /*FIN DESPACHO ISLAS*/
         

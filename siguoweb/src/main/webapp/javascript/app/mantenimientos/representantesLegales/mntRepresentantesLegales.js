@@ -16,6 +16,12 @@ var mantenimientoRepresentantesLegales = {
 		
 	procesarGridRepresentantesLegales : function(nombreGrid) {
 			var nombreGrid="RepresentantesLegales";
+			HiddenVigente = true;
+			WidthNombreCompleto = 235;
+			if($('#codigoActividad').val() == '050') {
+				var WidthNombreCompleto = 150;
+				var HiddenVigente = false;				
+			}
 			  var colNames = ['idEmpresaContacto','IdtipoContacto','IdTipoDocumento','Tipo Documento','Nro Documento','Nombre','ApPaterno','ApMaterno','Representante Legal','Teléfono','Estado','Correo','Personal'];
 				var colModel = [
 				                {name : "idEmpresaContacto",width : 150,sortable : false,hidden: true,align : "center"},
@@ -26,9 +32,9 @@ var mantenimientoRepresentantesLegales = {
 				                {name : "nombre",width : 150,sortable : false,hidden: true,align : "center"},
 				                {name : "apellidoPaterno",width : 150,sortable : false,hidden: true,align : "center"},
 				                {name : "apellidoMaterno",width : 150,sortable : false,hidden: true,align : "center"},
-				                {name : "nombreCompletoArmado",width : 150,sortable : false,hidden: false,align : "left"},
+				                {name : "nombreCompletoArmado",width : WidthNombreCompleto,sortable : false,hidden: false,align : "left"},
 				                {name : "telefonoContacto",width : 150,sortable : false,hidden: false,align : "center"},
-				                {name : "vigente",width : 80,sortable : false,hidden: false,align : "center"},
+				                {name : "vigente",width : 80,sortable : false,hidden: HiddenVigente,align : "center"},
 				                {name : "correoElectronico",width : 80,sortable : false,hidden: true,align : "center"},
 				                {name : "telefonoPersonal",width : 80,sortable : false,hidden: true,align : "center"}
 					            ];
@@ -72,7 +78,7 @@ var mantenimientoRepresentantesLegales = {
 		        },
 		        
 		        onSelectRow: function(rowid, status) {
-		            grid.resetSelection();
+		            //grid.resetSelection();
 		        },
 		       
 		        onRightClickRow: function(rowid, iRow, iCol, e) {
@@ -364,11 +370,27 @@ var mantenimientoRepresentantesLegales = {
 			  $("#txtNroDocumentoRl").attr("placeholder","");
 		  }
 
+	},
+	//Ajuste - mdiosesf - Inicio
+	replanzarDuplicados:function(campo, pos, caracter) {	
+		var cadena = "";
+		if(pos!=-1){
+			for (var i=0; i< campo.length; i++) {
+				if(pos != i){
+					if(campo.charAt(i) != caracter) {
+						cadena+=campo.charAt(i);
+					}
+				} else {
+					cadena+=campo.charAt(i);
+				}			
+	        }
+		} else {
+			cadena = campo;
+		}
+		return cadena;
 	}
-	
-	
+	//Ajuste - mdiosesf - Fin
 };
-
 
 $(function(){
 	
@@ -383,9 +405,51 @@ $(function(){
 	$('#txtNombres').alphanum(constant.valida.alphanum.nombreDatosContacto);
 	$('#txtApellidoPaterno').alphanum(constant.valida.alphanum.nombreDatosContacto);
 	$('#txtApellidoMaterno').alphanum(constant.valida.alphanum.nombreDatosContacto);
-	$('#txtTelefonoContacto').alphanum(constant.valida.alphanum.numeros);	
-	$('#txtTelefonoPersonal').alphanum(constant.valida.alphanum.numeros);
-
+	$('#txtTelefonoContacto').alphanum(constant.valida.alphanum.telefono);	
+	$('#txtTelefonoPersonal').alphanum(constant.valida.alphanum.telefono);
+	
+	//Ajuste - mdiosesf - Inicio
+	$("#txtTelefonoPersonal, #txtTelefonoContacto").keyup(function(e){
+		  // Validacion de longitud limite dependiendo caracteres >> #/*
+	      var value = $(this).val();
+	      if(value.indexOf("#")!=-1 || value.indexOf("/")!=-1 || value.indexOf("*")!=-1){	    	  
+	    	  $(this).attr("minlength","10");
+	    	  $(this).attr("maxlength","10");
+	    	  value = $(this).val();	    	  
+	    	  if(value.indexOf("#")!=-1 && value.indexOf("/")!=-1){
+	    		  value = (value.indexOf("#")<value.indexOf("/")) ? value.replace("/", "") : value.replace("#", "");
+	    		  $(this).val(value);	
+	    	  } else if(value.indexOf("#")!=-1 && value.indexOf("*")!=-1){
+	    		  value = (value.indexOf("#")<value.indexOf("*")) ? value.replace("*", "") : value.replace("#", "");
+	    		  $(this).val(value);	
+	    	  } else if(value.indexOf("/")!=-1 && value.indexOf("*")!=-1){
+	    		  value = (value.indexOf("/")<value.indexOf("*")) ? value.replace("*", "") : value.replace("/", "");
+	    		  $(this).val(value);	
+	    	  } else if(value.indexOf("#")!=-1 && value.indexOf("*")!=-1 && value.indexOf("/")!=-1){
+	    		  if(value.indexOf("#")<value.indexOf("*")){
+	    			  if(value.indexOf("#")<value.indexOf("/")){
+	    				  value.replace("/", "");
+	    				  value.replace("*", "")
+	    			  } else {
+	    				  value.replace("#", "");
+	    				  value.replace("*", "");
+	    			  }
+	    		  } else if(value.indexOf("*")<value.indexOf("/")){
+	    			  value.replace("/", "");
+    				  value.replace("#", "");
+	    		  }
+	    		  $(this).val(value);	
+	    	  }	    	
+	    	  value = mantenimientoRepresentantesLegales.replanzarDuplicados(value, value.indexOf("#"), '#');
+	    	  value = mantenimientoRepresentantesLegales.replanzarDuplicados(value, value.indexOf("/"), '/');
+	    	  value = mantenimientoRepresentantesLegales.replanzarDuplicados(value, value.indexOf("*"), '*');
+	    	  $(this).val(value);
+	      } else {
+	    	  $(this).attr("minlength","9");
+	    	  $(this).attr("maxlength","9");
+	      }
+	});
+	//Ajuste - mdiosesf - Fin
 	
 	$("#cmbtipoDocumentoIdentidad").change(function() {
 	$("#txtNroDocumentoRl").attr('disabled', false);

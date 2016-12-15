@@ -37,7 +37,8 @@
 		<input type="hidden" id="listaComponenteSeccion" value="${listaComponenteSeccion}">
 		<input type="hidden" id="idPrimerModulo" value="${idPrimerModulo}">
 		<input type="hidden" id="idPrimerSeccion" value="${idPrimerSeccion}">
-		<input type="hidden" id="codigoOsinergmin" value="${codigoOsinergmin}">							    	   
+		<input type="hidden" id="codigoOsinergmin" value="${codigoOsinergmin}">
+		<input type="hidden" id="codigoActividad" value="${actividad.codigo}">							    	   
 		<div id="menuCircular_steps" class="center stepsClass">		
 			<ul id="menuCircular">
 				<c:forEach items="${listaComponenteSeccion}" var="comp" varStatus="status">

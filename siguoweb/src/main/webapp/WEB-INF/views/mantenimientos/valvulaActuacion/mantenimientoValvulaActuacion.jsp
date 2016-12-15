@@ -93,7 +93,7 @@
 				                   	<select id="cmbSistemaActivacionVA" style="width:200px;" >
 										<option value="">--Seleccione--</option>
 										<c:forEach items="${listaSistemaActivacion}" var="sact">
-									 		<option value="${sact.idMaestroColumna}"
+									 		<option value="${sact.idMaestroColumna}" codigo="${sact.codigo}"
 									 		${((valvulaActuacion.idSistemaActivacion == sact.idMaestroColumna) || (sact.codigo == codigoRadiadorPiloto && valvulaActuacion.idValvulaActuacion == null) ) ? 'selected="selected"' : ''}>${sact.descripcion}</option>
 										</c:forEach>
 									</select>
