@@ -133,6 +133,7 @@ var mantenimientoDatosContactos = {
 					}
 					
 					var row=$('#'+idGrid).jqGrid("getRowData",rowid);
+					$("#idEmpresaContactoDC").val(row.idEmpresaContacto);
 					dialog('dialogMantenimientoDatosContacto', title+'', false, 'dialogModal');	
 					$('#dialogMantenimientoDatosContacto').dialog("open");
 				    $('#txtNombresDc,#txtApellidoPaternoDc,#txtApellidoMaternoDc').keyup(function(){
@@ -142,7 +143,7 @@ var mantenimientoDatosContactos = {
 			        $("#btnEditarDatosContacto").hide();
 			        $("#btnGuardarDatosContacto").hide();
 			        $("#txtNombresDc").val(row.nombre);
-			        $("#idEmpresaContacto").val(row.idEmpresaContacto);
+			        $("#idEmpresaContactoDC").val(row.idEmpresaContacto);
 			        $("#txtApellidoPaternoDc").val(row.apellidoPaterno);
 			        $("#txtApellidoMaternoDc").val(row.apellidoMaterno);
 			        $("#txtNombresCompletosDc").val(row.nombreCompletoArmado);

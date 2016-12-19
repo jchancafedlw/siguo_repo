@@ -62,7 +62,8 @@
 			<div>
 				<form id="DatosContactoForm"> 
 				   <input type="hidden" id="idUnidadSupervisada" name="idUnidadSupervisada" value="${idUnidadSupervisada}">
-				   <input type="hidden" id="idEmpresaContacto" name="idEmpresaContacto" value="${idEmpresaContacto}">
+				   <!-- <input type="text" id="idEmpresaContacto" name="idEmpresaContacto" value="${idEmpresaContacto}">-->  
+				   <input type="hidden" id="idEmpresaContactoDC" name="idEmpresaContacto">
 			    	
 			    	<div id="divMensajeValidacionContacto" class="errorMensaje" style="display: none"  tabindex="1"></div>
 			    	<table class="centerTable" id="empresaContactoDtoTable" style="border-spacing:10px;">
