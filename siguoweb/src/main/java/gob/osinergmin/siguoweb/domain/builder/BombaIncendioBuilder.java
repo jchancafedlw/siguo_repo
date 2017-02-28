@@ -21,8 +21,6 @@ import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghBombaIncendio;
-import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
-import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
 import gob.osinergmin.siguoweb.util.Constantes;
 
 import java.math.BigDecimal;
@@ -62,6 +60,10 @@ public class BombaIncendioBuilder {
 		bombaIncendioDTO.setIdUnidadMedidaCaudal(bomba.getIdUnidadMedidaCaudal());
 		bombaIncendioDTO.setIdUnidadMedidaPresion(bomba.getIdUnidadMedidaPresion());
 		bombaIncendioDTO.setIdUnidadMedidaVelocidad(bomba.getIdUnidadMedidaVelocidad());
+		bombaIncendioDTO.setMarcaMotor(bomba.getMarcaMotor());
+		bombaIncendioDTO.setCertificacionMotor(bomba.getCertificacionMotor());
+		bombaIncendioDTO.setMarcaBomba(bomba.getMarcaBomba());
+		bombaIncendioDTO.setCertificacionBomba(bomba.getCertificacionBomba());
 		
 		if( bomba.getIdUnidadMedidaPotencia() != null ){
 			UnidadMedidaDTO unidadMedidaDTO = new UnidadMedidaDTO();
@@ -127,6 +129,10 @@ public class BombaIncendioBuilder {
 			bombaIncendio.setVelocidadMotor(bomba.getVelocidadMotor());
 			bombaIncendio.setPotenciaMotor(potencia);
 			bombaIncendio.setEstado(bomba.getEstado());
+			bombaIncendio.setMarcaBomba(bomba.getMarcaBomba());
+			bombaIncendio.setCertificacionBomba(bomba.getCertificacionBomba());
+			bombaIncendio.setMarcaMotor(bomba.getMarcaMotor());
+			bombaIncendio.setCertificacionMotor(bomba.getCertificacionMotor());
 			
 			if(bomba.getIdTipoBomba()!=null){
 				MdiMaestroColumna maestroColumna = new MdiMaestroColumna();

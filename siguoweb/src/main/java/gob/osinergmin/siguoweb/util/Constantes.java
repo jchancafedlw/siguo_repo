@@ -32,7 +32,9 @@ public class Constantes {
     /* OSINE_SFS-598 - RSIS 02 - Fin */
 
 	public static final String APPLICACION = "SIGUO";
-	
+	public static final String TIPO_DIRECCION_INSTALACION = "INSTALACIÓN";
+	public static final String TIPO_DIRECCION_LEGAL = "LEGAL";
+	public static final String TIPO_DIRECCION_NOTIFICACION = "NOTIFICACION";
 	public static final String DOMINIO_TIPO_IDENTIFICACION = "TIPO_IDENTIFICACION";
 	/* OSINE_SFS-598 - RSIS 11 - Inicio */
 	public static final String DOMINIO_MES_FABRICACION="MES_FABRICACION";
