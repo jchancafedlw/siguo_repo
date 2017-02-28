@@ -44,7 +44,7 @@ var mantenimientoCertificadosTanque ={
 	        	case constant.nombreGridAlmacenamientoProcesos.inspeccion:
 	        		tipoCertificado=constant.tipoCertificado.inspeccion;	        		
 	        		nombres = ['idCertificadoTanque','N° de Certificado','idEntidadCertificadora.idMaestroColumna','Entidad Certificadora','Vida Útil (años)','idUnidadMedidaVidaUtil',
-	                           'Fecha de Inspección','Fecha de Próxima Inspección','idDocumentoAdjunto.idDocumentoAdjunto','Adjunto','Descargar','Estado','idTipoCertificadoTanque','idTanque'];
+	                           'Fecha de Inspección','Fecha de Próxima Inspección','Espesor  Tapas (mm)','Espesor Cuerpo (mm)','idDocumentoAdjunto.idDocumentoAdjunto','Adjunto','Descargar','Estado','idTipoCertificadoTanque','idTanque'];
 	        		columnas = [
 	        		            { name : "idCertificadoTanque", width : 50, sortable : false, hidden: true, align : "center" },
 	        		            
@@ -55,11 +55,12 @@ var mantenimientoCertificadosTanque ={
 	        		            { name : "idUnidadMedidaVidaUtil", width : 10, sortable : true, hidden: true, align : "center" },
 	        		            { name : "fechaUltimaInspeccion", width: 120, sortable: false, align: "left", align : "center", formatter:fecha},
 	        		            { name : "fechaProximaInspeccion", width: 120, sortable: false, align: "left", align : "center", formatter:fecha},
+	        		            { name : "espesorTapaActual",hidden: false,width : 50,align : "center",sortable : false},
+	        		            { name : "espesorCuerpoActual",hidden: false,width : 50,align : "center",sortable : false},
 	        		            { name : "idDocumentoAdjunto.idDocumentoAdjunto", width : 10, sortable : false, hidden: true, align : "center"},
-	        		            { name : "idDocumentoAdjunto.nombreArchivo", width : 200, sortable : false, hidden: false, align : "center"},
+	        		            { name : "idDocumentoAdjunto.nombreArchivo", width : 160, sortable : false, hidden: false, align : "center"},
 	        		            { name : "idDocumentoAdjunto.rutaAlfresco", width: 70,align: "center",formatter: "descargarFileCertificado"},
 	        		            { name : "estadoVigencia", width : 60, sortable : false, hidden: false, align : "center" },
-	        		            
 	        		            { name : "idTipoCertificadoTanque", width : 50, sortable : true, hidden: true, align : "center" },
 	        		            { name : "idTanque", width : 50, sortable : false, hidden: true, align : "center" }
 	        		            ];
@@ -196,7 +197,9 @@ var mantenimientoCertificadosTanque ={
 	            	idTanque: row.idTanque,
 	            	'idDocumentoAdjunto.idDocumentoAdjunto': row['idDocumentoAdjunto.idDocumentoAdjunto'],
 	            	'idDocumentoAdjunto.nombreArchivo': row['idDocumentoAdjunto.nombreArchivo'],
-	            	'idDocumentoAdjunto.rutaAlfresco': row['idDocumentoAdjunto.rutaAlfresco']
+	            	'idDocumentoAdjunto.rutaAlfresco': row['idDocumentoAdjunto.rutaAlfresco'],
+	            	espesorTapaActual : row["espesorTapaActual"],
+	            	espesorCuerpoActual : row["espesorCuerpoActual"]
 	            },
 	            beforeSend:loading.open,
 	            success:function(data){

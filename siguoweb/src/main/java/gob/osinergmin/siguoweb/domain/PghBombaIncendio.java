@@ -75,6 +75,14 @@ public class PghBombaIncendio extends Auditoria {
     private Long idUnidadMedidaPresion;
     @Column(name = "ID_UNIDAD_MEDIDA_VELOCIDAD")
     private Long idUnidadMedidaVelocidad;
+    @Column(name = "MARCA_BOMBA")
+    private String marcaBomba;
+    @Column(name = "CERTIFICACION_BOMBA")
+    private String certificacionBomba;
+    @Column(name = "MARCA_MOTOR")
+    private String marcaMotor;
+    @Column(name = "CERTIFICACION_MOTOR")
+    private String certificacionMotor;
     @JoinColumn(name = "ID_UNIDAD_SUPERVISADA", referencedColumnName = "ID_UNIDAD_SUPERVISADA")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiUnidadSupervisada idUnidadSupervisada;
@@ -94,7 +102,39 @@ public class PghBombaIncendio extends Auditoria {
         this.terminalCreacion = terminalCreacion;
     }
 
-    public Long getIdBombaIncendio() {
+    public String getMarcaBomba() {
+		return marcaBomba;
+	}
+
+	public void setMarcaBomba(String marcaBomba) {
+		this.marcaBomba = marcaBomba;
+	}
+
+	public String getCertificacionBomba() {
+		return certificacionBomba;
+	}
+
+	public void setCertificacionBomba(String certificacionBomba) {
+		this.certificacionBomba = certificacionBomba;
+	}
+
+	public String getMarcaMotor() {
+		return marcaMotor;
+	}
+
+	public void setMarcaMotor(String marcaMotor) {
+		this.marcaMotor = marcaMotor;
+	}
+
+	public String getCertificacionMotor() {
+		return certificacionMotor;
+	}
+
+	public void setCertificacionMotor(String certificacionMotor) {
+		this.certificacionMotor = certificacionMotor;
+	}
+
+	public Long getIdBombaIncendio() {
         return idBombaIncendio;
     }
 

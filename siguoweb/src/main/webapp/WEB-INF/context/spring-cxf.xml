@@ -63,6 +63,10 @@
 	<jaxws:client id="UnidadSupervisadaClient" 
                   serviceClass="gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint"
                   address="${serverPortMDI}/mdiws/remote/unidadSupervisadaWS?wsdl" />
+                  
+    <jaxws:client id="FichaTecnicaUnidadOperativaClient" 
+                  serviceClass="gob.osinergmin.mdicommon.remote.FichaTecnicaUnidadOperativaEndpoint"
+                  address="${serverPortMDI}/mdiws/remote/fichaTecnicaUnidadOperativaWS?wsdl" />
 
 	<jaxws:client id="maestroColumnaClient2" 
                   serviceClass="gob.osinergmin.mdicommon.remote.MaestroColumnaEndpoint"

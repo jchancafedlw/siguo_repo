@@ -13,6 +13,7 @@
 */ 
 package gob.osinergmin.siguoweb.domain;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -80,6 +81,10 @@ public class PghCertificadoTanque extends Auditoria {
     private Long idTipoCertificadoTanque;
     @Column(name = "ID_TANQUE")
     private Long idTanque;
+    @Column( name = "ESPESOR_TAPA_ACTUAL")
+    private BigDecimal espesorTapaActual;
+    @Column( name = "ESPESOR_CUERPO_ACTUAL")
+    private BigDecimal espesorCuerpoActual;
     @OneToMany(mappedBy = "idCertificadoTanque", fetch = FetchType.LAZY)
     private List<MdiDocumentoAdjunto> mdiDocumentoAdjuntoList;
 
@@ -107,6 +112,31 @@ public class PghCertificadoTanque extends Auditoria {
     	documento.setRutaAlfresco(rutaAlfresco);
     	adjunto.add(documento);
     	this.mdiDocumentoAdjuntoList= adjunto;
+    }
+    
+    public PghCertificadoTanque(Long idCertificadoTanque, Long idTanque, Long idTipoCertificadoTanque, String numeroCertificado, Long idEntidad,
+    		String entidadDescripcion, Date fechaEmision, Double vidaUtil, Long idUMVidaUtil, String estado, Date fechaUltimaInspeccion, Date fechaProximaInspeccion,
+    		Long idDocumentoAdjunto, String nombreArchivo, String rutaAlfresco,BigDecimal espesorTapaActual,BigDecimal espesorCuerpoActual){
+    	this.idCertificadoTanque = idCertificadoTanque;
+    	this.idTanque = idTanque;
+    	this.idTipoCertificadoTanque = idTipoCertificadoTanque;
+    	this.numeroCertificado = numeroCertificado;
+    	this.idEntidadCertificadora= new MdiMaestroColumna(idEntidad,entidadDescripcion);
+    	this.fechaEmision = fechaEmision;
+    	this.vidaUtil = vidaUtil;
+    	this.idUnidadMedidaVidaUtil = idUMVidaUtil;
+    	this.estado = estado;
+    	this.fechaUltimaInspeccion = fechaUltimaInspeccion;
+    	this.fechaProximaInspeccion = fechaProximaInspeccion;
+    	List<MdiDocumentoAdjunto> adjunto = new ArrayList<MdiDocumentoAdjunto>();
+    	MdiDocumentoAdjunto documento = new MdiDocumentoAdjunto();
+    	documento.setIdDocumentoAdjunto(idDocumentoAdjunto);
+    	documento.setNombreArchivo(nombreArchivo);
+    	documento.setRutaAlfresco(rutaAlfresco);
+    	adjunto.add(documento);
+    	this.mdiDocumentoAdjuntoList= adjunto;
+    	this.espesorTapaActual = espesorTapaActual;
+    	this.espesorCuerpoActual = espesorCuerpoActual;
     }
     
     public PghCertificadoTanque(Long idCertificadoTanque) {
@@ -205,7 +235,23 @@ public class PghCertificadoTanque extends Auditoria {
         this.idTanque = idTanque;
     }
     
-    @XmlTransient
+    public BigDecimal getEspesorTapaActual() {
+		return espesorTapaActual;
+	}
+
+	public void setEspesorTapaActual(BigDecimal espesorTapaActual) {
+		this.espesorTapaActual = espesorTapaActual;
+	}
+
+	public BigDecimal getEspesorCuerpActual() {
+		return espesorCuerpoActual;
+	}
+
+	public void setEspesorCuerpActual(BigDecimal espesorCuerpActual) {
+		this.espesorCuerpoActual = espesorCuerpActual;
+	}
+
+	@XmlTransient
     //@JsonIgnore
     public List<MdiDocumentoAdjunto> getMdiDocumentoAdjuntoList() {
         return mdiDocumentoAdjuntoList;

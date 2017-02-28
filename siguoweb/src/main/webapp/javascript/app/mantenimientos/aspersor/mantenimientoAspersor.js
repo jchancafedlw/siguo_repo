@@ -1,8 +1,17 @@
 var index=0;
+function isNumber(evt) {
+    evt = (evt) ? evt : window.event;
+    var charCode = (evt.which) ? evt.which : evt.keyCode;
+    if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+        return false;
+    }
+    return true;
+};
 var mantAspersorView = (function(){ 
 	 var path="pages/aspersor";
 	 
 	 function inicioMantAspersor(){
+		 
 		 mantAspersorView.procesarGridDetalleAspersor();	
 		 $('#btnGuardarMantAspersor').click(function() {
 			 mantAspersorView.validarActualizarMantAspersor();
@@ -16,14 +25,14 @@ var mantAspersorView = (function(){
 			 if($(this).is(':checked')){				 
 				 $('#'+IdradioNO).prop('checked', false);
 				 $('#'+IdradioSI).prop('checked', true);
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').prop("disabled", false);
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr('readonly', false);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').prop("disabled", false);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').attr('readonly', false);
 				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr("validate","[O]");
 			 } else {
 				 $('#'+IdradioNO).prop('checked', true);
 				 $('#'+IdradioSI).prop('checked', false);				 
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').prop("disabled", true);
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr('readonly', true);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').prop("disabled", true);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').attr('readonly', true);
 				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').removeAttr("validate");
 				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').val('');	
 			 }
@@ -34,21 +43,20 @@ var mantAspersorView = (function(){
 			 var IdradioSI=IdradioNO.replace("NO", "SI");
 			 var codigo=(IdradioSI.replace("SI", "")).replace("radio", "");
 			 var grid='#gridContenedor'+codigo;
-			 
 			 if($(this).is(':checked')){				 
 				 $('#'+IdradioSI).prop('checked', false);
 				 $('#'+IdradioNO).prop('checked', true);
 				 
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').prop("disabled", true);
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr('readonly', true);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').prop("disabled", true);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').attr('readonly', true);
 				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').removeAttr("validate");
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').val('');	
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').val('');	
 			 } else {
 				 $('#'+IdradioSI).prop('checked', true);
 				 $('#'+IdradioNO).prop('checked', false);
 				 
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').prop("disabled", false);
-				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr('readonly', false);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').prop("disabled", false);
+				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor, ' + grid + ' .modelo, ' + grid + ' .angulo').attr('readonly', false);
 				 $(grid + ' .marca, ' + grid + ' .cantidad, ' + grid + ' .factor').attr("validate","[O]");
 			 }	 	  
 		 });
@@ -104,7 +112,11 @@ var mantAspersorView = (function(){
 						 parameters += "&aspersorlist["+x+"].marca="+$('#'+idInput).val().trim().toUpperCase();
 					 } else if(classInput.indexOf('factor')!=-1){
 						 parameters += "&aspersorlist["+x+"].factork="+$('#'+idInput).val();
-					 }					 				  
+					 } else if(classInput=='modelo'){
+						 parameters += "&aspersorlist["+x+"].modelo="+$('#'+idInput).val().trim().toUpperCase();
+					 } else if(classInput=='angulo'){
+						 parameters += "&aspersorlist["+x+"].anguloDescarga="+$('#'+idInput).val().trim().toUpperCase();
+					 }				 				  
 				 });				 
 				 x++;
 			 }	
@@ -164,6 +176,12 @@ var mantAspersorView = (function(){
 		          if($('#txtMarcaTanque'+rowData['index']).val().trim()!=''){
 		        	  parameters += "&aspersorlist["+x+"].marca="+$('#txtMarcaTanque'+rowData['index']).val().trim().toUpperCase();
 		          }
+		          if($('#txtModeloTanque'+rowData['index']).val().trim()!=''){
+		        	  parameters += "&aspersorlist["+x+"].modelo="+$('#txtModeloTanque'+rowData['index']).val().trim().toUpperCase();
+		          }
+		          if($('#txtAnguloDescargaTanque'+rowData['index']).val()!=''){
+		        	  parameters += "&aspersorlist["+x+"].anguloDescarga="+$('#txtAnguloDescargaTanque'+rowData['index']).val();
+		          }
 		          if($('#txtFactorkTanque'+rowData['index']).val()!=''){
 		        	  parameters += "&aspersorlist["+x+"].factork="+$('#txtFactorkTanque'+rowData['index']).val();
 		        	  parameters += "&aspersorlist["+x+"].estadoUbicacion=1";
@@ -210,7 +228,7 @@ var mantAspersorView = (function(){
 	 function procesarGridDetalleAspersor(){	
 		// Listar Valvula Actuacion
 		 	index=0;
-		 	var nombres = ['idAspersor', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo de Instalaci&oacute;n', 'Aspersores', 'Cantidad(*)', 'Marca(*)', 'Factor K(*)'];
+		 	var nombres = ['idAspersor', 'idTanque', 'index', 'Tanque N°', 'N° Serie', 'idTipoTanque', 'Tipo de Tanque', 'idTipoInstalacion', 'Tipo de Instalaci&oacute;n', 'Aspersores', 'Cantidad(*)', 'Marca(*)','Modelo','&Aacutengulo Descarga', 'Factor K(*)'];
 		    var columnas = [
 		        { name : "idAspersor", width : 20, sortable : false, hidden:true, align : "left" },
 				{ name : "tanque.idTanque", width : 20, sortable : false, hidden:true, align : "left" },
@@ -225,6 +243,8 @@ var mantAspersorView = (function(){
 				{ name : "estadoAspersor", width : 80, sortable : false, align : "center", formatter:"formatoEstadoAspersorAS" },
 				{ name : "cantidad", width : 110, sortable : false, align : "center", formatter:"formatoCantidadAS" },
 				{ name : "marca", width : 140, sortable : false, align : "center", formatter:"formatoMarcaAS" },
+				{ name : "modelo", width : 140, sortable : false, align : "center", formatter:"formatoModeloAS" },
+				{ name : "anguloDescarga", width : 110, sortable : false, align : "center", formatter:"formatoAnguloDescargaAS"},
 				{ name : "factorK", width : 110, sortable : false, align : "center", formatter:"formatoFactorkAS" }				
 		    ];
 		    
@@ -272,6 +292,8 @@ var mantAspersorView = (function(){
 	 }
 	 
 	 function validacionInicial(){
+		 $(".modelo").alphanum(constant.valida.alphanum.alfanumerico);
+		 $(".angulo").alphanum(constant.valida.alphanum.numeros);
 		 $(".marca").alphanum(constant.valida.alphanum.alfanumerico);
 		 $(".cantidad").alphanum(constant.valida.alphanum.numeros);
 		 $(".factor").numeric(constant.valida.alphanum.decimal);
@@ -395,6 +417,15 @@ jQuery.extend($.fn.fmatter, {
     	var html='<input id="'+idTxt+'" class="fila'+index+' cantidad obligatorio'+index+'" name="'+idTxt+'" maxlength="10" type="text" value="'+valor+'" style="width:80px;text-align:Center;" validate="[O]" />';
     	return html;
     },
+    formatoAnguloDescargaAS: function(cellvalue, options, rowdata) {
+    	var idTxt="txtAnguloDescargaTanque"+index;
+    	var valor="";
+    	if(rowdata.anguloDescarga!=null){
+    		valor=rowdata.anguloDescarga;
+    	}
+    	var html='<input id="'+idTxt+'" class="fila'+index+' anguloDescarga '+index+'" name="'+idTxt+'" maxlength="3" type="text" onkeypress="return isNumber(event)" value="'+valor+'" style="width:80px;text-align:Center;" />';
+    	return html;
+    },
     formatoMarcaAS: function(cellvalue, options, rowdata) {
     	var idTxt="txtMarcaTanque"+index;
     	var valor="";
@@ -402,6 +433,15 @@ jQuery.extend($.fn.fmatter, {
     		valor=rowdata.marca;
     	}
     	var html='<input id="'+idTxt+'" class="fila'+index+' marca obligatorio'+index+'" name="'+idTxt+'" maxlength="150" type="text" value="'+valor+'" style="width:110px;" validate="[O]" />';
+    	return html;
+    },
+    formatoModeloAS: function(cellvalue, options, rowdata) {
+    	var idTxt="txtModeloTanque"+index;
+    	var valor="";
+    	if(rowdata.modelo!=null){
+    		valor=rowdata.modelo;
+    	}
+    	var html='<input id="'+idTxt+'" class="fila'+index+' modelo '+index+'" name="'+idTxt+'" maxlength="255" type="text" value="'+valor+'" style="width:110px;" />';
     	return html;
     },
     formatoFactorkAS: function(cellvalue, options, rowdata) {

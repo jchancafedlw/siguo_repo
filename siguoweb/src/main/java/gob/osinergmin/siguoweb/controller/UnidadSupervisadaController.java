@@ -3,6 +3,7 @@ import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.dto.PersonalDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadOrganicaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.out.FichaTecnicaUnidadOperativaOutRO;
 import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
 import gob.osinergmin.mdicommon.domain.ui.PersonalFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
@@ -45,6 +46,10 @@ import gob.osinergmin.siguoweb.service.exception.UnidadOrganicaException;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util_old.Constantes;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -52,7 +57,11 @@ import java.util.Map;
 import javax.inject.Inject;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
+import org.apache.commons.io.FileUtils;
+import org.apache.cxf.helpers.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -61,12 +70,16 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
+import gob.osinergmin.mdicommon.remote.FichaTecnicaUnidadOperativaEndpoint;
 
 @Controller
 @RequestMapping("/unidadSupervisada")
 public class UnidadSupervisadaController {
 	private static final Logger log = LoggerFactory.getLogger(UnidadSupervisadaController.class);
 
+	@Inject
+	private FichaTecnicaUnidadOperativaEndpoint fichaTecnicaUnidadOperativaEndpoint;
+	
 	@Inject
 	private MaestroColumnaService maestroColumnaService;
 
@@ -177,6 +190,85 @@ public class UnidadSupervisadaController {
         	return false;
         }
 	}
+	
+	@RequestMapping(value = "/descargarDocumento" , method =RequestMethod.GET)
+    public void descargarDocumento(Long idUnidadSupervisada,String tipo,HttpServletResponse response, HttpServletRequest request,HttpSession session){
+    	try{
+    		
+    		/*OBTENIENDO DATOS DE UNIDAD SUPERVISADA*/
+    		gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaViewDTO unidadSup= new gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaViewDTO();
+    		gob.osinergmin.mdicommon.domain.dto.ActividadViewDTO actividad=new gob.osinergmin.mdicommon.domain.dto.ActividadViewDTO();	
+    		gob.osinergmin.mdicommon.domain.dto.RegistroHidrocarburoViewDTO RHO=new gob.osinergmin.mdicommon.domain.dto.RegistroHidrocarburoViewDTO();
+    		if(session.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA)!=null && session.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION)!=null){
+    			idUnidadSupervisada=(Long) session.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+				tipo=(String) session.getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION);
+			}			
+			if((idUnidadSupervisada!=null) && !(tipo.equals(gob.osinergmin.siguoweb.util.Constantes.ACCION_TIPO_NUEVO))){
+				Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(idUnidadSupervisada);
+				UnidadSupervisadaViewDTO unidadObtenida = (UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
+				if(unidadObtenida != null){
+					unidadSup.setIdUnidadSupervisada(unidadObtenida.getIdUnidadSupervisada());
+					unidadSup.setCodigoOsinergmin(unidadObtenida.getCodigoOsinergmin());
+					unidadSup.setRuc(unidadObtenida.getRuc());
+					unidadSup.setNombreUnidad(unidadObtenida.getNombreUnidad());
+					unidadSup.setNombreComercial(unidadObtenida.getNombreComercial());
+					unidadSup.setObservaciones(unidadObtenida.getObservaciones());
+				}
+				
+				ActividadViewDTO actividadObtenida = (ActividadViewDTO)datosUnidad.get("actividad");
+				if(actividadObtenida != null){
+					actividad.setCodigo(actividadObtenida.getCodigo());
+					actividad.setNombre(actividadObtenida.getNombre());
+				}
+				@SuppressWarnings("unchecked")
+				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
+				if(listaRHO!=null && listaRHO.size()!=0){
+					RegistroHidrocarburoViewDTO registroObtenido = listaRHO.get(0);
+					if(registroObtenido != null){
+						RHO.setNumeroRegistroHidrocarburo(registroObtenido.getNumeroRegistroHidrocarburo());
+					}
+				}
+				idUnidadSupervisada=unidadSup.getIdUnidadSupervisada();
+			} else {
+				ActividadViewDTO actividadObtenida = new ActividadViewDTO();
+				actividadObtenida = actividadService.getActividad(idUnidadSupervisada);
+				actividad.setActivo(actividadObtenida.getActivo());
+				actividad.setCodigo(actividadObtenida.getCodigo());
+				actividad.setEsMayor(actividadObtenida.getEsMayor());
+				actividad.setEstado(actividadObtenida.getEstado());
+				actividad.setIdActividad(actividadObtenida.getIdActividad());
+				actividad.setNivel(actividadObtenida.getNivel());
+				actividad.setNombre(actividadObtenida.getNombre());
+			}						
+			
+			/*FIN*/
+    		
+    		byte[] bytes = null;
+    		FichaTecnicaUnidadOperativaOutRO fichaTecnicaRO = fichaTecnicaUnidadOperativaEndpoint.obtenerArchivoParaFichaTecnicaUO(unidadSup,actividad,RHO);
+    		if(fichaTecnicaRO != null){
+    			bytes = fichaTecnicaRO.getArchivo();
+    		}
+    		File someFile = new File("Reporte Ficha Técnica.pdf");
+            InputStream is = null;
+            if (bytes!=null) {
+                FileOutputStream fos = new FileOutputStream(someFile);
+                fos.write(bytes);
+                fos.flush();
+                fos.close();
+                is = FileUtils.openInputStream(someFile);	
+            }            
+            if (is == null) {
+                response.getWriter().write(fichaTecnicaRO.getCodError());
+                return;
+            }
+    		response.setContentType("application/pdf");
+            response.setHeader("Content-Disposition", "attachment; filename=\""+ "Reporte Ficha Técnica.pdf" + "\"");
+            IOUtils.copy(is, response.getOutputStream());
+            response.flushBuffer();
+    	}catch(Exception e){
+    		e.getMessage();
+    	}
+    }
 	
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
 	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})

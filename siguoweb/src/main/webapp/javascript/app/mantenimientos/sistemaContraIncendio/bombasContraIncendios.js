@@ -15,7 +15,7 @@ var nBombas = 0;
 var mantenimientoBombas = {
 	procesarGridBombas : function(nombreGrid) {
 	    var nombres = ['IdBomba','Bomba N°','Tipo de Bomba','idTipoBomba.idMaestroColumna','Caudal Nominal (GPM)','Presi&oacute;n Nominal(PSI)','Tipo de Motor',
-	                   'idTipoBomba.idMaestroColumna','PotenciaValue','Potencia de Motor','idUnidadMedidaPotencia.idUnidadMedida','Velocidad de Motor (RPM)'];
+	                   'idTipoBomba.idMaestroColumna','PotenciaValue','Potencia de Motor','idUnidadMedidaPotencia.idUnidadMedida','Velocidad de Motor (RPM)','Marca Bomba','Certificacion Bomba','Marca Motor','Certificacion Motor'];
 		var columnas = [
 		                {name : "idBombaIncendio",width : 50,sortable : false,hidden: true,align : "center"},
 		                {name : "numeroBombaIncendio",width : 70,sortable : false,hidden: false,align : "center"},
@@ -29,6 +29,10 @@ var mantenimientoBombas = {
 			            {name : "potenciaMotorUnidad",width : 150,sortable : false,hidden: false,align : "center"},
 			            {name : "idUnidadMedidaPotencia.idUnidadMedida",width : 150,sortable : false,hidden: true,align : "center"},
 			            {name : "velocidadMotor",width : 150,sortable : false,hidden: false,align : "center"},
+			            {name : "marcaBomba",width:100,hidden:true},
+			            {name : "certificacionBomba",width:100,hidden:true},
+			            {name : "marcaMotor",width:100,hidden:true},
+			            {name : "certificacionMotor",width:100,hidden:true}
 			           ];
 		var url = "/siguoweb/pages/sistemaBombasIncendio/listarBombas";
 		var nombreGrid = "Bombas";
@@ -156,7 +160,11 @@ var mantenimientoBombas = {
             	idUnidadMedidaPresion: row.idUnidadMedidaPresion,
             	idUnidadMedidaVelocidad: row.idUnidadMedidaVelocidad,
             	'idUnidadMedidaPotencia.idUnidadMedida' :  row['idUnidadMedidaPotencia.idUnidadMedida'],
-            	'idUnidadSupervisada.idUnidadSupervisada' : row['idUnidadSupervisada.idUnidadSupervisada']
+            	'idUnidadSupervisada.idUnidadSupervisada' : row['idUnidadSupervisada.idUnidadSupervisada'],
+            	marcaBomba : row["marcaBomba"],
+            	certificacionBomba : row["certificacionBomba"],
+            	marcaMotor : row["marcaMotor"],
+            	certificacionMotor : row["certificacionMotor"]
             },
             beforeSend:loading.open,
             success:function(data){

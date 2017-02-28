@@ -404,14 +404,13 @@ public class AlmacenamientoProcesosTanquesController {
     public @ResponseBody Map<String, Object> guardarCertificadoTanque(String accion, String tipoCertificado, CertificadoTanqueDTO certificadoTanque, HttpServletRequest request, HttpSession sesion, Model model){
         log.info("procesando guardarCertificadoTanque");
         Map<String, Object> salida = new HashMap<String, Object>();
-        
         try {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
         	
             certificadoTanque.setNumeroCertificado(certificadoTanque.getNumeroCertificado().toUpperCase());
-        	            
+                        
             // Inicio - Validacion y envio al Alfresco :  Documento Adjunto.
             GuardarDocumentoAdjuntoOutRO outFileAlfresco=null;
             log.info("-->SI se sube archivo alfresco");

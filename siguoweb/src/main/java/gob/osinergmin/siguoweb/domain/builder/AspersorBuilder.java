@@ -51,6 +51,8 @@ public class AspersorBuilder {
 			registroDTO.setCantidad(registro.getCantidad());
 			registroDTO.setMarca(registro.getMarca());
 			registroDTO.setFactork(registro.getFactorK());
+			registroDTO.setModelo(registro.getModelo());
+			registroDTO.setAnguloDescarga(registro.getAnguloDescarga());
 			if(registro.getIdTanque()!=null && registro.getIdTanque().getIdTanque()!=null){
 				TanqueDTO tanque=new TanqueDTO();
 				MaestroColumnaDTO tipoInstalacion=new MaestroColumnaDTO();
@@ -82,7 +84,7 @@ public class AspersorBuilder {
 	
 	public static PghAspersor getPghAspersor(AspersorDTO registro){
 		PghAspersor registroPGH=new PghAspersor();
-		if(registro!=null){
+		if(registro!=null){ 
 			registroPGH.setIdAspersor(registro.getIdAspersor());
 			registroPGH.setEstado(registro.getEstado());
 			if(registro.getTipoUbicacionAspersor()!=null && registro.getTipoUbicacionAspersor().getIdMaestroColumna()!=null) {
@@ -95,6 +97,8 @@ public class AspersorBuilder {
 			registroPGH.setCantidad(registro.getCantidad());
 			registroPGH.setMarca(registro.getMarca());
 			registroPGH.setFactorK(registro.getFactork());
+			registroPGH.setModelo(registro.getModelo());
+			registroPGH.setAnguloDescarga(registro.getAnguloDescarga());
 			if(registro.getTanque()!=null && registro.getTanque().getIdTanque()!=null){
 				PghTanque tanque=new PghTanque();
 				tanque.setIdTanque(registro.getTanque().getIdTanque());			
@@ -203,6 +207,8 @@ public class AspersorBuilder {
 			registroPGH.setCantidad(registro.getCantidad());
 			registroPGH.setMarca(registro.getMarca());
 			registroPGH.setFactorK(registro.getFactork());
+			registroPGH.setModelo(registro.getModelo());
+			registroPGH.setAnguloDescarga(registro.getAnguloDescarga());
 			if(registro.getTanque()!=null && registro.getTanque().getIdTanque()!=null){
 				PghTanque tanque=new PghTanque();
 				tanque.setIdTanque(registro.getTanque().getIdTanque());			

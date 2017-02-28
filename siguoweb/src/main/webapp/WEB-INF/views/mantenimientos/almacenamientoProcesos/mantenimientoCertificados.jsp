@@ -76,6 +76,20 @@
 				</div>
 				
 				<div class="filaForm" style="margin-bottom:10px;">
+					<div class="lbl-tnq-large"><label>Espesor de tapas actual(mm): </label></div>
+                    <div>
+                        <input type="text" id="idEspesorTapasActual" name="idEspesorTapasActual"  class="ipt-tnq-small two-digits" value="${certificado.espesorTapaActual}" />
+                    </div>
+				</div>
+				
+				<div class="filaForm" style="margin-bottom:10px;">
+					<div class="lbl-tnq-large"><label>Espesor de cuerpo actual(mm): </label></div>
+                    <div>
+                        <input type="text" id="idEspesorCuerpoActual" name="idEspesorCuerpoActual"  class="ipt-tnq-small two-digits" value="${certificado.espesorCuerpoActual}" />
+                    </div>
+				</div>
+				
+				<div class="filaForm" style="margin-bottom:10px;">
 				    <div class="lbl-tnq-large"><label>Vida Útil (años): </label></div>
 				    <div>
 				        <input type="text" id="idVidaUtil" name="idVidaUtil" class="ipt-tnq-small two-digits" value="${certificado.vidaUtil}" />

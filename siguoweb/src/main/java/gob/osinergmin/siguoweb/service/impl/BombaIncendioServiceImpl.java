@@ -143,6 +143,10 @@ public class BombaIncendioServiceImpl implements BombaIncendioService {
 			pghBombaIncendio.setVelocidadMotor(bomba.getVelocidadMotor());
 			pghBombaIncendio.setPresionNominal(bomba.getPresionNominal());
 			pghBombaIncendio.setPotenciaMotor(bomba.getPotenciaMotor());
+			pghBombaIncendio.setMarcaBomba(bomba.getMarcaBomba());
+			pghBombaIncendio.setCertificacionBomba(bomba.getCertificacionBomba());
+			pghBombaIncendio.setMarcaMotor(bomba.getMarcaMotor());
+			pghBombaIncendio.setCertificacionMotor(bomba.getCertificacionMotor());
 			
 			if(bomba.getIdTipoBomba()!= null){
 				MdiMaestroColumna mdiMaestroColumna = new MdiMaestroColumna();

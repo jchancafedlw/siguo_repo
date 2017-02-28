@@ -132,8 +132,9 @@ public class SistemaContraIncendiosAspersorController {
 			for (AspersorDTO aspersorDTO : listaAspersor) {
 				if(aspersorDTO.getEstado().equals(Constantes.CONSTANTE_ACTIVO) && aspersorDTO.getEstadoUbicacion().equals(Constantes.CONSTANTE_ACTIVO))
 					contadorAspersores++;
-				if(aspersorDTO.getEstado().equals(Constantes.CONSTANTE_ACTIVO) && aspersorDTO.getEstadoUbicacion().equals(Constantes.CONSTANTE_ACTIVO)  &&  aspersorDTO.getTanque()!=null)
+				if(aspersorDTO.getEstado().equals(Constantes.CONSTANTE_ACTIVO) && aspersorDTO.getEstadoUbicacion().equals(Constantes.CONSTANTE_ACTIVO)  &&  aspersorDTO.getTanque()!=null){
 					contadorTanques++;
+				}
 			}
 			
 			int indiceInicial = -1;
@@ -283,6 +284,8 @@ public class SistemaContraIncendiosAspersorController {
     					aspersorDTO.setEstadoUbicacion(aspersorNuevaDTO.getEstadoUbicacion());
     					aspersorDTO.setEstadoAspersor(aspersorNuevaDTO.getEstadoAspersor());
     					aspersorDTO.setEstado(Constantes.ESTADO_ACTIVO);
+    					aspersorDTO.setModelo(aspersorNuevaDTO.getModelo());
+    					aspersorDTO.setAnguloDescarga(aspersorNuevaDTO.getAnguloDescarga());
     					aspersorDTO=AspersorService.actualizarAspersor(aspersorDTO, usuarioDTO);
     					retorno.put("aspersor", aspersorDTO);
         	 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);

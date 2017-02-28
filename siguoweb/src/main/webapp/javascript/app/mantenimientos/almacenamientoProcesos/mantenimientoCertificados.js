@@ -21,6 +21,8 @@ $(function() {
 	
 	$('#idNumeroCertificado').alphanum(constant.valida.alphanum.alfanumerico);
 	$('#idVidaUtil').numeric(constant.valida.alphanum.vidaUtil);
+	$("#idEspesorTapasActual").numeric(constant.valida.alphanum.decimalEspesor);
+	$("#idEspesorCuerpoActual").numeric(constant.valida.alphanum.decimalEspesor);
 	
 	$('#imgSubir').click(abrirPopUpSubirDocumentoCertificado);
 	$('#cargarDocumentoCertificado').click(cargarDocumentoCertificado);
@@ -151,7 +153,9 @@ function guardarCertificado(accion) {
         	
         	vidaUtil: $('#idVidaUtil').val(),
         	idUnidadMedidaVidaUtil: $('#idUMVidaUtil').val(),
-        	'idDocumentoAdjunto.idDocumentoAdjunto': $('#idDocumentoAdjunto').val()
+        	'idDocumentoAdjunto.idDocumentoAdjunto': $('#idDocumentoAdjunto').val(),
+        	espesorTapaActual : $("#idEspesorTapasActual").val(),
+        	espesorCuerpoActual : $("#idEspesorCuerpoActual").val()
         },
         beforeSend:muestraLoading,
         success:function(data){

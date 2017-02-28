@@ -9,19 +9,21 @@ var aspersorView = (function(){
 	 var path="pages/valvulaActuacion";
 	 function procesarGridAspersor(){	
 		// Listar Aspersor
-	 	var nombres = ['idAspersor', 'idUnidadSupervisada', 'idTipoUbicacionAspersor', 'estadoUbicacion', 'Ubicaci&oacute;n', 'idTanque', 'idTipoInstalacion', 'Tipo Instalaci&oacute;n', 'N° Serie', 'Cantidad', 'Marca', 'Factor K'];
+	 	var nombres = ['idAspersor', 'idUnidadSupervisada', 'idTipoUbicacionAspersor', 'estadoUbicacion', 'Ubicaci&oacute;n', 'idTanque', 'idTipoInstalacion', 'Tipo Instalaci&oacute;n', 'N° Serie', 'Cantidad', 'Marca','Modelo','Angulo de Descarga', 'Factor K'];
 	    var columnas = [
 	        { name : "idAspersor", width : 20, sortable : false, hidden:true, align : "left" },
 			{ name : "idUnidadSupervisada", width : 20, sortable : false, hidden:true, align : "left" },
 			{ name : "tipoUbicacionAspersor.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
 			{ name : "estadoUbicacion", width : 20, sortable : false, hidden:true, align : "left" },
-			{ name : "tipoUbicacionAspersor.descripcion", width : 200, sortable : false, align : "left" },
+			{ name : "tipoUbicacionAspersor.descripcion", width : 175, sortable : false, align : "left" },
 			{ name : "tanque.idTanque", width : 20, sortable : false, hidden:true, align : "left" },
 			{ name : "tanque.idTipoInstalacion.idMaestroColumna", width : 20, sortable : false, hidden:true, align : "left" },
-			{ name : "tanque.idTipoInstalacion.descripcion", width : 194, sortable : false, align : "center", formatter:"formatoVacioTipoInstalacion" },
-			{ name : "tanque.serie", width : 150, sortable : false, align : "center", formatter:"formatoVacioSerie" },
-			{ name : "cantidad", width : 102, sortable : false, align : "center" },
-			{ name : "marca", width : 150, sortable : false, align : "left" },
+			{ name : "tanque.idTipoInstalacion.descripcion", width : 100, sortable : false, align : "center", formatter:"formatoVacioTipoInstalacion" },
+			{ name : "tanque.serie", width : 120, sortable : false, align : "center", formatter:"formatoVacioSerie" },
+			{ name : "cantidad", width : 60, sortable : false, align : "center" },
+			{ name : "marca", width : 130, sortable : false, align : "left" },
+			{ name : "modelo", width : 150, sortable : false, align : "left" },
+			{ name : "anguloDescarga", width : 50, sortable : false, align : "center" },
 			{ name : "factork", width : 102, sortable : false, align : "center",formatter:"formatoFactork" }				
 	    ];
 	    
@@ -150,7 +152,7 @@ var aspersorView = (function(){
                     draggable: true,
                     autoOpen: true,
                     height:"auto",
-                    width: "900",
+                    width: "1150",
                     modal: true,
                     dialogClass: 'dialogModal',
                     title: title,

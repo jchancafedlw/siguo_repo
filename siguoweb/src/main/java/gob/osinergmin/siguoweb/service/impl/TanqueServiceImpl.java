@@ -219,7 +219,7 @@ public class TanqueServiceImpl implements TanqueService {
 					+ "ct.numeroCertificado,mc.idMaestroColumna,mc.descripcion,ct.fechaEmision, "
 					+ "ct.vidaUtil,ct.idUnidadMedidaVidaUtil,ct.estado, "
 					+ "ct.fechaUltimaInspeccion,ct.fechaProximaInspeccion,"
-					+ "da.idDocumentoAdjunto,da.nombreArchivo,da.rutaAlfresco "
+					+ "da.idDocumentoAdjunto,da.nombreArchivo,da.rutaAlfresco,ct.espesorTapaActual,ct.espesorCuerpoActual "
 					+ ") "
 					+ "FROM PghCertificadoTanque ct "
 					+ "LEFT JOIN ct.mdiDocumentoAdjuntoList da "
@@ -295,6 +295,8 @@ public class TanqueServiceImpl implements TanqueService {
             registro.setFechaProximaInspeccion(certificadoTanque.getFechaProximaInspeccion());
             registro.setVidaUtil(certificadoTanque.getVidaUtil());
             registro.setIdUnidadMedidaVidaUtil(certificadoTanque.getIdUnidadMedidaVidaUtil());
+            registro.setEspesorTapaActual(certificadoTanque.getEspesorTapaActual());
+            registro.setEspesorCuerpActual(certificadoTanque.getEspesorCuerpoActual());
 
             crud.update(registro);
 			retorno.put("CertificadoTanque",CertificadoTanqueBuilder.toCertificadoTanqueDto(registro));

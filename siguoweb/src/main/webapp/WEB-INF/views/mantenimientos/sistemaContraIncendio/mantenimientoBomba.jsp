@@ -59,6 +59,20 @@
 	                </div> 
 				</div>
 				<div class="filaForm" style="margin-bottom:10px;">
+					<div class="divbomba"><label>Marca</label></div>
+	                <div>
+	                     <input type="text" id="marcaBomba" name="marcaBomba" class="divinput" maxlength="255" style="width:622px !important;" value="${bomba.marcaBomba}"/>
+	                </div> 
+				</div>
+				
+				<div class="filaForm" style="margin-bottom:10px;">
+					<div class="divbomba"><label>Certificaci&oacuten:</label></div>
+	                <div>
+	                     <input type="text" id="certificacionBomba" name="certificacionBomba" maxlength="255" style="width:622px !important;" class="divinput" value="${bomba.certificacionBomba}"/>
+	                </div> 
+				</div>
+				
+				<div class="filaForm" style="margin-bottom:10px;">
 					<div class="divbomba"><label >Caudal Nominal(GPM)(*):</label></div>
 	                <div>
 	                  	<input type="text" id="idCaudalNominal" name="idCaudalNominal" maxlength="4" class="divinput" value="${bomba.caudalNominal}" validate="[O]"/>
@@ -82,6 +96,19 @@
 	                      </select>
 	                </div>                
 	            </div>
+	            <div class="filaForm" style="margin-bottom:10px;">
+					<div class="divbomba"><label>Marca</label></div>
+	                <div>
+	                     <input type="text" id="marcaMotor" name="marcaMotor" class="divinput" maxlength="255" style="width:622px !important;" value="${bomba.marcaMotor}"/>
+	                </div> 
+				</div>
+				
+				<div class="filaForm" style="margin-bottom:10px;">
+					<div class="divbomba"><label>Certificaci&oacuten:</label></div>
+	                <div>
+	                     <input type="text" id="certificacionMotor" name="certificacionMotor" class="divinput" maxlength="255" style="width:622px !important;" value="${bomba.certificacionMotor}"/>
+	                </div> 
+				</div>
 				<div class="filaForm" style="margin-bottom:10px;">
 	            	<div class="divbomba"><label > Potencia Motor(*):</label></div>
 	                <div>

@@ -62,6 +62,8 @@ public class CertificadoTanqueBuilder {
 		registro.setEstado(certificado.getEstado());
 		registro.setIdTipoCertificadoTanque(certificado.getIdTipoCertificadoTanque());
 		registro.setIdTanque(certificado.getIdTanque());
+		registro.setEspesorTapaActual(certificado.getEspesorTapaActual());
+		registro.setEspesorCuerpoActual(certificado.getEspesorCuerpActual());
 
 		if(certificado.getMdiDocumentoAdjuntoList()!=null){
 			for (MdiDocumentoAdjunto documento : certificado.getMdiDocumentoAdjuntoList()){
@@ -99,6 +101,8 @@ public class CertificadoTanqueBuilder {
 		registroCertificado.setEstado(registroDTO.getEstado());
 		registroCertificado.setIdTipoCertificadoTanque(registroDTO.getIdTipoCertificadoTanque());
 		registroCertificado.setIdTanque(registroDTO.getIdTanque());
+		registroCertificado.setEspesorTapaActual(registroDTO.getEspesorTapaActual());
+		registroCertificado.setEspesorCuerpActual(registroDTO.getEspesorCuerpoActual());
 		
 		
         return registroCertificado;

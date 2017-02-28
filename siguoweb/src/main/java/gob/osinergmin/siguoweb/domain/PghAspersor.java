@@ -68,6 +68,10 @@ public class PghAspersor extends Auditoria {
     private PghTanque idTanque;
     @Column(name = "ID_UNIDAD_SUPERVISADA")   
     private Long idUnidadSupervisada;
+    @Column(name= "MODELO")
+    private String modelo;
+    @Column(name= "ANGULO_DESCARGA")
+    private Long anguloDescarga;
 
     public PghAspersor() {
     }
@@ -152,7 +156,23 @@ public class PghAspersor extends Auditoria {
         return idUnidadSupervisada;
     }
 
-    public void setIdUnidadSupervisada(Long idUnidadSupervisada) {
+    public String getModelo() {
+		return modelo;
+	}
+
+	public void setModelo(String modelo) {
+		this.modelo = modelo;
+	}
+
+	public Long getAnguloDescarga() {
+		return anguloDescarga;
+	}
+
+	public void setAnguloDescarga(Long anguloDescarga) {
+		this.anguloDescarga = anguloDescarga;
+	}
+
+	public void setIdUnidadSupervisada(Long idUnidadSupervisada) {
         this.idUnidadSupervisada = idUnidadSupervisada;
     }
 

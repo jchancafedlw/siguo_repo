@@ -21,6 +21,10 @@ $(function(){
 	$('#idPresionNominal').alphanum(constant.valida.alphanum.numeros);
 	$('#idVelocidadMotor').alphanum(constant.valida.alphanum.numeros);
 	$('#idPotenciaMotor').numeric(constant.valida.alphanum.decimal);
+	$("#marcaBomba").alphanum(constant.valida.alphanum.alfanumerico);
+	$("#certificacionBomba").alphanum(constant.valida.alphanum.alfanumerico);
+	$("#marcaMotor").alphanum(constant.valida.alphanum.alfanumerico);
+	$("#certificacionMotor").alphanum(constant.valida.alphanum.alfanumerico);
     twoDigits();
 });
 
@@ -57,6 +61,10 @@ function guardarBomba(){
 			'idUnidadMedidaPotencia.idUnidadMedida':$('#idUnidadMedidaPotencia').val(),
 			velocidadMotor:$('#idVelocidadMotor').val(),
 			'idUnidadSupervisada.idUnidadSupervisada': $('#idUnidadSupervisada').val(),
+			marcaBomba : $("#marcaBomba").val(),
+			certificacionBomba : $("#certificacionBomba").val(),
+			marcaMotor : $("#marcaMotor").val(),
+			certificacionMotor : $("#certificacionMotor").val()
         },
 		beforeSend:muestraLoading,
 		success:function(data){

@@ -113,6 +113,8 @@
 												<th style="display: none,"></th>
 												<th>Cantidad(*)</th>
 											    <th>Marca(*)</th>
+											    <th>Modelo</th>
+											    <th>&Aacutengulo de descarga</th>
 											    <th>Factor K(*)</th>
 											</tr>
 										</thead>
@@ -147,6 +149,30 @@
 													    <c:when test="${valor == ''}">										    	
 													    	<c:if test="${accionAspersor == 'modificar'}">disabled="disabled" </c:if>
 													    	<c:if test="${accionAspersor == 'insertar'}">validate="[O]" </c:if>
+													    </c:when>
+													</c:choose>>
+									            </td>
+									            <td>
+									            	<input id="txtModelo${tu.codigo}" class="modelo" name="txtModelo${tu.codigo}" maxlength="255" type="text" style="width:120px;" 
+								             		<c:choose>
+													    <c:when test="${valor != ''}">													       													       
+													       <c:if test="${valor.estadoUbicacion == activo}"> value="${valor.modelo}"</c:if>
+													    </c:when>
+													    <c:when test="${valor == ''}">										    	
+													    	<c:if test="${accionAspersor == 'modificar'}">disabled="disabled" </c:if>
+													    	<c:if test="${accionAspersor == 'insertar'}"></c:if>
+													    </c:when>
+													</c:choose>>
+									            </td>
+									            <td>
+									            	<input id="txtAnguloDescarga${tu.codigo}" class="angulo" name="txtAnguloDescarga${tu.codigo}" maxlength="3" type="text" style="width:120px;" 
+								             		<c:choose>
+													    <c:when test="${valor != ''}">													       													       
+													       <c:if test="${valor.estadoUbicacion == activo}"> value="${valor.anguloDescarga}"</c:if>
+													    </c:when>
+													    <c:when test="${valor == ''}">										    	
+													    	<c:if test="${accionAspersor == 'modificar'}">disabled="disabled" </c:if>
+													    	<c:if test="${accionAspersor == 'insertar'}"></c:if>
 													    </c:when>
 													</c:choose>>
 									            </td>

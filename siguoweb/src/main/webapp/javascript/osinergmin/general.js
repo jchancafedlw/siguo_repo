@@ -134,6 +134,15 @@ var constant = {
 	            	allowMinus          : false,
 	            	
 	            },
+	            decimalEspesor:{ // 8 enteros y 02 decimales
+	            	allowNumeric  		: true,
+	            	maxPreDecimalPlaces : 8,
+	            	allowDecSep         : true,
+	            	maxDecimalPlaces	: 2,
+	            	allowThouSep        : false,
+	            	allowMinus          : false,
+	            	
+	            },
 	            vidaUtil:{ // 3 enteros y 02 decimales
 	            	allowNumeric  		: true,
 	            	maxPreDecimalPlaces : 3,
