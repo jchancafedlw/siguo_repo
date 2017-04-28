@@ -1,3 +1,10 @@
+--IMPORTANTE : En este script se esta usando un database link "dbl_sfh_nps_integrado.us.oracle.com", 
+--que realiza la conexión desde el SFH hacia el NPS_INTEGRADO,
+--reemplazar el database link por uno  que ya tengan creado, caso contrario crear uno nuevo y reemplazarlo en el script,
+--ya que se usa muchas veces.
+--Asegurarse de que el esquema del SFH tenga permisos para poder insertar,actualizar  o eliminar registros en el esquema del NPS_INTEGRADO.
+
+
 CREATE OR REPLACE TRIGGER SFH_UPD_UNDDES_OPRTVAS_NPS_TRG
 AFTER UPDATE
    ON SFH_UNDDES_OPRTVAS
