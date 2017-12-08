@@ -30,7 +30,10 @@ public class MaestroColumnaBuilder {
             maestroColumnaDTO.setEstado(maestroColumna.getEstado());			
             maestroColumnaDTO.setCodigo(maestroColumna.getCodigo());
             maestroColumnaDTO.setDescripcion(maestroColumna.getDescripcion());
-            maestroColumnaDTO.setIdMaestroColumna(maestroColumna.getIdMaestroColumna());	
+            maestroColumnaDTO.setIdMaestroColumna(maestroColumna.getIdMaestroColumna());
+            // REQF-002 - BITMINDS - Inicio
+            maestroColumnaDTO.setDominio(maestroColumna.getDominio());
+            // REQF-002 - BITMINDS - Fin
         }
         return maestroColumnaDTO;
     }

@@ -299,3 +299,144 @@ background-image: url('../images/list-remove.png');
 	background-image: url('/siguoweb/images/MB__back3_hover.png')   
 }
 /* OSINE_SFS-598 - RSIS 05 - Fin */
+
+/* REQF-002 - BITMINDS - Inicio */
+.d-block div {
+    display: block !important;
+}
+
+.d-block label {
+    display: block !important;
+}
+
+.d-block input[type="checkbox"] {
+    display: block;
+}
+
+.d-inline-block {
+    display: inline-block !important;
+}
+
+.d-inline-block div {
+    display: inline-block !important;
+}
+
+.margin-right {
+    margin-right: 20px;
+}
+/*
+.form-group {
+  margin-bottom: 0.5rem;
+}
+*/
+.offset {
+    margin-left: 210px !important;
+}
+
+.ipt-fixed-width-1 {
+    width: 544px !important;
+}
+
+.ipt-fixed-width-2 {
+    width: 74px !important;
+}
+
+.ipt-fixed-width-3 {
+    width: 75px !important;
+}
+
+.outline {
+    width: 158px;
+    border:2px solid #002c53;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.form-check {
+    position: relative;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.form-check-label {
+    padding-left: 1.25rem;
+    margin-bottom: 0;
+}
+
+.form-check-input {
+    position: absolute;
+    margin-top: 0.25rem;
+    margin-left: -1.25rem;
+}
+
+.form-control {
+    width: 100% !important;
+}
+
+.no-padding-left {
+    padding-left: 0px !important;
+}
+
+.form-outline {
+    border:2px solid #002c53;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.form-check-input {
+    display: inline !important;
+}
+/* REQF-002 - BITMINDS - Fin */
+
+/* REQF-002 - BITMINDS - Inicio */
+.hidden {
+    display: none !important;
+}
+/* REQF-002 - BITMINDS - Fin */
+
+/* REQF-007 - BITMINDS - Inicio*/
+#jqGridButtonDiv{
+    float:right;
+    padding-right:5px;
+    position:relative;
+}
+/* REQF-007 - BITMINDS - Fin*/
+
+/* REQF-005 - BITMINDS - Inicio */
+.btn_disable{
+    background-color: rgb(180, 180, 180) !important;
+    border-color: rgb(180, 180, 180);
+    color: #919191;
+    cursor: not-allowed;
+    box-shadow: 0 1px 0 0 rgb(180, 180, 180);
+
+}
+.osi-textarea {
+    border: 2px solid #3B4959 !important;
+    border-radius: 4px !important;
+}
+/* REQF-005 - BITMINDS - Inicio */
+
+/* REQF-006 - BITMINDS - Inicio */
+.btn_large2 {
+    width: 125px;
+}
+/* REQF-006 - BITMINDS - Fin */
+
+/* REQF-007 - BITMINDS - Inicio */
+.ui-autocomplete { height: 200px; width: 180px; overflow-y: scroll; overflow-x: hidden;}
+.extra-padding-top {
+    padding-top: 15px;
+}
+.extra-padding-bottom {
+    margin-bottom: 10px;
+}
+.extra-margin-right {
+    margin-right: 10px;
+}
+.align-center {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+/* REQF-007 - BITMINDS - Fin */

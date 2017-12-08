@@ -13,6 +13,9 @@ public class BusquedaUnidadSupervisadaViewDTO {
     private Long idActividad; 
     private String ruc;
     private DireccionUnidadSupervisadaViewDTO direccionUnidadsupervisada;  
+    // REQF-001 - BITMINDS - Inicio
+    private String actividadPadre;
+    // REQF-001 - BITMINDS - Fin
         
     
     public DireccionUnidadSupervisadaViewDTO getDireccionUnidadsupervisada() {
@@ -83,4 +86,12 @@ public class BusquedaUnidadSupervisadaViewDTO {
     public void setNombreUnidad(String nombreUnidad) {
         this.nombreUnidad = nombreUnidad;
     }
+    // REQF-001 - BITMINDS - Inicio
+	public String getActividadPadre() {
+		return actividadPadre;
+	}
+	public void setActividadPadre(String actividadPadre) {
+		this.actividadPadre = actividadPadre;
+	}
+    // REQF-001 - BITMINDS - Fin
 }

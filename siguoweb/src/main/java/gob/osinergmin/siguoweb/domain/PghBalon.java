@@ -34,7 +34,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "PghBalon.findAll", query = "SELECT p FROM PghBalon p"),
-    @NamedQuery(name = "PghBalon.findBalonesProducto", query = "SELECT new PghBalon(p.idBalon,p.numeroRack,p.cantidadBalones,p.capacidad,p.estado,p.idProducto.idProducto,p.idProducto.nombreLargo) FROM PghBalon p where p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado "),
+    @NamedQuery(name = "PghBalon.findBalonesProducto", query = "SELECT new PghBalon(p.idBalon,p.numeroRack,p.cantidadBalones,p.capacidad,p.estado,p.idProducto.idProducto,p.idProducto.nombreLargo,p.nombreMarca) FROM PghBalon p where p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado "),
     @NamedQuery(name = "PghBalon.findByEstado", query = "SELECT p FROM PghBalon p WHERE p.estado = :estado"),
     @NamedQuery(name = "PghBalon.findByFechaCreacion", query = "SELECT p FROM PghBalon p WHERE p.fechaCreacion = :fechaCreacion"),
     @NamedQuery(name = "PghBalon.findByTerminalCreacion", query = "SELECT p FROM PghBalon p WHERE p.terminalCreacion = :terminalCreacion"),
@@ -56,6 +56,10 @@ public class PghBalon extends Auditoria {
     private Long cantidadBalones;
     @Column(name = "CAPACIDAD")
     private Long capacidad;
+    // REQF-003 - BITMINDS - Inicio
+    @Column(name = "NOMBRE_MARCA")
+    private String nombreMarca;
+    // REQF-003 - BITMINDS - Fin
     @SequenceGenerator(name = "SEQ_GENERATOR", sequenceName = "PGH_BALON_SEQ", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_GENERATOR")
     @Id
@@ -76,14 +80,16 @@ public class PghBalon extends Auditoria {
         this.idBalon = idBalon;
     }
     
-    public PghBalon(Long idBalon,Long numeroRack,Long cantidadBalones,Long capacidad,String estado,Long idProducto,String nombreLargo) {
+    public PghBalon(Long idBalon,Long numeroRack,Long cantidadBalones,Long capacidad,String estado,Long idProducto,String nombreLargo, String nombreMarca) {
         this.idBalon = idBalon;
         this.numeroRack=numeroRack;
         this.cantidadBalones=cantidadBalones;
         this.capacidad=capacidad;
         this.estado=estado;
         this.idProducto= new MdiProducto(idProducto,nombreLargo);
-        
+        // REQF-003 - BITMINDS - Inicio
+        this.nombreMarca = nombreMarca;
+        // REQF-003 - BITMINDS - Fin
     }
 
     public PghBalon(Long idBalon, Date fechaCreacion, String terminalCreacion, String usuarioCreacion) {
@@ -197,7 +203,17 @@ public class PghBalon extends Auditoria {
         this.idProducto = idProducto;
     }
 
-    @Override
+    // REQF-003 - BITMINDS - Inicio
+    public String getNombreMarca() {
+		return nombreMarca;
+	}
+
+	public void setNombreMarca(String nombreMarca) {
+		this.nombreMarca = nombreMarca;
+	}
+    // REQF-003 - BITMINDS - Fin
+	
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idBalon != null ? idBalon.hashCode() : 0);

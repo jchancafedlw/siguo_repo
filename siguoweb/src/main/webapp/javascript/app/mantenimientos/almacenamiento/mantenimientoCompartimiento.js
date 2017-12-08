@@ -75,6 +75,7 @@ function validaGuardarCompartimiento(accion){
 }
 
 function guardarCompartimiento(accion) {
+		
     $.ajax({
         url:baseURL + "pages/almacenamiento/guardarCompartimiento",
         type:'post',
@@ -90,8 +91,9 @@ function guardarCompartimiento(accion) {
         	exclusivo									: $('#idExclusivo').val(),
         	sistemaRecVapores							: $('#idSistemaRecVapores').val(),
         	capacidad									: $('#idCapacidadCompartimiento').val(),
-        	'idUnidMediCompartimiento.idUnidadMedida'	: $('#idUMCompartimiento').val()
-        	
+        	'idUnidMediCompartimiento.idUnidadMedida'	: $('#idUMCompartimiento').val(),
+        	idProductoXCompartimiento					: $('#idProductoXCompartimiento').val(),
+        	'idTipoEstado.idMaestroColumna'				: $('#idTipoEstado').val()
         },
         beforeSend:muestraLoading,
         success:function(data){
@@ -112,6 +114,11 @@ function guardarCompartimiento(accion) {
 	            	$('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
             	}
             	twoDigits();
+                // REQF-002 - BITMINDS - Inicio
+                $('#dialogMantenimientoCompartimiento').dialog('close');
+                $('#dialogMantenimientoAlmacenamiento').dialog('close');
+                // REQF-002 - BITMINDS - Fin
+
             }else{
                 mensajeGrowl("error", data.mensaje, "");
             }

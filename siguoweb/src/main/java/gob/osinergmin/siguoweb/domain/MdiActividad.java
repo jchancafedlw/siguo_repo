@@ -36,7 +36,21 @@ import org.codehaus.jackson.annotate.JsonIgnore;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "MdiActividad.findAll", query = "SELECT m FROM MdiActividad m"),
-    @NamedQuery(name = "MdiActividad.findByIdActividad", query = "SELECT m FROM MdiActividad m WHERE m.idActividad = :idActividad")})
+        // REQF-007 - BITMINDS - Inicio
+        @NamedQuery(
+                name = "MdiActividad.findByIdActividad",
+                query = "SELECT m FROM MdiActividad m " +
+                        "WHERE m.idActividad = :idActividad AND m.estado=:estado"),
+        @NamedQuery(
+                name = "MdiActividad.findByIdActividadPadre",
+                query = "SELECT m FROM MdiActividad m " +
+                        "WHERE m.idActividadPadre = :idActividadPadre AND m.estado=:estado"),
+        @NamedQuery(
+                name = "MdiActividad.findBySector",
+                query = "SELECT m FROM MdiActividad m " +
+                        "WHERE m.idActividadPadre IS NULL AND m.estado=:estado")
+        // REQF-007 - BITMINDS - Fin
+})
 public class MdiActividad extends Auditoria {
     private static final long serialVersionUID = 1L;
     @Column(name = "CODIGO")

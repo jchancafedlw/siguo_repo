@@ -1,19 +1,15 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
-import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
-import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
-import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
-import gob.osinergmin.siguoweb.domain.PghCompartimiento;
-import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
+import gob.osinergmin.mdicommon.domain.dto.*;
+import gob.osinergmin.siguoweb.domain.*;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
+import gob.osinergmin.siguoweb.service.impl.AlmacenamientoServiceImpl;
 
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 /**
@@ -22,6 +18,8 @@ import org.springframework.util.CollectionUtils;
  *
  */
 public class CompartimientoBuilder {
+	
+	private static final Logger LOG = LoggerFactory.getLogger(CompartimientoBuilder.class);
 	
 	/* OSINE_SFS-598 - RSIS 11 - Inicio */
 	public static List<CompartimientoDTO> toListCompartimientoDto(List<PghCompartimiento> listaCompartimiento){
@@ -45,7 +43,7 @@ public class CompartimientoBuilder {
 			compartimientoDTO.setSistemaRecVapores(compartimientoPgh.getSistemaRecVapores());
 			compartimientoDTO.setCapacidad(compartimientoPgh.getCapacidad());
 			compartimientoDTO.setEstado(compartimientoPgh.getEstado());
-			
+
 			if(compartimientoPgh.getIdUnidMediCompartimiento()!=null){
 				UnidadMedidaDTO unidad = new UnidadMedidaDTO();
 				unidad.setIdUnidadMedida(compartimientoPgh.getIdUnidMediCompartimiento().getIdUnidadMedida());
@@ -64,6 +62,14 @@ public class CompartimientoBuilder {
 			/*if(compartimientoPgh.getPghProductoXCompartimientoList()!=null){
 				almacenamiento.setCantidadCompartimientos((long)almacenamientoPgh.getPghCompartimientoList().size());
 			}*/
+			// REQF-002 - BITMINDS - Inicio
+			if (compartimientoPgh.getIdTipoEstado() != null) {
+				MaestroColumnaDTO maestroColumnaDTO =  new MaestroColumnaDTO();
+				maestroColumnaDTO.setIdMaestroColumna(compartimientoPgh.getIdTipoEstado().getIdMaestroColumna());
+				maestroColumnaDTO.setDescripcion(compartimientoPgh.getIdTipoEstado().getDescripcion());
+				compartimientoDTO.setIdTipoEstado(maestroColumnaDTO);
+			}
+			// REQF-002 - BITMINDS - Fin
 			if(compartimientoPgh.getPghProductoXCompartimientoList()!=null){
 				//List<ProductoXCompartimientoDTO> listaProductoXCompartimientoDTO = new ArrayList<ProductoXCompartimientoDTO>();
 				compartimientoDTO.setProductoXCompartimientoList(new ArrayList<ProductoXCompartimientoDTO>());
@@ -76,7 +82,7 @@ public class CompartimientoBuilder {
 					productoXCompartimientoDTO = new ProductoXCompartimientoDTO();
 					productoXCompartimientoDTO.setIdProductoXCompartimiento(pc.getIdProductoXCompartimiento());
 					productoXCompartimientoDTO.setEstado(pc.getEstado());
-					
+
 					if(pc.getIdCompartimiento()!=null){
 						compartimiento = new CompartimientoDTO();
 						compartimiento.setIdCompartimiento(pc.getIdCompartimiento().getIdCompartimiento());

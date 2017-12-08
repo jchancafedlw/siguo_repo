@@ -29,6 +29,8 @@ import java.util.Map;
 import javax.inject.Inject;
 import javax.persistence.Query;
 
+import org.apache.commons.lang.StringUtils;
+import org.codehaus.groovy.util.StringUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -76,21 +78,40 @@ public class ProductoServiceImpl implements ProductoService {
 		
 		return query;
 	}
-	
+
+	// REQF-006 - BITMINDS - Inicio
+	@Override
+	@Transactional
+	public ProductoDTO getById(ProductoFilter productoFilter) {
+		ProductoDTO resultado = new ProductoDTO();
+		try {
+			MdiProducto mdiProducto = crud.find(productoFilter.getIdProducto(), MdiProducto.class);
+			resultado = ProductoBuilder.toProductoDto(mdiProducto);
+		} catch (Exception ex) {
+			LOG.error("Error - getById ProductoServiceImpl: " + ex);
+		}
+		return resultado;
+	}
+	// REQF-006 - BITMINDS - Fin
+
 	@Override
 	@Transactional
 	public List<ProductoDTO> buscarProducto(ProductoFilter productoFilter){
 		Query query = null;
-		if(productoFilter.getNombreCorto()==null && productoFilter.getNombreLargo()==null ){
+		// REQF-006 - BITMINDS - Inicio
+		if(StringUtils.isEmpty(productoFilter.getNombreCorto())
+				&& StringUtils.isEmpty(productoFilter.getNombreLargo())) {
 			query = crud.getEm().createNamedQuery("MdiProducto.findAll");
-		}else if( productoFilter.getNombreCorto()!=null && productoFilter.getNombreLargo()==null){
+		} else if(StringUtils.isNotEmpty(productoFilter.getNombreCorto())
+				&& StringUtils.isEmpty(productoFilter.getNombreLargo())) {
 			query = crud.getEm().createNamedQuery("MdiProducto.findByNombreCorto");
 			query.setParameter("nombreCorto", "%"+ productoFilter.getNombreCorto().toUpperCase()+"%");
-		}else if(productoFilter.getNombreLargo()!=null && productoFilter.getNombreCorto()==null){
+		} else if(StringUtils.isNotEmpty(productoFilter.getNombreLargo())
+				&& StringUtils.isEmpty(productoFilter.getNombreCorto())) {
 			query = crud.getEm().createNamedQuery("MdiProducto.findByNombreLargo");
 			query.setParameter("nombreLargo","%"+productoFilter.getNombreLargo().toUpperCase()+"%");
 		}
-		 
+		// REQF-006 - BITMINDS - Fin
 		List<MdiProducto> lista = query.getResultList();
 		List<ProductoDTO> listaDto = new ArrayList<ProductoDTO>();
 		if(lista!=null){
@@ -98,7 +119,7 @@ public class ProductoServiceImpl implements ProductoService {
 		}
 		return listaDto;
 	}	
-	
+
 	public List<ProductoDTO> buscarProductoCompartimiento(ProductoFilter productoFilter){
 		Query query = null;
 	

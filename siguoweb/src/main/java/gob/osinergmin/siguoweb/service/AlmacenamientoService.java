@@ -45,6 +45,11 @@ public interface AlmacenamientoService {
 	
 	public Map<String, Object> guardarProductoXCompartimiento(ProductoXCompartimientoDTO productoXCompartimiento, Long idProductoXCompartimientoExistente,UsuarioDTO usuario);
 	
+	// REQF-002 - Inicio
+	public Map<String, Object> updateProductoXCompartimiento(CompartimientoDTO compartimientoDto, UsuarioDTO usuarioDto, ProductoXCompartimientoDTO productoXCompartimientoDto);
+	void updateTanqueClTipoEstado(CompartimientoDTO compartimientoDto, ProductoXCompartimientoDTO productoXCompartimientoDto, UsuarioDTO usuarioDto);
+	// REQF-002 - Fin
+	
 	public ProductoXCompartimientoDTO eliminarProductoXCompartimiento(Long idProductoXCompartimiento, String estado, UsuarioDTO usuario);
 	/* OSINE_SFS-598 - RSIS 11 - Fin */
 	/**

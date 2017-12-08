@@ -25,6 +25,9 @@ public class ActividadWSBuilder {
     		actividadViewDTO.setIdActividadPadre(actividadDTO.getIdActividadPadre());
     		actividadViewDTO.setCodigo(actividadDTO.getCodigo());
     		actividadViewDTO.setNombre(actividadDTO.getNombre());
+    		// REQF-001 - BITMINDS - Inicio
+    		actividadViewDTO.setNombreActividadPadre(actividadDTO.getNombreActividadPadre());
+    		// REQF-001 - BITMINDS - Fin
     	}		 		
 		return actividadViewDTO;
     }

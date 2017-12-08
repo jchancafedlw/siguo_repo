@@ -5,7 +5,7 @@ var mantenimientoGalonesGLP = ( function(){
 	function gridBombaGLP(){		 	    
 		
 		var nombreGrid="BalonGLP";
-		var colNames = ['Balon', 'Estado', 'Rack N°','idProducto','Tipo cilindro', 'Cantidad de Balones', 'Capacidad Total'];
+		var colNames = ['Balon', 'Estado', 'Rack N°','idProducto','Tipo cilindro', 'Cantidad de Balones', 'Capacidad Total', 'nombreMarca'];
 	    var colModel = [
 	        { name : "idBalon", width : 50, sortable : false, hidden:true, align : "center" },
 	        { name : "estado", width : 90, sortable : false, hidden:true, align : "center" },
@@ -13,7 +13,8 @@ var mantenimientoGalonesGLP = ( function(){
 	        { name : "idProducto.idProducto", width : 90, sortable : false, hidden:true, align : "center" },
 	        { name : "idProducto.nombreLargo", width : 255, sortable : false, hidden:false, align : "center" },
 	        { name : "cantidadBalones", width : 100, sortable : false, hidden:false, align : "center" },
-	        { name : "capacidad", width : 100, sortable : false, hidden:false, align : "center" }
+	        { name : "capacidad", width : 100, sortable : false, hidden:false, align : "center" },
+	        { name : "nombreMarca", width : 100, sortable : false, hidden:true, align : "center" }
 			]
 	    
 	    var url = baseURL +path+"/listarBalonesGLP";
@@ -43,7 +44,7 @@ var mantenimientoGalonesGLP = ( function(){
 	        colModel: colModel,
 	        height: "auto",
 	        viewrecords: true,
-	        caption: "Listado de Balones GLP",
+	        caption: "Listado de Cilindros de GLP", // REQF-003 - BITMINDS
 	        jsonReader: {
 	            root: "filas",
 	            page: "pagina",
@@ -122,10 +123,10 @@ var mantenimientoGalonesGLP = ( function(){
 	            draggable: true,
 	            autoOpen: true,
 	            height:"auto",
-	            width: "400",
+	            width: "auto",
 	            modal: true,
 	            dialogClass: 'dialogModal',
-	            title: title + ' Balón GLP',
+	            title: title + ' Cilindro de GLP', //REQF-003 - BITMINDS
 	            close: function(event, ui) {
 					//$(this).empty();
 				}
@@ -136,10 +137,15 @@ var mantenimientoGalonesGLP = ( function(){
 			$("#txtCantidadBalones").val(row.cantidadBalones);
 			$("#idBalon").val(row.idBalon);
 			$("#txtCapadidadInicial").val(row.capacidad);
+			$("#txtCapacidadBalones").val(row.capacidad);
+			$("#txtMarcaBalones").val(row.nombreMarca);
 			$("#btnGuardarBalonGLP").hide();
 			$("#btnEditarBalonGLP").hide();
 			$('#txtnumeroRack').attr('disabled','disabled');
 			$('#idProducto').attr('disabled','disabled');
+			// REQF-003 - BITMINDS - Inicio
+			$('#txtCapacidadBalones').attr('disabled','disabled');
+			// REQF-003 - BITMINDS - Fin
 			
 			var validarMaxBalon = $('#divMensajeValidaFormMantBalonesGLP');
 			validarMaxBalon.hide();
@@ -148,21 +154,26 @@ var mantenimientoGalonesGLP = ( function(){
 				var count = $(this).val().length; 
 				if(count=1) { 
 					 if($(this).val()>24 || $(this).val()==0) {
-						$(this).val(""); 
+						$(this).val("");
+						$('#txtCapacidadBalones').val(''); // REQF-003 - BITMINDS
 						return;
-					 } 
-				 }	
+					 }
+					 $('#txtCapacidadBalones').val($(this).val()*10); // REQF-003 - BITMINDS
+				 } 
 			});
 			
 			if(accion=="insertar"){
 				$('#idCantidadBalones').find('input').removeAttr('disabled');
+				$('#txtMarcaBalones').prop("disabled", false); // REQF-003 - BTIMINDS
 				$('#txtnumeroRack').val(numeroNumeroRack);
 				$("#btnGuardarBalonGLP").show();
 			} else if(accion=="modificar"){
 				$('#idCantidadBalones').find('input').removeAttr('disabled');
+				$('#txtMarcaBalones').prop("disabled", false); // REQF-003 - BTIMINDS
 				$("#btnEditarBalonGLP").show();		
 			} else if(accion=="ver"){
 				$('#txtCantidadBalones').attr('disabled','disabled');
+				$('#txtMarcaBalones').prop("disabled", true); // REQF-003 - BTIMINDS
 			}
 		}
 	}
@@ -209,8 +220,10 @@ var mantenimientoGalonesGLP = ( function(){
 	function btnConfirmacionGuardarSi(){
 		$('#txtnumeroRack').removeAttr('disabled');
 		$('#idProducto').removeAttr('disabled');
+		$('#txtCapacidadBalones').removeAttr('disabled'); // REQF-003 - BITMINDS
 		
 		var URL = baseURL + path +"/guardarBalonGLP";
+
 		$.post(URL, 
 			$("#balonGlpForm").serialize(), 
 			function(data) {
@@ -229,6 +242,8 @@ var mantenimientoGalonesGLP = ( function(){
 	function procEditarBalonGLP(){
 		$('#txtnumeroRack').removeAttr('disabled');
 		$('#idProducto').removeAttr('disabled');
+		$('#txtCapacidadBalones').removeAttr('disabled'); // REQF-003 - BITMINDS
+		
 		var URL = baseURL + path +"/editarBalonGLP";
 		$.post(
 			URL, 

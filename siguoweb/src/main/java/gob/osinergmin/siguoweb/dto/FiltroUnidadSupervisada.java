@@ -24,6 +24,15 @@ public class FiltroUnidadSupervisada {
     private String codigosActividad;
     private String ruc; 
     /* OSINE_SFS-480 - RSIS 04 - Fin */
+    // REQF-007 - BITMINDS - Inicio
+	private Long idSector;
+	private Long idSubSector;
+    private Long idActividad;
+    private Long idAgenteInstalacion;
+    private Long idComponenteAlmacenamiento;
+    private String numeroSerie;
+    private Long idProducto;
+    // REQF-007 - BITMINDS - Fin
 	
 	public String getExpediente() {
 		return expediente;
@@ -149,4 +158,61 @@ public class FiltroUnidadSupervisada {
 	public void setRuc(String ruc) {
 		this.ruc = ruc;
 	}
+	// REQF-007 - BITMINDS - Inicio
+	public Long getIdSector() {
+		return idSector;
+	}
+
+	public void setIdSector(Long idSector) {
+		this.idSector = idSector;
+	}
+
+	public Long getIdSubSector() {
+		return idSubSector;
+	}
+
+	public void setIdSubSector(Long idSubSector) {
+		this.idSubSector = idSubSector;
+	}
+
+	public Long getIdActividad() {
+		return idActividad;
+	}
+
+	public void setIdActividad(Long idActividad) {
+		this.idActividad = idActividad;
+	}
+
+	public Long getIdAgenteInstalacion() {
+		return idAgenteInstalacion;
+	}
+
+	public void setIdAgenteInstalacion(Long idAgenteInstalacion) {
+		this.idAgenteInstalacion = idAgenteInstalacion;
+	}
+
+    public Long getIdComponenteAlmacenamiento() {
+        return idComponenteAlmacenamiento;
+    }
+
+    public void setIdComponenteAlmacenamiento(Long idComponenteAlmacenamiento) {
+        this.idComponenteAlmacenamiento = idComponenteAlmacenamiento;
+    }
+
+    public String getNumeroSerie() {
+		return numeroSerie;
+	}
+
+	public void setNumeroSerie(String numeroSerie) {
+		this.numeroSerie = numeroSerie;
+	}
+
+	public Long getIdProducto() {
+		return idProducto;
+	}
+
+	public void setIdProducto(Long idProducto) {
+		this.idProducto = idProducto;
+	}
+	// REQF-007 - BITMINDS - Final
 }

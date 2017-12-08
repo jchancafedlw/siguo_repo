@@ -61,6 +61,9 @@ public class BalonGLPBuilder {
 						almacenamientoBalonDTO.setEstado(INACTIVO);
 					}
 				}
+				// REQF-003 - BITMINDS - Inicio
+				almacenamientoBalonDTO.setNombreMarca(PghBalon.getNombreMarca());
+				// REQF-003 - BITMINDS - Fin
 				listAlmacenamientoBalonesGLPDTO.add(almacenamientoBalonDTO);
 		}
  		
@@ -83,6 +86,9 @@ public class BalonGLPBuilder {
 		MdiUnidadSupervisada uo =new MdiUnidadSupervisada();
 		uo.setIdUnidadSupervisada(balonDTO.getIdUnidadSupervisada().getIdUnidadSupervisada());
 		balon.setIdUnidadSupervisada(uo);
+		// REQF-003 - BITMINDS - Incio
+		balon.setNombreMarca(balonDTO.getNombreMarca());
+		// REQF-003 - BITMINDS - Fin
 		return balon;
 		
 	}
@@ -102,7 +108,9 @@ public class BalonGLPBuilder {
             balonDTO.setIdUnidadSupervisada(unidad);
         }
 		balonDTO.setCapacidad(balon.getCapacidad());
-		
+		// REQF-003 - BITMINDS - Inicio
+		balonDTO.setNombreMarca(balon.getNombreMarca());
+		// REQF-003 - BITMINDS - Fin
 		return balonDTO;
 		
 	}

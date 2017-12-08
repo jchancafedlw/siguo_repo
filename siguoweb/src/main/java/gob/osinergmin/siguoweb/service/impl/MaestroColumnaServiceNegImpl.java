@@ -106,7 +106,7 @@ public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
             Map<String, Object> parameters = new HashMap<String, Object>();
             parameters.put("idMaestroColumna", idMaestroColumna);
             maestroColumna = crudService.findByNamedQuery("MdiMaestroColumna.findByIdMaestroColumna", parameters);
-            retorno = MaestroColumnaBuilder.getMaestroColumnaDTOList(maestroColumna);    		
+            retorno = MaestroColumnaBuilder.getMaestroColumnaDTOList(maestroColumna);   
     	}catch(Exception ex){    		
             LOG.info("error buscarByDominioAplicacionCodigo",ex);
     	}    	    

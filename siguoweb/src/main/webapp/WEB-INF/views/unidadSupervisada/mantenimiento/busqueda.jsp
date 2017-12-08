@@ -44,7 +44,47 @@
 			<legend>Mantenimiento de Unidades Operativas</legend>
 			<div>                       
 	    		<table class="centerTable">
-	    			
+	    			<!-- REQF-007 - BITMINDS - Inicio -->
+					<tr>
+						<td>
+							<label>Sector: </label>
+						</td>
+						<td>
+							<select id="cmbSector" style="width: 100%;">
+								<option value="">--Seleccione--</option>
+								<c:forEach items="${sectorLst}" var="sl">
+									<option value='${sl.idActividad}'>${sl.nombre}</option>
+								</c:forEach>
+							</select>
+						</td>
+						<td align="right">
+							<label>Sub Sector: </label>
+						</td>
+						<td>
+							<select id="cmbSubSector" style="width: 100%;">
+								<option value="">--Seleccione--</option>
+							</select>
+						</td>
+					</tr>
+	    			<tr>
+	    				<td>
+	    					<label>Actividad: </label>
+	    				</td>
+	    				<td>
+	    					<select id="cmbActividad" style="width: 100%;">
+								<option value="">--Seleccione--</option>
+							</select>
+	    				</td>
+	    				<td align="right">
+	    					<label>Agente y/o Instalación: </label>
+	    				</td>
+	    				<td>
+	    					<select id="cmbAgenteInstalacion" style="width: 100%;">
+								<option value="">--Seleccione--</option>
+							</select>
+	    				</td>
+	    			</tr>
+	    			<!-- REQF-007 - BITMINDS - Fin -->
 	    			<tr>			    			
 	    				<td>
 	    					<label>Código Osinergmin: </label>	    					
@@ -126,7 +166,45 @@
 								</c:forEach>
 							</select>
 						</td>
-					</tr>	    			    				    									    									    
+					</tr>
+					<!-- REQF-007 - BITMINDS - Inicio -->
+					<tr>
+						<td>
+							&nbsp;
+						</td>
+					</tr>
+					<tr>
+						<th height="15px">
+							<label><strong>Componentes de Almacenamiento:</strong></label>
+						</th>
+					</tr>
+					<tr>
+						<td>
+							<label>Tipo:</label>
+						</td>
+						<td>
+	    					<select id="cmbComponenteAlmacenamiento" style="width: 100%;">
+								<option value="">--Seleccione--</option>
+								<c:forEach items="${compAlmaLst}" var="calma">
+									<option value='${calma.idMaestroColumna}'>${calma.descripcion}</option>
+								</c:forEach>
+							</select>
+						</td>
+						<td align="right">
+							<label>Num.Serie:</label>
+						</td>
+						<td>
+							<input id="txtNumSerie" type="text" maxlength="20" style="width: 100px;" />
+						</td>
+						<td align="right">
+							<label>Producto:</label>
+						</td>
+						<td>
+							<input type="text" id="txtProducto" name="txtProducto"  style="width: 120px;" value=""/>
+							<input type="hidden" id="idProductoSel" name="idProductoSel" value="">
+						</td>												
+					</tr>
+					<!-- REQF-007 - BITMINDS - Fin -->	    			    				    									    									    
 	    		</table>
 	    		<table class="centerTable" cellspacing="5">
 	    			<tr class="horizontalTableSpacer"></tr>
@@ -137,8 +215,10 @@
     				<td>	
 						<button id="btnLimpiar" class="btn_small  btnSimple" type="button">Limpiar</button>
 					</td>
-					<td>	
-						<seg:botonTag code="IN" value="Nuevo" styleClass="btn_small btnSimple" id="btnNuevaUnidad" title="Nuevo" onclick="" />
+					<td>
+						<!-- REQF-001 - BITMINDS - Inicio -->	
+						<!-- <seg:botonTag code="IN" value="Nuevo" styleClass="btn_small btnSimple" id="btnNuevaUnidad" title="Nuevo" onclick="" /> -->
+						<!-- REQF-001 - BITMINDS - Fin -->
 					</td>
 					<td>	
 	                    <button id="btnTrazabilidad" class="btn_small" type="button" style="width: 130px; display:none" >Trazabilidad</button>
@@ -364,6 +444,9 @@
 			</fieldset>			
 		</div> 
 		<div id="createContainer"></div>
+		<!-- REQF-007 - BITMINDS - Inicio -->
+		<div id="dialogExportarExcel" class="dialog" style="display:none;"></div>
+		<!-- REQF-007 - BITMINDS - Fin -->
 	</jsp:attribute>
 </t:templateMantenimientos>
 

@@ -55,16 +55,20 @@
 							<input type="hidden" id="idBalon" name="idBalon">
 							<input type="hidden" id="txtCapadidadInicial" name="txtCapadidadInicial">							
 							<input type="hidden" id="accionBalonGLP" name="accionBalonGLP">
+							<div>
+								<input id="txtnumeroRack" type="text" name="numeroRack" value="${nuevoBalonDto.numeroRack}" style="width: 195px;" />
+							</div>
 						</td>
 						<td>
-							<input id="txtnumeroRack" type="text" name="numeroRack" value="${nuevoBalonDto.numeroRack}" style="width: 150px;" />
+							<label>Cantidad de Cilindros (Max 24 unidades)(*):</label>
+							<div id="idCantidadBalones">
+								<input id="txtCantidadBalones" type="text" style="width: 150px;" name="cantidadBalones" validate="[O]" maxlength="2" value="${nuevoBalonDto.cantidadBalones}"/>
+							</div>
 						</td>
 					</tr>
     				<tr>
 						<td>
 							<label>Tipo de Cilindro (*):</label>
-						</td>
-						<td>
 							<div>
                       			<select id="idProducto"  class="slct-medium" name="idProducto.idProducto" style="width: 220px;" >
                           		<option value="">--Seleccione--</option>
@@ -72,18 +76,27 @@
                               		<option value='${t.idProducto}' selected>${t.nombreLargo} </option>
                           		</c:forEach>
                       			</select>
-                					</div> 
+                			</div> 
+						</td>
+						<td>
+							<!-- REQF-003 - BITMINDS - Inicio -->
+							<label>Capacidad:</label>
+							<div>
+								<input id="txtCapacidadBalones" type="text" name="capacidad" value="${nuevoBalonDto.capacidad}" style="width: 150px;" />
+							</div>
+							<!-- REQF-003 - BITMINDS - Fin -->
 						</td>
 					</tr>
 					<tr>
 						<td>
-							<label>Cantidad de balones (Max 24 unidades)(*)</label>
+							<!-- REQF-003 - BITMINDS - Inicio -->
+							<label>Marca:</label>
+							<div>
+								<input id="txtMarcaBalones" type="text" name="nombreMarca" value="" style="width: 195px;" />
+							</div>
+							<!-- REQF-003 - BITMINDS - Fin --> 
 						</td>
 						<td>
-							<div id="idCantidadBalones">
-								<input id="txtCantidadBalones" type="text" style="width: 150px;" name="cantidadBalones" validate="[O]" maxlength="2" value="${nuevoBalonDto.cantidadBalones}"/>
-							</div>
-							<p>
 						</td>
 				    </tr>						
 				</table>

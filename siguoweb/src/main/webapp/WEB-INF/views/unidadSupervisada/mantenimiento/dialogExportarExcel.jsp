@@ -1,0 +1,129 @@
+<!--
+* Resumen
+* Objeto                 : dialogExportarExcel.jsp
+* Descripción            : Vista que contiene las opciones para exportar excel.
+* Fecha de Creación      : 05/11/2017.
+* PR de Creación         : REQF-007 - BTIMINDS.
+* Autor                  : BITMINDS CONSULTORS SAC.
+* ---------------------------------------------------------------------------------------------------
+* Modificaciones
+* Motivo                Fecha              Nombre              Descripción
+* ---------------------------------------------------------------------------------------------------
+*
+-->
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="/common/taglibs.jsp"%>
+<!DOCTYPE html>
+<html>
+<head>
+    <%--<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/popper.min.js"></script>--%>
+    <%--<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/bootstrap.min.js"></script>--%>
+    <script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/dialogExportarExcel.js" />" charset="utf-8"></script>
+    <%--<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css"/>--%>
+</head>
+<body>
+<form
+        id="formExportarExcel">
+<%--    <div class="container-fluid">
+        <div class="row form-group justify-content-center">
+            <div class="col-8 extra-padding-top">
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input
+                                type="checkbox"
+                                id="datosGenerales"
+                                name="datosGenerales"
+                                class="form-check-input"
+                                value=""
+                                >
+                        Datos Generales.
+                    </label>
+                </div>
+                <div class="form-check">
+                    <label class="form-check-label">
+                        <input
+                                type="checkbox"
+                                id="componentesAlmacenamiento"
+                                name="componentesAlmacenamiento"
+                                class="form-check-input"
+                                value=""
+                                >
+                        Componentes de Almacenamiento.
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="row form-group">
+            <div class="col-12">
+                <div class="row justify-content-center">
+                    <div class="col-4">
+                        <input
+                                type="button"
+                                id="btnExportarExcel"
+                                name="btnExportarExcel"
+                                class="btn_a btn_small"
+                                title="Exportar"
+                                value="Exportar">
+                    </div>
+                    <div class="col-4">
+                        <input
+                                type="button"
+                                id="btnCancelarExportarExcel"
+                                name="btnCancelarExportarExcel"
+                                class="btn_a btn_small"
+                                title="Cancelar"
+                                value="Cancelar">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>--%>
+    <div class="align-center">
+        <div class="extra-padding-top">
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="datosGenerales"
+                            name="datosGenerales"
+                            class="form-check-input"
+                            value=""
+                    >
+                    Datos Generales.
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="componentesAlmacenamiento"
+                            name="componentesAlmacenamiento"
+                            class="form-check-input"
+                            value=""
+                    >
+                    Componentes de Almacenamiento.
+                </label>
+            </div>
+        </div>
+        <div class="extra-padding-top extra-padding-bottom">
+            <input
+                    type="button"
+                    id="btnExportarExcel"
+                    name="btnExportarExcel"
+                    class="btn_a btn_small extra-margin-right btn_disable"
+                    title="Exportar"
+                    value="Exportar"
+                    disabled>
+            <input
+                    type="button"
+                    id="btnCancelarExportarExcel"
+                    name="btnCancelarExportarExcel"
+                    class="btn_a btn_small"
+                    title="Cancelar"
+                    value="Cancelar">
+        </div>
+    </div>
+</form>
+</body>
+</html>

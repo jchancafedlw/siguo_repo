@@ -25,6 +25,92 @@ $(function() {
 	$('#idLongitudAlmacenamiento').numeric(constant.valida.alphanum.decimalTanques);
 	$('#idDiametroAlmacenamiento').numeric(constant.valida.alphanum.decimalTanques);
 	twoDigits();
+	
+	// REQF-002 - BITMINDS - Inicio
+	/*
+	$('#idTipoTanqueAlmacenamiento').change(function(){
+		var idMaestroColumna = this.value;
+		findUMByTipoTanque(idMaestroColumna);
+	});
+	*/
+	$('#idTipoTanqueAlmacenamiento').change(function(){
+		var idMaestroColumna = this.value;
+		var cilDim = $('#cilDim');
+		var eliDim = $('#eliDim');
+		var rectDim = $('#rectDim');
+		var cuadDim = $('#cuadDim');
+		var hidden = 'hidden';
+		switch(idMaestroColumna) {
+			case '1369':
+				// CILINDRICO
+				if(cilDim.hasClass(hidden)) {
+					cilDim.removeClass(hidden);
+				}
+				if(!eliDim.hasClass(hidden)) {
+					eliDim.addClass(hidden);
+				}
+				if(!rectDim.hasClass(hidden)) {
+					rectDim.addClass(hidden);
+				}
+				if(!cuadDim.hasClass(hidden)) {
+					cuadDim.addClass(hidden);
+				}
+				break;
+			case '1370':
+				// ELIPTICO
+				if(eliDim.hasClass(hidden)) {
+					eliDim.removeClass(hidden);
+				}
+				if(!cilDim.hasClass(hidden)) {
+					cilDim.addClass(hidden);
+				}
+				if(!rectDim.hasClass(hidden)) {
+					rectDim.addClass(hidden);
+				}
+				if(!cuadDim.hasClass(hidden)) {
+					cuadDim.addClass(hidden);
+				}
+				break;
+			case '1371':
+				// RECTANGULAR
+				if(rectDim.hasClass(hidden)) {
+					rectDim.removeClass(hidden);
+				}
+				if(!cilDim.hasClass(hidden)) {
+					cilDim.addClass(hidden);
+				}
+				if(!eliDim.hasClass(hidden)) {
+					eliDim.addClass(hidden);
+				}
+				if(!cuadDim.hasClass(hidden)) {
+					cuadDim.addClass(hidden);
+				}
+				break;
+			case '1372':
+				// CUADRADO
+				if(cuadDim.hasClass(hidden)) {
+					cuadDim.removeClass(hidden);
+				}
+				if(!cilDim.hasClass(hidden)) {
+					cilDim.addClass(hidden);
+				}
+				if(!eliDim.hasClass(hidden)) {
+					eliDim.addClass(hidden);
+				}
+				if(!rectDim.hasClass(hidden)) {
+					rectDim.addClass(hidden);
+				}
+				break;
+		}
+	});
+	// REQF-002 - BITMINDS - Fin
+	
+	// REQF-003 - BITMINDS - Inicio
+	$('#idFechaInstalacionAlmacenamiento').datepicker();
+	$('#idProximaPruebaHermeticidadAlmacenamiento').datepicker();
+	// REQF-003 - BITMINDS - Fin
+	
+	
 });
 
 function validaGuardarAlmacenamiento(accion){
@@ -75,14 +161,28 @@ function validaFechaFabricacion(year) {
 }
 
 function guardarAlmacenamiento(accion) {
-    $.ajax({
-        url:baseURL + "pages/almacenamiento/guardarAlmacenamiento",
-        type:'post',
-        async:false,
-        dataType:'json',
-        data:{
+	
+	var tipoTanque = $('#idTipoTanqueAlmacenamiento').val();
+	var profundidad;
+	var idUnidadProfundidad;
+	
+	switch (tipoTanque) {
+		case '1370':
+			profundidad = $('#idEliProfundidadAlmacenamiento').val();
+			idUnidadProfundidad = $('#idUMEliProfundidadAlmacenamiento').val();
+			break;
+		case '1371':
+			profundidad = $('#idRectProfundidadAlmacenamiento').val();
+			idUnidadProfundidad = $('#idUMRectProfundidadAlmacenamiento').val();
+			break;
+		case '1372':
+			profundidad = $('#idCuadProfundidadAlmacenamiento').val();
+			idUnidadProfundidad = $('#idUMCuadProfundidadAlmacenamiento').val();
+			break;
+	}
+	
+	var data = {
         	accion: accion,
-        	
         	idAlmacenamiento: $('#idAlmacenamiento').val(),
         	numeroSerie: $('#idNumeroSerieAlmacenamiento').val(),
         	'idMesFabricacion.idMaestroColumna': $('#idMesFabricacion').val(),
@@ -92,10 +192,40 @@ function guardarAlmacenamiento(accion) {
         	diametro: $('#idDiametroAlmacenamiento').val(),
         	idUnidadMedidaDiametro: $('#idUMDiametroAlmacenamiento').val(),
         	idUbicacionTanque: $('#idUMUbicacionAlmacenamiento').val(),
-        	idUnidadSupervisada: $('#IdUnidadSupervisada').val()
-        	
-        	
-        },
+        	idUnidadSupervisada: $('#IdUnidadSupervisada').val(),
+        	// REQF-002 - BITMINDS - Inicio
+        	fechaInstalacion: $('#idFechaInstalacionAlmacenamiento').val(),
+        	nombreFabricante: $('#idNombreFabricanteAlmacenamiento').val(),
+        	idTipoTanque: $('#idTipoTanqueAlmacenamiento').val(),
+        	ejeMayor:	$('#idEjeMayorAlmacenamiento').val(),
+        	idUnidadEjeMayor: $('#idUMEjeMayorAlmacenamiento').val(),
+        	ejeMenor: $('#idEjeMenorAlmacenamiento').val(),
+        	idUnidadEjeMenor: $('#idUMEjeMenorAlmacenamiento').val(),
+        	profundidad: profundidad,
+        	idUnidadProfundidad: idUnidadProfundidad,
+        	lado: $('#idLadoAlmacenamiento').val(),
+        	idUnidadLado: $('#idUMLadoAlmacenamiento').val(),
+        	alto: $('#idAltoAlmacenamiento').val(),
+        	idUnidadAlto: $('#idUMAltoAlmacenamiento').val(),
+        	ancho: $('#idAnchoAlmacenamiento').val(),
+        	idUnidadAncho: $('#idUMAnchoAlmacenamiento').val(),
+        	idMaterial: $('#idMaterialAlmacenamiento').val(),
+        	espesor: $('#idEspesorAlmacenamiento').val(), 
+        	idUnidadEspesor: $('#idUMEspesorAlmacenamiento').val(),
+        	idPared: $('#idParedAlmacenamiento').val(),
+        	proteccionPintura: $('#idProteccionPinturaAlmacenamiento').is(":checked") ? '1' : '0',
+        	proteccionCatodica: $('#idProteccionCatodicaAlmacenamiento').is(":checked") ? '1' : '0',
+        	proteccionRevestimiento: $('#idRevestimientoAlmacenamiento').is(":checked") ? '1' : '0',
+        	fechaProxPruebHermeticidad: $('#idProximaPruebaHermeticidadAlmacenamiento').val()
+        	// REQF-002 - BITMINDS - Fin  
+	};
+	
+    $.ajax({
+        url:baseURL + "pages/almacenamiento/guardarAlmacenamiento",
+        type:'post',
+        async:false,
+        dataType:'json',
+        data: data,
         beforeSend:muestraLoading,
         success:function(data){
             ocultaLoading();

@@ -90,8 +90,11 @@ public class AlmacenamientoBalonesGLPController {
 	        guardarBalonGLP.setCantidadBalones(nuevoBalonDto.getCantidadBalones());
 	        guardarBalonGLP.setEstado(Constantes.ESTADO_ACTIVO);
 	        guardarBalonGLP.setIdUnidadSupervisada(nuevoBalonDto.getIdUnidadSupervisada());
-	        guardarBalonGLP.setCapacidad(nuevoBalonDto.getCantidadBalones()*10);
-	        	
+	        // REQF-003 - BITMINDS - Inicio
+	        //guardarBalonGLP.setCapacidad(nuevoBalonDto.getCantidadBalones()*10);
+	        guardarBalonGLP.setCapacidad(nuevoBalonDto.getCapacidad());
+	        guardarBalonGLP.setNombreMarca(nuevoBalonDto.getNombreMarca());
+	        // REQF-003 - BITMINDS - Fin	
 	        
 	        salida= balonesGLPService.guardarBalonGLP(guardarBalonGLP, usuarioDTO);
 		} catch (Exception e) {
@@ -123,6 +126,9 @@ public class AlmacenamientoBalonesGLPController {
 	        guardarBalonGLP.setCantidadBalones(nuevoBalonDto.getCantidadBalones());
 	        guardarBalonGLP.setIdUnidadSupervisada(nuevoBalonDto.getIdUnidadSupervisada());
 	        guardarBalonGLP.setCapacidad(nuevoBalonDto.getCantidadBalones()*10);
+	        // REQF-003 - BITMINDS - Inicio
+	        guardarBalonGLP.setNombreMarca(nuevoBalonDto.getNombreMarca());
+	        // REQF-003 - BITMINDS - Fin
 	        
 	        salida= balonesGLPService.actualizarBalonGLP(guardarBalonGLP, usuarioDTO);
 		} catch (Exception e) {

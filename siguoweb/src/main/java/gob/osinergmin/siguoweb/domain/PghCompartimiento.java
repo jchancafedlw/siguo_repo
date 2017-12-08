@@ -38,7 +38,7 @@ import javax.persistence.Table;
     																		  " where " +
     																		  " p.idAlmacenamiento.idAlmacenamiento=:idAlmacenamiento and " +
     																		  " p.estado=:estado " +
-    																		  " order by p.fechaCreacion")    
+    																		  " order by p.fechaCreacion")
     })
 public class PghCompartimiento extends Auditoria {
     /**
@@ -79,6 +79,11 @@ public class PghCompartimiento extends Auditoria {
     @JoinColumn(name = "ID_UNID_MEDI_COMPARTIMIENTO")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiUnidadMedida idUnidMediCompartimiento;
+    // REQF-002 - BITMINDS - Inicio
+    @JoinColumn(name = "ID_TIPO_ESTADO")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private MdiMaestroColumna idTipoEstado;
+    // REQF-002 - BITMINDS - Fin
     
     public MdiUnidadMedida getIdUnidMediCompartimiento() {
 		return idUnidMediCompartimiento;
@@ -180,6 +185,16 @@ public class PghCompartimiento extends Auditoria {
     public void setPghProductoXCompartimientoList(List<PghProductoXCompartimiento> pghProductoXCompartimientoList) {
         this.pghProductoXCompartimientoList = pghProductoXCompartimientoList;
     }
+
+    // REQF-002 - BITMINDS - Inicio
+    public MdiMaestroColumna getIdTipoEstado() {
+        return idTipoEstado;
+    }
+
+    public void setIdTipoEstado(MdiMaestroColumna idTipoEstado) {
+        this.idTipoEstado = idTipoEstado;
+    }
+    // REQF-002 - BITMINDS - Fin
 
     @Override
     public int hashCode() {

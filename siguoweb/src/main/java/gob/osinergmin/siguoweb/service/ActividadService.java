@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.service;
 
+import gob.osinergmin.mdicommon.domain.dto.ActividadDTO;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.ModuloXActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
@@ -28,5 +29,9 @@ public interface ActividadService {
 	 * @throws ActividadException
 	 */
 	public List<ProductoViewDTO> buscarProductosCompartimiento(Long idActividad, String exclusivo) throws ActividadException;
+
+	// REQF-007 - BITMINDS - Inicio
+	List<ActividadDTO> getAllById(ActividadDTO actividadDto);
+	// REQF-007 - BITMINDS - Fin
 	
 }

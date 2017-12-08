@@ -11,8 +11,10 @@ import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
 import gob.osinergmin.mdicommon.remote.ActividadEndpoint;
 import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
+import gob.osinergmin.siguoweb.domain.MdiActividad;
 import gob.osinergmin.siguoweb.domain.PghModuloXActividad;
 import gob.osinergmin.siguoweb.domain.PghProductoXActividad;
+import gob.osinergmin.siguoweb.domain.builder.ActividadBuilder;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.ModuloXActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
@@ -28,6 +30,8 @@ import java.util.Map;
 
 import javax.inject.Inject;
 import javax.persistence.Query;
+
+import gob.osinergmin.siguoweb.util.Constantes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -220,4 +224,28 @@ public class ActividadServiceImpl implements ActividadService {
 		return listaProductos;
 	}
 
+	// REQF-007 - BITMINDS - Inicio
+	@Override
+	public List<ActividadDTO> getAllById(ActividadDTO actividadDto) {
+		List<ActividadDTO> actividadDtoLst = null;
+		try {
+			Map<String, Object> parameters = new HashMap<String, Object>();
+			parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+			List<MdiActividad> mdiActividadLst = new ArrayList<MdiActividad>();
+			if (actividadDto.getIdActividad() != null) {
+				parameters.put("idActividad", actividadDto.getIdActividad());
+                mdiActividadLst = crudService.findByNamedQuery("MdiActividad.findByIdActividad",parameters);
+			} else if (actividadDto.getIdActividadPadre() != null) {
+				parameters.put("idActividadPadre", actividadDto.getIdActividadPadre());
+                mdiActividadLst = crudService.findByNamedQuery("MdiActividad.findByIdActividadPadre",parameters);
+			} else if (actividadDto.getSector()) {
+                mdiActividadLst = crudService.findByNamedQuery("MdiActividad.findBySector",parameters);
+			}
+            actividadDtoLst = ActividadBuilder.getActividadDtoLst(mdiActividadLst);
+		} catch (Exception ex) {
+            LOG.error("Error - ActividadServiceImpl - getAllById", ex);
+		}
+		return actividadDtoLst;
+	}
+    // REQF-007 - BITMINDS - Fin
 }

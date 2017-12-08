@@ -16,28 +16,60 @@ var mantenimientoAlmacenamiento ={
 		procesarGridAlmacenamiento: function(nombreGrid){
 	    var nombres = ['idAlmacenamiento','Tanque N°'
 	                    ,'Cantidad Compartimientos','idMesFabricacion.idMaestroColumna','Mes de Fabricaci&oacute;n','Año de Fabricaci&oacute;n',
+	                    'Mes - Año de Fabricaci&oacute;n',
 	                    'N° Serie','Capacidad Total','capacidad','estado','idUnidadMedidaCapNom','longitud','idUnidadMedidaLongitud','diametro',
-	                    'idUnidadMedidaDiametro','idUbicacionTanque'];
+	                    'idUnidadMedidaDiametro','idUbicacionTanque',
+	                    // REQF-002 - BITMINDS - Inicio
+	                    'fechaInstalacion','nombreFabricante','idTipoTanque','ejeMayor','idUnidadEjeMayor','ejeMenor','idUnidadEjeMenor', 
+	                    'profundidad','idUnidadProfundidad','lado','idUnidadLado','alto','idUnidadAlto','ancho','idUnidadAncho','idMaterial','espesor',
+	                    'idUnidadEspesor','idPared','proteccionPintura','proteccionCatodica','proteccionRevestimiento','fechaProxPruebHermeticidad',
+	                    'idTipoEstado','Estado'];
+	    				// REQF-002 - BITMINDS - Fin
 	    var columnas = [
 	        { name : "idAlmacenamiento", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "numero", width : 55, sortable : false, hidden: false, align : "center" },
 		    { name : "cantidadCompartimientos", width : 95, sortable : false, hidden: false, align : "center" },
 	        { name : "idMesFabricacion.idMaestroColumna", width : 70, sortable : false, hidden: true, align : "center"},
-	        { name : "idMesFabricacion.descripcion", width : 110, sortable : false, hidden: false, align : "center"},
-	        { name : "anioFabricacion", width : 110, sortable : false, hidden: false, align : "center"},
+	        { name : "idMesFabricacion.descripcion", width : 110, sortable : false, hidden: true, align : "center"},
+	        { name : "anioFabricacion", width : 110, sortable : false, hidden: true, align : "center"},
+	        { name : "mesAnioFabricacion", width : 110, sortable : false, hidden: false, align : "center"},
 	        { name : "numeroSerie", width : 95, sortable : false, hidden: false, align : "center"},
 	        { name : "capacidadAlmacenamientoGrilla", width : 115, sortable : false, hidden: false, align : "center",formatter: "dosDecimales"},
 	        { name : "capacidad", width : 115, sortable : false, hidden: true, align : "center" },
 	        { name : "estado", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUnidadSupervisada", width : 150, sortable : false, hidden: true, align : "center"},
-	        
 	        { name : "longitud", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUnidadMedidaLongitud", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "diametro", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUnidadMedidaDiametro", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idUbicacionTanque", width : 190, sortable : false, hidden: true, align : "center" },
-	        
-		    
+	        // REQF-002 - BITMINDS - Inicio
+	        { name : "fechaInstalacion", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "nombreFabricante", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idTipoTanque", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "ejeMayor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadEjeMayor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "ejeMenor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadEjeMenor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "profundidad", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadProfundidad", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "lado", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadLado", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "alto", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadAlto", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "ancho", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadAncho", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idMaterial", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "espesor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idUnidadEspesor", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idPared", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "proteccionPintura", width : 50, sortable : false, hidden: true, align : "center" },
+	        { name : "proteccionCatodica", width : 50, sortable : false, hidden: true, align : "center" },
+	        { name : "proteccionRevestimiento", width : 50, sortable : false, hidden: true, align : "center" },
+	        { name : "fechaProxPruebHermeticidad", width : 190, sortable : false, hidden: true, align : "center" },
+	        { name : "idTipoEstado.idMaestroColumna", width : 135, sortable : false, hidden: true, align : "center" },
+	        { name : "idTipoEstado.descripcion", width : 135, sortable : false, hidden: false, align : "center" }
+	        // REQF-002 - BITMINDS - Fin
 	  	];
 	    
 	    var url = "/siguoweb/pages/almacenamiento/findAlmacenamientos";
@@ -49,7 +81,7 @@ var mantenimientoAlmacenamiento ={
             "id": "paginacion"+nombreGrid
         });
         $("#gridContenedor"+nombreGrid).append(grid).append(pager);
-        
+
         grid.jqGrid({
             url: url,
             datatype: "json",
@@ -67,7 +99,7 @@ var mantenimientoAlmacenamiento ={
             colModel: columnas,
             height: "auto",
             viewrecords: true,
-            caption: "Listado de Tanques",
+            caption: "Listado de Tanques de CL", //REQF-002 - BITMINDS
             jsonReader: {
                 root: "filas",
                 page: "pagina",
@@ -133,6 +165,7 @@ var mantenimientoAlmacenamiento ={
 	},
 	
 	abrirMantenimientoAlmacenamiento: function(accion, rowid, idGrid){
+
 		switch (accion){
 	        case 'insertar' :
 	            title="Nuevo Tanque";break;
@@ -146,6 +179,16 @@ var mantenimientoAlmacenamiento ={
 	            title="";break;
 		}
 		var row=$('#'+idGrid).jqGrid("getRowData",rowid);
+
+		// BITMINDS - Inicio
+		if (!rowid.length == 0) {
+			var fechaInstalacionParse = $.datepicker.parseDate("yy-mm-dd", row.fechaInstalacion);
+			var fechaInstalacionFormatted = $.datepicker.formatDate("dd/mm/yy", fechaInstalacionParse);
+
+			var fechaProxPruebHermeticidadParse = $.datepicker.parseDate("yy-mm-dd", row.fechaProxPruebHermeticidad);
+			var fechaProxPruebHermeticidadFormatted = $.datepicker.formatDate("dd/mm/yy", fechaProxPruebHermeticidadParse);
+		}
+		// BITMINDS - Fin
         $.ajax({
             url:baseURL + "pages/almacenamiento/abrirMantenimientoAlmacenamiento",
             type:'POST',
@@ -164,7 +207,33 @@ var mantenimientoAlmacenamiento ={
             	diametro							: row.diametro,
             	idUnidadMedidaDiametro				: row.idUnidadMedidaDiametro,
             	idUbicacionTanque					: row.idUbicacionTanque,
-            	cantidadCompartimientos				: row.cantidadCompartimientos
+            	cantidadCompartimientos				: row.cantidadCompartimientos,
+            	// REQF-002 - BITMINDS - Inicio
+            	fechaInstalacion					: fechaInstalacionFormatted,
+    	        nombreFabricante					: row.nombreFabricante,
+    	        idTipoTanque						: row.idTipoTanque,
+    	        ejeMayor							: row.ejeMayor,
+    	        idUnidadEjeMayor					: row.idUnidadEjeMayor,	
+    	        ejeMenor							: row.ejeMenor,
+    	        idUnidadEjeMenor					: row.idUnidadEjeMenor,
+    	        profundidad							: row.profundidad,
+    	        idUnidadProfundidad					: row.idUnidadProfundidad,
+    	        lado								: row.lado,
+    	        idUnidadLado						: row.idUnidadLado,
+    	        alto								: row.alto,
+    	        idUnidadAlto						: row.idUnidadAlto,
+    	        ancho								: row.ancho,
+    	        idUnidadAncho						: row.idUnidadAncho,
+    	        idMaterial							: row.idMaterial,
+    	        espesor								: row.espesor,
+    	        idUnidadEspesor						: row.idUnidadEspesor,
+    	        idPared								: row.idPared,
+    	        proteccionPintura					: row.proteccionPintura,
+    	        proteccionCatodica					: row.proteccionCatodica,
+    	        proteccionRevestimiento				: row.proteccionRevestimiento,
+    	        fechaProxPruebHermeticidad			: fechaProxPruebHermeticidadFormatted,
+                'idTipoEstado.idMaestroColumna'		: row['idTipoEstado.idMaestroColumna']
+            	// REQF-002 - BITMINDS - Fin
             },
             beforeSend:loading.open,
             success:function(data){
@@ -176,7 +245,7 @@ var mantenimientoAlmacenamiento ={
                     autoOpen: true,
                     height:"auto",
                     width: "auto",
-                    position: ['center', 'top+60'],
+                    position: ['center', 'top+20'],
                     modal: true,
                     dialogClass: 'dialogModal',
                     title: title,
@@ -232,16 +301,17 @@ var mantenimientoAlmacenamiento ={
 	},
 	procesarGridCompartimientoAlmacenamiento: function(nombreGrid, idAlmacenamiento,accion){
 	    var nombres = ['idCompartimiento','idAlmacenamiento','Compartimiento N°'
-	                    ,'Exclusivo','Sistema de Recuperaci&oacute;n de vapor','Capacidad','capacidad','estado','idUnidMediCompartimiento'];
+	                    ,'Exclusivo','Sistema de Recuperaci&oacute;n de vapor','Capacidad','capacidad','estado','estado','idUnidMediCompartimiento']; // REQF-002 - BITMINDS
 	    var columnas = [
 	        { name : "idCompartimiento", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idAlmacenamiento.idAlmacenamiento", width : 55, sortable : false, hidden: true, align : "center" },
 		    { name : "numero", width : 120, sortable : false, hidden: false, align : "center" },
-	        { name : "exclusivo", width : 100, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionExclusivo"},
+	        { name : "exclusivo", width : 100, sortable : false, hidden: true, align : "center",formatter: "descripcionConfirmacionExclusivo"}, //REQF-002 - BITMINDS
 	        { name : "sistemaRecVapores", width : 200, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
 	        { name : "idUnidMediCompartimiento.nombreCorto", width : 120, sortable : false, hidden: false, align : "center",formatter: "descripcionCapacidadCompartimiento"},
 	        { name : "capacidad", width : 130, sortable : false, hidden: true, align : "center"},
-	        { name : "estado", width : 50, sortable : false, hidden: true, align : "center" },
+	        { name : "estado", width : 120, sortable : false, hidden: true, align : "center" },
+            { name : "idTipoEstado.descripcion", width : 120, sortable : false, hidden: false, align : "center" }, // REQF-002 - BITMINDS
 	        { name : "idUnidMediCompartimiento.idUnidadMedida", width : 50, sortable : false, hidden: true, align : "center" }
 	  	];
 	    
@@ -330,17 +400,52 @@ var mantenimientoAlmacenamiento ={
 	},
 	
 	procesarGridConsultaProductosAlmacenamiento: function(nombreGrid, idAlmacenamiento,idCompartimiento, numeroCompartimiento){
-		var nombres = ['idProductoXCompartimiento','IdProducto','idCompartimiento','Compartimiento N°','Producto N°','Código', 'Nombre Corto', 'Nombre Largo','Estado'];
-		var columnas = [{name : "idProductoXCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "producto.idProducto",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "compartimiento.idCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "numeroCompartimiento",width : 120,sortable : false,hidden: false,align : "center"},
-		                {name : "numeroProducto",width : 70,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.codigo",width : 70,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.nombreCorto",width : 150,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.nombreLargo", width : 150,sortable : false,hidden: false,align : "center"},
-		                {name : "estadoVigencia", width : 50,sortable : false,hidden: false,align : "center"}
-		                ];
+		var nombres = ['idProductoXCompartimiento','IdProducto','idCompartimiento','Compartimiento N°','Estado de Compartimiento','Producto N°','Código', 'Nombre Corto', 'Nombre']; // REQF-002 - BITMINDS
+		var columnas = [
+			{name : "idProductoXCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "producto.idProducto",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "compartimiento.idCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "numeroCompartimiento",width : 120,sortable : false,hidden: false,align : "center"},
+            {name: 'idTipoEstado', width: 200, align: 'center', editable: false, edittype: 'select', // REQF-002 - BITMINDS
+                editoptions: {
+                    value: function() { return buildSelect(); }
+                },
+                formatter: function (cellvalue, options, rowObject, action) {
+                    var str01;
+                    var str02;
+                    var str03;
+                    var str04;
+                    if (cellvalue == 1389) {
+                        str01 = 'selected="selected">';
+                    } else {
+                        str01 = '>';
+                    }
+                    if (cellvalue == 1390) {
+                        str02 = 'selected="selected">';
+                    } else {
+                        str02 = '>';
+                    }
+                    if (cellvalue == 1391) {
+                        str03 = 'selected="selected">';
+                    } else {
+                        str03 = '>';
+                    }
+                    if (cellvalue == 1392) {
+                        str04 = 'selected="selected">';
+                    } else {
+                        str04 = '>';
+                    }
+                    return '<select disabled><option value="1389" ' + str01 + 'Operativo</option>' +
+                        '<option value="1390" ' + str02 + 'Inoperativo</option>' +
+                        '<option value="1391" ' + str03 + 'En Abandono</option>' +
+                        '<option value="1392" ' + str04 + 'En Mantenimiento</option></select>';
+                }
+            },
+			{name : "numeroProducto",width : 70,sortable : false,hidden: true,align : "center"}, // REQF-002 - BITMINDS
+			{name : "producto.codigo",width : 90,sortable : false,hidden: false,align : "center"},
+			{name : "producto.nombreCorto",width : 150,sortable : false,hidden: true,align : "center"}, // REQF-002 - BITMINDS
+			{name : "producto.nombreLargo", width : 150,sortable : false,hidden: false,align : "center"},
+		];
 	    
 	    var url = "/siguoweb/pages/almacenamiento/findProductosConsultaAlmacenamiento";
 	    $("#gridContenedor"+nombreGrid).html("");
@@ -677,17 +782,52 @@ var mantenimientoCompartimiento ={
 	    });
 	},
 	procesarGridProductoCompartimiento : function(nombreGrid,accion){
-		var nombres = ['idProductoXCompartimiento','IdProducto','idCompartimiento','Compartimiento N°','Producto N°','Código', 'Nombre Corto', 'Nombre Largo','Estado'];
-		var columnas = [{name : "idProductoXCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "producto.idProducto",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "compartimiento.idCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
-		                {name : "numeroCompartimiento",width : 100,sortable : false,hidden: false,align : "center"},
-		                {name : "numeroProducto",width : 70,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.codigo",width : 70,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.nombreCorto",width : 150,sortable : false,hidden: false,align : "center"},
-		                {name : "producto.nombreLargo", width : 150,sortable : false,hidden: false,align : "center"},
-		                {name : "estadoVigencia", width : 50,sortable : false,hidden: false,align : "center"}
-		                ];
+		var nombres = ['idProductoXCompartimiento','IdProducto','idCompartimiento','Compartimiento N°','Estado de Compartimiento','Producto N°','Código', 'Nombre Corto', 'Nombre Largo'];
+		var columnas = [
+			{name : "idProductoXCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "producto.idProducto",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "compartimiento.idCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
+			{name : "numeroCompartimiento",width : 100,sortable : false,hidden: false,align : "center"},
+            {name: 'idTipoEstado', width: 180, align: 'center', editable: false, edittype: 'select', // REQF-002 - BITMINDS
+                editoptions: {
+                    value: function() { return buildSelect(); }
+                },
+                formatter: function (cellvalue, options, rowObject, action) {
+                    var str01;
+                    var str02;
+                    var str03;
+                    var str04;
+                    if (cellvalue == 1389) {
+                        str01 = 'selected="selected">';
+                    } else {
+                        str01 = '>';
+                    }
+                    if (cellvalue == 1390) {
+                        str02 = 'selected="selected">';
+                    } else {
+                        str02 = '>';
+                    }
+                    if (cellvalue == 1391) {
+                        str03 = 'selected="selected">';
+                    } else {
+                        str03 = '>';
+                    }
+                    if (cellvalue == 1392) {
+                        str04 = 'selected="selected">';
+                    } else {
+                        str04 = '>';
+                    }
+                    return '<select id="idTipoEstado" name="idTipoEstado"><option value="1389" ' + str01 + 'Operativo</option>' +
+                        '<option value="1390" ' + str02 + 'Inoperativo</option>' +
+                        '<option value="1391" ' + str03 + 'En Abandono</option>' +
+                        '<option value="1392" ' + str04 + 'En Mantenimiento</option></select>';
+                }
+            },
+			{name : "numeroProducto",width : 70,sortable : false,hidden: false,align : "center"},
+			{name : "producto.codigo",width : 70,sortable : false,hidden: false,align : "center"},
+			{name : "producto.nombreCorto",width : 150,sortable : false,hidden: false,align : "center"},
+			{name : "producto.nombreLargo", width : 150,sortable : false,hidden: false,align : "center"},
+		];
 		var url = "/siguoweb/pages/almacenamiento/findProductos";
 		
 		$('#gridContenedor'+nombreGrid).html("");
@@ -698,7 +838,7 @@ var mantenimientoCompartimiento ={
 			"id" : "paginacion" + nombreGrid
 		});
 		$('#gridContenedor' + nombreGrid).append(grid).append(pager);
-	
+
 		grid.jqGrid({
 			url : url,
 			datatype: "json",
@@ -717,7 +857,7 @@ var mantenimientoCompartimiento ={
             colModel: columnas,
             height: "auto",
             viewrecords: true,
-            caption: "Listado de Productos",
+            caption: "Producto", // REQF-002 - BITMINDS
             jsonReader: {
                 root: "filas",
                 page: "pagina",
@@ -754,6 +894,11 @@ var mantenimientoCompartimiento ={
 	                
 	                $('#idExistenteMC').val(data.idExistente);
 	            	$('#idProductoExistenteMC').val(data.idProductoExistente);
+	            	// REQF-002 - BITMINDS - Inicio
+	            	if (data.filas[0] !== undefined) {
+                        $('#idProductoXCompartimiento').val(data.filas[0].idProductoXCompartimiento);
+					}
+                    // REQF-002 - BITMINDS - Fin
             	}
             }
             			
@@ -1038,8 +1183,10 @@ var mantenimientoProducto ={
 	        async:false,
 	        data:{
 	        	idProductoXCompartimiento	: row.idProductoXCompartimiento,
-	        	idCompartimiento			: row.idCompartimiento,
-	        	idProducto					: row.idProducto
+	        	//idCompartimiento			: row.idCompartimiento,
+	        	idCompartimiento			: row['compartimiento.idCompartimiento'],
+	        	//idProducto					: row.idProducto
+	        	idProducto					: row['producto.idProducto']
 	        },
 	        beforeSend:muestraLoading,
 	        success:function(data){
@@ -1067,11 +1214,14 @@ $(function(){
 	$('#btnNuevoAlmacenamiento').click(function() {
 		mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamiento('insertar',"",'gridAlmacenamiento');
 		});
-	
+		
 	confirmer.start();
 	boton.closeDialog();
 	mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
 	
+	// Fecha
+	$("#idFechaInstalacionAlmacenamiento").mask("99/99/9999",{placeholder:"dd/mm/yyyy"});
+
 });
 
 jQuery.extend($.fn.fmatter, {

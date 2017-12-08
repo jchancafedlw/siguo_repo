@@ -2,18 +2,23 @@ package gob.osinergmin.siguoweb.domain.builder;
 
 import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
+import gob.osinergmin.siguoweb.service.impl.BalonesGLPServiceImpl;
 import gob.osinergmin.siguoweb.util.Constantes;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.util.CollectionUtils;
 
 /**
@@ -22,6 +27,8 @@ import org.springframework.util.CollectionUtils;
  *
  */
 public class AlmacenamientoBuilder {
+	
+	private static final Logger log = LoggerFactory.getLogger(AlmacenamientoBuilder.class);
 	
 	/* OSINE_SFS-598 - RSIS 11 - Inicio */
 	public static List<AlmacenamientoDTO> toListAlmacenamientoDto(List<PghAlmacenamiento> listaAlmacenamiento){
@@ -63,7 +70,7 @@ public class AlmacenamientoBuilder {
 			almacenamiento.setDiametro(almacenamientoPgh.getDiametro());
 			almacenamiento.setIdUnidadMedidaDiametro(almacenamientoPgh.getIdUnidadMedidaDiametro());
 			almacenamiento.setIdUbicacionTanque(almacenamientoPgh.getIdUbicacionTanque());
-			
+
 			if(almacenamientoPgh.getPghCompartimientoList()!=null && almacenamientoPgh.getPghCompartimientoList().size()>0){
 				long contador=0L;
 				String abreviatura = "";
@@ -74,7 +81,6 @@ public class AlmacenamientoBuilder {
 						}
 						contador++;
 					}
-					
 				}
 				almacenamiento.setCantidadCompartimientos(contador);
 				almacenamiento.setCapacidadAlmacenamientoGrilla(almacenamientoPgh.getCapacidad()+" "+abreviatura);
@@ -82,9 +88,44 @@ public class AlmacenamientoBuilder {
 				almacenamiento.setCantidadCompartimientos(0L);
 				almacenamiento.setCapacidadAlmacenamientoGrilla("0");
 			}
-			
 			almacenamiento.setCapacidad(almacenamientoPgh.getCapacidad());
 			
+			// REQF-002 - BITMINDS - Inicio
+			almacenamiento.setFechaInstalacion(almacenamientoPgh.getFechaInstalacion());
+			almacenamiento.setNombreFabricante(almacenamientoPgh.getNombreFabricante());
+			almacenamiento.setIdTipoTanque(almacenamientoPgh.getIdTipoTanque());
+			almacenamiento.setEjeMayor(almacenamientoPgh.getEjeMayor());
+			almacenamiento.setIdUnidadEjeMayor(almacenamientoPgh.getIdUnidadEjeMayor());
+			almacenamiento.setEjeMenor(almacenamientoPgh.getEjeMenor());
+			almacenamiento.setIdUnidadEjeMenor(almacenamientoPgh.getIdUnidadEjeMenor());
+			almacenamiento.setProfundidad(almacenamientoPgh.getProfundidad());
+			almacenamiento.setIdUnidadProfundidad(almacenamientoPgh.getIdUnidadProfundidad());
+			almacenamiento.setLado(almacenamientoPgh.getLado());
+			almacenamiento.setIdUnidadLado(almacenamientoPgh.getIdUnidadLado());
+			almacenamiento.setAlto(almacenamientoPgh.getAlto());
+			almacenamiento.setIdUnidadAlto(almacenamientoPgh.getIdUnidadAlto());
+			almacenamiento.setAncho(almacenamientoPgh.getAncho());
+			almacenamiento.setIdUnidadAncho(almacenamientoPgh.getIdUnidadAncho());
+			almacenamiento.setIdMaterial(almacenamientoPgh.getIdMaterial());
+			almacenamiento.setEspesor(almacenamientoPgh.getEspesor());
+			almacenamiento.setIdUnidadEspesor(almacenamientoPgh.getIdUnidadEspesor());
+			almacenamiento.setIdPared(almacenamientoPgh.getIdPared());
+			almacenamiento.setProteccionPintura(almacenamientoPgh.getProteccionPintura());
+			almacenamiento.setProteccionCatodica(almacenamientoPgh.getProteccionCatodica());
+			almacenamiento.setProteccionRevestimiento(almacenamientoPgh.getProteccionRevestimiento());
+			almacenamiento.setFechaProxPruebHermeticidad(almacenamientoPgh.getFechaProxPruebHermeticidad());
+			if (almacenamiento.getIdMesFabricacion() != null && almacenamiento.getAnioFabricacion() != null) {
+                almacenamiento.setMesAnioFabricacion(almacenamiento.getIdMesFabricacion().getCodigo() + " - " + almacenamiento.getAnioFabricacion());
+            }
+            if (almacenamientoPgh.getIdTipoEstado() != null) {
+				MaestroColumnaDTO maestroColumnaDto01 = new MaestroColumnaDTO();
+				maestroColumnaDto01.setIdMaestroColumna(almacenamientoPgh.getIdTipoEstado().getIdMaestroColumna());
+				maestroColumnaDto01.setCodigo(almacenamientoPgh.getIdTipoEstado().getCodigo());
+				maestroColumnaDto01.setDescripcion(almacenamientoPgh.getIdTipoEstado().getDescripcion());
+				maestroColumnaDto01.setDominio(almacenamientoPgh.getIdTipoEstado().getDominio());
+				almacenamiento.setIdTipoEstado(maestroColumnaDto01);
+			}
+			// REQF-002 - BITMINDS - Fin
 		}
 		return almacenamiento;
 	}
@@ -93,19 +134,28 @@ public class AlmacenamientoBuilder {
 		PghAlmacenamiento almacenamiento = null;
 		if(almacenamientoDTO!=null){
 			almacenamiento = new PghAlmacenamiento();
-			almacenamiento.setIdAlmacenamiento(almacenamientoDTO.getIdAlmacenamiento());
+			if (almacenamientoDTO.getIdAlmacenamiento() != null) {
+				almacenamiento.setIdAlmacenamiento(almacenamientoDTO.getIdAlmacenamiento());
+			}
 			almacenamiento.setCapacidad(almacenamientoDTO.getCapacidad());
-			almacenamiento.setNumero(almacenamientoDTO.getNumero());
-			almacenamiento.setSistemaRecVapores(almacenamientoDTO.getSistemaRecVapores());			
+			if (almacenamientoDTO.getNumero() != null) {
+				almacenamiento.setNumero(almacenamientoDTO.getNumero());
+			}
+			if (almacenamientoDTO.getSistemaRecVapores() != null) {
+				almacenamiento.setSistemaRecVapores(almacenamientoDTO.getSistemaRecVapores());
+			}
 			almacenamiento.setIdUnidadSupervisada(almacenamientoDTO.getIdUnidadSupervisada());
-			
-			almacenamiento.setAnioFabricacion(almacenamientoDTO.getAnioFabricacion());
-			almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie());
-			almacenamiento.setObservaciones(almacenamientoDTO.getObservaciones());
+			if (almacenamientoDTO.getAnioFabricacion() != null) {
+				almacenamiento.setAnioFabricacion(almacenamientoDTO.getAnioFabricacion());
+			}
+			if (almacenamientoDTO.getObservaciones() != null) {
+				almacenamiento.setObservaciones(almacenamientoDTO.getObservaciones());
+			}
 			almacenamiento.setEstado(almacenamientoDTO.getEstado());
-			almacenamiento.setTipo(almacenamientoDTO.getTipo());
-			
-			if(almacenamientoDTO.getIdMesFabricacion()!=null){
+			if (almacenamientoDTO.getTipo() != null) {
+				almacenamiento.setTipo(almacenamientoDTO.getTipo());
+			}
+			if(almacenamientoDTO.getIdMesFabricacion().getIdMaestroColumna() != null) {
 				MdiMaestroColumna maestro = new MdiMaestroColumna();
 				maestro.setIdMaestroColumna(almacenamientoDTO.getIdMesFabricacion().getIdMaestroColumna());
 				maestro.setDescripcion(almacenamientoDTO.getIdMesFabricacion().getDescripcion());
@@ -113,12 +163,89 @@ public class AlmacenamientoBuilder {
 				maestro.setDominio(almacenamientoDTO.getIdMesFabricacion().getDominio());
 				almacenamiento.setIdMesFabricacion(maestro);
 			}
-			almacenamiento.setLongitud(almacenamientoDTO.getLongitud());
-			almacenamiento.setIdUnidadMedidaLongitud(almacenamientoDTO.getIdUnidadMedidaLongitud());
-			almacenamiento.setDiametro(almacenamientoDTO.getDiametro());
-			almacenamiento.setIdUnidadMedidaDiametro(almacenamientoDTO.getIdUnidadMedidaDiametro());
-			almacenamiento.setIdUbicacionTanque(almacenamientoDTO.getIdUbicacionTanque());
-					
+			if (almacenamientoDTO.getLongitud() != null) {
+				almacenamiento.setLongitud(almacenamientoDTO.getLongitud());
+			}
+			if (almacenamientoDTO.getIdUnidadMedidaLongitud() != null) {
+				almacenamiento.setIdUnidadMedidaLongitud(almacenamientoDTO.getIdUnidadMedidaLongitud());
+			}
+			if (almacenamientoDTO.getDiametro() != null) {
+				almacenamiento.setDiametro(almacenamientoDTO.getDiametro());
+			}
+			if (almacenamientoDTO.getIdUnidadMedidaDiametro() != null) {
+				almacenamiento.setIdUnidadMedidaDiametro(almacenamientoDTO.getIdUnidadMedidaDiametro());
+			}
+			if (almacenamientoDTO.getIdUbicacionTanque() != null) {
+				almacenamiento.setIdUbicacionTanque(almacenamientoDTO.getIdUbicacionTanque());
+			}
+			// REQF-002 - BITMINDS - Inicio
+			almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie().toUpperCase());
+			if (almacenamientoDTO.getFechaInstalacion() != null) {
+				almacenamiento.setFechaInstalacion(almacenamientoDTO.getFechaInstalacion());
+			}
+			if (almacenamientoDTO.getNombreFabricante() != null) {
+				almacenamiento.setNombreFabricante(almacenamientoDTO.getNombreFabricante());
+			}
+			almacenamiento.setIdTipoTanque(almacenamientoDTO.getIdTipoTanque());
+			if (almacenamientoDTO.getEjeMayor() != null) {
+				almacenamiento.setEjeMayor(almacenamientoDTO.getEjeMayor());
+			}
+			if (almacenamientoDTO.getIdUnidadEjeMayor() != null) {
+				almacenamiento.setIdUnidadEjeMayor(almacenamientoDTO.getIdUnidadEjeMayor());
+			}
+			if (almacenamientoDTO.getEjeMenor() != null) {
+				almacenamiento.setEjeMenor(almacenamientoDTO.getEjeMenor());
+			}
+			if (almacenamientoDTO.getIdUnidadEjeMenor() != null) {
+				almacenamiento.setIdUnidadEjeMenor(almacenamientoDTO.getIdUnidadEjeMenor());
+			}
+			if (almacenamientoDTO.getProfundidad() != null) {
+				almacenamiento.setProfundidad(almacenamientoDTO.getProfundidad());
+			}
+			if (almacenamientoDTO.getIdUnidadProfundidad() != null) {
+				almacenamiento.setIdUnidadProfundidad(almacenamientoDTO.getIdUnidadProfundidad());
+			}
+			if (almacenamientoDTO.getLado() != null) {
+				almacenamiento.setLado(almacenamientoDTO.getLado());
+			}
+			if (almacenamientoDTO.getIdUnidadLado() != null) {
+				almacenamiento.setIdUnidadLado(almacenamientoDTO.getIdUnidadLado());
+			}
+			if (almacenamientoDTO.getAlto() != null) {
+				almacenamiento.setAlto(almacenamientoDTO.getAlto());
+			}
+			if (almacenamientoDTO.getIdUnidadAlto() != null) {
+				almacenamiento.setIdUnidadAlto(almacenamientoDTO.getIdUnidadAlto());
+			}
+			if (almacenamientoDTO.getAncho() != null) {
+				almacenamiento.setAncho(almacenamientoDTO.getAncho());
+			}
+			if (almacenamientoDTO.getIdUnidadAncho() != null) {
+				almacenamiento.setIdUnidadAncho(almacenamientoDTO.getIdUnidadAncho());
+			}
+			if (almacenamientoDTO.getIdMaterial() != null) {
+				almacenamiento.setIdMaterial(almacenamientoDTO.getIdMaterial());
+			}
+			if (almacenamientoDTO.getEspesor() != null) {
+				almacenamiento.setEspesor(almacenamientoDTO.getEspesor());
+			}
+			if (almacenamientoDTO.getIdUnidadEspesor() != null) {
+				almacenamiento.setIdUnidadEspesor(almacenamientoDTO.getIdUnidadEspesor());
+			}
+			if (almacenamientoDTO.getIdPared() != null) {
+				almacenamiento.setIdPared(almacenamientoDTO.getIdPared());
+			}
+			if (almacenamientoDTO.getProteccionPintura() != null) {
+				almacenamiento.setProteccionPintura(almacenamientoDTO.getProteccionPintura());
+			}
+			if (almacenamientoDTO.getProteccionCatodica() != null) {
+				almacenamiento.setProteccionCatodica(almacenamientoDTO.getProteccionCatodica());
+			}
+			if (almacenamientoDTO.getProteccionRevestimiento() != null) {
+				almacenamiento.setProteccionRevestimiento(almacenamientoDTO.getProteccionRevestimiento());
+			}
+			almacenamiento.setFechaProxPruebHermeticidad(almacenamientoDTO.getFechaProxPruebHermeticidad());
+			// REQF-002 - BITMINDS - Fin
 		}
 		return almacenamiento;
 	}

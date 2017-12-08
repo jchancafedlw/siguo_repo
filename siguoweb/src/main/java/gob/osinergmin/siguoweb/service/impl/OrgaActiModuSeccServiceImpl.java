@@ -130,6 +130,7 @@ public class OrgaActiModuSeccServiceImpl implements OrgaActiModuSeccService {
 		jpql.append("INNER JOIN oams.idModulo mo ");
 		jpql.append("WHERE 1 = 1 AND ");
 		jpql.append("oams.estado = '1' AND uo.estado = '1' AND mo.estado = '1' ");
+
 		if(filtro.getIdUnidadOrganica()!=null){
 			jpql.append("AND uo.idUnidadOrganica = :idUnidadOrganica ");
 		}

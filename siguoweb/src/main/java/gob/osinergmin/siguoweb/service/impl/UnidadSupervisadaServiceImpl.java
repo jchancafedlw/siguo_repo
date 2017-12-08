@@ -2,11 +2,7 @@ package gob.osinergmin.siguoweb.service.impl;
 
 import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
-import gob.osinergmin.mdicommon.domain.dto.CoordenadaDTO;
-import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UbigeoDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.mdicommon.domain.dto.*;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.in.BuscarDatosUnidadInRO;
 import gob.osinergmin.mdicommon.domain.in.GuardarCoordenadaInRO;
@@ -80,8 +76,9 @@ import gob.osinergmin.siguoweb.service.builderWS.RegistroHidrocarburoBuilderWS;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
+import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util.UtilComunes;
-import gob.osinergmin.siguoweb.util_old.Constantes;
+import gob.osinergmin.siguoweb.util.Constantes;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -95,6 +92,7 @@ import javax.inject.Inject;
 import javax.persistence.Query;
 import javax.servlet.http.HttpServletRequest;
 
+import org.eclipse.jetty.util.log.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -131,7 +129,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
 		ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
 		List<BusquedaUnidadSupervisadaViewDTO> listaBusquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
-	
+		
 		UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
 		filtroWS.setCodigoOsinerg(filtroUnidad.getCodigoOsinerg());
 		filtroWS.setCadIdUnidadSupervisada(filtroUnidad.getCadIdUnidadSupervisada());
@@ -154,6 +152,53 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		filtroWS.setResultsNumber(filtroUnidad.getResultsNumber());
 		filtroWS.setCodigosActividad(filtroUnidad.getCodigosActividad());
 		/* OSINE_SFS-598 - RSIS 04 - Fin */
+
+		// REQF-007 - BITMINDS - Inicio
+		if (filtroUnidad.getIdSector() != null) {
+			filtroWS.setIdSector(filtroUnidad.getIdSector());
+		}
+		if (filtroUnidad.getIdSubSector() != null) {
+			filtroWS.setIdSubSector(filtroUnidad.getIdSubSector());
+			int idSubSector = filtroUnidad.getIdSubSector().intValue();
+			switch (idSubSector) {
+				case Constantes.ID_SUB_SECTOR_ELECTRICO:
+					filtroWS.setCodigosSubSectorElectrico(Constantes.CODIGOS_SUB_SECTOR_ELECTRICO);
+					break;
+				case Constantes.ID_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL:
+					filtroWS.setCodigosSubSectorHidrocarburosGasNatural(Constantes.CODIGOS_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL);
+					break;
+			}
+		}
+		filtroWS.setIdActividad(filtroUnidad.getIdActividad());
+		filtroWS.setIdAgenteInstalacion(filtroUnidad.getIdAgenteInstalacion());
+		if(filtroUnidad.getIdComponenteAlmacenamiento() != null) {
+			int idMcComponenteAlmacenamiento = filtroUnidad.getIdComponenteAlmacenamiento().intValue();
+			String codigosComponenteAlmacenamiento = null;
+			switch (idMcComponenteAlmacenamiento) {
+				case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE_CL:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE_CL;
+					break;
+				case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE_GLP:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE_GLP;
+					break;
+				case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_GLP:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_GLP;
+					break;
+				case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_GNV:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_GNV;
+					break;
+				case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_CL:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_CL;
+					break;
+				case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE:
+					codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE;
+					break;
+			}
+			filtroWS.setCodigosComponenteAlmacenamiento(codigosComponenteAlmacenamiento);
+		}
+		filtroWS.setNumeroSerie(filtroUnidad.getNumeroSerie());
+		filtroWS.setIdProducto(filtroUnidad.getIdProducto());
+		// REQF-007 - BITMINDS - Fin
 		
 		peticion.setFiltroUnidad(filtroWS);
 		ObtenerUnidadSupervisadaOutRO response = null;
@@ -201,7 +246,88 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		return listaBusquedaUnidadSupervisadaViewDTO;
     }
 
-    @Override
+	// REQF-007 - BITMINDS - Inicio
+	@Override
+	public ExportarExcelDTO busquedaExportarExcel(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel) {
+		ExportarExcelDTO exportarExcelDto = null;
+		try {
+			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
+			UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
+
+			filtroWS.setCodigoOsinerg(filtroUnidad.getCodigoOsinerg());
+			filtroWS.setCadIdUnidadSupervisada(filtroUnidad.getCadIdUnidadSupervisada());
+			filtroWS.setDireccionOperativa(filtroUnidad.getDireccionOperativa());
+			filtroWS.setIdDepartamento(filtroUnidad.getIdDepartamento());
+			filtroWS.setNroPlaca(filtroUnidad.getNroPlaca());
+			filtroWS.setRazonSocial(filtroUnidad.getRazonSocial());
+			filtroWS.setRegistroHidrocarburos(filtroUnidad.getRegistroHidrocarburos());
+			filtroWS.setIdDistrito(filtroUnidad.getIdDistrito());
+			filtroWS.setIdProvincia(filtroUnidad.getIdProvincia());
+			filtroWS.setExpediente(filtroUnidad.getExpediente());
+			filtroWS.setEstadoHidrocarburo(filtroUnidad.getEstadoHidrocarburo());
+			filtroWS.setActividad(filtroUnidad.getActividad());
+			filtroWS.setNombreUnidad(filtroUnidad.getNombreUnidad());
+			filtroWS.setNroDoc(filtroUnidad.getNroDoc());
+			filtroWS.setTipoDoc(filtroUnidad.getTipoDoc());
+			filtroWS.setRuc(filtroUnidad.getRuc());
+			filtroWS.setStartIndex(filtroUnidad.getStartIndex());
+			filtroWS.setResultsNumber(filtroUnidad.getResultsNumber());
+			filtroWS.setCodigosActividad(filtroUnidad.getCodigosActividad());
+			if (filtroUnidad.getIdSector() != null) {
+				filtroWS.setIdSector(filtroUnidad.getIdSector());
+			}
+			if (filtroUnidad.getIdSubSector() != null) {
+				filtroWS.setIdSubSector(filtroUnidad.getIdSubSector());
+				int idSubSector = filtroUnidad.getIdSubSector().intValue();
+				switch (idSubSector) {
+					case Constantes.ID_SUB_SECTOR_ELECTRICO:
+						filtroWS.setCodigosSubSectorElectrico(Constantes.CODIGOS_SUB_SECTOR_ELECTRICO);
+						break;
+					case Constantes.ID_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL:
+						filtroWS.setCodigosSubSectorHidrocarburosGasNatural(Constantes.CODIGOS_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL);
+						break;
+				}
+			}
+			filtroWS.setIdActividad(filtroUnidad.getIdActividad());
+			filtroWS.setIdAgenteInstalacion(filtroUnidad.getIdAgenteInstalacion());
+			if(filtroUnidad.getIdComponenteAlmacenamiento() != null) {
+				int idMcComponenteAlmacenamiento = filtroUnidad.getIdComponenteAlmacenamiento().intValue();
+				String codigosComponenteAlmacenamiento = null;
+				switch (idMcComponenteAlmacenamiento) {
+					case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE_CL:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE_CL;
+						break;
+					case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE_GLP:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE_GLP;
+						break;
+					case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_GLP:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_GLP;
+						break;
+					case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_GNV:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_GNV;
+						break;
+					case Constantes.ID_UNID_OPER_COMP_ALMA_CILINDRO_CL:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_CILINDRO_CL;
+						break;
+					case Constantes.ID_UNID_OPER_COMP_ALMA_TANQUE:
+						codigosComponenteAlmacenamiento = Constantes.CODIGOS_AGENTES_TANQUE;
+						break;
+				}
+				filtroWS.setCodigosComponenteAlmacenamiento(codigosComponenteAlmacenamiento);
+			}
+			filtroWS.setNumeroSerie(filtroUnidad.getNumeroSerie());
+			filtroWS.setIdProducto(filtroUnidad.getIdProducto());
+			peticion.setFiltroUnidad(filtroWS);
+			exportarExcelDto = unidadSupervisadaEndpoint.getResultExportarExcel(peticion,cuenta, exportarExcel);
+
+		} catch (Exception ex) {
+			LOG.error("ERROR", ex);
+		}
+		return exportarExcelDto;
+	}
+	// REQF-007 - BITMINDS - Fin
+
+	@Override
     public List<PlacaViewDTO> buscarPlacaxUnidadSupervisada(
 	    FiltroUnidadSupervisada unidadSupervisada) {
 
@@ -290,7 +416,10 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 			   }
 		   }		    
 		    /* OSINE_SFS-598 - RSIS 04 - Fin */
-	
+		    // REQF-001 - BITMINDS - Inicio
+		    resultadoUnidadSupervisadaDTO.setActividadPadre(unidadSupervisadaViewDTO.getActividadPadre());
+		    // REQF-001 - BITMINDS - Fin
+		    
 		    Long id = unidadSupervisadaViewDTO.getIdUnidadSupervisada();
 		    if (mapPlaca.get(id) != null) {
 			String numeroPlaca = (String) mapPlaca.get(id);

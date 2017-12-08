@@ -54,8 +54,7 @@ public class BalonesGLPServiceImpl implements BalonesGLPService{
 	        parameters.put("idUnidadSupervisada",idUnidadSupervisada);
 	        parameters.put("estado", Constantes.ESTADO_ACTIVO);
 			List<PghBalon> listaPghBalon = new ArrayList<PghBalon>();
-			listaPghBalon = crudService.findByNamedQuery("PghBalon.findBalonesProducto", parameters);				
-			
+			listaPghBalon = crudService.findByNamedQuery("PghBalon.findBalonesProducto", parameters);
 			listarDTO = BalonGLPBuilder.getListAlmacenamientoBalonesGLPDTO(listaPghBalon);
 		}catch (Exception ex){
 			ex.printStackTrace();

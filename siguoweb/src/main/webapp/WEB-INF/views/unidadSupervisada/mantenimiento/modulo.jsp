@@ -54,7 +54,11 @@
   		</div>
   		<div id="divSecciones" class="container pui-panel ui-widget-content">
   			<div class="pui-panel-titlebar ui-corner-all">
-  				<span id="spanTituloGeneral" class="ui-panel-title">DATOS DE LA UNIDAD OPERATIVA ${datosUnidadOperativa} - ACTIVIDAD ${actividad.codigo} - ${actividad.nombre}</span>
+				<!-- REQF-001 - BITMINDS -->
+				<!-- INICIO -->
+  				<!--  <span id="spanTituloGeneral" class="ui-panel-title">DATOS DE LA UNIDAD OPERATIVA ${datosUnidadOperativa} - ACTIVIDAD ${actividad.codigo} - ${actividad.nombre}</span> -->
+  				<span id="spanTituloGeneral" class="ui-panel-title">DATOS DE LA UNIDAD OPERATIVA ${datosUnidadOperativa} - ${actividad.codigo} - ${actividad.nombre}</span>
+  				<!-- FIN -->
   			</div>
   			<div id="tabsSecciones" style="position:relative;"></div>    				
         </div>    

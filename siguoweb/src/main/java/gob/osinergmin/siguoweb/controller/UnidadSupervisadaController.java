@@ -1,11 +1,11 @@
 package gob.osinergmin.siguoweb.controller;
 import gob.osinergmin.common.util.StringUtil;
-import gob.osinergmin.mdicommon.domain.dto.PersonalDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadOrganicaDTO;
+import gob.osinergmin.mdicommon.domain.dto.*;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.out.FichaTecnicaUnidadOperativaOutRO;
 import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
 import gob.osinergmin.mdicommon.domain.ui.PersonalFilter;
+import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
 //import gob.osinergmin.siguoweb.domain_old.dto.InformeTecnicoDTOview;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
@@ -33,13 +33,7 @@ import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
-import gob.osinergmin.siguoweb.service.ActividadService;
-import gob.osinergmin.siguoweb.service.MaestroColumnaService;
-import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
-import gob.osinergmin.siguoweb.service.PersonalService;
-import gob.osinergmin.siguoweb.service.UbigeoService;
-import gob.osinergmin.siguoweb.service.UnidadOrganicaService;
-import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
+import gob.osinergmin.siguoweb.service.*;
 import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
 import gob.osinergmin.siguoweb.service.exception.PersonalException;
 import gob.osinergmin.siguoweb.service.exception.UnidadOrganicaException;
@@ -47,13 +41,11 @@ import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util_old.Constantes;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.io.*;
+
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.*;
 import javax.inject.Inject;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
@@ -67,9 +59,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.CollectionUtils;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.util.FileCopyUtils;
+import org.springframework.web.bind.annotation.*;
 import gob.osinergmin.mdicommon.remote.FichaTecnicaUnidadOperativaEndpoint;
 
 @Controller
@@ -91,6 +82,9 @@ public class UnidadSupervisadaController {
 
 	@Inject
 	private UbigeoService ubigeoService;
+
+	@Inject
+	private ProductoService productoService;
 	
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
 	@Inject
@@ -102,6 +96,11 @@ public class UnidadSupervisadaController {
 	@Inject
 	UnidadOrganicaService unidadOrganicaService;
 	/* OSINE_SFS-598 - RSIS 04 - Fin */
+
+	// REQF-007 - BITMINDS - Inicio
+	@Inject
+	private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
+	// REQF-007 - BITMINDS - Final
 	
 	@RequestMapping(method = RequestMethod.GET)
 	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
@@ -116,6 +115,19 @@ public class UnidadSupervisadaController {
 
 			List<DepartamentoViewDTO> listaDepartamento = ubigeoService.obtenerDepartamentos();
 			model.addAttribute("listaDepartamentos", listaDepartamento);
+			
+			//REQF-007 - BITMINDS - Incio
+			ActividadDTO actividadDto = new ActividadDTO();
+			actividadDto.setSector(true);
+			List<ActividadDTO> sectorLst = actividadService.getAllById(actividadDto);
+			if (sectorLst != null && sectorLst.size() > 0) {
+				model.addAttribute("sectorLst", sectorLst);
+			}
+			List<MaestroColumnaDTO> compAlmaLst =
+					maestroColumnaServiceNeg.findByDominioAplicacion("UNID_OPER_COMP_ALMA", "SIGUO");
+			if(compAlmaLst != null && compAlmaLst.size() > 0)
+				model.addAttribute("compAlmaLst", compAlmaLst);
+			//REQF-007 - BITMINDS - Fin
 			
 			boolean sessionUser=getSesion(model, request, response, session);
 			
@@ -219,6 +231,10 @@ public class UnidadSupervisadaController {
 				if(actividadObtenida != null){
 					actividad.setCodigo(actividadObtenida.getCodigo());
 					actividad.setNombre(actividadObtenida.getNombre());
+					// REQF-001 - BITMINDS - Inicio
+					actividad.setIdActividadPadre(actividadObtenida.getIdActividadPadre());
+					actividad.setNombreActividadPadre(actividadObtenida.getNombreActividadPadre());
+					// REQF-001 - BITMINDS - Fin
 				}
 				@SuppressWarnings("unchecked")
 				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
@@ -239,6 +255,10 @@ public class UnidadSupervisadaController {
 				actividad.setIdActividad(actividadObtenida.getIdActividad());
 				actividad.setNivel(actividadObtenida.getNivel());
 				actividad.setNombre(actividadObtenida.getNombre());
+				// REQF-001 - BITMINDS - Inicio
+				actividad.setIdActividadPadre(actividadObtenida.getIdActividadPadre());
+				actividad.setNombreActividadPadre(actividadObtenida.getNombreActividadPadre());
+				// REQF-001 - BITMINDS - Fin
 			}						
 			
 			/*FIN*/
@@ -277,7 +297,7 @@ public class UnidadSupervisadaController {
 		List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
 		try {
 		    log.info("procesando GET para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
-	
+
 		    List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
 		    List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
 		    List<DocuUnidadSupervisadaViewDTO> listaDocuUnidadSupervisada = new ArrayList<DocuUnidadSupervisadaViewDTO>();
@@ -303,11 +323,10 @@ public class UnidadSupervisadaController {
 			for(OrgaActiModuSeccDTO registroOrga : listaComponentes){
 				String codigo="";
 				if(registroOrga.getIdActividad()!=null && registroOrga.getIdActividad().getCodigo()!=null){
-					codigo=registroOrga.getIdActividad().getCodigo();
-				   
+					codigo="'" + registroOrga.getIdActividad().getCodigo();// REQF-EXTRA - BITMINDS
 			   }
 			   if(codigosActividad.indexOf(codigo)==-1){
-				   codigosActividad+=codigo+",";
+				   codigosActividad+=codigo+"',";// REQF-EXTRA - BITMINDS
 			   }
 			}
 			codigosActividad=codigosActividad.substring(0,codigosActividad.length() - 1);
@@ -359,7 +378,6 @@ public class UnidadSupervisadaController {
 		    } else {
 				log.info("Busqueda buscarUnidadSupervisada");		
 				listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
-		
 				for (BusquedaUnidadSupervisadaViewDTO unidadSupervisadaDTO : listaUnidadSupervisada) {
 				    cadIdUnidadSupervisada += unidadSupervisadaDTO.getIdUnidadSupervisada() + ",";
 				}
@@ -694,6 +712,90 @@ public class UnidadSupervisadaController {
 		return listaDistrito;
 	}
 
+	// REQF-007 - BITMINDS - Inicio
+	@RequestMapping(value = "/findProductos", method = RequestMethod.POST)
+	public @ResponseBody
+	List<ProductoDTO> findProductos(ProductoFilter productoFilter) {
+		log.info("procesando GET para RequestMapping /findProductos");
+		List<ProductoDTO> productoLst = productoService.buscarProducto(productoFilter);
+		return productoLst;
+	}
+
+	@RequestMapping(value = "/findActividad", method = RequestMethod.POST)
+	public @ResponseBody List<ActividadDTO> findActividad(ActividadDTO actividadDto) {
+    	List<ActividadDTO> actividadDtoLst = actividadService.getAllById(actividadDto);
+    	return actividadDtoLst;
+	}
+
+	@RequestMapping(value = "/abrirDialogExportarExcel", method = RequestMethod.POST)
+	public String abrirDialogExportarExcel (String accion, HttpSession sesion, Model model ) {
+		return ConstantesWeb.Navegacion.PAGE_ABRIR_DIALOG_EXPORTAR_EXCEL;
+	}
+
+	@RequestMapping(value = "/busquedaExportarExcel", method =RequestMethod.GET)
+	public @ResponseBody void busquedaExportarExcel(
+			int exportarExcel, String codigoOsinerg, String registroHidrocarburos, String direccionOperativa,
+			String idDepartamento, String idProvincia, String idDistrito, String nombreUnidad, String ruc,
+			String idSector, String idSubSector, String idActividad, String idAgenteInstalacion, String idComponenteAlmacenamiento,
+			String numeroSerie, String idProducto, HttpServletResponse response) {
+		ExportarExcelDTO exportarExcelDto;
+		String FILE_NAME = "ReporteUO";
+		String FILE_NAME_EXTENSION = ".xlsx";
+		DateFormat dateFormat1 = new SimpleDateFormat("ddMMyyyyHHmm");
+		Date date = new Date();
+		String dateTimeFmt = dateFormat1.format(date);
+		int[] cuenta=new int[1];
+		cuenta[0]=0;
+		FiltroUnidadSupervisada filtro = new FiltroUnidadSupervisada();
+		filtro.setCodigoOsinerg(codigoOsinerg);
+		filtro.setRegistroHidrocarburos(registroHidrocarburos);
+		filtro.setDireccionOperativa(direccionOperativa);
+		filtro.setIdDepartamento(idDepartamento);
+		filtro.setIdProvincia(idProvincia);
+		filtro.setIdDistrito(idDistrito);
+		filtro.setNombreUnidad(nombreUnidad);
+		filtro.setRuc(ruc);
+		if (!idSector.equals("")) {
+			filtro.setIdSector(Long.parseLong(idSector, 10));
+		}
+		if (!idSubSector.equals("")) {
+			filtro.setIdSubSector(Long.parseLong(idSubSector, 10));
+		}
+		if (!idActividad.equals("")) {
+			filtro.setIdActividad(Long.parseLong(idActividad, 10));
+		}
+		if (!idAgenteInstalacion.equals("")) {
+			filtro.setIdAgenteInstalacion(Long.parseLong(idAgenteInstalacion, 10));
+		}
+		if (!idComponenteAlmacenamiento.equals("")) {
+			filtro.setIdComponenteAlmacenamiento(Long.parseLong(idComponenteAlmacenamiento, 10));
+		}
+		filtro.setNumeroSerie(numeroSerie);
+		if (!idProducto.equals("")) {
+			filtro.setIdProducto(Long.parseLong(idProducto, 10));
+		}
+		exportarExcelDto = unidadSupervisadaService.busquedaExportarExcel(filtro, cuenta, exportarExcel);
+
+		byte[] byteArr = exportarExcelDto.getOutArray();
+		String fileName = FILE_NAME + "-" + dateTimeFmt + FILE_NAME_EXTENSION;
+		String contentType = "application/vnd.ms-excel";
+		String headerKey = "Content-Disposition";
+//		String headerValue = String.format("attachment; filename=\"%s\"", fileName);
+
+		try {
+			File file = new File(fileName);
+			FileUtils.writeByteArrayToFile(file, byteArr);
+			InputStream inputStream = FileUtils.openInputStream(file);
+			response.setContentType(contentType);
+			response.setHeader(headerKey, "attachment; filename=" + file.getName());
+			response.setContentLength((int)file.length());
+			FileCopyUtils.copy(inputStream, response.getOutputStream());
+		} catch (IOException e) {
+			e.printStackTrace();
+		}
+	}
+	// REQF-007 - BITMINDS - Fin
+
 	@RequestMapping(value = "/busquedaSeleccionActividad", method = RequestMethod.GET)
 	public String dialogSeleccionarBusquedaActividad(HttpSession session,
 			Model model) {
@@ -742,6 +844,7 @@ public class UnidadSupervisadaController {
 		List<ActividadViewDTO> listaActividadPadreDTO = new ArrayList<ActividadViewDTO>();   
 		
 		OrgaActiModuSeccFilter filtro=new OrgaActiModuSeccFilter();
+
 		filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
 		filtro.setFlagComponente(true);
 	    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(filtro);
@@ -831,6 +934,7 @@ public class UnidadSupervisadaController {
 	@RequestMapping(value = "/componente", method = RequestMethod.POST)
 	public String componente(Long idUnidad, String tipo, Model model, HttpSession sesion, HttpServletRequest request) {
 		log.info("procesando POST para RequestMapping /componente");
+
 		UnidadSupervisadaViewDTO unidadSup=null;
 		ActividadViewDTO actividad=new ActividadViewDTO();	
 		RegistroHidrocarburoViewDTO RHO=new RegistroHidrocarburoViewDTO();
@@ -846,6 +950,7 @@ public class UnidadSupervisadaController {
 				Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(idUnidad);
 				unidadSup=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
 				actividad=(ActividadViewDTO)datosUnidad.get("actividad");
+
 				@SuppressWarnings("unchecked")
 				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
 				if(listaRHO!=null && listaRHO.size()!=0){
@@ -1408,7 +1513,6 @@ public class UnidadSupervisadaController {
     
 	/**
 	 * verifica si la empresa es valida
-	 * @param sesion
 	 * @param model
 	 * @param session
 	 * @return

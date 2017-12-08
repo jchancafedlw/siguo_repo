@@ -1,0 +1,139 @@
+package gob.osinergmin.siguoweb.service.impl;
+
+import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
+import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
+import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
+import gob.osinergmin.siguoweb.domain.PghCilindroGnv;
+import gob.osinergmin.siguoweb.domain.PghCilindroGnvModulo;
+import gob.osinergmin.siguoweb.domain.builder.CilindroGnvBuilder;
+import gob.osinergmin.siguoweb.service.CilindroGnvModuloService;
+import gob.osinergmin.siguoweb.service.CilindroGnvService;
+import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.util.Constantes;
+import gob.osinergmin.siguoweb.util.ConstantesWeb;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import javax.inject.Inject;
+import java.math.BigInteger;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class CilindroGnvServiceImpl implements CilindroGnvService {
+    private static final Logger LOG = LoggerFactory.getLogger(CilindroGnvServiceImpl.class);
+    @Inject
+    private CrudService crudService;
+    @Inject
+    private CilindroGnvModuloService cilindroGnvModuloService;
+
+    @Override
+    @Transactional
+    public List<CilindroGnvDTO> getAll(Long idUnidadSupervisada) {
+        List<CilindroGnvDTO> cilindroGnvDtoLst = new ArrayList<CilindroGnvDTO>();
+        try {
+            Map<String, Object> parameters = new HashMap<String, Object>();
+            parameters.put("idUnidadSupervisada", idUnidadSupervisada);
+            parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+            List<PghCilindroGnv> pghCilindroGnvLst = new ArrayList<PghCilindroGnv>();
+            List<PghCilindroGnvModulo> pghCilindroGnvModuloLst = new ArrayList<PghCilindroGnvModulo>();
+            pghCilindroGnvLst = crudService.findByNamedQuery("PghCilindroGnv.findByIdUnidadSupervisada", parameters);
+            pghCilindroGnvModuloLst = crudService.findByNamedQuery("PghCilindroGnvModulo.findByIdUnidadSupervisada", parameters);
+            cilindroGnvDtoLst = CilindroGnvBuilder.getCilindroGnvDtoLst(pghCilindroGnvLst, pghCilindroGnvModuloLst);
+        }catch(Exception ex) {
+            LOG.error("Error - getAll CilindroGnv", ex);
+        }
+        return cilindroGnvDtoLst;
+    }
+
+    @Override
+    @Transactional
+    public CilindroGnvDTO getById(CilindroGnvDTO cilindroGnvDto) {
+        CilindroGnvDTO resultado = new CilindroGnvDTO();
+        try {
+            PghCilindroGnv pghCilindroGnv = crudService.find(cilindroGnvDto.getIdCilindroGnv(), PghCilindroGnv.class);
+            resultado =  CilindroGnvBuilder.getCilindroGnvDto(pghCilindroGnv);
+        } catch(Exception ex) {
+            LOG.error("Error - getById CilindroGnv: " + ex.getMessage());
+        }
+        return resultado;
+    }
+
+    @Override
+    @Transactional
+    public Map<String, Object> create(CilindroGnvDTO cilindroGnvDto, UsuarioDTO usuarioDto) {
+        LOG.info("CilindroGnvServiceImpl - create CilindroGnv - Inicio");
+        Map<String, Object> resultado = new HashMap<String, Object>();
+        try {
+            CilindroGnvModuloDTO cilindroGnvModuloDto = new CilindroGnvModuloDTO();
+            cilindroGnvModuloDto = cilindroGnvModuloService.getById(cilindroGnvDto.getIdModulo().getIdModulo());
+            if (cilindroGnvModuloDto.getNumeroCilindros().equals(Constantes.CANTIDAD_MAXIMA_CILINDROS_CILINDRO_GNV_MODULO)) {
+                resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+                resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE_CILINDROGNV);
+                return resultado;
+            }
+            PghCilindroGnv pghCilindroGnv = CilindroGnvBuilder.getPghCilindroGnv(cilindroGnvDto);
+            pghCilindroGnv.setDatosAuditoria(usuarioDto);
+            pghCilindroGnv.setEstado(Constantes.CONSTANTE_ACTIVO);
+            pghCilindroGnv.setIdTipoEstado(new MdiMaestroColumna(Constantes.ID_TIPO_ESTADO_CILINDRO_GNV));
+            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(Constantes.ID_TIPO_UM_CILINDRO_GNV));
+
+            crudService.create(pghCilindroGnv);
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+        }catch(Exception ex) {
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+            LOG.error("Error - create CilindroGnv", ex);
+        }
+        return resultado;
+    }
+
+    @Override
+    @Transactional
+    public Map<String, Object> update(CilindroGnvDTO cilindroGnvDto, UsuarioDTO usuarioDto) {
+        LOG.info("CilindroGnvServiceImpl - update CilindroGnv - Inicio");
+        Map<String, Object> resultado = new HashMap<String, Object>();
+        try {
+            PghCilindroGnv pghCilindroGnv = CilindroGnvBuilder.getPghCilindroGnv(cilindroGnvDto);
+            pghCilindroGnv.setDatosAuditoria(usuarioDto);
+            pghCilindroGnv.setEstado(Constantes.CONSTANTE_ACTIVO);
+            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(Constantes.ID_TIPO_UM_CILINDRO_GNV));
+            crudService.update(pghCilindroGnv);
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
+        }catch(Exception ex) {
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE);
+            LOG.error("Error - update CilindroGnv", ex);
+        }
+        return resultado;
+    }
+
+    @Override
+    @Transactional
+    public Map<String, Object> delete(Long idCilindroGnv, UsuarioDTO usuarioDto) {
+        LOG.info("CilindroGnvServiceImpl - delete CilindroGnv - Inicio");
+        Map<String, Object> resultado = new HashMap<String, Object>();
+        try {
+            PghCilindroGnv pghCilindroGnv = crudService.find(idCilindroGnv, PghCilindroGnv.class);
+            pghCilindroGnv.setDatosAuditoria(usuarioDto);
+            pghCilindroGnv.setEstado(Constantes.CONSTANTE_INACTIVO);
+            crudService.update(pghCilindroGnv);
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
+        }catch(Exception ex){
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+            LOG.error("Error - delete CilindroGnv", ex);
+        }
+        return resultado;
+    }
+}

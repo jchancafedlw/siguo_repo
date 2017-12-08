@@ -11,7 +11,11 @@ public class ActividadViewDTO {
    
     //Dioses
     private String estado;
-
+    
+    // REQF-001 - BITMINDS - Inicio
+    private String nombreActividadPadre;
+    // REQF-001 - BITMINDS - Fin
+    
     public String getEstado() {
         return estado;
     }
@@ -75,4 +79,14 @@ public class ActividadViewDTO {
     public void setIdActividadPadre(Long idActividadPadre) {
 	this.idActividadPadre = idActividadPadre;
     }
+    
+    // REQF-001 - BITMINDS - Inicio
+	public String getNombreActividadPadre() {
+		return nombreActividadPadre;
+	}
+
+	public void setNombreActividadPadre(String nombreActividadPadre) {
+		this.nombreActividadPadre = nombreActividadPadre;
+	}
+	// REQF-001 - BITMINDS - Fin
 }

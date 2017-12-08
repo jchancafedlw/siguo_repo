@@ -196,8 +196,22 @@ var constant = {
 	                allowDecSep         : true
 	            }
 	            //Ajuste - mdiosesf - Fin
-	        },  
-	    }
+	        }
+	    },
+		cilindroGnv: {
+			idTipoCilindro01: "1400",
+			idTipoCilindro02: "1401",
+			idTipoCilindro03: "1402",
+			idTipoCilindro04: "1403",
+			idTipoMaterial01: "1404",
+			idTipoMaterial02: "1405",
+			idTipoMaterial03: "1406",
+			idTipoMaterial04: "1407",
+			tipoMaterial01: "Acero",
+			tipoMaterial02: "Cilindro interno metálico, recubierto la parte cilindrica con un filamento continuo impregnado - fibra de vidrio",
+			tipoMaterial03: "Cilindro interno metálico, recubierto con un filamento continuo impregnado - fibra de vidrio",
+			tipoMaterial04: "Cilindro interno no metálico, recubierto con un filamento continuo impregnado en resina - fibra de vidrio"
+		}
 };
 
 /*
@@ -1195,6 +1209,79 @@ function armarNombreCompleto(idPrimNomb,idApelPate,idApelMate,idDestino){
 
 /* OSINE_SFS-598 - RSIS 10 - Fin */
 
+// REQF-007 - BITMINDS - Inicio
+/*
+ * funciones para llenado de datos
+ */
+var fill={
+    /*
+     * ordenar combo
+     */
+    sortSelect:function(select, attr, order) {
+        /* order > asc, desc */
+        if(attr === 'text'){
+            if(order === 'asc'){
+                $(select).html($(select).children('option').sort(function (x, y) {
+                    return $(x).text().toUpperCase() < $(y).text().toUpperCase() ? -1 : 1;
+                }));
+                $(select).get(0).selectedIndex = 0;
+            }
+            if(order === 'desc'){
+                $(select).html($(select).children('option').sort(function (y, x) {
+                    return $(x).text().toUpperCase() < $(y).text().toUpperCase() ? -1 : 1;
+                }));
+                $(select).get(0).selectedIndex = 0;
+            }
+        }
+    },
+
+    /*
+     * llena combo
+     */
+    combo:function(data,id,desc,tagDestino){
+        var html='<option value="">--Seleccione--</option>';
+        if (data != null) {
+            $.each(data,function(k,v){
+                html+='<option value="'+v[id]+'">'+v[desc]+'</option>';
+            });
+        }
+        $(tagDestino).html(html);
+    },
+    /*
+     *llena combo y selecciona el valor con el texto de valorText
+     */
+    comboValorTxt:function(data,id,desc,tagDestino,valorText){
+        var html='<option value="">--Seleccione--</option>';
+        if (data != null) {
+            $.each(data,function(k,v){
+                html+='<option value="'+v[id]+'" ';
+                if(v[desc]==valorText){
+                    html+=' selected  ';
+                }
+                html+='>'+v[desc]+'</option>';
+            });
+        }
+        $(tagDestino).html(html);
+    },
+    /*
+     *llena combo y selecciona el valor con el texto de valorId
+     */
+    comboValorId:function(data,id,desc,tagDestino,valorId){
+        var html='<option value="">--Seleccione--</option>';
+        if (data != null) {
+            $.each(data,function(k,v){
+                html+='<option value="'+v[id]+'">'+v[desc]+'</option>';
+            });
+        }
+        $(tagDestino).html(html);
+        $(tagDestino).val(valorId);
+    },
+    clean:function(tagDestino){
+        var html='<option value="">--Seleccione--</option>';
+        $(tagDestino).html(html);
+    }
+};
+// REQF-007 - BITMINDS - Fin
 
 
 //Convierte las coordenadas de LAT y LONG a UTM y viceversa.

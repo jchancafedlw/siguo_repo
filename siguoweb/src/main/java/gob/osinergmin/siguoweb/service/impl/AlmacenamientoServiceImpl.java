@@ -30,8 +30,8 @@ import gob.osinergmin.siguoweb.service.builderWS.ProductoCompartimientoWSBuilder
 import gob.osinergmin.siguoweb.service.exception.AlmacenamientoException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util_old.Constantes;
-
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -44,6 +44,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
+
+import static gob.osinergmin.siguoweb.util.Constantes.*;
 
 @Service
 public class AlmacenamientoServiceImpl implements AlmacenamientoService{
@@ -66,6 +68,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	Query query = getFindQueryAlmacenamiento(almacenamiento);
             
         	listado= AlmacenamientoBuilder.toListAlmacenamientoDto(query.getResultList());
+
         }catch(Exception e){
             LOG.error("error en listarAlmacenamientos",e);
         }
@@ -97,11 +100,14 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	@Transactional
 	public Map<String, Object> guardarAlmacenamientoTanque(AlmacenamientoDTO almacenamiento, UsuarioDTO usuario){
 		LOG.info("Neg guardarAlmacenamientoTanque");
+
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
 			PghAlmacenamiento registro = AlmacenamientoBuilder.getPghAlmacenamiento(almacenamiento);
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
+        	registro.setIdTipoEstado(
+        			new MdiMaestroColumna(gob.osinergmin.siguoweb.util.Constantes.ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
         	crudService.create(registro);
 			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -127,7 +133,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         		registro.setCapacidad(almacenamiento.getCapacidad());
         	}else{
 	        	registro.setAnioFabricacion(almacenamiento.getAnioFabricacion());
-	        	registro.setNumeroSerie(almacenamiento.getNumeroSerie());
 	            if(almacenamiento.getIdMesFabricacion()!=null && almacenamiento.getIdMesFabricacion().getIdMaestroColumna()!=null){
 	                MdiMaestroColumna maestroMes=new MdiMaestroColumna();
 	                maestroMes.setIdMaestroColumna(almacenamiento.getIdMesFabricacion().getIdMaestroColumna());
@@ -135,13 +140,104 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            }else{
 	                registro.setIdMesFabricacion(null);
 	            }
-	            
-	            registro.setLongitud(almacenamiento.getLongitud());
-	            registro.setIdUnidadMedidaLongitud(almacenamiento.getIdUnidadMedidaLongitud());
-	            registro.setDiametro(almacenamiento.getDiametro());
-	            registro.setIdUnidadMedidaDiametro(almacenamiento.getIdUnidadMedidaDiametro());
-	            
 	            registro.setIdUbicacionTanque(almacenamiento.getIdUbicacionTanque());
+	            
+	            // REQF-002 - BITMINDS - Inicio
+				registro.setNumeroSerie(almacenamiento.getNumeroSerie().toUpperCase());
+	            registro.setFechaInstalacion(almacenamiento.getFechaInstalacion());
+	            registro.setNombreFabricante(almacenamiento.getNombreFabricante());
+				registro.setIdTipoTanque(almacenamiento.getIdTipoTanque());
+				switch (almacenamiento.getIdTipoTanque().intValue()) {
+					case ID_TIPO_TANQUE_TANQUE_CL_CILINDRICO:
+						// Cilindrico
+						registro.setLongitud(almacenamiento.getLongitud());
+						registro.setIdUnidadMedidaLongitud(almacenamiento.getIdUnidadMedidaLongitud());
+						registro.setDiametro(almacenamiento.getDiametro());
+						registro.setIdUnidadMedidaDiametro(almacenamiento.getIdUnidadMedidaDiametro());
+
+						registro.setEjeMayor(null);
+						registro.setIdUnidadEjeMayor(null);
+						registro.setEjeMenor(null);
+						registro.setIdUnidadEjeMenor(null);
+						registro.setProfundidad(null);
+						registro.setIdUnidadProfundidad(null);
+						registro.setAlto(null);
+						registro.setIdUnidadAlto(null);
+						registro.setAncho(null);
+						registro.setIdUnidadAncho(null);
+						registro.setLado(null);
+						registro.setIdUnidadLado(null);
+						break;
+					case ID_TIPO_TANQUE_TANQUE_CL_ELIPTICO:
+						// Eliptico
+						registro.setEjeMayor(almacenamiento.getEjeMayor());
+						registro.setIdUnidadEjeMayor(almacenamiento.getIdUnidadEjeMayor());
+						registro.setEjeMenor(almacenamiento.getEjeMenor());
+						registro.setIdUnidadEjeMenor(almacenamiento.getIdUnidadEjeMenor());
+						registro.setProfundidad(almacenamiento.getProfundidad());
+						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+
+						registro.setLongitud(null);
+						registro.setIdUnidadMedidaLongitud(null);
+						registro.setDiametro(null);
+						registro.setIdUnidadMedidaDiametro(null);
+						registro.setAlto(null);
+						registro.setIdUnidadAlto(null);
+						registro.setAncho(null);
+						registro.setIdUnidadAncho(null);
+						registro.setLado(null);
+						registro.setIdUnidadLado(null);
+						break;
+					case ID_TIPO_TANQUE_TANQUE_CL_RECTANGULAR:
+						// Rectangular
+						registro.setAlto(almacenamiento.getAlto());
+						registro.setIdUnidadAlto(almacenamiento.getIdUnidadAlto());
+						registro.setAncho(almacenamiento.getAncho());
+						registro.setIdUnidadAncho(almacenamiento.getIdUnidadAncho());
+						registro.setProfundidad(almacenamiento.getProfundidad());
+						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+
+						registro.setLongitud(null);
+						registro.setIdUnidadMedidaLongitud(null);
+						registro.setDiametro(null);
+						registro.setIdUnidadMedidaDiametro(null);
+						registro.setEjeMayor(null);
+						registro.setIdUnidadEjeMayor(null);
+						registro.setEjeMenor(null);
+						registro.setIdUnidadEjeMenor(null);
+						registro.setLado(null);
+						registro.setIdUnidadLado(null);
+						break;
+					case ID_TIPO_TANQUE_TANQUE_CL_CUADRADO:
+						// Cuadrado
+						registro.setLado(almacenamiento.getLado());
+						registro.setIdUnidadLado(almacenamiento.getIdUnidadLado());
+						registro.setProfundidad(almacenamiento.getProfundidad());
+						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+
+						registro.setLongitud(null);
+						registro.setIdUnidadMedidaLongitud(null);
+						registro.setDiametro(null);
+						registro.setIdUnidadMedidaDiametro(null);
+						registro.setEjeMayor(null);
+						registro.setIdUnidadEjeMayor(null);
+						registro.setEjeMenor(null);
+						registro.setIdUnidadEjeMenor(null);
+						registro.setAlto(null);
+						registro.setIdUnidadAlto(null);
+						registro.setAncho(null);
+						registro.setIdUnidadAncho(null);
+						break;
+				}
+	            registro.setIdMaterial(almacenamiento.getIdMaterial());
+	            registro.setEspesor(almacenamiento.getEspesor());
+	            registro.setIdUnidadEspesor(almacenamiento.getIdUnidadEspesor());
+	            registro.setIdPared(almacenamiento.getIdPared());
+	            registro.setProteccionPintura(almacenamiento.getProteccionPintura());
+	            registro.setProteccionCatodica(almacenamiento.getProteccionCatodica());
+	            registro.setProteccionRevestimiento(almacenamiento.getProteccionRevestimiento());
+	            registro.setFechaProxPruebHermeticidad(almacenamiento.getFechaProxPruebHermeticidad());
+				// REQF-002 - BITMINDS - Fin
         	}
             crudService.update(registro);
 			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
@@ -154,7 +250,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         }
 		return retorno;
 	}
-	
+
 	@Override
 	@Transactional
 	public AlmacenamientoDTO eliminarAlmacenamientoTanque(Long idAlmacenamiento, String estado, UsuarioDTO usuario, boolean eliminarCompartimiento) {
@@ -179,7 +275,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             LOG.error("error eliminarAlmacenamientoTanque",ex);
         }
         return retorno;
-		
 	}
 	
 	@Override
@@ -189,7 +284,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         List<CompartimientoDTO> listado=null;
         try{
         	Query query = getFindQueryCompartimiento(almacenamiento);
-            
         	listado= CompartimientoBuilder.toListCompartimientoDto(query.getResultList());
         }catch(Exception e){
             LOG.error("error en listarCompartimientos",e);
@@ -219,7 +313,76 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		
 		return query;
 	}
-	
+
+	// REQF-002 - BITMINDS - Inicio
+	@Override
+	@Transactional
+	public void updateTanqueClTipoEstado(
+			CompartimientoDTO compartimientoDto, ProductoXCompartimientoDTO productoXCompartimientoDto, UsuarioDTO usuarioDto) {
+		List<PghCompartimiento> pghCompartimientoLst = null;
+		PghAlmacenamiento pghAlmacenamiento = null;
+		if (compartimientoDto != null) {
+			pghAlmacenamiento =
+					crudService.find(compartimientoDto.getIdAlmacenamiento().getIdAlmacenamiento(), PghAlmacenamiento.class);
+			pghCompartimientoLst = pghAlmacenamiento.getPghCompartimientoList();
+		} else if (productoXCompartimientoDto != null) {
+			PghCompartimiento pghCompartimiento =
+					crudService.find(productoXCompartimientoDto.getIdCompartimiento(), PghCompartimiento.class);
+			pghAlmacenamiento = pghCompartimiento.getIdAlmacenamiento();
+			pghCompartimientoLst = pghAlmacenamiento.getPghCompartimientoList();
+		}
+		int compartimientosEstadoZero = 0;
+		int compartimientoEstadoActivo = 0;
+		int compartimientoSinProductos = 0;
+		int compartimientoProductoActivo = 0;
+		int compartimientoProductoInactivo = 0;
+		int compartimientoProductoEstadoZero = 0;
+		for (PghCompartimiento pghCompartimiento: pghCompartimientoLst) {
+			if (pghCompartimiento.getEstado().equals("0")) {
+				compartimientosEstadoZero++;
+			} else {
+				compartimientoEstadoActivo++;
+				if (pghCompartimiento.getPghProductoXCompartimientoList().size() == 0) {
+					compartimientoSinProductos++;
+				} else {
+					List<PghProductoXCompartimiento> pghProductoXCompartimientoLst =
+							pghCompartimiento.getPghProductoXCompartimientoList();
+					for (PghProductoXCompartimiento pghProductoXCompartimiento : pghProductoXCompartimientoLst) {
+						if (pghProductoXCompartimiento.getEstado().equals("0")) {
+							compartimientoProductoEstadoZero++;
+						} else {
+							if (pghProductoXCompartimiento.getIdTipoEstado() == ID_TIPO_ESTADO_PRODUCTO_OPERATIVO) {
+								compartimientoProductoActivo++;
+							} else {
+								compartimientoProductoInactivo++;
+							}
+ 						}
+					}
+				}
+			}
+		}
+		if (pghCompartimientoLst.size() == compartimientosEstadoZero) {
+			pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+		} else {
+			if (compartimientoEstadoActivo == compartimientoSinProductos) {
+				pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+			} else {
+				if (compartimientoEstadoActivo == compartimientoProductoActivo) {
+					pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_OPERATIVO_TANQUE_CL));
+				} else {
+					if (compartimientoEstadoActivo == compartimientoProductoInactivo) {
+						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+					} else {
+						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_OPERATIVOPARCIAL_TANQUE_CL));
+					}
+				}
+			}
+		}
+		pghAlmacenamiento.setDatosAuditoria(usuarioDto);
+		crudService.update(pghAlmacenamiento);
+	}
+	// REQF-002 - BITMINDS - Fin
+
 	@Override
 	@Transactional
 	public Map<String, Object> guardarCompartimientoTanque(CompartimientoDTO compartimiento, UsuarioDTO usuario){
@@ -230,6 +393,10 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			PghCompartimiento registro = CompartimientoBuilder.getPghCompartimiento(compartimiento);
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
+        	// REQF-002 - BITMINDS - Inicio
+			registro.setIdTipoEstado(
+			        new MdiMaestroColumna(ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO));
+			// REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
 			retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -258,7 +425,13 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setExclusivo(compartimiento.getExclusivo());
         	registro.setSistemaRecVapores(compartimiento.getSistemaRecVapores());
         	registro.setCapacidad(compartimiento.getCapacidad());
-        	        	
+        	// REQF-002 - BTIMINDS - Inicio
+			if (compartimiento.getIdTipoEstado() != null) {
+				registro.setIdTipoEstado(new MdiMaestroColumna(compartimiento.getIdTipoEstado().getIdMaestroColumna()));
+			} else {
+				registro.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO));
+			}
+			// REQF-002 - BTIMINDS - Fin
             crudService.update(registro);
 			retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -343,15 +516,16 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			if(idProductoXCompartimientoExistente!=null){
 				eliminarProductoXCompartimiento(idProductoXCompartimientoExistente, ConstantesWeb.CONSTANTE_INACTIVO, usuario);
 			}
-			
 			PghProductoXCompartimiento registro = ProductoXCompartimientoBuilder.getPghProductoXCompartimiento(productoXCompartimiento);
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
+        	// REQF-002 - BITMINDS - Inicio
+        	registro.setIdTipoEstado(ID_TIPO_ESTADO_PRODUCTO_OPERATIVO);
+            // REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
 			retorno.put("ProductoXCompartimiento",ProductoXCompartimientoBuilder.toProductoXCompartimientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
 			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
-			
         }catch(Exception ex){
         	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
         	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
@@ -359,7 +533,27 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         }
 		return retorno;
 	}
-
+	// REQF-002 - BITMINDS - Inicio
+	@Override
+	@Transactional
+	public Map<String, Object> updateProductoXCompartimiento(
+			CompartimientoDTO compartimientoDto, UsuarioDTO usuarioDto, ProductoXCompartimientoDTO productoXCompartimientoDto){
+		Map<String, Object> resultado = new HashMap<String, Object>();
+		try{
+			PghProductoXCompartimiento pghProductoXCompartimiento = crudService.find(productoXCompartimientoDto.getIdProductoXCompartimiento(), PghProductoXCompartimiento.class);
+			pghProductoXCompartimiento.setIdTipoEstado(productoXCompartimientoDto.getIdTipoEstado());
+			pghProductoXCompartimiento.setDatosAuditoria(usuarioDto);
+			crudService.update(pghProductoXCompartimiento);
+			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+		}catch(Exception ex){
+			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+            LOG.error("Error - updateProductoXCompartimiento",ex);
+        }
+		return resultado;
+	};
+	// REQF-002 - BITMINDS - Fin
 	@Override
 	@Transactional
 	public ProductoXCompartimientoDTO eliminarProductoXCompartimiento(Long idProductoXCompartimiento, 

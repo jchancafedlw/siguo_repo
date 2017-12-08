@@ -39,6 +39,7 @@
                 	
                 	<input type="hidden" id="idExistenteMC" name="idExistenteMC" value="${idExistenteMC}">
                 	<input type="hidden" id="idProductoExistenteMC" name="idProductoExistenteMC" value="${idProductoExistenteMC}">
+                	<input type="hidden" id="idProductoXCompartimiento" name="idProductoXCompartimiento" value="">
                 	
                 <div class="filaForm">
                     <div style="width:140px;"><label >Tanque N°:</label></div>

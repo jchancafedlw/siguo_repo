@@ -29,19 +29,19 @@ public class ConstantesWeb {
     /* OSINE_SFS-598 - RSIS 18 - Fin */
     public static final Integer MAX_RESULT_AUTOCOMPLETE_DIRECCIONES_UNIDAD = 5;
     public static final Integer MAX_RESULT_RAZON_SOCIAL_PROPIETARIO = 5;
-    
+
     private ConstantesWeb() {
     }
 
     public static class Navegacion {
-    	/* OSINE_SFS-598 - RSIS 2 - Fin */
+        /* OSINE_SFS-598 - RSIS 2 - Fin */
         public static final String PAGE_SIGUO_VISTA_DESAUTORIZADA="common/unauthorized";
-        
+
         /* OSINE_SFS-598 - RSIS 2 - Fin */
         public static final String PAGE_CABECERA = "/WEB-INF/views/estructura/cabecera.jsp";
         public static final String PAGE_PIE_DE_PAGINA = "/WEB-INF/views/estructura/piepagina.jsp";
-        public static final String PAGE_PRINCIPAL = "principal";// 
-        public static final String PAGE_MANTENIMIENTO_MAESTRO_COLUMNA = "mantenimientos/tablasMaestras/maestroColumna";// 
+        public static final String PAGE_PRINCIPAL = "principal";//
+        public static final String PAGE_MANTENIMIENTO_MAESTRO_COLUMNA = "mantenimientos/tablasMaestras/maestroColumna";//
         public static final String POPUP_MANT_MAESTRO_TABLA = "mantenimientos/tablasMaestras/edicion";
         public static final String PAGE_UNIDAD_SUPERVISADA_BUSQUEDA ="unidadSupervisada/mantenimiento/busqueda";
         public static final String PAGE_UNIDAD_SUPERVISADA_NUEVO = "unidadSupervisada/mantenimiento/unidadSupervisada";
@@ -59,7 +59,7 @@ public class ConstantesWeb {
         public static final String PAGE_MANTENIMIENTO_MODULO = "mantenimientos/modulos/busqueda";
         public static final String PAGE_MANTENIMIENTO_MODULO_EDITAR = "mantenimientos/modulos/edicion";
         public static final String PAGE_MANTENIMIENTO_MODULO_DETALLE = "mantenimientos/modulos/detalle";
-        
+
         /* OSINE_SFS-598 - RSIS 04 - Inicio */
         public static final String PAGE_CONTENIDO = "unidadSupervisada/mantenimiento/modulo";
         public static final String PAGE_MANTENIMIENTO_DATOS_GENERALES = "mantenimientos/datosGenerales/datosGenerales";
@@ -78,7 +78,7 @@ public class ConstantesWeb {
         /* OSINE_SFS-598 - RSIS 27 - Inicio */
         public static final String PAGE_DIRECCION_AGENTE = "mantenimientos/direccionAgente/direccionAgente";
         public static final String PAGE_MANTENIMIENTO_DIRECCION_AGENTE = "mantenimientos/direccionAgente/mantenimientoDireccionAgente";
-        /* OSINE_SFS-598 - RSIS 27 - Fin */        
+        /* OSINE_SFS-598 - RSIS 27 - Fin */
         /* OSINE_SFS-598 - RSIS 11 - Inicio */
         public static final String PAGE_MANTENIMIENTO_ALMACENAMIENTO = "mantenimientos/almacenamiento/almacenamientos";
         public static final String PAGE_ABRIR_MANTENIMIENTO_ALMACENAMIENTO = "mantenimientos/almacenamiento/mantenimientoAlmacenamiento";
@@ -97,72 +97,90 @@ public class ConstantesWeb {
         public static final String PAGE_MANTENIMIENTO_ELEMENTO_AREA_PROCESO = "mantenimientos/almacenamientoProcesos/mantenimientoElementoAreaProceso";
         /* OSINE_SFS-598 - RSIS 21 - Fin */
         public static final String PAGE_MODULO_FOTOS_UNIDAD="unidadSupervisada/modulos/fotos";
-        
+
         public static final String PAGE_EMPRESA_SUPERVISADA = "mantenimientos/empresaSupervisada/dialog/busqueda";
-        
+
         /* OSINE_SFS-598 - RSIS 24 - Inicio */
         public static final String PAGE_CONSULTA_BOMBAS = "mantenimientos/sistemaContraIncendio/bombasContraIncendios";
         public static final String PAGE_MANTENIMIENTO_BOMBA = "mantenimientos/sistemaContraIncendio/mantenimientoBomba";
         /* OSINE_SFS-598 - RSIS 24 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 25 - Inicio */
         public static final String PAGE_CONSULTA_ALMACENAMIENTO_AGUA = "mantenimientos/sistemaContraIncendio/almacenamientoAgua";
         public static final String PAGE_MANTENIMIENTO_ALMACENAMIENTO_AGUA = "mantenimientos/sistemaContraIncendio/mantenimientoAlmacenamientoAgua";
         /* OSINE_SFS-598 - RSIS 25 - Fin */
-        
-        
+
+
         /* OSINE_SFS-598 - RSIS 28 - Inicio */
         public static final String PAGE_CONSULTA_ROCIADORES = "mantenimientos/sistemaContraIncendio/rociadores";
         public static final String PAGE_MANTENIMIENTO_ROCIADORES = "mantenimientos/sistemaContraIncendio/mantenimientoRociadores";
-        
+
         /* OSINE_SFS-598 - RSIS 28 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 29 - Inicio */
         public static final String PAGE_ABRIR_MANTENIMIENTO_EQUIPO_CONTRA_INCENDIO = "mantenimientos/equipoContraIncendio/mantEquipoContraIncendio";
-        
+
         /* OSINE_SFS-598 - RSIS 29 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 15 - Inicio */
         public static final String PAGE_MANTENIMIENTO_ISLA = "mantenimientos/despacho/islas";
         public static final String PAGE_ABRIR_MANTENIMIENTO_ISLA = "mantenimientos/despacho/mantenimientoIslas";
         public static final String PAGE_ABRIR_EDITAR_ISLA = "mantenimientos/despacho/mantenimientoEditarIslas";
         public static final String PAGE_ABRIR_CONSULTA_ISLA = "mantenimientos/despacho/mantenimientoConsultaIslas";
         /* OSINE_SFS-598 - RSIS 15 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 16 - Inicio */
         public static final String PAGE_MANTENIMIENTO_DETALLE_ISLA = "mantenimientos/despacho/detalleIsla/detalleIsla";
         //public static final String PAGE_ABRIR_MANTENIMIENTO_DETALLEISLA = "mantenimientos/despacho/detalleIsla/mantenimientoDetalleIsla";
         public static final String PAGE_ABRIR_EDITAR_DETALLEISLA = "mantenimientos/despacho/detalleIsla/mantenimientoEditarDetalleIsla";
         /* OSINE_SFS-598 - RSIS 16 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 17 - Inicio */
         public static final String PAGE_MANTENIMIENTO_DETALLE_ISLA_PRODUCTO = "mantenimientos/despacho/detalleIslaProducto/productoAsociado";
         public static final String PAGE_ABRIR_BUSQUEDA_PRODUCTOS = "mantenimientos/despacho/buscarProductos";
-        
+
         /* OSINE_SFS-598 - RSIS 17 - Fin */
-        
-        
-        
-        
+
+
+
+
         /* OSINE_SFS-598 - RSIS 8 - Inicio */
         public static final String PAGE_MANTENIMIENTO_REPRESENTANTES_LEGALES = "mantenimientos/representantesLegales/representantesLegales";
         /* OSINE_SFS-598 - RSIS 8 - Fin */
-        
+
         /* OSINE_SFS-598 - RSIS 10 - Inicio */
         public static final String PAGE_MANTENIMIENTO_DATOS_CONTACTO = "mantenimientos/datosContacto/datosContacto";
         /* OSINE_SFS-598 - RSIS 10 - Fin */
-     }
+
+        // REQF-003 - BITMINDS - Inicio
+        public static final String PAGE_ABRIR_TANQUEGLP = "mantenimientos/tanqueGlp/tanqueGlp";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_TANQUEGLP = "mantenimientos/tanqueGlp/mantenimientoTanqueGlp";
+        // REQF-003 - BITMINDS - Fin
+        // REQF-005 - BITMINDS - Inicio
+        public static final String PAGE_ABRIR_CILINDROGNV = "mantenimientos/cilindroGnv/cilindroGnv";
+        public static final String PAGE_ABRIR_MODULO_CILINDROGNV = "mantenimientos/cilindroGnv/moduloCilindroGnv";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROGNV = "mantenimientos/cilindroGnv/mantenimientoCilindroGnv";
+        // REQF-005 - BITMINDS - Final
+        // REQF-006 - BITMINDS - Inicio
+        public static final String PAGE_ABRIR_CILINDROCL = "mantenimientos/cilindroCl/cilindroCl";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROCL = "mantenimientos/cilindroCl/mantenimientoCilindroCl";
+        public static final String PAGE_ABRIR_BUSCARPRODUCTO_CILINDROCL = "mantenimientos/cilindroCl/buscarProducto";
+        // REQF-006 - BITMINDS - Fin
+        // REQF-007 - BITMINDS - Inicio
+        public static final String PAGE_ABRIR_DIALOG_EXPORTAR_EXCEL = "unidadSupervisada/mantenimiento/dialogExportarExcel";
+        // REQF-007 - BITMINDS - Fin
+    }
     /* OSINE_SFS-598 - RSIS 18 - Inicio */
-    
+
     public static final String ESTADO_ACTIVO = "1";
     public static final String CONSTANTE_INACTIVO = "0";
-    
+
     public static class mensajes{
-    	public static final String MSG_OPERATION_SUCCESS_CREATE="Se registr&oacute; satisfactoriamente.";
+        public static final String MSG_OPERATION_SUCCESS_CREATE="Se registr&oacute; satisfactoriamente.";
         public static final String MSG_OPERATION_SUCCESS_UPDATE="Se actualiz&oacute; el registro satisfactoriamente.";
         public static final String MSG_OPERATION_SUCCESS_DELETE="Se elimin&oacute; el registro satisfactoriamente.";
         public static final String MSG_OPERATION_SUCCESS_CARGAR_DOCUMENTO="Se guard&oacute; satisfactoriamente el documento seleccionado.";
-        
+
         public static final String MSG_OPERATION_ERROR_LISTAR="Error al listar datos.";
         public static final String MSG_OPERATION_ERROR_CREATE="Error al insertar el registro.";
         public static final String MSG_OPERATION_ERROR_UPDATE="Error al modificar el registro.";
@@ -174,7 +192,12 @@ public class ConstantesWeb {
         public static final String MSG_OPERATION_ERROR_CARGAR_DOCUMENTO="Error al cargar documento.";
         public static final String MSG_OPERATION_RESTRICT_CERTIFICADO="El Tanque a Eliminar tiene un(os) Certificado(s) Registrado(s). "+
                 "Si elimina el Tanque, tambien se eliminar&aacute;n su(s) Certificado(s). ¿Ud. est&aacute; seguro de eliminar este registro?";
-        
+
+        // REQF-005 - BITMINDS - Inicio
+        public static final String MSG_OPERATION_ERROR_CREATE_CILINDROGNV = "Error al insertar, Módulo seleccionado contiene el máximo de cilindros permitido";
+        public static final String MSG_OPERATION_ERROR_DELETE_CILINDROGNV = "Error al eliminar, Módulo seleccionado contiene cilindros";
+        // REQF-005 - BITMINDS - Fin
+
         /*INICIO DESPACHO ISLAS*/
         public static final String MSG_OPERATION_RESTRICT_ISLAS_DETALLE="La isla a Eliminar tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
                 "¿Ud. est&aacute; seguro de eliminar este registro?";
@@ -187,17 +210,16 @@ public class ConstantesWeb {
         public static final String MSG_OPERATION_RESTRICT_UPD_DETALLE_PRODUCTOS="La isla a cambiar a Un Lado tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
                 "¿Ud. est&aacute; seguro de eliminar todas las <strong>mangueras de Lado2 junto con su(s) respectivo(s) Producto(s)</strong>?";
         /*FIN DESPACHO ISLAS*/
-        
+
         public static final String MSG_OPERATION_RESTRICT_COMPARTIMIENTO="El Tanque a Eliminar tiene un(os) Compartimiento(s) Registrado(s). "+
                 "Si elimina el Tanque, tambien se eliminar&aacute;n su(s) Compartimiento(s). ¿Ud. est&aacute; seguro de eliminar este registro?";
         public static final String MSG_OPERATION_RESTRICT_COMPARTIMIENTO_PRODUCTO="El Tanque a Eliminar tiene un(os) Compartimiento(s) con Producto(s) Registrado(s). "+
                 "Si elimina el Tanque, tambien se eliminar&aacute;n su(s) Compartimiento(s) con su(s) respectivo(s) Producto(s). ¿Ud. est&aacute; seguro de eliminar este registro?";
         public static final String MSG_OPERATION_RESTRICT_PRODUCTO="El Compartimiento a Eliminar tiene un Producto Registrado. "+
                 "Si elimina el Compartimiento, tambien se eliminar&aacute; su Producto. ¿Ud. est&aacute; seguro de eliminar este registro?";
-        
+
         public static final String MSG_OPERATION_RESTRICT_DIRECCION_AGENTE="La Unidad Operativa solo puede tener una Direccion Legal";
-    
+
     }
     /* OSINE_SFS-598 - RSIS 18 - Fin */
- }
-
+}

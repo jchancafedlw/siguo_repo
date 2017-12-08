@@ -76,18 +76,31 @@
 		                     <input id="txtNombreComercialUO" name="nombreComercialUO" maxlength="100" style="width:739px;" type="text" value="${unidadOperativa.nombreComercial}" <c:if test="${tipo=='CO'}">disabled="disabled"</c:if> />
 		                 </div>
 		             </div>   
-				</div>  
-				<div class="divInfDG">	
+				</div>
+				<!-- REQF-001 - BITMINDS -->
+				<!-- INICIO -->
+				<div class="divInfDG">
 					<div class="divIzqDG">
 						<div class="filaForm">
-			                 <div class="lbl-medium"><label>Actividad:</label></div>
+							<div class="lbl-medium"><label>Actividad:</label></div>
+			                 <div class="ipt-medium">
+			                     <input id="txtActividadPadreUO" name="actividadPadreUO" maxlength="100" type="text" style="width:250px;" value="${actividad.nombreActividadPadre}" disabled="disabled" />
+			                     <!-- <input type="hidden" id="txtIdActividadPadre" name="idActividadPadre" value="${actividad.idActividad}" />  -->
+			                 </div>
+						</div>
+					</div>
+					<div class="divDerDG">
+						<div class="filaForm">
+			                 <div class="lbl-medium"><label>Agente y/o Instalaci&oacute;n:</label></div>
 			                 <div class="ipt-medium">
 			                     <input id="txtActividadUO" name="actividadUO" maxlength="100" type="text" style="width:250px;" value="${actividad.codigo} - ${actividad.nombre}" disabled="disabled" />
 			                     <input type="hidden" id="txtIdActividad" name="idActividad" value="${actividad.idActividad}" />
 			                 </div>
-			             </div>	   
+			             </div>	 
 					</div>
-					<div class="divDerDG">
+				</div>  
+				<div class="divInfDG">	
+					<div class="divIzqDG">
 						<c:if test="${codigoActividadSesion == codigoActividadEstacionServicio}">
 			             	<div class="filaForm">
 				                 <div class="lbl-medium"><label>Tipo Establecimiento:</label></div>
@@ -100,9 +113,10 @@
 			                        </select>  
 				                 </div>
 				             </div>
-			             </c:if>
-					</div>		
-				</div>				
+			             </c:if>  
+					</div>	
+				</div>
+				<!-- FIN -->				
 				<div class="divInfDG">
 					<div class="filaForm">
 		                 <div class="lbl-medium" style="vertical-align:top;margin-top:6px;"><label>Observaciones:</label></div>

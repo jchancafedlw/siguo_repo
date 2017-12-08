@@ -71,6 +71,9 @@ public class BusquedaUnidadSupervisadaWSBuilder {
 		    	direccionView.setDistrito(distritoView);
 		    }
 		    busquedaUnidadSupervisadaViewDTO.setDireccionUnidadsupervisada(direccionView);
+		    // REQF-001 - BITMINDS - Inicio
+		    busquedaUnidadSupervisadaViewDTO.setActividadPadre(busquedaUnidadSupervisada.getActividadPadre());
+		    // REQF-001 - BITMINDS - Fin
 	    }
 	    /* OSINE_SFS-598 - RSIS 04 - Fin */
 	    listaBusquedaUnidadSupervisadaViewDTO.add(busquedaUnidadSupervisadaViewDTO);

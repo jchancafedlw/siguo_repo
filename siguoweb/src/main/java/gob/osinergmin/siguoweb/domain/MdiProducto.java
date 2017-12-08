@@ -40,7 +40,7 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MdiProducto.findAll", query = "SELECT m FROM MdiProducto m"),
     @NamedQuery(name = "MdiProducto.findByDedicado", query = "SELECT m FROM MdiProducto m WHERE m.dedicado = :dedicado"),
     @NamedQuery(name = "MdiProducto.findByNombresProductoCompartimiento", query = "SELECT m FROM MdiProducto m WHERE m.nombreCorto LIKE :nombreCorto and m.nombreLargo LIKE :nombreLargo"),
-    @NamedQuery(name = "MdiProducto.findByNombreLargo", query = "SELECT m FROM MdiProducto m WHERE m.nombreLargo LIKE :nombreLargo"),
+    @NamedQuery(name = "MdiProducto.findByNombreLargo", query = "SELECT m FROM MdiProducto m WHERE upper(m.nombreLargo) LIKE upper(:nombreLargo)"),
     @NamedQuery(name = "MdiProducto.findByNombreCorto", query = "SELECT m FROM MdiProducto m WHERE m.nombreCorto LIKE :nombreCorto"),
     @NamedQuery(name = "MdiProducto.findByCodigo", query = "SELECT m FROM MdiProducto m WHERE m.codigo = :codigo"),
     @NamedQuery(name = "MdiProducto.findByIdProducto", query = "SELECT m FROM MdiProducto m WHERE m.idProducto = :idProducto"),

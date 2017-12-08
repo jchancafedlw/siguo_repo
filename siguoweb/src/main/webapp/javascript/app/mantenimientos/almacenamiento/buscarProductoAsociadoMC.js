@@ -52,10 +52,8 @@ function InsertarProductoBusquedaMC(idProducto) {
             	mensajeGrowl("success", data.mensaje, "");
             	$("#dialogBuscarProductosCompartimientoMC").dialog("close");
                 $("#idProductoSeleccionadoMC").val('');
-            	
                 // GridProductos
                 mantenimientoCompartimiento.procesarGridProductoCompartimiento('ProductoAsociado');
-                                
             }else{
                 mensajeGrowl("error", data.mensaje, "");
             }

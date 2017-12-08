@@ -21,6 +21,10 @@ public interface ProductoService {
 	
 	// Lista de Productos
 	public List<ProductoDTO> listarProductos(ProductoFilter producto);
+
+	// REQF-007 - BITMINDS - Inicio
+	ProductoDTO getById(ProductoFilter productoFilter);
+	// REQF-007 - BITMINDS - Fin
 	
 	/* OSINE_SFS-598 - RSIS 17 - Inicio */
 	public List<ProductoDTO> buscarProducto(ProductoFilter producto);

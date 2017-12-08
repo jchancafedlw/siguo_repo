@@ -47,6 +47,10 @@ public class PghProductoXCompartimiento extends Auditoria {
     @Basic(optional = false)
     @Column(name = "ESTADO")
     private String estado;
+    // REQF-002 - Inicio
+    @Column(name = "ID_TIPO_ESTADO")
+    private Long idTipoEstado;
+    // REQF-002 - Fin
     @JoinColumn(name = "ID_COMPARTIMIENTO", referencedColumnName = "ID_COMPARTIMIENTO")
     @ManyToOne(optional = false, fetch = FetchType.LAZY)
     private PghCompartimiento idCompartimiento;
@@ -81,8 +85,16 @@ public class PghProductoXCompartimiento extends Auditoria {
     public void setEstado(String estado) {
         this.estado = estado;
     }
+    // REQF-002 - BITMINDS - Inicio
+    public Long getIdTipoEstado() {
+		return idTipoEstado;
+	}
 
-    public Long getIdProductoXCompartimiento() {
+	public void setIdTipoEstado(Long idTipoEstado) {
+		this.idTipoEstado = idTipoEstado;
+	}
+    // REQF-002 - BITMINDS - Fin
+	public Long getIdProductoXCompartimiento() {
         return idProductoXCompartimiento;
     }
 

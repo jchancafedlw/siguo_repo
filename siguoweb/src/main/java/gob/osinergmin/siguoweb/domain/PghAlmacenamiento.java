@@ -6,6 +6,7 @@ package gob.osinergmin.siguoweb.domain;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.Date;
 import java.util.List;
 
 import javax.persistence.Basic;
@@ -22,6 +23,11 @@ import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
 import javax.persistence.CascadeType;
 
 /**
@@ -70,6 +76,59 @@ public class PghAlmacenamiento extends Auditoria {
 	@Basic(optional = false)
 	@Column(name = "TIPO", nullable = false)
 	private Long tipo;
+    // REQF-002 - BITMINDS - Inicio
+	@Column(name = "FECHA_INSTALACION", nullable = false)
+    @Temporal(TemporalType.DATE)
+	private Date fechaInstalacion;
+    @Column(name = "NOMBRE_FABRICANTE")
+    private String nombreFabricante;
+    @Column(name = "ID_TIPO_TANQUE")
+    private Long idTipoTanque;
+    @Column(name = "EJE_MAYOR")
+    private BigDecimal ejeMayor;
+    @Column(name = "ID_UNIDAD_EJE_MAYOR")
+    private Long idUnidadEjeMayor;
+    @Column(name = "EJE_MENOR")
+    private BigDecimal ejeMenor;
+    @Column(name = "ID_UNIDAD_EJE_MENOR")
+    private Long idUnidadEjeMenor;
+    @Column(name = "PROFUNDIDAD")
+    private BigDecimal profundidad;
+    @Column(name = "ID_UNIDAD_PROFUNDIDAD")
+    private Long idUnidadProfundidad;
+    @Column(name = "LADO")
+    private BigDecimal lado;
+    @Column(name = "ID_UNIDAD_LADO")
+    private Long idUnidadLado;
+    @Column(name = "ALTO")
+    private BigDecimal alto;
+    @Column(name = "ID_UNIDAD_ALTO")
+    private Long idUnidadAlto;
+    @Column(name = "ANCHO")
+    private BigDecimal ancho;
+    @Column(name = "ID_UNIDAD_ANCHO")
+    private Long idUnidadAncho;
+    @Column(name = "ID_MATERIAL")
+    private Long idMaterial;
+    @Column(name = "ESPESOR")
+    private BigDecimal espesor;
+    @Column(name = "ID_UNIDAD_ESPESOR")
+    private Long idUnidadEspesor;
+    @Column(name = "ID_PARED")
+    private Long idPared;
+    @Column(name = "PROTECCION_PINTURA")
+    private Long proteccionPintura;
+    @Column(name = "PROTECCION_CATODICA")
+    private Long proteccionCatodica;
+    @Column(name = "PROTECCION_REVESTIMIENTO")
+    private Long proteccionRevestimiento;
+	@Column(name = "F_PROX_PRUEB_HERMETICIDAD", nullable = false)
+    @Temporal(TemporalType.DATE)
+	private Date fechaProxPruebHermeticidad;
+	@JoinColumn(name = "ID_TIPO_ESTADO")
+	@ManyToOne(fetch = FetchType.LAZY)
+	private MdiMaestroColumna idTipoEstado;
+	// REQF-002 - BITMINDS - Fin  
 	/* OSINE_SFS-598 - RSIS 11 - Inicio */
 	@JoinColumn(name = "ID_MES_FABRICACION")
 	@ManyToOne(fetch = FetchType.LAZY)
@@ -88,6 +147,7 @@ public class PghAlmacenamiento extends Auditoria {
 	//@OneToMany(mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
 	/* OSINE_SFS-598 - RSIS 11 - Fin */
+  
 	private List<PghCompartimiento> pghCompartimientoList;
 
 	public PghAlmacenamiento() {
@@ -230,6 +290,201 @@ public class PghAlmacenamiento extends Auditoria {
     }
     /* OSINE_SFS-598 - RSIS 11 - Fin */
     
+    // REQF-002 - BITMINDS - Inicio
+	public Date getFechaInstalacion() {
+		return fechaInstalacion;
+	}
+
+	public void setFechaInstalacion(Date fechaInstalacion) {
+		this.fechaInstalacion = fechaInstalacion;
+	}
+
+	public String getNombreFabricante() {
+		return nombreFabricante;
+	}
+
+	public void setNombreFabricante(String nombreFabricante) {
+		this.nombreFabricante = nombreFabricante;
+	}
+
+	public Long getIdTipoTanque() {
+		return idTipoTanque;
+	}
+
+	public void setIdTipoTanque(Long idTipoTanque) {
+		this.idTipoTanque = idTipoTanque;
+	}
+
+	public Long getIdMaterial() {
+		return idMaterial;
+	}
+
+	public void setIdMaterial(Long idMaterial) {
+		this.idMaterial = idMaterial;
+	}
+
+	public BigDecimal getEspesor() {
+		return espesor;
+	}
+
+	public void setEspesor(BigDecimal espesor) {
+		this.espesor = espesor;
+	}
+
+	public Long getIdUnidadEspesor() {
+		return idUnidadEspesor;
+	}
+
+	public void setIdUnidadEspesor(Long idUnidadEspesor) {
+		this.idUnidadEspesor = idUnidadEspesor;
+	}
+
+	public Long getIdPared() {
+		return idPared;
+	}
+
+	public void setIdPared(Long idPared) {
+		this.idPared = idPared;
+	}
+
+	public Long getProteccionPintura() {
+		return proteccionPintura;
+	}
+
+	public void setProteccionPintura(Long proteccionPintura) {
+		this.proteccionPintura = proteccionPintura;
+	}
+
+	public Long getProteccionCatodica() {
+		return proteccionCatodica;
+	}
+
+	public void setProteccionCatodica(Long proteccionCatodica) {
+		this.proteccionCatodica = proteccionCatodica;
+	}
+
+	public Long getProteccionRevestimiento() {
+		return proteccionRevestimiento;
+	}
+
+	public void setProteccionRevestimiento(Long proteccionRevestimiento) {
+		this.proteccionRevestimiento = proteccionRevestimiento;
+	}
+
+	public Date getFechaProxPruebHermeticidad() {
+		return fechaProxPruebHermeticidad;
+	}
+
+	public void setFechaProxPruebHermeticidad(Date fechaProxPruebHermeticidad) {
+		this.fechaProxPruebHermeticidad = fechaProxPruebHermeticidad;
+	}
+	
+	public BigDecimal getEjeMayor() {
+		return ejeMayor;
+	}
+
+	public void setEjeMayor(BigDecimal ejeMayor) {
+		this.ejeMayor = ejeMayor;
+	}
+
+	public Long getIdUnidadEjeMayor() {
+		return idUnidadEjeMayor;
+	}
+
+	public void setIdUnidadEjeMayor(Long idUnidadEjeMayor) {
+		this.idUnidadEjeMayor = idUnidadEjeMayor;
+	}
+
+	public BigDecimal getEjeMenor() {
+		return ejeMenor;
+	}
+
+	public void setEjeMenor(BigDecimal ejeMenor) {
+		this.ejeMenor = ejeMenor;
+	}
+
+	public Long getIdUnidadEjeMenor() {
+		return idUnidadEjeMenor;
+	}
+
+	public void setIdUnidadEjeMenor(Long idUnidadEjeMenor) {
+		this.idUnidadEjeMenor = idUnidadEjeMenor;
+	}
+
+	public BigDecimal getProfundidad() {
+		return profundidad;
+	}
+
+	public void setProfundidad(BigDecimal profundidad) {
+		this.profundidad = profundidad;
+	}
+
+	public Long getIdUnidadProfundidad() {
+		return idUnidadProfundidad;
+	}
+
+	public void setIdUnidadProfundidad(Long idUnidadProfundidad) {
+		this.idUnidadProfundidad = idUnidadProfundidad;
+	}
+
+	public BigDecimal getLado() {
+		return lado;
+	}
+
+	public void setLado(BigDecimal lado) {
+		this.lado = lado;
+	}
+
+	public Long getIdUnidadLado() {
+		return idUnidadLado;
+	}
+
+	public void setIdUnidadLado(Long idUnidadLado) {
+		this.idUnidadLado = idUnidadLado;
+	}
+
+	public BigDecimal getAlto() {
+		return alto;
+	}
+
+	public void setAlto(BigDecimal alto) {
+		this.alto = alto;
+	}
+
+	public Long getIdUnidadAlto() {
+		return idUnidadAlto;
+	}
+
+	public void setIdUnidadAlto(Long idUnidadAlto) {
+		this.idUnidadAlto = idUnidadAlto;
+	}
+
+	public BigDecimal getAncho() {
+		return ancho;
+	}
+
+	public void setAncho(BigDecimal ancho) {
+		this.ancho = ancho;
+	}
+
+	public Long getIdUnidadAncho() {
+		return idUnidadAncho;
+	}
+
+	public void setIdUnidadAncho(Long idUnidadAncho) {
+		this.idUnidadAncho = idUnidadAncho;
+	}
+
+	public MdiMaestroColumna getIdTipoEstado() {
+		return idTipoEstado;
+	}
+
+	public void setIdTipoEstado(MdiMaestroColumna idTipoEstado) {
+		this.idTipoEstado = idTipoEstado;
+	}
+
+	// REQF-002 - BITMINDS - Fin
+	
 	public List<PghCompartimiento> getPghCompartimientoList() {
 		return pghCompartimientoList;
 	}

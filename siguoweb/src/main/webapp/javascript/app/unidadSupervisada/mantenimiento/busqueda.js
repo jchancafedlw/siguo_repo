@@ -78,7 +78,9 @@ var busquedaUnidadSupervisada = ( function(){
 			  $(this).val("");
 			  $(this).trigger("change");
 		});
-		
+		// REQ-007 - BITMINDS - Inicios
+		$("#idProductoSel").val("");
+        // REQ-007 - BITMINDS - Fin
 		busquedaUnidadSupervisada.gridUnidadesSupervisadas();
 		
 	}	
@@ -225,6 +227,137 @@ var busquedaUnidadSupervisada = ( function(){
 				});
 		});
 	}
+
+	// REQF-007 - BITMINDS - Inicio
+	function cmbSubSector() {
+		$("#cmbSector").change(function () {
+            if ($("#cmbSector").val() !== "") {
+                $.ajax({
+                    url: baseURL + path + "/findActividad",
+                    type:'post',
+                    async:false,
+                    data:{
+                        idActividadPadre:$('#cmbSector').val()
+                    },
+                    beforeSend:muestraLoading,
+                    success:function(data){
+                        ocultaLoading();
+                        fill.combo(data,'idActividad','nombre','#cmbSubSector');
+                    },
+                    error:errorAjax
+                });
+            } else {
+                fill.clean("#cmbSubSector");
+                fill.clean("#cmbActividad");
+                fill.clean("#cmbAgenteInstalacion");
+            }
+        });
+	}
+
+	function cmbActividad() {
+		$("#cmbSubSector").change(function () {
+            if ($("#cmbSubSector").val() !== "") {
+                $.ajax({
+                    url: baseURL + path + "/findActividad",
+                    type:'post',
+                    async:false,
+                    data:{
+                        idActividadPadre:$('#cmbSubSector').val()
+                    },
+                    beforeSend:muestraLoading,
+                    success:function(data){
+                        ocultaLoading();
+                        fill.combo(data,'idActividad','nombre','#cmbActividad');
+                    },
+                    error:errorAjax
+                });
+            } else {
+                fill.clean("#cmbActividad");
+                fill.clean("#cmbAgenteInstalacion");
+            }
+        });
+	}
+
+	function cmbAgenteInstalacion() {
+		$("#cmbActividad").change(function () {
+            if ($("#cmbActividad").val() !== "") {
+                $.ajax({
+                    url: baseURL + path + "/findActividad",
+                    type:'post',
+                    async:false,
+                    data:{
+                        idActividadPadre:$('#cmbActividad').val()
+                    },
+                    beforeSend:muestraLoading,
+                    success:function(data){
+                        ocultaLoading();
+                        fill.combo(data,'idActividad','nombre','#cmbAgenteInstalacion');
+                    },
+                    error:errorAjax
+                });
+            } else {
+                fill.clean("#cmbAgenteInstalacion");
+            }
+        });
+    }
+
+	function caProducto() {
+		$('#txtProducto').autocomplete({
+			source: function (request, response) {
+                $.ajax({
+                    url: baseURL + path + "/findProductos",
+                    type: 'POST',
+                    async: false,
+                    data: {
+                        nombreLargo: request.term
+                    },
+                    success: function (data) {
+						response($.map(data, function(pn){
+							return {
+								value: pn.nombreLargo,
+								label: pn.nombreLargo,
+								id: pn.idProducto
+							}
+						}));
+                    }
+                });
+            },
+			minLength: 2,
+			select: function (event, ui) {
+				$("#idProductoSel").val(ui.item.id);
+			}
+		});
+
+    }
+
+    function abrirDialogExportarExcel() {
+        var titleDialog = "Exportar"
+        var data = {};
+        $.ajax({
+            url: baseURL + path + "/abrirDialogExportarExcel",
+            type:'POST',
+            async:false,
+            data: data,
+            beforeSend:loading.open,
+            success:function(data){
+                loading.close();
+                $("#dialogExportarExcel").html(data);
+                $('#dialogExportarExcel').dialog({
+                    resizable: false,
+                    draggable: true,
+                    autoOpen: true,
+                    height:"auto",
+                    width: "400px",
+                    modal: true,
+                    dialogClass: 'dialogModal',
+                    title: titleDialog
+                });
+            },
+            error:errorAjax
+        });
+	}
+    // REQF-007 - BITMINDS - Fin
+
 	function botonesBuscar(){
 				
 		$("#btnBusquedaNormal").click(function(){
@@ -262,9 +395,8 @@ var busquedaUnidadSupervisada = ( function(){
 	    var codigoActividad=$("#baTxtCodigoActividad").val();
 	    var tipoDoc=$("#baCmbTipoDocumento").val();
 	    var nroDoc=$("#baTxtNumeroDocumento").val();
-	    
-	    
-	    if(nroDoc!=""){ 
+
+	    if(nroDoc!=""){
 	    	if(tipoDoc=="-1"){
 	    		mensajeValidaciones("mensajeAlerta","baCmbTipoDocumento","Seleccionar Tipo Documento");
 	    		
@@ -380,30 +512,51 @@ var busquedaUnidadSupervisada = ( function(){
 		var idProvincia=$("#cmbProvincia").val();
 		var idDistrito=$("#cmbDistrito").val();
 		var ruc=$("#txtRuc").val();
+        // REQF-007 - BITMINDS - Inicio
+		var idSector = $("#cmbSector").val();
+		var idSubSector = $("#cmbSubSector").val();
+        var idActividad = $("#cmbActividad").val();
+        var idAgenteInstalacion = $("#cmbAgenteInstalacion").val();
+        var idComponenteAlmacenamiento = $("#cmbComponenteAlmacenamiento").val();
+        var numeroSerie = $("#txtNumSerie").val();
+        var idProducto = $("#idProductoSel").val();
+        // REQF-007 - BITMINDS - Fin
 		
-		var data = {  
-				   codigoOsinerg: codigoOsinerg,
-				   nroPlaca:nroPlaca,
-				   registroHidrocarburos:registroHidrocarburos,
-				   direccionOperativa:direccionOperativa,
-				   idDepartamento:idDepartamento,
-				   idProvincia:idProvincia,
-				   idDistrito:idDistrito,				   
-				   nombreUnidad:razonSocial,
-				   ruc:ruc
-				};
-		var nombres = ['Id', 'C&Oacute;DIGO OSINERGMIN','REGISTRO DE HIDROCARBURO', 'PLACA', 'ACTIVIDAD', 'R.U.C.', 'RAZ&Oacute;N SOCIAL','DIRECCI&Oacute;N OPERATIVA', 'UBIGEO'];
+		var data = {
+			codigoOsinerg: codigoOsinerg,
+			nroPlaca:nroPlaca,
+			registroHidrocarburos:registroHidrocarburos,
+			direccionOperativa:direccionOperativa,
+			idDepartamento:idDepartamento,
+			idProvincia:idProvincia,
+			idDistrito:idDistrito,
+			nombreUnidad:razonSocial,
+			ruc:ruc,
+			// REQF-007 - BITMINDS - Inicio
+			idSector:idSector,
+			idSubSector:idSubSector,
+			idActividad:idActividad,
+            idAgenteInstalacion:idAgenteInstalacion,
+            idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+            numeroSerie:numeroSerie,
+            idProducto:idProducto
+            // REQF-007 - BITMINDS - Fin
+			};
+		// REQF-001 - BITMINDS - Inicio
+		var nombres = ['Id', 'C&Oacute;DIGO OSINERGMIN','REGISTRO DE HIDROCARBURO', 'PLACA', 'ACTIVIDAD', 'AGENTE Y/O INSTALACI&Oacute;N', 'R.U.C.', 'RAZ&Oacute;N SOCIAL','DIRECCI&Oacute;N OPERATIVA', 'UBIGEO'];
 	    var columnas = [
 	        { name : "idUnidadSupervisada", sortable : false, hidden:true, align : "center" },
 			{ name : "codigoOsinergmin", width : 90, sortable : false, align : "center" },
 			{ name : "nroRegistroHidrocarburo", width : 110, sortable : false, align : "center" },
 			{ name : "nroPlaca", hidden:true, sortable : false, align : "left" },
+			{ name : "actividadPadre", width : 190, sortable : false, align : "left" },
 			{ name : "actividad", width : 190, sortable : false, align : "left" },
 			{ name : "ruc", width : 80, sortable : false, align : "center" },
 			{ name : "nombreUnidad", width : 260, sortable : false, align : "left" },
 			{ name : "direccion", width : 280, sortable : false, align : "left" },
 			{ name : "Ubigeo", width : 220, sortable : false, align : "center", formatter:"concatenarUbigeo" }
 	    ];
+	    // REQF-001 - BITMINDS - Fin
 	    var nombreGrid="UnidadesSupervisadas";
 	    var url = baseURL +path+"/findUnidadSupervisada";
 	    $("#gridContenedor"+nombreGrid).html("");
@@ -436,7 +589,6 @@ var busquedaUnidadSupervisada = ( function(){
             onSelectRow: function(rowid, status) {
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
-            	debugger;
             	fila = grid.getRowData(rowid);
             	$("#linkGenerarDocumento").attr("href", baseURL + 'pages/unidadSupervisada/descargarDocumento?idUnidadSupervisada=' + fila.idUnidadSupervisada + '&tipo=MO');
 				$("#linkVerUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.verUnidadSupervisada("+fila.idUnidadSupervisada+")");
@@ -472,6 +624,16 @@ var busquedaUnidadSupervisada = ( function(){
                 $(window).bind('resize', function() {
              	   $("#gridUnidadesSupervisadas").setGridWidth($(window).width()-40);             	   
              	}).trigger('resize');
+                
+                // REQF-007 - BITMINDS - Inicio
+				if ($('#jqGridButtonDiv').length === 0) {
+                    $('.ui-jqgrid-title').after('<div id="jqGridButtonDiv"><button id="btnExportResExcel" type="button" class="titlebutton ui-button ui-widget ui-state-default ui-corner-all '+
+                        'ui-button-text-only" role="button">Exportar Resultado a Excel</button></div>');
+                    $("#btnExportResExcel").click(function(){
+                        busquedaUnidadSupervisada.abrirDialogExportarExcel();
+                    });
+				}
+                // REQF-007 - BITMINDS - Fin
             }
         });
 	}	
@@ -537,7 +699,13 @@ var busquedaUnidadSupervisada = ( function(){
 		obtenerUnidadSupervisada:obtenerUnidadSupervisada,
 		filtrarCampos:filtrarCampos,
 		filtrarCamposBusquedaAvanzada:filtrarCamposBusquedaAvanzada,
-
+		// REQF-007 - BITMINDS - Inicio
+        cmbSubSector:cmbSubSector,
+        cmbActividad:cmbActividad,
+        cmbAgenteInstalacion:cmbAgenteInstalacion,
+        caProducto:caProducto,
+        abrirDialogExportarExcel:abrirDialogExportarExcel
+        // REQF-007 - BITMINDS - Fin
 	};		
 })();
 
@@ -578,4 +746,10 @@ $(function(){
 	busquedaUnidadSupervisada.filtrarCampos();
 	busquedaUnidadSupervisada.filtrarCamposBusquedaAvanzada();
     busquedaUnidadSupervisada.trazabilidad();
+    // REQF-007 - BITMINDS - Inicio
+    busquedaUnidadSupervisada.cmbSubSector(),
+	busquedaUnidadSupervisada.cmbActividad(),
+	busquedaUnidadSupervisada.cmbAgenteInstalacion(),
+	busquedaUnidadSupervisada.caProducto();
+    // REQF-007 - BITMINDS - Fin
 });

@@ -1,4 +1,5 @@
 package gob.osinergmin.siguoweb.service;
+import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
@@ -46,4 +47,8 @@ public interface UnidadSupervisadaService {
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
 	public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request);
 	/* OSINE_SFS-598 - RSIS 04 - Fin */
+
+	// REQF-007 - BITMINDS - Inicio
+	ExportarExcelDTO busquedaExportarExcel(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel);
+	// REQF-007 - BITMINDS- Fin
 }
