@@ -87,7 +87,6 @@ public class CilindroGnvModuloBuilder {
         return cilindroGnvModuloDto;
     }
 
-
     public static PghCilindroGnvModulo getPghCilindroGnvModulo(CilindroGnvModuloDTO cilindroGnvModuloDTO) {
         PghCilindroGnvModulo pghCilindroGnvModulo = null;
         if (cilindroGnvModuloDTO != null) {

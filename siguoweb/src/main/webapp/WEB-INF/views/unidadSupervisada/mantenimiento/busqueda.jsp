@@ -186,7 +186,7 @@
 	    					<select id="cmbComponenteAlmacenamiento" style="width: 100%;">
 								<option value="">--Seleccione--</option>
 								<c:forEach items="${compAlmaLst}" var="calma">
-									<option value='${calma.idMaestroColumna}'>${calma.descripcion}</option>
+									<option value='${calma.codigo}'>${calma.descripcion}</option>
 								</c:forEach>
 							</select>
 						</td>

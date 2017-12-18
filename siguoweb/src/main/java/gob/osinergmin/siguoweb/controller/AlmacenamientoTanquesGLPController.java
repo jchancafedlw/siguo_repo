@@ -97,9 +97,9 @@ public class AlmacenamientoTanquesGLPController {
 	
 	@RequestMapping(value = "/abrirMantenimientoTanqueGlp", method = RequestMethod.POST)
 	public String abrirMantenimientoTanqueGlp (String accion, TanqueGlpDTO tanqueGlpDTO, HttpSession sesion, Model model ) throws UnidadMedidaException {
-		
+
 		// Combo Tipo Estado
-        List<MaestroColumnaDTO> tipoEstadoLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_TANQUE_GLP,Constantes.APPLICACION);
+        List<MaestroColumnaDTO> tipoEstadoLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_TANGLP,Constantes.APPLICACION);
         if(tipoEstadoLst!=null && tipoEstadoLst.size()>0)
         	model.addAttribute("tipoEstadoLst", tipoEstadoLst);
         
@@ -162,7 +162,6 @@ public class AlmacenamientoTanquesGLPController {
         	model.addAttribute("tipoCertificadorLst", tipoCertificadorLst);
         
         // Model
-    	log.info("BMC - AlmacenamientoTanquesGLPController - abrirMantenimientoTanqueGlp " + accion);
         if(accion.equals(Constantes.ACCION_NUEVO)){
         	model.addAttribute("tanqueGlpDTO", tanqueGlpDTO);
         }
@@ -174,7 +173,6 @@ public class AlmacenamientoTanquesGLPController {
         	TanqueGlpDTO tanqueGlpDtoById = tanqueGlpService.getTanqueGlpById(tanqueGlpDTO);
         	model.addAttribute("tanqueGlpDTO", tanqueGlpDtoById);
         }
-        
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_TANQUEGLP;
 	}
 
@@ -189,9 +187,13 @@ public class AlmacenamientoTanquesGLPController {
 			
 			if (accion.equals(Constantes.ACCION_NUEVO)) {
 				tanqueGlpDTO.setEstado(Constantes.CONSTANTE_ACTIVO);
-				MaestroColumnaDTO maestroColumnaDTO = new MaestroColumnaDTO();
-				maestroColumnaDTO.setIdMaestroColumna(new Long(1393));
-				tanqueGlpDTO.setIdTipoEstado(maestroColumnaDTO);
+
+				List<MaestroColumnaDTO> tipoEstadoTanGlpOperativoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								Constantes.DOMINIO_TIPO_ESTADO_TANGLP,
+								Constantes.APPLICACION,
+								Constantes.CODIGO_TIPO_ESTADO_TANGLP_OPERATIVO);
+				tanqueGlpDTO.setIdTipoEstado(tipoEstadoTanGlpOperativoLst.get(0));
 				resultado = tanqueGlpService.guardarTanqueGlp(tanqueGlpDTO, usuarioDto);
 			}
 			if (accion.equals(Constantes.ACCION_MODIFICAR)) {
@@ -202,7 +204,6 @@ public class AlmacenamientoTanquesGLPController {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
 			log.error("Error en guardarAlmacenamiento,",e);
 		}
-		
 		return resultado;
 	}
 	

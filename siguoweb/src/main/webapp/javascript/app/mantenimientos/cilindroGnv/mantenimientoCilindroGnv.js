@@ -13,29 +13,20 @@
  */
 
 var mantenimientoCilindroGnv = {
-    tipoMaterial: function(val) {
-        switch (val) {
-            case constant.cilindroGnv.idTipoCilindro01:
-                $("#idTipoMaterial").val(constant.cilindroGnv.tipoMaterial01);
-                $("#idTipoMaterialSel").val(constant.cilindroGnv.idTipoMaterial01);
-                break;
-            case constant.cilindroGnv.idTipoCilindro02:
-                $("#idTipoMaterial").val(constant.cilindroGnv.tipoMaterial02);
-                $("#idTipoMaterialSel").val(constant.cilindroGnv.idTipoMaterial02);
-                break;
-            case constant.cilindroGnv.idTipoCilindro03:
-                $("#idTipoMaterial").val(constant.cilindroGnv.tipoMaterial03);
-                $("#idTipoMaterialSel").val(constant.cilindroGnv.idTipoMaterial03);
-                break;
-            case constant.cilindroGnv.idTipoCilindro04:
-                $("#idTipoMaterial").val(constant.cilindroGnv.tipoMaterial04);
-                $("#idTipoMaterialSel").val(constant.cilindroGnv.idTipoMaterial04);
-                break;
-            default:
-                $("#idTipoMaterial").val("");
-                $("#idTipoMaterialSel").val("");
-                break;
-        }
+    tipoMaterial: function(codigo) {
+        var data = {
+            codigoTipoCilindro: codigo
+        };
+        $.ajax({
+            url: baseURL + "pages/cilindroGnv/getTipoMaterialCilindroLst",
+            type: 'POST',
+            async: false,
+            data: data,
+            success:function(data){
+                $("#idTipoMaterial").val(data['tipoMaterialCilindroLst'][0].descripcion);
+            },
+            error:errorAjax
+        })
     },
     validaGuardarMantenimiento: function(accion) {
         var validar = $('#formMantenimientoCilindroGnv').validateAllForm("#validaMsjMantenimientoCilindroGnv");
@@ -124,11 +115,29 @@ $(function(){
     $('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
     $('#capacidad').numeric(constant.valida.alphanum.decimalTanques);
     $('#presionReprueba').numeric(constant.valida.alphanum.decimalTanques);
+
     $("#idTipoCilindro").change(function () {
-        var val = $(this).val();
-        mantenimientoCilindroGnv.tipoMaterial(val);
+        var codigo = $('option:selected', this).attr('codigo');
+        var data = {
+            codigoTipoCilindro: codigo
+        };
+        mantenimientoCilindroGnv.tipoMaterial(codigo);
+        $.ajax({
+            url: baseURL + "pages/cilindroGnv/getTipoMaterialCilindroLst",
+            type: 'POST',
+            async: false,
+            data: data,
+            success:function(data){
+                $("#idTipoMaterial").val(data['tipoMaterialCilindroLst'][0].descripcion);
+                $("#idTipoMaterialSel").val(data['tipoMaterialCilindroLst'][0].idMaestroColumna);
+            },
+            error:errorAjax
+        })
     });
-    mantenimientoCilindroGnv.tipoMaterial($("#idTipoMaterialSel").val());
+    if ($("#idTipoCilindro").val() != "") {
+        var codigo = $('option:selected', $("#idTipoCilindro")).attr('codigo');
+        mantenimientoCilindroGnv.tipoMaterial(codigo);
+    }
     twoDigits();
     confirmer.start();
 });

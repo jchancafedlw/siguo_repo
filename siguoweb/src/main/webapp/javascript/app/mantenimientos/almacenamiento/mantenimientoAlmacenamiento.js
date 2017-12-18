@@ -40,8 +40,9 @@ $(function() {
 		var rectDim = $('#rectDim');
 		var cuadDim = $('#cuadDim');
 		var hidden = 'hidden';
+
 		switch(idMaestroColumna) {
-			case '1369':
+			case idTipoTanque.cilindrico:
 				// CILINDRICO
 				if(cilDim.hasClass(hidden)) {
 					cilDim.removeClass(hidden);
@@ -56,7 +57,7 @@ $(function() {
 					cuadDim.addClass(hidden);
 				}
 				break;
-			case '1370':
+			case idTipoTanque.eliptico:
 				// ELIPTICO
 				if(eliDim.hasClass(hidden)) {
 					eliDim.removeClass(hidden);
@@ -71,7 +72,7 @@ $(function() {
 					cuadDim.addClass(hidden);
 				}
 				break;
-			case '1371':
+			case idTipoTanque.rectangular:
 				// RECTANGULAR
 				if(rectDim.hasClass(hidden)) {
 					rectDim.removeClass(hidden);
@@ -86,7 +87,7 @@ $(function() {
 					cuadDim.addClass(hidden);
 				}
 				break;
-			case '1372':
+			case idTipoTanque.cuadrado:
 				// CUADRADO
 				if(cuadDim.hasClass(hidden)) {
 					cuadDim.removeClass(hidden);
@@ -167,15 +168,15 @@ function guardarAlmacenamiento(accion) {
 	var idUnidadProfundidad;
 	
 	switch (tipoTanque) {
-		case '1370':
+		case idTipoTanque.eliptico:
 			profundidad = $('#idEliProfundidadAlmacenamiento').val();
 			idUnidadProfundidad = $('#idUMEliProfundidadAlmacenamiento').val();
 			break;
-		case '1371':
+		case idTipoTanque.rectangular:
 			profundidad = $('#idRectProfundidadAlmacenamiento').val();
 			idUnidadProfundidad = $('#idUMRectProfundidadAlmacenamiento').val();
 			break;
-		case '1372':
+		case idTipoTanque.cuadrado:
 			profundidad = $('#idCuadProfundidadAlmacenamiento').val();
 			idUnidadProfundidad = $('#idUMCuadProfundidadAlmacenamiento').val();
 			break;

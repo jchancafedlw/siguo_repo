@@ -189,96 +189,53 @@ public class Constantes {
     public static final String DOMINIO_TIPO_COORDENADA = "TIPO_COORDENADA";
     public static final String COL_ID_UNIDAD_SUPERVISADA = "idUnidadSupervisada";
     /* RSIS9 - Fin*/
-    
-    // REQF-002 - BITMINDS - Inicio
-    public static final String DOMINIO_TIPO_TANQUE_CL = "TIPO_TANQUE_CL";
+
+    // REQF-001 - BITMINDS - Inicio
+    public static final String DOMINIO_TIPO_ESTADO_TANCL = "TIPO_ESTADO_TANCL";
+    public static final String CODIGO_TIPO_ESTADO_TANCL_OPERATIVO = "TETCL-01";
+    public static final String CODIGO_TIPO_ESTADO_TANCL_OPERATIVOPARCIAL = "TETCL-02";
+    public static final String CODIGO_TIPO_ESTADO_TANCL_INOPERATIVO = "TETCL-03";
+    public static final String DOMINIO_TIPO_TANQUE_TANCL = "TIPO_TANQUE_TANCL";
+    public static final String CODIGO_TIPO_TANQUE_TANCL_CILINDRICO = "TTTCL-01";
+    public static final String CODIGO_TIPO_TANQUE_TANCL_ELIPTICO = "TTTCL-02";
+    public static final String CODIGO_TIPO_TANQUE_TANCL_RECTANGULAR = "TTTCL-03";
+    public static final String CODIGO_TIPO_TANQUE_TANCL_CUADRADO = "TTTCL-04";
+    public static final String DOMINIO_TIPO_ESTADO_PRODUCTO = "TIPO_ESTADO_PRODUCTO";
+    public static final String CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO = "TEPROD-01";
+    public static final String CODIGO_TIPO_ESTADO_PRODUCTO_INOPERATIVO = "TEPROD-02";
     public static final String DOMINIO_TIPO_PARED = "TIPO_PARED";
     public static final String DOMINIO_TIPO_MATERIAL_TANQUE_CL = "TIPO_MAT_TANQUECL";
     public static final String DOMINIO_TIPO_INSTALACION_TANQUE_CL = "TIPO_INSTALACION";
-    public static final String DOMINIO_TIPO_ESTADO = "TIPO_ESTADO";
-    public static final String DOMINIO_TIPO_ESTADO_TANQUE_CL = "TIPO_ESTADO_TANCL";
+    // REQF-001 - BITMINDS - Fin
+    // REQF-002 - BITMINDS - Inicio
+    public static final String DOMINIO_TIPO_ESTADO_TANGLP = "TIPO_ESTADO_TANGLP";
+    public static final String CODIGO_TIPO_ESTADO_TANGLP_OPERATIVO = "TETGLP-01";
     public static final String ABREVIATURA_UM_CAPACIDAD = "gal.,L";
     public static final String DOMINIO_TIPO_TANQUE_GLP = "TIPO_TANQUE_GLP";
     public static final String ABREVIATURA_TIPO_TANQUE_GLP_UM_LONGITUD_DIAMETRO="m,cm";
     public static final String DOMINIO_TIPO_ACERO = "TIPO_ACERO";
     public static final String ABREVIATURA_TIPO_ACERO_UM_ESPESOR="mm";
-    public static final String DOMINIO_TIPO_INSTALACION_TANQUECL = "TIPO_INS_TANQUECL";
     public static final String DOMINIO_TIPO_NORMA_DISENIOFABRICACION = "TIPO_NORMA_DISFAB";
     public static final String DOMINIO_TIPO_CERTIFICADOR = "TIPO_CERTIFICADOR";
-    public static final String DOMINIO_TIPO_ESTADO_TANQUE_GLP = "TIPO_EST_TANQUEGLP";
     public static final String DOMINIO_TIPO_INSTALACION_TANQUE_GLP = "TIPO_INSTALACION";
-
-    public static final Long ID_TIPO_ESTADO_OPERATIVO_TANQUE_CL = 1436L;
-    public static final Long ID_TIPO_ESTADO_OPERATIVOPARCIAL_TANQUE_CL = 1437L;
-    public static final Long ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL = 1438L;
-    public static final String TIPO_ESTADO_OPERATIVO_TANQUE_CL = "Operativo";
-    public static final String TIPO_ESTADO_OPERATIVOPARCIAL_TANQUE_CL = "Operativo Parcial";
-    public static final String TIPO_ESTADO_INOPERATIVO_TANQUE_CL = "Inoperativo";
-
-    public static final Long ID_TIPO_ESTADO_PRODUCTO_OPERATIVO = 1389L;
-    public static final Long ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO = 1390L;
-    public static final Long ID_TIPO_ESTADO_PRODUCTO_ENABANDONO = 1391L;
-    public static final Long ID_TIPO_ESTADO_PRODUCTO_ENMANTENIMIENTO = 1392L;
-
-    public static final int ID_TIPO_TANQUE_TANQUE_CL_CILINDRICO = 1369;
-    public static final int ID_TIPO_TANQUE_TANQUE_CL_ELIPTICO = 1370;
-    public static final int ID_TIPO_TANQUE_TANQUE_CL_RECTANGULAR = 1371;
-    public static final int ID_TIPO_TANQUE_TANQUE_CL_CUADRADO = 1372;
     // REQF-002 - BITMINDS - Fin
-
     // REQF-005 - BITMINDS - Inicio
-    public static final BigInteger CANTIDAD_MAXIMA_CILINDROS_CILINDRO_GNV_MODULO = BigInteger.valueOf(24);
-    public static final Long ID_TIPO_ESTADO_CILINDRO_GNV = 1397L;
-    public static final Long ID_TIPO_UM_CILINDRO_GNV = 2L;
+    public static final String DOMINIO_TIPO_ESTADO_CILGNV = "TIPO_ESTADO_CILGNV";
+    public static final String CODIGO_TIPO_ESTADO_CILGNV_OPERATIVO = "TECGNV-01";
+    public static final String ABREVIATURA_UNIDAD_MEDIDA_CILGNV = "gal.";
+    public static final String DOMINIO_PAIS = "PAIS";
+    public static final String DOMINIO_TIPO_CILINDRO_CILGNV = "TIPO_CILINDRO_CILGNV";
+    public static final String DOMINIO_TIPO_MATERIAL_CILGNV = "TIPO_MATERIAL_CILGNV";
+    public static final String DOMINIO_TIPO_RES_RPRB_CILGNV = "TIPO_RES_RPRB_CILGNV";
+    public static final String DOMINIO_CANT_MAX_CIL_X_MOD_CILGNV = "CANT_MAX_CIL_CILGNV";
+    public static final String CODIGO_CANT_MAX_CIL_X_MOD_CILGNV = "CMCCGNV";
     // REQF-005 - BITMINDS - Fin
     // REQF-006 - BITMINDS - Inicio
-    public static final Long ID_TIPO_ESTADO_CILINDRO_CL = 1411L;
+    public static final String DOMINIO_TIPO_ESTADO_CILCL = "TIPO_ESTADO_CILCL";
+    public static final String CODIGO_TIPO_ESTADO_CILCL_OPERATIVO = "TECCL-01";
     // REQF-006 - BITMINDS - Fin
     // REQF-007 - BITMINDS - Inicio
-    public static final int ID_UNID_OPER_ACTIVIDAD_ALMACENAMIENTO = 1413;
-    public static final Long ID_ACTIVIDAD_ALMACENAMIENTO = 1814L;
-    public static final int ID_UNID_OPER_ACTIVIDAD_COMERCIALIZACION = 1414;
-    public static final Long ID_ACTIVIDAD_COMERCIALIZACION = 1817L;
-    public static final int ID_UNID_OPER_ACTIVIDAD_EXPLORACION = 1415;
-    public static final Long ID_ACTIVIDAD_EXPLORACION = 1812L;
-    public static final int ID_UNID_OPER_ACTIVIDAD_TRANSPORTE = 1416;
-    public static final Long ID_ACTIVIDAD_TRANSPORTE = 1816L;
-    public static final int ID_UNID_OPER_ACTIVIDAD_REFINACION = 1417;
-    public static final Long ID_ACTIVIDAD_REFINACION = 1813L;
-    public static final int ID_UNID_OPER_AGENTES_050 = 1418;
-    public static final Long ID_ACTIVIDAD_050 = 1543L;
-    public static final int ID_UNID_OPER_AGENTES_056 = 1419;
-    public static final Long ID_ACTIVIDAD_056 = 1581L;
-    public static final int ID_UNID_OPER_AGENTES_071 = 1420;
-    public static final Long ID_ACTIVIDAD_071 = 1560L;
-    public static final int ID_UNID_OPER_AGENTES_106 = 1421;
-    public static final Long ID_ACTIVIDAD_106 = 1657L;
-    public static final int ID_UNID_OPER_AGENTES_107 = 1422;
-    public static final Long ID_ACTIVIDAD_107 = 1658L;
-    public static final int ID_UNID_OPER_AGENTES_320 = 1423;
-    public static final Long ID_ACTIVIDAD_320 = 1643L;
-    public static final int ID_UNID_OPER_AGENTES_102 = 1424;
-    public static final Long ID_ACTIVIDAD_102 = 1651L;
-    public static final int ID_UNID_OPER_AGENTES_058 = 1425;
-    public static final Long ID_ACTIVIDAD_058 = 1588L;
-    public static final int ID_UNID_OPER_AGENTES_057 = 1426;
-    public static final Long ID_ACTIVIDAD_057 = 1586L;
-    public static final int ID_UNID_OPER_COMP_ALMA_TANQUE_CL = 1427;
-    public static final int ID_UNID_OPER_COMP_ALMA_TANQUE_GLP = 1428;
-    public static final int ID_UNID_OPER_COMP_ALMA_CILINDRO_GLP = 1429;
-    public static final int ID_UNID_OPER_COMP_ALMA_CILINDRO_GNV = 1430;
-    public static final int ID_UNID_OPER_COMP_ALMA_CILINDRO_CL = 1431;
-    public static final int ID_UNID_OPER_COMP_ALMA_TANQUE = 1435;
-    public static final String CODIGOS_AGENTES_TANQUE_CL = "'050','056','106','107','058'";
-    public static final String CODIGOS_AGENTES_TANQUE_GLP = "'056','071','107','320'";
-    public static final String CODIGOS_AGENTES_CILINDRO_GLP = "'050','056','071','106','107','320','102'";
-    public static final String CODIGOS_AGENTES_CILINDRO_GNV = "'106','107','320','102'";
-    public static final String CODIGOS_AGENTES_CILINDRO_CL = "'057'";
-    public static final String CODIGOS_AGENTES_TANQUE = "'070'";
-    public static final int ID_SUB_SECTOR_ELECTRICO = 1450;
-    public static final int ID_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL = 1430;
-    public static final String CODIGOS_SUB_SECTOR_ELECTRICO = "1451";
-    public static final String CODIGOS_SUB_SECTOR_HIDROCARBUROS_GAS_NATURAL = "1814,1817,1812,1816,1813";
+    public static final String DOMINIO_UNID_OPER_COMP_ALMA = "UNID_OPER_COMP_ALMA";
     // REQF-007 - BITMINDS - Fin
 
     public static String getFecha() {

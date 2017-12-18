@@ -411,34 +411,25 @@ var mantenimientoAlmacenamiento ={
                     value: function() { return buildSelect(); }
                 },
                 formatter: function (cellvalue, options, rowObject, action) {
-                    var str01;
-                    var str02;
-                    var str03;
-                    var str04;
-                    if (cellvalue == 1389) {
-                        str01 = 'selected="selected">';
-                    } else {
-                        str01 = '>';
-                    }
-                    if (cellvalue == 1390) {
-                        str02 = 'selected="selected">';
-                    } else {
-                        str02 = '>';
-                    }
-                    if (cellvalue == 1391) {
-                        str03 = 'selected="selected">';
-                    } else {
-                        str03 = '>';
-                    }
-                    if (cellvalue == 1392) {
-                        str04 = 'selected="selected">';
-                    } else {
-                        str04 = '>';
-                    }
-                    return '<select disabled><option value="1389" ' + str01 + 'Operativo</option>' +
-                        '<option value="1390" ' + str02 + 'Inoperativo</option>' +
-                        '<option value="1391" ' + str03 + 'En Abandono</option>' +
-                        '<option value="1392" ' + str04 + 'En Mantenimiento</option></select>';
+            	   var options= '<select disabled>';
+                    $.ajax({
+                        url:baseURL + "pages/almacenamiento/getTipoEstadoProductoLst",
+                        type:'POST',
+                        async:false,
+                        data:{},
+                        success:function(datos){
+                            for(i=0;i<datos['tipoEstadoProductoLst'].length;i++){
+                                if (cellvalue == datos['tipoEstadoProductoLst'][i].idMaestroColumna) {
+                                    options=options+'<option value='+ datos['tipoEstadoProductoLst'][i].idMaestroColumna +' selected="selected">' + datos['tipoEstadoProductoLst'][i]['descripcion'].toString() + '</option>';
+                                }else{
+                                    options=options+'<option value='+ datos['tipoEstadoProductoLst'][i].idMaestroColumna +'>' + datos['tipoEstadoProductoLst'][i]['descripcion'].toString() + '</option>';
+								}
+                            }
+                            options=options+'</select>';
+                        },
+                        error:errorAjax
+                    })
+                    return options;
                 }
             },
 			{name : "numeroProducto",width : 70,sortable : false,hidden: true,align : "center"}, // REQF-002 - BITMINDS
@@ -793,34 +784,25 @@ var mantenimientoCompartimiento ={
                     value: function() { return buildSelect(); }
                 },
                 formatter: function (cellvalue, options, rowObject, action) {
-                    var str01;
-                    var str02;
-                    var str03;
-                    var str04;
-                    if (cellvalue == 1389) {
-                        str01 = 'selected="selected">';
-                    } else {
-                        str01 = '>';
-                    }
-                    if (cellvalue == 1390) {
-                        str02 = 'selected="selected">';
-                    } else {
-                        str02 = '>';
-                    }
-                    if (cellvalue == 1391) {
-                        str03 = 'selected="selected">';
-                    } else {
-                        str03 = '>';
-                    }
-                    if (cellvalue == 1392) {
-                        str04 = 'selected="selected">';
-                    } else {
-                        str04 = '>';
-                    }
-                    return '<select id="idTipoEstado" name="idTipoEstado"><option value="1389" ' + str01 + 'Operativo</option>' +
-                        '<option value="1390" ' + str02 + 'Inoperativo</option>' +
-                        '<option value="1391" ' + str03 + 'En Abandono</option>' +
-                        '<option value="1392" ' + str04 + 'En Mantenimiento</option></select>';
+                    var options= '<select id="idTipoEstado" name="idTipoEstado">';
+                    $.ajax({
+                        url:baseURL + "pages/almacenamiento/getTipoEstadoProductoLst",
+                        type:'POST',
+                        async:false,
+                        data:{},
+                        success:function(datos){
+                            for(i=0;i<datos['tipoEstadoProductoLst'].length;i++){
+                                if (cellvalue == datos['tipoEstadoProductoLst'][i].idMaestroColumna) {
+                                    options=options+'<option value='+ datos['tipoEstadoProductoLst'][i].idMaestroColumna +' selected="selected">' + datos['tipoEstadoProductoLst'][i]['descripcion'].toString() + '</option>';
+                                }else{
+                                    options=options+'<option value='+ datos['tipoEstadoProductoLst'][i].idMaestroColumna +'>' + datos['tipoEstadoProductoLst'][i]['descripcion'].toString() + '</option>';
+                                }
+                            }
+                            options=options+'</select>';
+                        },
+                        error:errorAjax
+                    })
+                    return options;
                 }
             },
 			{name : "numeroProducto",width : 70,sortable : false,hidden: false,align : "center"},

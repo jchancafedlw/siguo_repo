@@ -186,7 +186,7 @@ public class AlmacenamientoCilindroGnvController {
 			model.addAttribute("cilindroGnvModuloLst", cilindroGnvModuloLst);
 
 		List<MaestroColumnaDTO> tipoEstadoLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion("TIPO_ESTADO_CILGNV",Constantes.APPLICACION);
+				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_CILGNV,Constantes.APPLICACION);
 		if(tipoEstadoLst!=null && tipoEstadoLst.size()>0)
 			model.addAttribute("tipoEstadoLst", tipoEstadoLst);
 
@@ -196,22 +196,18 @@ public class AlmacenamientoCilindroGnvController {
 			model.addAttribute("mesLst", mesLst);
 
 		List<MaestroColumnaDTO> paisLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion("PAIS", Constantes.APPLICACION);
+				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_PAIS, Constantes.APPLICACION);
 		if (paisLst != null && paisLst.size() > 0)
 			model.addAttribute("paisLst", paisLst);
 
 		List<MaestroColumnaDTO> tipoCilindroLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion("TIPO_CILINDRO_CILGNV",Constantes.APPLICACION);
-		if(tipoCilindroLst!=null && tipoCilindroLst.size()>0)
+				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNV,Constantes.APPLICACION);
+		if(tipoCilindroLst!=null && tipoCilindroLst.size()>0) {
 			model.addAttribute("tipoCilindroLst", tipoCilindroLst);
-
-		List<MaestroColumnaDTO> tipoMaterialLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion("TIPO_MATERIAL_CILGNV",Constantes.APPLICACION);
-		if(tipoMaterialLst!=null && tipoMaterialLst.size()>0)
-			model.addAttribute("tipoMaterialLst", tipoMaterialLst);
+		}
 
 		List<MaestroColumnaDTO> tipoResultadoLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion("TIPO_RES_RPRB_CILGNV",Constantes.APPLICACION);
+				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_RES_RPRB_CILGNV,Constantes.APPLICACION);
 		if(tipoResultadoLst!=null && tipoResultadoLst.size()>0)
 			model.addAttribute("tipoResultadoLst", tipoResultadoLst);
 
@@ -228,6 +224,27 @@ public class AlmacenamientoCilindroGnvController {
 		}
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_CILINDROGNV;
 	}
+
+	// REQF-005 - BITMINDS - Inicio
+	@RequestMapping(value = "/getTipoMaterialCilindroLst", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object> getTipoMaterialCilindroLst(
+			String codigoTipoCilindro, HttpServletRequest request, HttpSession session, Model model){
+		Map<String, Object> resultado = new HashMap<String, Object>();
+		try {
+			List<MaestroColumnaDTO> tipoMaterialCilindroLst =
+					maestroColumnaServiceNeg
+							.findByDominioAplicacionCodigo(
+									Constantes.DOMINIO_TIPO_MATERIAL_CILGNV,
+									Constantes.APPLICACION, codigoTipoCilindro);
+			if(tipoMaterialCilindroLst!=null && tipoMaterialCilindroLst.size()>0) {
+				resultado.put("tipoMaterialCilindroLst",tipoMaterialCilindroLst);
+			}
+		} catch (Exception e) {
+			LOG.error("Error en getTipoMaterialCilindroLst,",e);
+		}
+		return resultado;
+	}
+	// REQF-005 - BITMINDS - Fin
 
 	@RequestMapping(value = "/guardarMantenimientoCilindroGnv", method = RequestMethod.POST)
 	public @ResponseBody Map<String, Object> guardarMantenimientoCilindroGnv(

@@ -45,7 +45,6 @@ import javax.xml.bind.annotation.XmlRootElement;
                     "and mc.aplicacion = :aplicacion " +
                     "and mc.descripcion= :descripcion " +
                     "and mc.estado='1' order by mc.descripcion ")
-            
 })
 public class MdiMaestroColumna extends Auditoria {
 	private static final long serialVersionUID = 1L;

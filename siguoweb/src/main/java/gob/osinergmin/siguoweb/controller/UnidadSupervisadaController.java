@@ -124,7 +124,9 @@ public class UnidadSupervisadaController {
 				model.addAttribute("sectorLst", sectorLst);
 			}
 			List<MaestroColumnaDTO> compAlmaLst =
-					maestroColumnaServiceNeg.findByDominioAplicacion("UNID_OPER_COMP_ALMA", "SIGUO");
+					maestroColumnaServiceNeg.findByDominioAplicacion(
+							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA,
+							gob.osinergmin.siguoweb.util.Constantes.APPLICACION);
 			if(compAlmaLst != null && compAlmaLst.size() > 0)
 				model.addAttribute("compAlmaLst", compAlmaLst);
 			//REQF-007 - BITMINDS - Fin

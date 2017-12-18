@@ -20,6 +20,7 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.dto.ProvinciaViewDTO;
 import gob.osinergmin.siguoweb.service.AlmacenamientoService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
@@ -53,8 +54,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
-import static gob.osinergmin.siguoweb.util.Constantes.ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO;
-
 @Controller
 @RequestMapping("/almacenamiento")
 public class AlmacenamientoTanquesController {
@@ -80,10 +79,29 @@ public class AlmacenamientoTanquesController {
 		//cambiar el usuario
 		sesion.setAttribute(Constantes.SESION_USUARIO, Constantes.getUsuario(request));				
 		log.info("procesando GET para RequestMapping /abrirAlmacenamiento");
-		
 		return ConstantesWeb.Navegacion.PAGE_MANTENIMIENTO_ALMACENAMIENTO;
 	}
-    
+
+	// REQF-002 - BITMINDS - Inicio
+	@RequestMapping(value = "/getTipoEstadoProductoLst", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object> getTipoEstadoProductoLst(
+			HttpServletRequest request, HttpSession session, Model model){
+		Map<String, Object> resultado = new HashMap<String, Object>();
+		try {
+			List<MaestroColumnaDTO> tipoEstadoProductoLst =
+					maestroColumnaServiceNeg.findByDominioAplicacion(
+							Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+							Constantes.APPLICACION);
+			if(tipoEstadoProductoLst!=null && tipoEstadoProductoLst.size()>0) {
+				resultado.put("tipoEstadoProductoLst",tipoEstadoProductoLst);
+			}
+		} catch (Exception e) {
+			log.error("Error en getTipoEstadoProductoLst,",e);
+		}
+		return resultado;
+	}
+	// REQF-002 - BITMINDS - Fin
+
     @RequestMapping(value = "/abrirMantenimientoAlmacenamiento", method = RequestMethod.POST)
     public String abrirMantenimientoAlmacenamiento (String accion,AlmacenamientoDTO almacenamiento, HttpSession sesion, Model model ) throws UnidadMedidaException {	
         log.info("abrirMantenimientoAlmacenamiento");
@@ -115,9 +133,21 @@ public class AlmacenamientoTanquesController {
         }
                 
         // REQF-002 - BITMINDS - Inicio
-        List<MaestroColumnaDTO> listaTipoTanqueCL = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_CL,Constantes.APPLICACION);
-        if(listaTipoTanqueCL!=null && listaTipoTanqueCL.size()>0)
-        	model.addAttribute("listadoTipoTanqueCL", listaTipoTanqueCL); 
+        List<MaestroColumnaDTO> listaTipoTanqueCL = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_TANCL,Constantes.APPLICACION);
+		if(listaTipoTanqueCL!=null && listaTipoTanqueCL.size()>0) {
+			for (MaestroColumnaDTO maestroColumnaDTO : listaTipoTanqueCL) {
+				if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_CILINDRICO)) {
+					model.addAttribute("tipoTanqueCilindrico", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_ELIPTICO)) {
+					model.addAttribute("tipoTanqueEliptico", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_RECTANGULAR)) {
+					model.addAttribute("tipoTanqueRectangular", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_CUADRADO)) {
+					model.addAttribute("tipoTanqueCuadrado", maestroColumnaDTO);
+				}
+			}
+			model.addAttribute("listadoTipoTanqueCL", listaTipoTanqueCL);
+		}
 
         List<MaestroColumnaDTO> listaTipoPared = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_PARED,Constantes.APPLICACION);
         if(listaTipoPared!=null && listaTipoPared.size()>0)
@@ -127,7 +157,7 @@ public class AlmacenamientoTanquesController {
         if(listaTipoMaterial!=null && listaTipoMaterial.size()>0)
         	model.addAttribute("listadoTipoMaterial", listaTipoMaterial);            
   
-        List<MaestroColumnaDTO> listaTipoEstado = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_TANQUE_CL,Constantes.APPLICACION);
+        List<MaestroColumnaDTO> listaTipoEstado = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_TANCL,Constantes.APPLICACION);
         if(listaTipoEstado!=null && listaTipoEstado.size()>0)
         	model.addAttribute("listadoTipoEstado", listaTipoEstado);            
 
@@ -153,7 +183,7 @@ public class AlmacenamientoTanquesController {
     public @ResponseBody Map<String, Object> findAlmacenamientos(Long idUnidadSupervisada, int rows, int page, HttpSession sesion,HttpServletRequest request) {
     	log.info("-- findAlmacenamientos --");
     	Map<String, Object> map = new HashMap<String, Object>();
-    	
+
 		try {
 			log.info("procesando GET para RequestMapping de /findAlmacenamientos");
 			
@@ -164,7 +194,7 @@ public class AlmacenamientoTanquesController {
 				almacenamientoDTO.setIdUnidadSupervisada(idUnidadSupervisada);
 				listaAlmacenamiento = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
 			}
-			
+
 			Long numeroAlmacenamiento=0L;
 			for(AlmacenamientoDTO registro: listaAlmacenamiento){
 				numeroAlmacenamiento++;
@@ -407,7 +437,14 @@ public class AlmacenamientoTanquesController {
         			if (compartimiento.getIdTipoEstado() != null) {
 						productoXCompartimientoDto.setIdTipoEstado(compartimiento.getIdTipoEstado().getIdMaestroColumna());
 					} else {
-						productoXCompartimientoDto.setIdTipoEstado(ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO);
+        				List<MaestroColumnaDTO> tipoEstadoProductoInoperativoLst =
+								maestroColumnaServiceNeg
+										.findByDominioAplicacionCodigo(
+												Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+												Constantes.APPLICACION,
+												Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_INOPERATIVO);
+						productoXCompartimientoDto.setIdTipoEstado(
+								tipoEstadoProductoInoperativoLst.get(0).getIdMaestroColumna());
 					}
         			almacenamientoService.updateProductoXCompartimiento(compartimiento, usuarioDTO, productoXCompartimientoDto);
         		}
@@ -655,7 +692,9 @@ public class AlmacenamientoTanquesController {
 							productoXCompartimiento.setNumeroCompartimiento(numeroCompartimiento);
 							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
 							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
-							
+							// REQF-002 - BITMINDS - Inicio
+							productoXCompartimiento.setIdTipoEstado(productoXCompartimiento.getIdTipoEstado());
+							// REQF-002 - BITMINDS - Fin
 							listaProductoXCompartimiento.add(productoXCompartimiento);
 						}
 					}
@@ -669,6 +708,9 @@ public class AlmacenamientoTanquesController {
 							productoXCompartimiento.setNumeroCompartimiento(BigInteger.valueOf(numero));
 							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
 							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
+							// REQF-002 - BITMINDS - Inicio
+							productoXCompartimiento.setIdTipoEstado(productoXCompartimiento.getIdTipoEstado());
+							// REQF-002 - BITMINDS - Fin
 							listaProductoXCompartimiento.add(productoXCompartimiento);
 						}
 					}

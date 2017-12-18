@@ -144,14 +144,11 @@ public class AlmacenamientoBalonesGLPController {
 															HttpSession session, Model model){
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
-        
-			
 			UsuarioDTO usuarioDTO = new UsuarioDTO();
 	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
 	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
 	     
 	        salida= balonesGLPService.eliminarBalonGLP(idBalon, usuarioDTO);
-	        
 		} catch (Exception e) {
 			   salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
 			   salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);

@@ -197,21 +197,7 @@ var constant = {
 	            }
 	            //Ajuste - mdiosesf - Fin
 	        }
-	    },
-		cilindroGnv: {
-			idTipoCilindro01: "1400",
-			idTipoCilindro02: "1401",
-			idTipoCilindro03: "1402",
-			idTipoCilindro04: "1403",
-			idTipoMaterial01: "1404",
-			idTipoMaterial02: "1405",
-			idTipoMaterial03: "1406",
-			idTipoMaterial04: "1407",
-			tipoMaterial01: "Acero",
-			tipoMaterial02: "Cilindro interno metálico, recubierto la parte cilindrica con un filamento continuo impregnado - fibra de vidrio",
-			tipoMaterial03: "Cilindro interno metálico, recubierto con un filamento continuo impregnado - fibra de vidrio",
-			tipoMaterial04: "Cilindro interno no metálico, recubierto con un filamento continuo impregnado en resina - fibra de vidrio"
-		}
+	    }
 };
 
 /*

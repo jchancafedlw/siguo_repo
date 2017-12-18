@@ -134,7 +134,7 @@ public class AlmacenamientoCilindroClController {
         LOG.info("AlmacenamientoCilindroClController - abrirMantenimientoCilindroCl - Inicio");
 
         List<MaestroColumnaDTO> tipoEstadoLst =
-                maestroColumnaServiceNeg.findByDominioAplicacion("TIPO_ESTADO_CILCL",Constantes.APPLICACION);
+                maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_CILCL,Constantes.APPLICACION);
         if(tipoEstadoLst!=null && tipoEstadoLst.size()>0)
             model.addAttribute("tipoEstadoLst", tipoEstadoLst);
 

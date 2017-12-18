@@ -12,9 +12,16 @@
 * 
 */ 
 package gob.osinergmin.siguoweb.service.impl;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.inject.Inject;
 import javax.persistence.Query;
+
+import gob.osinergmin.siguoweb.domain.PghOrgaActiModuSecc;
+import gob.osinergmin.siguoweb.domain.PghSeccion;
+import gob.osinergmin.siguoweb.dto.SeccionDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -156,4 +163,21 @@ public class OrgaActiModuSeccServiceImpl implements OrgaActiModuSeccService {
 		}
 		return query;
 	}
+
+	// REQF-007 - BITMINDS - Inicio
+	@Transactional(readOnly=true)
+	public List<OrgaActiModuSeccDTO> getByIdSeccion(SeccionDTO seccionDto) {
+		List<OrgaActiModuSeccDTO> orgaActiModuSeccDtoLst = null;
+		try {
+			Map<String, Object> parameters = new HashMap<String, Object>();
+			parameters.put("idSeccion", seccionDto.getIdSeccion());
+			parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+			List<PghOrgaActiModuSecc> pghOrgaActiModuSeccLst = crud.findByNamedQuery("PghOrgaActiModuSecc.findByIdSeccion", parameters);
+			orgaActiModuSeccDtoLst = OrgaActiModuSeccBuilder.toListOrgaActiModuSeccDto(pghOrgaActiModuSeccLst);
+		} catch (Exception ex) {
+			LOG.error("Error OrgaActiModuSeccServiceImpl - getByIdSeccion: " + ex.getMessage());
+		}
+		return orgaActiModuSeccDtoLst;
+	}
+	// REQF-007 - BITMINDS - Fin
 }

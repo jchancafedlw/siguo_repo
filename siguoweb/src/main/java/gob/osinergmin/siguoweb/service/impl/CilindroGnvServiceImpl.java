@@ -1,17 +1,12 @@
 package gob.osinergmin.siguoweb.service.impl;
 
-import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
-import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
-import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.mdicommon.domain.dto.*;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnv;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnvModulo;
 import gob.osinergmin.siguoweb.domain.builder.CilindroGnvBuilder;
-import gob.osinergmin.siguoweb.service.CilindroGnvModuloService;
-import gob.osinergmin.siguoweb.service.CilindroGnvService;
-import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.service.*;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import org.slf4j.Logger;
@@ -33,6 +28,10 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
     private CrudService crudService;
     @Inject
     private CilindroGnvModuloService cilindroGnvModuloService;
+    @Inject
+    private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
+    @Inject
+    private UnidadMedidaService unidadMedidaServiceNeg;
 
     @Override
     @Transactional
@@ -74,7 +73,13 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
         try {
             CilindroGnvModuloDTO cilindroGnvModuloDto = new CilindroGnvModuloDTO();
             cilindroGnvModuloDto = cilindroGnvModuloService.getById(cilindroGnvDto.getIdModulo().getIdModulo());
-            if (cilindroGnvModuloDto.getNumeroCilindros().equals(Constantes.CANTIDAD_MAXIMA_CILINDROS_CILINDRO_GNV_MODULO)) {
+            List<MaestroColumnaDTO> maestroColumnaDTO =
+                    maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+                            Constantes.DOMINIO_CANT_MAX_CIL_X_MOD_CILGNV,
+                            Constantes.APPLICACION,
+                            Constantes.CODIGO_CANT_MAX_CIL_X_MOD_CILGNV);
+            BigInteger cantMaxCilXMod = new BigInteger(maestroColumnaDTO.get(0).getDescripcion());
+            if (cilindroGnvModuloDto.getNumeroCilindros().equals(cantMaxCilXMod)) {
                 resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
                 resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE_CILINDROGNV);
                 return resultado;
@@ -82,8 +87,19 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
             PghCilindroGnv pghCilindroGnv = CilindroGnvBuilder.getPghCilindroGnv(cilindroGnvDto);
             pghCilindroGnv.setDatosAuditoria(usuarioDto);
             pghCilindroGnv.setEstado(Constantes.CONSTANTE_ACTIVO);
-            pghCilindroGnv.setIdTipoEstado(new MdiMaestroColumna(Constantes.ID_TIPO_ESTADO_CILINDRO_GNV));
-            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(Constantes.ID_TIPO_UM_CILINDRO_GNV));
+
+            List<MaestroColumnaDTO> tipoEstadoCilGnvOperativoLst =
+                    maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+                            Constantes.DOMINIO_TIPO_ESTADO_CILGNV,
+                            Constantes.APPLICACION,
+                            Constantes.CODIGO_TIPO_ESTADO_CILGNV_OPERATIVO);
+            pghCilindroGnv.setIdTipoEstado(
+                    new MdiMaestroColumna(tipoEstadoCilGnvOperativoLst.get(0).getIdMaestroColumna()));
+
+            List<UnidadMedidaDTO> unidadMedidaCilGnv =
+                    unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(
+                            Constantes.ABREVIATURA_UNIDAD_MEDIDA_CILGNV);
+            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(unidadMedidaCilGnv.get(0).getIdUnidadMedida()));
 
             crudService.create(pghCilindroGnv);
             resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -105,7 +121,11 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
             PghCilindroGnv pghCilindroGnv = CilindroGnvBuilder.getPghCilindroGnv(cilindroGnvDto);
             pghCilindroGnv.setDatosAuditoria(usuarioDto);
             pghCilindroGnv.setEstado(Constantes.CONSTANTE_ACTIVO);
-            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(Constantes.ID_TIPO_UM_CILINDRO_GNV));
+
+            List<UnidadMedidaDTO> unidadMedidaCilGnv =
+                    unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(
+                            Constantes.ABREVIATURA_UNIDAD_MEDIDA_CILGNV);
+            pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(unidadMedidaCilGnv.get(0).getIdUnidadMedida()));
             crudService.update(pghCilindroGnv);
             resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
             resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);

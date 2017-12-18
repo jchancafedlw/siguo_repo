@@ -1,11 +1,7 @@
 package gob.osinergmin.siguoweb.service.impl;
 
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
-import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
-import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.mdicommon.domain.dto.*;
 import gob.osinergmin.mdicommon.domain.in.ObtenerProductosInRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerProductosOutRO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
@@ -26,6 +22,7 @@ import gob.osinergmin.siguoweb.dto.ProductoCompartimientoViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.AlmacenamientoService;
 import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.service.builderWS.ProductoCompartimientoWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.AlmacenamientoException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
@@ -57,7 +54,10 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	
 	@Inject
 	private ProductoEndpoint productoEndpoint;
-	
+
+	@Inject
+	private MaestroColumnaServiceNeg maestroColumnaServiceNeg; 	// REQF-002 - BITMINDS
+
 	/* OSINE_SFS-598 - RSIS 11 - Inicio */
 	@Override
 	@Transactional
@@ -66,9 +66,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         List<AlmacenamientoDTO> listado=null;
         try{
         	Query query = getFindQueryAlmacenamiento(almacenamiento);
-            
         	listado= AlmacenamientoBuilder.toListAlmacenamientoDto(query.getResultList());
-
         }catch(Exception e){
             LOG.error("error en listarAlmacenamientos",e);
         }
@@ -83,12 +81,10 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			if(filtro.getIdUnidadSupervisada()!=null && !filtro.getIdUnidadSupervisada().equals("")){
                 query = crudService.getEm().createNamedQuery("PghAlmacenamiento.findByUnidad");
             }
-			
 			if(filtro.getIdUnidadSupervisada()!=null){
 	        	query.setParameter("idUnidadSupervisada",filtro.getIdUnidadSupervisada());
 	        	query.setParameter("estado","1");
 	        }
-			
 		}catch(Exception e){
 			LOG.error("Error getFindQuery: "+e.getMessage());
 		}
@@ -106,8 +102,15 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			PghAlmacenamiento registro = AlmacenamientoBuilder.getPghAlmacenamiento(almacenamiento);
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
+        	// REQF-002 - BITMINDS - Inicio
+			List<MaestroColumnaDTO> tipoEstadoInoperativoLst =
+					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_TANCL,
+							gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+							gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_TANCL_INOPERATIVO);
         	registro.setIdTipoEstado(
-        			new MdiMaestroColumna(gob.osinergmin.siguoweb.util.Constantes.ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+        			new MdiMaestroColumna(tipoEstadoInoperativoLst.get(0).getIdMaestroColumna()));
+			// REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
 			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -147,88 +150,106 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            registro.setFechaInstalacion(almacenamiento.getFechaInstalacion());
 	            registro.setNombreFabricante(almacenamiento.getNombreFabricante());
 				registro.setIdTipoTanque(almacenamiento.getIdTipoTanque());
-				switch (almacenamiento.getIdTipoTanque().intValue()) {
-					case ID_TIPO_TANQUE_TANQUE_CL_CILINDRICO:
-						// Cilindrico
-						registro.setLongitud(almacenamiento.getLongitud());
-						registro.setIdUnidadMedidaLongitud(almacenamiento.getIdUnidadMedidaLongitud());
-						registro.setDiametro(almacenamiento.getDiametro());
-						registro.setIdUnidadMedidaDiametro(almacenamiento.getIdUnidadMedidaDiametro());
 
-						registro.setEjeMayor(null);
-						registro.setIdUnidadEjeMayor(null);
-						registro.setEjeMenor(null);
-						registro.setIdUnidadEjeMenor(null);
-						registro.setProfundidad(null);
-						registro.setIdUnidadProfundidad(null);
-						registro.setAlto(null);
-						registro.setIdUnidadAlto(null);
-						registro.setAncho(null);
-						registro.setIdUnidadAncho(null);
-						registro.setLado(null);
-						registro.setIdUnidadLado(null);
-						break;
-					case ID_TIPO_TANQUE_TANQUE_CL_ELIPTICO:
-						// Eliptico
-						registro.setEjeMayor(almacenamiento.getEjeMayor());
-						registro.setIdUnidadEjeMayor(almacenamiento.getIdUnidadEjeMayor());
-						registro.setEjeMenor(almacenamiento.getEjeMenor());
-						registro.setIdUnidadEjeMenor(almacenamiento.getIdUnidadEjeMenor());
-						registro.setProfundidad(almacenamiento.getProfundidad());
-						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+				List<MaestroColumnaDTO> tipoTanqueCilindricoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_TANQUE_TANCL,
+								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_TANQUE_TANCL_CILINDRICO);
+				List<MaestroColumnaDTO> tipoTanqueElipticoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_TANQUE_TANCL,
+								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_TANQUE_TANCL_ELIPTICO);
+				List<MaestroColumnaDTO> tipoTanqueRectangularLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_TANQUE_TANCL,
+								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_TANQUE_TANCL_RECTANGULAR);
+				List<MaestroColumnaDTO> tipoTanqueCuadradoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_TANQUE_TANCL,
+								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_TANQUE_TANCL_CUADRADO);
 
-						registro.setLongitud(null);
-						registro.setIdUnidadMedidaLongitud(null);
-						registro.setDiametro(null);
-						registro.setIdUnidadMedidaDiametro(null);
-						registro.setAlto(null);
-						registro.setIdUnidadAlto(null);
-						registro.setAncho(null);
-						registro.setIdUnidadAncho(null);
-						registro.setLado(null);
-						registro.setIdUnidadLado(null);
-						break;
-					case ID_TIPO_TANQUE_TANQUE_CL_RECTANGULAR:
-						// Rectangular
-						registro.setAlto(almacenamiento.getAlto());
-						registro.setIdUnidadAlto(almacenamiento.getIdUnidadAlto());
-						registro.setAncho(almacenamiento.getAncho());
-						registro.setIdUnidadAncho(almacenamiento.getIdUnidadAncho());
-						registro.setProfundidad(almacenamiento.getProfundidad());
-						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+				if (almacenamiento.getIdTipoTanque().equals(tipoTanqueCilindricoLst.get(0).getIdMaestroColumna())) {
+					// Cilindrico
+					registro.setLongitud(almacenamiento.getLongitud());
+					registro.setIdUnidadMedidaLongitud(almacenamiento.getIdUnidadMedidaLongitud());
+					registro.setDiametro(almacenamiento.getDiametro());
+					registro.setIdUnidadMedidaDiametro(almacenamiento.getIdUnidadMedidaDiametro());
 
-						registro.setLongitud(null);
-						registro.setIdUnidadMedidaLongitud(null);
-						registro.setDiametro(null);
-						registro.setIdUnidadMedidaDiametro(null);
-						registro.setEjeMayor(null);
-						registro.setIdUnidadEjeMayor(null);
-						registro.setEjeMenor(null);
-						registro.setIdUnidadEjeMenor(null);
-						registro.setLado(null);
-						registro.setIdUnidadLado(null);
-						break;
-					case ID_TIPO_TANQUE_TANQUE_CL_CUADRADO:
-						// Cuadrado
-						registro.setLado(almacenamiento.getLado());
-						registro.setIdUnidadLado(almacenamiento.getIdUnidadLado());
-						registro.setProfundidad(almacenamiento.getProfundidad());
-						registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+					registro.setEjeMayor(null);
+					registro.setIdUnidadEjeMayor(null);
+					registro.setEjeMenor(null);
+					registro.setIdUnidadEjeMenor(null);
+					registro.setProfundidad(null);
+					registro.setIdUnidadProfundidad(null);
+					registro.setAlto(null);
+					registro.setIdUnidadAlto(null);
+					registro.setAncho(null);
+					registro.setIdUnidadAncho(null);
+					registro.setLado(null);
+					registro.setIdUnidadLado(null);
+				} else if (almacenamiento.getIdTipoTanque().equals(tipoTanqueElipticoLst.get(0).getIdMaestroColumna())) {
+					// Eliptico
+					registro.setEjeMayor(almacenamiento.getEjeMayor());
+					registro.setIdUnidadEjeMayor(almacenamiento.getIdUnidadEjeMayor());
+					registro.setEjeMenor(almacenamiento.getEjeMenor());
+					registro.setIdUnidadEjeMenor(almacenamiento.getIdUnidadEjeMenor());
+					registro.setProfundidad(almacenamiento.getProfundidad());
+					registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
 
-						registro.setLongitud(null);
-						registro.setIdUnidadMedidaLongitud(null);
-						registro.setDiametro(null);
-						registro.setIdUnidadMedidaDiametro(null);
-						registro.setEjeMayor(null);
-						registro.setIdUnidadEjeMayor(null);
-						registro.setEjeMenor(null);
-						registro.setIdUnidadEjeMenor(null);
-						registro.setAlto(null);
-						registro.setIdUnidadAlto(null);
-						registro.setAncho(null);
-						registro.setIdUnidadAncho(null);
-						break;
+					registro.setLongitud(null);
+					registro.setIdUnidadMedidaLongitud(null);
+					registro.setDiametro(null);
+					registro.setIdUnidadMedidaDiametro(null);
+					registro.setAlto(null);
+					registro.setIdUnidadAlto(null);
+					registro.setAncho(null);
+					registro.setIdUnidadAncho(null);
+					registro.setLado(null);
+					registro.setIdUnidadLado(null);
+				} else if (almacenamiento.getIdTipoTanque().equals(tipoTanqueRectangularLst.get(0).getIdMaestroColumna())) {
+					// Rectangular
+					registro.setAlto(almacenamiento.getAlto());
+					registro.setIdUnidadAlto(almacenamiento.getIdUnidadAlto());
+					registro.setAncho(almacenamiento.getAncho());
+					registro.setIdUnidadAncho(almacenamiento.getIdUnidadAncho());
+					registro.setProfundidad(almacenamiento.getProfundidad());
+					registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+
+					registro.setLongitud(null);
+					registro.setIdUnidadMedidaLongitud(null);
+					registro.setDiametro(null);
+					registro.setIdUnidadMedidaDiametro(null);
+					registro.setEjeMayor(null);
+					registro.setIdUnidadEjeMayor(null);
+					registro.setEjeMenor(null);
+					registro.setIdUnidadEjeMenor(null);
+					registro.setLado(null);
+					registro.setIdUnidadLado(null);
+				} else if (almacenamiento.getIdTipoTanque().equals(tipoTanqueCuadradoLst.get(0).getIdMaestroColumna())) {
+					// Cuadrado
+					registro.setLado(almacenamiento.getLado());
+					registro.setIdUnidadLado(almacenamiento.getIdUnidadLado());
+					registro.setProfundidad(almacenamiento.getProfundidad());
+					registro.setIdUnidadProfundidad(almacenamiento.getIdUnidadProfundidad());
+
+					registro.setLongitud(null);
+					registro.setIdUnidadMedidaLongitud(null);
+					registro.setDiametro(null);
+					registro.setIdUnidadMedidaDiametro(null);
+					registro.setEjeMayor(null);
+					registro.setIdUnidadEjeMayor(null);
+					registro.setEjeMenor(null);
+					registro.setIdUnidadEjeMenor(null);
+					registro.setAlto(null);
+					registro.setIdUnidadAlto(null);
+					registro.setAncho(null);
+					registro.setIdUnidadAncho(null);
 				}
+
 	            registro.setIdMaterial(almacenamiento.getIdMaterial());
 	            registro.setEspesor(almacenamiento.getEspesor());
 	            registro.setIdUnidadEspesor(almacenamiento.getIdUnidadEspesor());
@@ -331,6 +352,30 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			pghAlmacenamiento = pghCompartimiento.getIdAlmacenamiento();
 			pghCompartimientoLst = pghAlmacenamiento.getPghCompartimientoList();
 		}
+		List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
+				maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+						gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+						gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+						gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO);
+
+		List<MaestroColumnaDTO> tipoEstadoTanClOperativoLst =
+				maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+						gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_TANCL,
+						gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+						gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVO);
+
+		List<MaestroColumnaDTO> tipoEstadoTanClOperativoParcialLst =
+				maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+						gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_TANCL,
+						gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+						gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVOPARCIAL);
+
+		List<MaestroColumnaDTO> tipoEstadoTanClInoperativoLst =
+				maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+						gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_TANCL,
+						gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+						gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_TANCL_INOPERATIVO);
+
 		int compartimientosEstadoZero = 0;
 		int compartimientoEstadoActivo = 0;
 		int compartimientoSinProductos = 0;
@@ -338,7 +383,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		int compartimientoProductoInactivo = 0;
 		int compartimientoProductoEstadoZero = 0;
 		for (PghCompartimiento pghCompartimiento: pghCompartimientoLst) {
-			if (pghCompartimiento.getEstado().equals("0")) {
+			if (pghCompartimiento.getEstado().equals(ConstantesWeb.CONSTANTE_INACTIVO)) {
 				compartimientosEstadoZero++;
 			} else {
 				compartimientoEstadoActivo++;
@@ -348,10 +393,10 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 					List<PghProductoXCompartimiento> pghProductoXCompartimientoLst =
 							pghCompartimiento.getPghProductoXCompartimientoList();
 					for (PghProductoXCompartimiento pghProductoXCompartimiento : pghProductoXCompartimientoLst) {
-						if (pghProductoXCompartimiento.getEstado().equals("0")) {
+						if (pghProductoXCompartimiento.getEstado().equals(ConstantesWeb.CONSTANTE_INACTIVO)) {
 							compartimientoProductoEstadoZero++;
 						} else {
-							if (pghProductoXCompartimiento.getIdTipoEstado() == ID_TIPO_ESTADO_PRODUCTO_OPERATIVO) {
+							if (pghProductoXCompartimiento.getIdTipoEstado().equals(tipoEstadoProductoOperativoLst.get(0).getIdMaestroColumna())) {
 								compartimientoProductoActivo++;
 							} else {
 								compartimientoProductoInactivo++;
@@ -362,18 +407,18 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			}
 		}
 		if (pghCompartimientoLst.size() == compartimientosEstadoZero) {
-			pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+			pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoTanClInoperativoLst.get(0).getIdMaestroColumna()));
 		} else {
 			if (compartimientoEstadoActivo == compartimientoSinProductos) {
-				pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+				pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoTanClInoperativoLst.get(0).getIdMaestroColumna()));
 			} else {
 				if (compartimientoEstadoActivo == compartimientoProductoActivo) {
-					pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_OPERATIVO_TANQUE_CL));
+					pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoTanClOperativoLst.get(0).getIdMaestroColumna()));
 				} else {
 					if (compartimientoEstadoActivo == compartimientoProductoInactivo) {
-						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_INOPERATIVO_TANQUE_CL));
+						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoTanClInoperativoLst.get(0).getIdMaestroColumna()));
 					} else {
-						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_OPERATIVOPARCIAL_TANQUE_CL));
+						pghAlmacenamiento.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoTanClOperativoParcialLst.get(0).getIdMaestroColumna()));
 					}
 				}
 			}
@@ -394,8 +439,13 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
         	// REQF-002 - BITMINDS - Inicio
+			List<MaestroColumnaDTO> tipoEstadoProductoInoperativoLst =
+					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+							gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+							gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_INOPERATIVO);
 			registro.setIdTipoEstado(
-			        new MdiMaestroColumna(ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO));
+			        new MdiMaestroColumna(tipoEstadoProductoInoperativoLst.get(0).getIdMaestroColumna()));
 			// REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
 			retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(registro));
@@ -429,7 +479,13 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			if (compartimiento.getIdTipoEstado() != null) {
 				registro.setIdTipoEstado(new MdiMaestroColumna(compartimiento.getIdTipoEstado().getIdMaestroColumna()));
 			} else {
-				registro.setIdTipoEstado(new MdiMaestroColumna(ID_TIPO_ESTADO_PRODUCTO_INOPERATIVO));
+				List<MaestroColumnaDTO> tipoEstadoProductoInoperativoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_INOPERATIVO);
+				registro.setIdTipoEstado(
+						new MdiMaestroColumna(tipoEstadoProductoInoperativoLst.get(0).getIdMaestroColumna()));
 			}
 			// REQF-002 - BTIMINDS - Fin
             crudService.update(registro);
@@ -460,10 +516,10 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             	ProductoXCompartimientoDTO filtro = new ProductoXCompartimientoDTO();
             	filtro.setIdCompartimiento(compartimiento.getIdCompartimiento());
             	for(ProductoXCompartimientoDTO productoXCompartimiento : listarProductosXCompartimiento(filtro)){
-                    eliminarProductoXCompartimiento(productoXCompartimiento.getIdProductoXCompartimiento(), ConstantesWeb.CONSTANTE_INACTIVO, usuario);
+                    eliminarProductoXCompartimiento(
+                    		productoXCompartimiento.getIdProductoXCompartimiento(), ConstantesWeb.CONSTANTE_INACTIVO, usuario);
             	}
             }
-            
         }catch(Exception ex){
             LOG.error("error eliminarCompartimientoTanque",ex);
         }
@@ -520,7 +576,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
         	// REQF-002 - BITMINDS - Inicio
-        	registro.setIdTipoEstado(ID_TIPO_ESTADO_PRODUCTO_OPERATIVO);
+			List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
+					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+							gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
+							gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO);
+        	registro.setIdTipoEstado(tipoEstadoProductoOperativoLst.get(0).getIdMaestroColumna());
             // REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
 			retorno.put("ProductoXCompartimiento",ProductoXCompartimientoBuilder.toProductoXCompartimientoDto(registro));
@@ -540,7 +601,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			CompartimientoDTO compartimientoDto, UsuarioDTO usuarioDto, ProductoXCompartimientoDTO productoXCompartimientoDto){
 		Map<String, Object> resultado = new HashMap<String, Object>();
 		try{
-			PghProductoXCompartimiento pghProductoXCompartimiento = crudService.find(productoXCompartimientoDto.getIdProductoXCompartimiento(), PghProductoXCompartimiento.class);
+			PghProductoXCompartimiento pghProductoXCompartimiento =
+					crudService.find(productoXCompartimientoDto.getIdProductoXCompartimiento(), PghProductoXCompartimiento.class);
 			pghProductoXCompartimiento.setIdTipoEstado(productoXCompartimientoDto.getIdTipoEstado());
 			pghProductoXCompartimiento.setDatosAuditoria(usuarioDto);
 			crudService.update(pghProductoXCompartimiento);
@@ -560,7 +622,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			String estado,UsuarioDTO usuario) {
 		ProductoXCompartimientoDTO retorno = null;
         try{
-        	PghProductoXCompartimiento registro = crudService.find(idProductoXCompartimiento, PghProductoXCompartimiento.class);
+        	PghProductoXCompartimiento registro =
+					crudService.find(idProductoXCompartimiento, PghProductoXCompartimiento.class);
             registro.setEstado(estado);
             registro.setDatosAuditoria(usuario);
             crudService.update(registro);

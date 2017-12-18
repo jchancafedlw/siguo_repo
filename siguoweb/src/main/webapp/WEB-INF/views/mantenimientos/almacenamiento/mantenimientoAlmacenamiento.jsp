@@ -18,7 +18,16 @@
 <html>
     <head>
         <script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/almacenamiento/mantenimientoAlmacenamiento.js" />' charset="utf-8"></script>
-        <link rel="stylesheet" href="/siguoweb/stylesheets/general.css" type="text/css" />	
+        <link rel="stylesheet" href="/siguoweb/stylesheets/general.css" type="text/css" />
+		<!-- REQF-002 - BITMINDS - Inicio -->
+		<script>
+			var idTipoTanque=[];
+            idTipoTanque.cilindrico = "${tipoTanqueCilindrico.idMaestroColumna}";
+            idTipoTanque.eliptico = "${tipoTanqueEliptico.idMaestroColumna}";
+            idTipoTanque.rectangular = "${tipoTanqueRectangular.idMaestroColumna}";
+            idTipoTanque.cuadrado = "${tipoTanqueCuadrado.idMaestroColumna}";
+		</script>
+		<!-- REQF-002 - BITMINDS - Fin -->
     </head>
     <body>
         
@@ -88,7 +97,7 @@
 			        	</div>
 			        	<div id="cilDim" class="
 					            <c:choose>
-								    <c:when test="${almacenamiento.idTipoTanque == '1369'}">
+								    <c:when test="${almacenamiento.idTipoTanque == tipoTanqueCilindrico.idMaestroColumna}">
 								    </c:when>    
 								    <c:otherwise>
 								        hidden 
@@ -118,7 +127,7 @@
 			        	</div>
 			            <div id="eliDim" class="d-block 
 					            <c:choose>
-								    <c:when test="${almacenamiento.idTipoTanque == '1370'}">
+								    <c:when test="${almacenamiento.idTipoTanque == tipoTanqueEliptico.idMaestroColumna}">
 								    </c:when>    
 								    <c:otherwise>
 								        hidden 
@@ -160,7 +169,7 @@
 			        	</div>
      				    <div id="cuadDim" class="
 					            <c:choose>
-								    <c:when test="${almacenamiento.idTipoTanque == '1372'}">
+								    <c:when test="${almacenamiento.idTipoTanque == tipoTanqueCuadrado.idMaestroColumna}">
 								    </c:when>    
 								    <c:otherwise>
 								        hidden 
@@ -190,7 +199,7 @@
 			        	</div>
 			        	<div id="rectDim" class="d-block 
 					            <c:choose>
-								    <c:when test="${almacenamiento.idTipoTanque == '1371'}">
+								    <c:when test="${almacenamiento.idTipoTanque == tipoTanqueRectangular.idMaestroColumna}">
 								    </c:when>    
 								    <c:otherwise>
 								        hidden 

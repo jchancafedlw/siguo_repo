@@ -1,12 +1,14 @@
 package gob.osinergmin.siguoweb.service.impl;
 
 import gob.osinergmin.mdicommon.domain.dto.CilindroClDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghCilindroCl;
 import gob.osinergmin.siguoweb.domain.builder.CilindroClBuilder;
 import gob.osinergmin.siguoweb.service.CilindroClService;
 import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import org.slf4j.Logger;
@@ -25,6 +27,8 @@ public class CilindroClServiceImpl implements CilindroClService{
     private static final Logger LOG = LoggerFactory.getLogger(CilindroClServiceImpl.class);
     @Inject
     private CrudService crudService;
+    @Inject
+    private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
 
     @Override
     @Transactional
@@ -66,10 +70,13 @@ public class CilindroClServiceImpl implements CilindroClService{
             pghCilindroCl.setDatosAuditoria(usuarioDto);
             pghCilindroCl.setEstado(Constantes.CONSTANTE_ACTIVO);
 
-            MdiMaestroColumna mdiMaestroColumna = new MdiMaestroColumna();
-            mdiMaestroColumna.setIdMaestroColumna(Constantes.ID_TIPO_ESTADO_CILINDRO_CL);
-            pghCilindroCl.setIdTipoEstado(mdiMaestroColumna);
-
+            List<MaestroColumnaDTO> tipoEstadoCilClOperativoLst =
+                    maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+                            Constantes.DOMINIO_TIPO_ESTADO_CILCL,
+                            Constantes.APPLICACION,
+                            Constantes.CODIGO_TIPO_ESTADO_CILCL_OPERATIVO);
+            pghCilindroCl.setIdTipoEstado(
+                    new MdiMaestroColumna(tipoEstadoCilClOperativoLst.get(0).getIdMaestroColumna()));
             crudService.create(pghCilindroCl);
             resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
             resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);

@@ -143,7 +143,7 @@
 									validate="[O]">
 								<option value="">--Seleccione--</option>
 								<c:forEach items="${tipoCilindroLst}" var="tc">
-									<option value='${tc.idMaestroColumna}' <c:if test="${(cilindroGnvDto.idTipoCilindro.idMaestroColumna == tc.idMaestroColumna)}">selected</c:if>>${tc.descripcion}</option>
+									<option value='${tc.idMaestroColumna}' codigo='${tc.codigo}' <c:if test="${(cilindroGnvDto.idTipoCilindro.idMaestroColumna == tc.idMaestroColumna)}">selected</c:if>>${tc.descripcion}</option>
 								</c:forEach>
 							</select>
 						</div>
@@ -153,7 +153,12 @@
 					<div class="col-12">
 						<div class="form-group">
 							<label for="idTipoMaterial">Material</label>
-							<textarea class="form-control osi-textarea" rows="2" id="idTipoMaterial" disabled></textarea>
+							<textarea
+									class="form-control osi-textarea"
+									rows="2"
+									id="idTipoMaterial"
+									value="plop"
+									disabled></textarea>
 						</div>
 					</div>
 					</div>

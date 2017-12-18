@@ -33,7 +33,15 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "PGH_ORGA_ACTI_MODU_SECC")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "PghOrgaActiModuSecc.findAll", query = "SELECT p FROM PghOrgaActiModuSecc p WHERE p.estado = '1'")})
+    @NamedQuery(
+            name = "PghOrgaActiModuSecc.findAll",
+            query = "SELECT p FROM PghOrgaActiModuSecc p WHERE p.estado = '1'"),
+        // REQF-007 - BITMINDS - Inicio
+    @NamedQuery(
+            name = "PghOrgaActiModuSecc.findByIdSeccion",
+            query = "SELECT p FROM PghOrgaActiModuSecc p WHERE p.idSeccion.idSeccion = :idSeccion AND p.estado = :estado")
+        // REQF-007 - BITMINDS - Fin
+})
 
 public class PghOrgaActiModuSecc extends Auditoria {
     private static final long serialVersionUID = 1L;
