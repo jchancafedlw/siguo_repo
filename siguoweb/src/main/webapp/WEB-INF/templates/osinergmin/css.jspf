@@ -21,6 +21,7 @@
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/fancytree/ui.fancytree.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/colorbox.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/template.css"  />
+<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/fancytree/ui.fancytree.css">
 
 
 <!-- validacion tomas -->

@@ -1,5 +1,5 @@
 /**
-* Resumen
+             * Resumen
 * Objeto			: MdiActividad.java
 * Descripción		: Objeto del modelo de dominio Mdi_Actividad.
 * PR de Creación	: OSINE_SFS-598-RSIS18.
@@ -48,8 +48,13 @@ import org.codehaus.jackson.annotate.JsonIgnore;
         @NamedQuery(
                 name = "MdiActividad.findBySector",
                 query = "SELECT m FROM MdiActividad m " +
-                        "WHERE m.idActividadPadre IS NULL AND m.estado=:estado")
+                        "WHERE m.idActividadPadre IS NULL AND m.estado=:estado"),
         // REQF-007 - BITMINDS - Fin
+        
+		// SYCTEL-ASS
+        @NamedQuery(name = "MdiActividad.findAll2", query = "SELECT m FROM MdiActividad m WHERE m.estado=:estado order by m.nombre"),
+        @NamedQuery(name = "MdiActividad.countAll", query = "SELECT count(m.idActividad) FROM MdiActividad m WHERE m.estado=:estado"),
+      
 })
 public class MdiActividad extends Auditoria {
     private static final long serialVersionUID = 1L;
@@ -87,7 +92,11 @@ public class MdiActividad extends Auditoria {
     @Column(name = "ID_ACTIVIDAD_PADRE")
     private Long idActividadPadre;
     @Column(name = "PLAZO_DESCARGO") 
-    private Long plazoDescargo; 
+    private Long plazoDescargo;
+    // SYCTEL-ASS	
+    @Column(name = "ORDEN_NPS")
+    private Integer ordenNps;
+	// FIN SYCTEL-ASS
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idActividad", fetch = FetchType.LAZY)
     private List<PghOrgaActiModuSecc> pghOrgaActiModuSeccList;
     
@@ -242,7 +251,15 @@ public class MdiActividad extends Auditoria {
 		this.plazoDescargo = plazoDescargo;
 	} 
 
-    @Override
+    public Integer getOrdenNps() {
+		return ordenNps;
+	}
+
+	public void setOrdenNps(Integer ordenNps) {
+		this.ordenNps = ordenNps;
+	}
+
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idActividad != null ? idActividad.hashCode() : 0);

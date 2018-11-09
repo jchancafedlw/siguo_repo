@@ -39,58 +39,72 @@
 				 }
 		</style>	
 	</jsp:attribute>
-	<jsp:attribute name="bodyArea">				    					
+	<jsp:attribute name="bodyArea">
+	
+	    <input id="ruta"    type="hidden" value="/findUnidadSupervisada"/>
+	    <input id="metodo"  type="hidden" value="POST"/>	
+	    
+	    <input id="AlertFechaD" type="hidden" value="off"/>
+	    		    					 		
   		<fieldset id="busquedaSimpleUnidadSuperisada" class="busqueda">
 			<legend>Mantenimiento de Unidades Operativas</legend>
 			<div>                       
-	    		<table class="centerTable">
+	    		<table class="centerTable">    		
+	    		   <tr>
+                        <td><label for="txtActivP1">Agente y/o Instalación:</label></td>
+                        <td>
+                            <input id="txtActivP1" onclick="abrirPopupBusqActividad()" type="text" style="cursor: pointer; width: 350px;" readonly placeholder="Click para seleccionar rubro"/>
+                            <input id="txtIdActivP1" type="hidden" class="requerido_1"/>
+                        </td>
+                        <div id="dialogBusqActividad" class="dialog" style="display:none;"></div>
+                    </tr>
 	    			<!-- REQF-007 - BITMINDS - Inicio -->
-					<tr>
-						<td>
-							<label>Sector: </label>
-						</td>
-						<td>
-							<select id="cmbSector" style="width: 100%;">
-								<option value="">--Seleccione--</option>
-								<c:forEach items="${sectorLst}" var="sl">
-									<option value='${sl.idActividad}'>${sl.nombre}</option>
-								</c:forEach>
-							</select>
-						</td>
-						<td align="right">
-							<label>Sub Sector: </label>
-						</td>
-						<td>
-							<select id="cmbSubSector" style="width: 100%;">
-								<option value="">--Seleccione--</option>
-							</select>
-						</td>
-					</tr>
-	    			<tr>
-	    				<td>
-	    					<label>Actividad: </label>
-	    				</td>
-	    				<td>
-	    					<select id="cmbActividad" style="width: 100%;">
-								<option value="">--Seleccione--</option>
-							</select>
-	    				</td>
-	    				<td align="right">
-	    					<label>Agente y/o Instalación: </label>
-	    				</td>
-	    				<td>
-	    					<select id="cmbAgenteInstalacion" style="width: 100%;">
-								<option value="">--Seleccione--</option>
-							</select>
-	    				</td>
-	    			</tr>
+<!-- 					<tr> -->
+<!-- 						<td> -->
+<!-- 							<label>Sector: </label> -->
+<!-- 						</td> -->
+<!-- 						<td> -->
+<!-- 							<select id="cmbSector" style="width: 100%;"> -->
+<!-- 								<option value="">--Seleccione--</option> -->
+<%-- 								<c:forEach items="${sectorLst}" var="sl"> --%>
+<%-- 									<option value='${sl.idActividad}'>${sl.nombre}</option> --%>
+<%-- 								</c:forEach> --%>
+<!-- 							</select> -->
+<!-- 						</td> -->
+<!-- 						<td align="right"> -->
+<!-- 							<label>Sub Sector: </label> -->
+<!-- 						</td> -->
+<!-- 						<td> -->
+<!-- 							<select id="cmbSubSector" style="width: 100%;"> -->
+<!-- 								<option value="">--Seleccione--</option> -->
+<!-- 							</select> -->
+<!-- 						</td> -->
+<!-- 					</tr> -->
+<!-- 	    			<tr> -->
+<!-- 	    				<td> -->
+<!-- 	    					<label>Actividad: </label> -->
+<!-- 	    				</td> -->
+<!-- 	    				<td> -->
+<!-- 	    					<select id="cmbActividad" style="width: 100%;"> -->
+<!-- 								<option value="">--Seleccione--</option> -->
+<!-- 							</select> -->
+<!-- 	    				</td> -->
+<!-- 	    				<td align="right"> -->
+<!-- 	    					<label>Agente y/o Instalación: </label> -->
+<!-- 	    				</td> -->
+<!-- 	    				<td> -->
+<!-- 	    					<select id="cmbAgenteInstalacion" style="width: 100%;"> -->
+<!-- 								<option value="">--Seleccione--</option> -->
+<!-- 							</select> -->
+<!-- 	    				</td> -->
+<!-- 	    			</tr> -->
 	    			<!-- REQF-007 - BITMINDS - Fin -->
 	    			<tr>			    			
 	    				<td>
 	    					<label>Código Osinergmin: </label>	    					
 	    				</td>
 	    				<td>
-	    					<input id="txtCodigoOsinerg" type="text" style="width: 100px;" maxlength="12" />
+	    					<input id="txtCodigoOsinerg" type="text" style="width: 100px;" maxlength="12" class="requerido_1"/>
 	    				</td>
 	    				<td align="right">
 	    					<!-- OSINE_SFS-598 - RSIS 06 - Inicio  -->
@@ -100,7 +114,7 @@
 	    				</td>
 	    				<td>
 	    					<!-- OSINE_SFS-598 - RSIS 06 - Inicio  -->
-	    					<input id="txtRuc" type="text" maxlength="11" style="width: 100px;" />
+	    					<input id="txtRuc" type="text" maxlength="11" style="width: 100px;" class="requerido_1"/>
 	    					<input id="txtPlaca" type="text" maxlength="8" style="width: 100px;display:none;" />
 	    					<!-- OSINE_SFS-598 - RSIS 06 - Fin  -->
 	    				</td>
@@ -108,7 +122,7 @@
 	    					<label>Registro de Hidrocarburos: </label>
 	    				</td>
 	    				<td>
-	    					<input id="txtRho" type="text" style="width: 120px;" maxlength="20" />
+	    					<input id="txtRho" type="text" style="width: 120px;" maxlength="20" class="requerido_1"/>
 	    				</td>	    				
 	    			</tr>	
 	    			<tr>
@@ -116,7 +130,7 @@
 							<label>Razón Social: </label>
 						</td>	    			
 						<td colspan="5" class="celdaNombreLargo">
-	    					<input id="txtRazonSocialPropietario" type="text" style="width: 100%;" maxlength="200"/>
+	    					<input id="txtRazonSocialPropietario" type="text" style="width: 100%;" maxlength="200" class="requerido_1"/>
 	    				</td>
 	    			</tr>
 	    			<tr>
@@ -140,6 +154,8 @@
 									</c:forEach>
 								
 							</select>
+							<input id="departamento"  type="hidden" value="" class="requerido_1"/>	
+							
 						</td>
 						<td align="right" width="150px">
 							<label>Provincia: </label>
@@ -153,6 +169,8 @@
 								</c:forEach>
 								
 							</select>
+							<input id="provincia"  type="hidden" value="" class="requerido_1"/>	
+							
 						</td>
 						<td align="right">
 							<label>Distrito: </label>
@@ -165,6 +183,8 @@
 												${direccion.idDistrito == dist.idDistrito ? 'selected="selected"' : ''}>${dist.nombre}</option>
 								</c:forEach>
 							</select>
+							<input id="distrito"  type="hidden" value="" class="requerido_1"/>	
+							
 						</td>
 					</tr>
 					<!-- REQF-007 - BITMINDS - Inicio -->
@@ -204,7 +224,78 @@
 							<input type="hidden" id="idProductoSel" name="idProductoSel" value="">
 						</td>												
 					</tr>
-					<!-- REQF-007 - BITMINDS - Fin -->	    			    				    									    									    
+					<!-- REQF-007 - BITMINDS - Fin -->
+					<!-- REQF-002 - CAMBIOS - Inicio -->
+					<tr>
+						<td>
+							&nbsp;
+						</td>
+					</tr>
+					<tr>
+						<th height="15px" style="text-align: left;">
+							<label><strong>Seguimiento y Monitoreo:</strong></label>
+						</th>
+					</tr>
+					<tr>
+						<td>
+							<label>Tipo de Revisión / Solicitud:</label>
+						</td>
+						<td>
+	    					<select id="cmbTipoRevisionSolicitud" style="width: 100%;" class="requerido_2">
+								<option value="0">--Seleccione--</option>
+								<option value="IML">Inspección/Mantenimiento/Limpieza CL</option>
+								<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>
+								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>
+								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
+								<!-- <c:forEach items="${compAlmaLst}" var="calma">
+									<option value='${calma.codigo}'>${calma.descripcion}</option>
+								</c:forEach> -->
+							</select>
+						</td>
+						<td align="right" width="150px">
+							<label>Estado: </label>
+						</td>							
+	    				<td>
+	    					<select id="cmbEstadoRevSol" style="width: 100%;" class="requerido_2">
+								<option value="0">--Seleccione--</option>
+								<!-- <c:forEach items="${listaProvincias}" var="prov">
+											<option value="${prov.idProvincia}">${prov.nombre}</option>
+								</c:forEach> -->
+								
+							</select>
+						</td>												
+					</tr>
+					<tr>
+						<td>
+							<label>Fecha de:</label>
+						</td>
+						<td>
+	    					<select id="cmbFechaD" style="width: 100%;" class="requerido_2">
+								<option value="0">--Seleccione--</option>
+								<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>
+								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>
+								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
+								<!-- <c:forEach items="${compAlmaLst}" var="calma">
+									<option value='${calma.codigo}'>${calma.descripcion}</option>
+								</c:forEach> -->
+							</select>
+						</td>
+						
+						<td align="right" width="150px">
+							<label>Estado: </label>
+						</td>							
+	    				<td>
+	    					<select id="cmbEstado" style="width: 100%;" class="requerido_2">
+								<option value="0">--Seleccione--</option>
+								<!-- <option value="1">Fuera de Plazo</option>
+								<option value="2">Fuera de plazo y sin solicitud asociada</option> -->
+								<!-- <c:forEach items="${listaProvincias}" var="prov">
+											<option value="${prov.idProvincia}">${prov.nombre}</option>
+								</c:forEach> -->
+							</select>
+						</td>												
+					</tr>
+					<!-- REQF-002 - CAMBIOS - Fin -->	    			    				    									    									    
 	    		</table>
 	    		<table class="centerTable" cellspacing="5">
 	    			<tr class="horizontalTableSpacer"></tr>

@@ -1,0 +1,118 @@
+.overflow{
+	overflow: auto;
+}
+.center{
+	text-align: center;
+}
+div.stepsClass{
+	position: relative;
+	margin: 20px 0;
+}
+div.stepsClass ul{
+	display: inline-block;
+}			
+div.stepsClass ul li{
+	display: block;
+ 	float: left; 
+ 	width: 63px; 
+	margin: 0 25px;
+	position: relative;
+}			
+div.stepsClass li:hover a,
+div.stepsClass li.active a,{
+	color: #016AA3;
+}			
+div.stepsClass li:hover a:before,
+div.stepsClass li.active a:before{
+	border-color: #002C53;
+	background-color: #016AA3;
+}			
+div.stepsClass li:first-child a{
+	margin-left: 0;
+}							
+div.stepsClass li:last-child a{
+	margin-right: 0;
+}				
+div.stepsClass li a:before{
+	/* Comentado para poder mostrar el nuevo diseño circular de modulos. */
+  	/*content: '';
+	width: 55px;
+	height: 55px;
+	display: block;
+	background-color: #002C53;
+	background-image: url('/siguoweb/images/icons.png');
+	background-size:190px;
+	background-size:55px 55px;
+	border-radius: 50%;
+	margin: 0 auto 7px auto;
+	z-index: 5;
+	position: relative;
+	border: 2px solid #3B4959;*/
+}						
+div.stepsClass li:first-child a:after,
+div.stepsClass li:last-child a:after{
+	/*content: '';*/
+	display: block;
+	width: 100px;
+	height: 2px;
+	background-color: #3B4959;
+	position: absolute;
+	top: 30px;
+}
+div.stepsClass li:first-child a:after{
+	left: 50%;
+}			
+div.stepsClass li:last-child a:after{ 
+	right: 50%; 
+} 
+div.stepsClass li:not(:first-child):not(:last-child) a:after{
+	/*content: '';*/
+	display: block;
+	width: 150px;
+	height: 2px;
+	background-color: #3B4959;
+	position: absolute;
+	left: 0;
+	top: 30px;
+}
+div.stepsClass li a{
+	font-size: 13px;
+	font-weight: bold;
+	color: #415B76;
+	display: block;
+}			
+
+/* OSINE_SFS-598 - RSIS 04 - Inicio */
+div.stepsClass li a img:hover, div.stepsClass li.active a img{
+	border-color: #002C53;
+	background-color: #016AA3;
+}	
+
+div.stepsClass li a img {
+  	content: '';
+	width: 55px;
+	height: 55px;
+	display: block;
+	background-color: #002C53;
+	background-size:55px 55px;
+	border-radius: 50%;
+	margin: 0 auto 7px auto;
+	z-index: 5;
+	position: relative;
+	border: 2px solid #3B4959;
+}	
+
+div.stepsClass li a img {
+  	content: '';
+	width: 55px;
+	height: 55px;
+	display: block;
+	background-color: #002C53;
+	background-size:55px 55px;
+	border-radius: 50%;
+	margin: 0 auto 7px auto;
+	z-index: 5;
+	position: relative;
+	border: 2px solid #3B4959;
+}	
+/* OSINE_SFS-598 - RSIS 04 - Fin */

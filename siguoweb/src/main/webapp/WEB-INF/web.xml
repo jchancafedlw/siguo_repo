@@ -25,7 +25,7 @@
     </listener>
     <context-param>
         <param-name>log4jConfigLocation</param-name>
-        <param-value>/WEB-INF/classes/log4j.web.properties</param-value>
+        <param-value>/WEB-INF/classes/log4j.properties</param-value>
     </context-param>
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
@@ -46,10 +46,15 @@
             <param-value>true</param-value>
         </init-param>
     </filter>
+    
+    <!-- comentar -->
+    
     <filter-mapping>
         <filter-name>encodingFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+    
+    <!-- /////////////////// -->
 <!--     <filter> -->
 <!--         <filter-name>autoLoginFilter</filter-name> -->
 <!--         <filter-class>gob.osinergmin.common.filter.AutoLoginFilter</filter-class> -->
@@ -83,7 +88,10 @@
 <!--         <url-pattern>/*</url-pattern> -->
 <!--     </filter-mapping> -->
     <!-- Handles all requests into the application -->
-    <filter-mapping>
+    
+  <!-- COMENTAR -->
+  
+  <filter-mapping>
         <filter-name>SecurityFilter</filter-name>
         <url-pattern>*.jsp</url-pattern>
     </filter-mapping>
@@ -103,6 +111,8 @@
         <filter-name>SecurityFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
+  
+  <!-- ////////////////////////////////////// -->  
     <servlet>
         <servlet-name>Spring MVC Dispatcher Servlet</servlet-name>
         <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>

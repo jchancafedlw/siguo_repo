@@ -8,7 +8,11 @@
 <!-- <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validate.min.js"></script> -->
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/primeui/primeui-1.0.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/uicontextmenu/jquery.ui-contextmenu.js"></script>
+<!-- <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.fancytree-all.min.js"></script> -->
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.fancytree.js"></script> <!-- OSINE_SFS-480 - RSIS09 - mdiosesf - Inicio -->
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.fancytree-all.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.fancytree-all.min.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/fancyTree/jquery.ui-contextmenu.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validationEngine-es.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/validate/jquery.validationEngine.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/blockui/jqueryblockUI.js"></script>
@@ -19,4 +23,5 @@
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/validateFramework.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/redirect/redirect.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/maskedinput/maskedinput.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/general.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/general.js"></script>

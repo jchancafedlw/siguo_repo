@@ -1,3 +1,561 @@
+//Ramificacion
+function abrirPopupBusqActividad() {
+	
+	$.ajax({
+        url:baseURL + "pages/unidadSupervisada/abrirPopupBusqActividad", 
+        type:'get',
+        async:false,
+        data:{
+            seleccion:"individual"
+        },
+        beforeSend:muestraLoading,
+        success:function(data){
+            ocultaLoading();
+            $("#dialogBusqActividad").html(data);
+            $("#dialogBusqActividad").dialog({
+                resizable: false,
+                draggable: true,
+                autoOpen: true,
+                height:"auto",
+                width: "auto",
+                modal: true,
+                dialogClass: 'dialog',
+                title: "Seleccione Rubro"
+            });
+        },
+        error:errorAjax
+    });
+} 
+
+//Filtros de Busqueda
+var ruta        = "";
+var metodo      = "";
+var rutaSiguo   = "";
+var metodoSiguo = "";
+
+$(function() {
+	
+	$("#cmbTipoRevisionSolicitud").change(function() { 
+		
+		 var tipoRevisionSolicitud = $(this).val();
+			 
+		 if(tipoRevisionSolicitud != "0") {
+			 
+			   rutaSiguo = "/filtrarXTipoSolicitud";
+			 metodoSiguo = "GET";  
+			
+			 $("#ruta").val(rutaSiguo);
+			 $("#metodo").val(metodoSiguo);
+			
+			 //$("#consulta_modulo_siguo").val("MODULO_SIGUO");
+			 //$("#cmbEstadoRevSol").removeAttr("disabled");
+			 //$("#cmbEstadoRevSol").val("0");
+			 //$("#cmbEstadoRevSol").attr('disabled','disabled');
+			 //$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');
+			 //$("#cmbFechaD").attr('disabled','disabled');
+			 //$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>');
+			 //$("#cmbEstado").attr('disabled','disabled');
+			 //$("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');
+			
+			 $("#cmbEstadoRevSol").empty();
+			 $("#cmbFechaD").empty();
+			 $("#cmbEstado").empty();
+			 
+			 //------
+			 
+			 //------------
+			 
+			 if($(this).val() == 'PRUEBA DE HERMETICIDAD'){ 
+		     	 //alert('aqui 1.1');
+				$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>'
+						                    + '<option value="P">Programados</option>'
+										    + '<option value="R">Reprogramados</option>'
+										    + '<option value="C">Cancelados</option>'
+										    + '<option value="E">En Registro</option>'
+										    + '<option value="I">Prueba Concluida</option>'
+										    + '<option value="F">Finalizados</option>');
+											
+				$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>');	
+                $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
+				
+//				$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="1">PRUEBA DE HERMETICIDAD</option>');
+				
+//				$("#cmbEstado").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="FP">FUERA DE PLAZO</option>'
+//	                    + '<option value="SSA">SIN SOLICITUD ASOCIADA </option>');
+				
+//			} else if($(this).val() == 'REPRUEBA CILINDRO GNV'){ 
+//				
+//				$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="P">Programados</option>'
+//					    + '<option value="R">Reprogramados</option>'
+//					    + '<option value="C">Cancelados</option>'
+//					    + '<option value="E">En Registro</option>'
+//					    + '<option value="F">Finalizados</option>');
+//	
+//				$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="1">REPRUEBA CILINDRO GNV</option>');
+//				
+//				$("#cmbEstado").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="FP">FUERA DE PLAZO</option>'
+//	                    + '<option value="SSA">SIN SOLICITUD ASOCIADA </option>');
+//				
+//	        } else if($(this).val() == 'PRUEBA TANQUE GLP'){ 
+//				
+//				$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="P">Programados</option>'
+//					    + '<option value="R">Reprogramados</option>'
+//					    + '<option value="C">Cancelados</option>'
+//					    + '<option value="E">En Registro</option>'
+//					    + '<option value="F">Finalizados</option>');
+//	
+//				$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="1">INSPECCIONES TANQUES GLP</option>');
+//				
+//				$("#cmbEstado").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="FP">FUERA DE PLAZO</option>'
+//	                    + '<option value="SSA">SIN SOLICITUD ASOCIADA </option>');
+//				
+			} else { 
+
+				$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>'
+						                    + '<option value="P">Programados</option>'
+										    + '<option value="R">Reprogramados</option>'
+										    + '<option value="C">Cancelados</option>'
+										    + '<option value="E">En Registro</option>'
+										    + '<option value="F">Finalizados</option>');
+	
+				$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>');	
+                $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');					
+//				
+//				$("#cmbEstado").append( '<option value="0">-- Seleccione --</option>'
+//	                    + '<option value="FP">FUERA DE PLAZO</option>'
+//	                    + '<option value="SSA">SIN SOLICITUD ASOCIADA </option>');
+			}
+			 
+		  } else {
+			  
+			    $("#cmbEstadoRevSol").empty();
+
+				$("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');
+					
+				//$("#cmbEstadoRevSol").attr('disabled',false);
+				$('#cmbEstado option[value="0"]').attr("selected", true);		 
+				//$("#cmbEstado").attr('disabled',false);
+				//$("#cmbFechaD").attr('disabled',false);
+				//$('#cmbFechaD option[value="0"]').attr("selected", true);
+				$("#cmbFechaD").append( '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
+								      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
+				
+				if ($('#cmbEstado').val() != "0"){
+					
+					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+					metodoSiguo = "GET";
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($('#cmbFechaD').val() != "0"){
+					
+//					rutaSiguo= "/filtrarXFecInicioResultado";
+//					metodoSiguo= "GET";
+					
+					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+					metodoSiguo = "GET";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($("#cmbEstadoRevSol").val() != "0"){
+					
+					rutaSiguo = "/filtrarTipoSolicitudXEstado";
+					metodoSiguo = "GET";  
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				} else {
+					
+					rutaSiguo = "/findUnidadSupervisada";
+					metodoSiguo = "POST";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}
+		  }
+
+	});
+	
+	$('#cmbEstadoRevSol').change(function() { 
+		
+		 var estadoRevSol = $(this).val();
+		 
+		 $("#cmbFechaD").empty();
+		 $("#cmbEstado").empty();
+		 
+		 if(estadoRevSol != "0") {
+			 
+			 rutaSiguo= "/filtrarTipoSolicitudXEstado";
+			 metodoSiguo= "GET";
+			 
+			 $("#ruta").val(rutaSiguo);
+			 $("#metodo").val(metodoSiguo);
+			 
+			 //$('#cmbEstado option[value="0"]').attr("selected", true);		 
+			 //$('#cmbFechaD option[value="0"]').attr("selected", true);
+			 $("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>');	
+             $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
+			 //$("#cmbEstado").attr('disabled','disabled');
+			 //$("#cmbFechaD").attr('disabled','disabled');
+			 			 
+		 } else {
+			 $("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>');	
+             $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	 
+			//$('#cmbEstado option[value="0"]').attr("selected", true);	
+            //$("#cmbFechaD").append( '<option value="0">-- Seleccione --</option>'
+			                                //+ '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
+										    //+ '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+										    //+ '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
+//	                    + '<option value="1">INSPECCIONES TANQUES GLP</option>');			 
+			 //$('#cmbFechaD option[value="0"]').attr("selected", true);
+			 //$("#cmbEstado").attr('disabled',false);
+			 //$("#cmbFechaD").attr('disabled',false);
+			 
+			 if ($('#cmbEstado').val() != "0"){
+					
+					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+					metodoSiguo = "GET";
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($('#cmbFechaD').val() != "0"){
+					
+//					rutaSiguo= "/filtrarXFecInicioResultado";
+//					metodoSiguo= "GET";
+					
+					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+					metodoSiguo = "GET";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($("#cmbTipoRevisionSolicitud").val() != "0"){
+					
+					rutaSiguo = "/filtrarXTipoSolicitud";
+					metodoSiguo = "GET";  
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				} else {
+					
+					rutaSiguo = "/findUnidadSupervisada";
+					metodoSiguo = "POST";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}
+			 
+		 }
+					
+	});
+	
+	$('#cmbEstado').change(function() {
+	    
+		 var estado = $(this).val();
+		 
+		 $("#cmbTipoRevisionSolicitud").empty();
+		 $("#cmbEstadoRevSol").empty();
+		 
+		 if(estado != '0') {
+			 
+//			     rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+//				metodoSiguo = "GET";
+			 
+			    rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+				metodoSiguo = "GET";
+				
+				$("#ruta").val(rutaSiguo);
+				$("#metodo").val(metodoSiguo);
+				
+				$("#cmbTipoRevisionSolicitud").append( '<option value="0">-- Seleccione --</option>');	
+                $("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');	
+				//$('#cmbEstadoRevSol option[value="0"]').attr("selected", true);
+				//$("#cmbEstadoRevSol").attr('disabled','disabled');
+				//$('#cmbFechaD option[value="0"]').attr("selected", true);
+				//$("#cmbFechaD").attr('disabled','disabled');
+											
+		 } else {
+			    $("#cmbTipoRevisionSolicitud").append( '<option value="0">-- Seleccione --</option>');	
+                $("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');	
+			    //$('#cmbEstadoRevSol option[value="0"]').attr("selected", true);
+				//$("#cmbEstadoRevSol").attr('disabled',false);
+				//$('#cmbFechaD option[value="0"]').attr("selected", true);
+				//$("#cmbFechaD").attr('disabled',false);
+				
+				if ($('#cmbFechaD').val() != "0"){
+					
+//					rutaSiguo  = "/filtrarXFecInicioResultado";
+//					metodoSiguo = "GET";
+					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+					metodoSiguo = "GET";
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($('#cmbEstadoRevSol').val() != "0"){
+					
+					rutaSiguo= "/filtrarTipoSolicitudXEstado";
+					metodoSiguo= "GET";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}else if($("#cmbTipoRevisionSolicitud").val() != "0"){
+					
+					rutaSiguo = "/filtrarXTipoSolicitud";
+					metodoSiguo = "GET";  
+					
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				} else {
+					
+					rutaSiguo = "/findUnidadSupervisada";
+					metodoSiguo = "POST";
+					 
+					$("#ruta").val(rutaSiguo);
+					$("#metodo").val(metodoSiguo);
+					
+				}
+		 }
+			
+	});
+	
+	$('#cmbFechaD').change(function() { 
+
+		 var FechaD = $(this).val();
+		 
+		 $("#cmbTipoRevisionSolicitud").empty();
+		 $("#cmbEstadoRevSol").empty();
+		 $("#cmbEstado").empty();
+		 
+		 if(FechaD != "0") {
+			
+			    //rutaSiguo = "/filtrarXFecInicioResultado";
+			  //metodoSiguo = "GET";
+			 rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+			 metodoSiguo = "GET";
+			
+			 //$("#AlertFechaD").val("on");
+			 
+			 $("#ruta").val(rutaSiguo);
+			 $("#metodo").val(metodoSiguo);
+			 
+			 $("#cmbTipoRevisionSolicitud").append( '<option value="0">-- Seleccione --</option>');	
+             $("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');	
+			 $("#cmbEstado").append( '<option value="FP">FUERA DE PLAZO</option>'
+	                               + '<option value="SSA">SIN SOLICITUD ASOCIADA </option>');	
+				
+			//$('#cmbEstadoRevSol option[value="0"]').attr("selected", true);
+			//$("#cmbEstadoRevSol").attr('disabled','disabled');
+			// $('#cmbEstado option[value="0"]').attr("selected", true);
+			//$("#cmbEstado").attr('disabled','disabled');
+					   
+		 } else {
+			 
+			//$("#AlertFechaD").val("off");
+			 
+            $("#cmbEstadoRevSol").append( '<option value="0">-- Seleccione --</option>');				
+            $("#cmbTipoRevisionSolicitud").append( '<option value="0">-- Seleccione --</option>'
+			                                     + '<option value="">Inspección/Mantenimiento/Limpieza CL</option>'
+	                                             + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
+											     + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+											     + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');	
+            $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
+												 
+			//$('#cmbEstadoRevSol option[value="0"]').attr("selected", true);
+			//$("#cmbEstadoRevSol").attr('disabled',false);
+			//$('#cmbEstado option[value="0"]').attr("selected", true);
+			//$("#cmbEstado").attr('disabled',false);
+
+			if ($('#cmbEstado').val() != "0"){
+				
+				rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
+				metodoSiguo = "GET";
+				
+				$("#ruta").val(rutaSiguo);
+				$("#metodo").val(metodoSiguo);
+				
+			}else if($('#cmbEstadoRevSol').val() != "0"){
+				
+				rutaSiguo= "/filtrarTipoSolicitudXEstado";
+				metodoSiguo= "GET";
+				 
+				$("#ruta").val(rutaSiguo);
+				$("#metodo").val(metodoSiguo);
+				
+			}else if($("#cmbTipoRevisionSolicitud").val() != "0"){
+				
+				rutaSiguo = "/filtrarXTipoSolicitud";
+				metodoSiguo = "GET";  
+				
+				$("#ruta").val(rutaSiguo);
+				$("#metodo").val(metodoSiguo);
+				
+			} else {
+				
+				rutaSiguo = "/findUnidadSupervisada";
+				metodoSiguo = "POST";
+				 
+				$("#ruta").val(rutaSiguo);
+				$("#metodo").val(metodoSiguo);
+				
+			}
+			
+		 }
+			
+	});
+   
+	$("#txtCodigoOsinerg").keyup(function(){
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+	
+    $("#txtRuc").keyup(function(){
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";	
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+		
+	$('#txtRho').keyup(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";	
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+	
+	$('#txtRazonSocialPropietario').keyup(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";	
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+	
+	$('#txtFullDireccion').keyup(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+		
+	});
+	
+	$('#txtNumSerie').keyup(function() {
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+	
+	$('#txtProducto').keyup(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+		
+	});
+	
+	$('#cmbDepartamento').change(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+		
+        var departamento = $("#cmbDepartamento option:selected").text();
+        
+        if(departamento == "--Seleccione--"){
+            $("#departamento").val("");
+            $("#provincia").val("");
+            $("#distrito").val("");
+
+        } else {
+            $("#departamento").val(departamento);
+        }
+
+	});
+	
+	$('#cmbProvincia').change(function() { 
+		
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+		
+		var provincia = $("#cmbProvincia option:selected").text();
+		
+		if(provincia == "--Seleccione--"){
+			 $("#provincia").val("");
+			 $("#distrito").val("");
+        } else {
+        	 $("#provincia").val(provincia);
+        }
+       
+	});
+	
+	$('#cmbDistrito').change(function() {
+	
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+		
+		var distrito = $("#cmbDistrito option:selected").text();
+       
+        if(distrito == "--Seleccione--"){
+			 $("#distrito").val("");
+
+       } else {
+    	    $("#distrito").val(distrito);
+       }
+	});
+	
+	$('#cmbComponenteAlmacenamiento').change(function() { 
+
+		ruta= "/findUnidadSupervisada";
+		metodo= "POST";
+		
+		$("#ruta").val(ruta);
+		$("#metodo").val(metodo);
+	});
+	
+});
+
 var busquedaUnidadSupervisada = ( function(){ 
 	var path="pages/unidadSupervisada";
 	
@@ -78,9 +636,34 @@ var busquedaUnidadSupervisada = ( function(){
 			  $(this).val("");
 			  $(this).trigger("change");
 		});
+		
+		//------
+		 $("#cmbEstado").empty();
+		 $('#cmbTipoRevisionSolicitud option[value="0"]').attr("selected", true);
+		 $("#cmbTipoRevisionSolicitud").append('<option value="IML">Inspección/Mantenimiento/Limpieza CL</option>'
+                             		  + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
+								      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');		 
+		 $('#cmbEstado option[value="0"]').attr("selected", true);	
+		 $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');							  
+		 $('#cmbEstadoRevSol option[value="0"]').attr("selected", true);	 
+		 $('#cmbFechaD option[value="0"]').attr("selected", true);
+		 $("#cmbFechaD").append( '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
+			      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+				  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
+
+		 //------------
+		
 		// REQ-007 - BITMINDS - Inicios
 		$("#idProductoSel").val("");
         // REQ-007 - BITMINDS - Fin
+		
+		rutaSiguo = "/findUnidadSupervisada";
+		metodoSiguo = "POST";
+		 
+		$("#ruta").val(rutaSiguo);
+		$("#metodo").val(metodoSiguo);
+		
 		busquedaUnidadSupervisada.gridUnidadesSupervisadas();
 		
 	}	
@@ -141,7 +724,6 @@ var busquedaUnidadSupervisada = ( function(){
 			
 		});
 	}	
-	
 	
 	// Private Methods
 	function comboDepartamentos(){
@@ -330,7 +912,7 @@ var busquedaUnidadSupervisada = ( function(){
 
     }
 
-    function abrirDialogExportarExcel() {
+	function abrirDialogExportarExcel() {
         var titleDialog = "Exportar"
         var data = {};
         $.ajax({
@@ -350,7 +932,11 @@ var busquedaUnidadSupervisada = ( function(){
                     width: "400px",
                     modal: true,
                     dialogClass: 'dialogModal',
-                    title: titleDialog
+                    title: titleDialog,                    
+	                open: function( event, ui ) {
+	                    pasarDato($("#cmbTipoRevisionSolicitud option:selected").index(), $("#cmbFechaD option:selected").index());
+	                    
+	                }
                 });
             },
             error:errorAjax
@@ -361,7 +947,102 @@ var busquedaUnidadSupervisada = ( function(){
 	function botonesBuscar(){
 				
 		$("#btnBusquedaNormal").click(function(){
-			actualizarGridUnidadesSupervisadas();
+			
+			var filtrosMdiws = 0;
+            var filtrosSiguo = 0;		
+			var cont_1 = 0;
+			var cont_2 = 0;
+			
+			$('.requerido_1').each(function(i, elem){
+              
+				if($(elem).val().length > "0" ){
+
+					cont_1++;
+
+					}else{
+
+                     return true;		
+					}
+				});
+			
+				if(cont_1 > 0){
+					
+					event.preventDefault();
+					filtrosMdiws = cont_1;				
+			    } 
+
+			
+		   $('.requerido_2').each(function(i, elem){
+
+				if($(elem).val() != "0" ){
+					   cont_2++;
+					   
+					}else{
+               
+                    	return true;
+					}
+				});
+		   
+			    if(cont_2 > 0){
+			    	
+					event.preventDefault();
+					filtrosSiguo = cont_2;
+			    }         			   
+ 
+            if(filtrosMdiws > 0 && filtrosSiguo > 0){ 
+//               alert("filtrosMdiws : "+filtrosMdiws);
+//               alert("filtrosSiguo : "+filtrosSiguo);
+		          ruta= "/filtrarMdiwsSiguo";
+				  metodo= "GET";
+				  
+				  $("#ruta").val(ruta);
+				  $("#metodo").val(metodo);
+				  
+				  actualizarGridUnidadesSupervisadas();
+				  
+			}else if(filtrosMdiws > 0 && filtrosSiguo == 0){ 
+
+//				  alert("filtrosMdiws : "+filtrosMdiws);
+//	              alert("filtrosSiguo : "+filtrosSiguo);
+	               
+				  ruta= "/findUnidadSupervisada";
+				  metodo= "POST";
+				  
+				  $("#ruta").val(ruta);
+				  $("#metodo").val(metodo);
+				  
+				  actualizarGridUnidadesSupervisadas();
+				  
+			} else{
+				
+			    if(filtrosSiguo > 0){ 
+//			    	   alert("filtrosMdiws : "+filtrosMdiws);
+//		               alert("filtrosSiguo : "+filtrosSiguo);
+		               
+		               rutaSiguo = rutaSiguo;
+		  			 metodoSiguo = metodoSiguo;
+		  			 
+		  			  $("#ruta").val(rutaSiguo);
+					  $("#metodo").val(metodoSiguo);
+		  			 
+			    	  actualizarGridUnidadesSupervisadas();
+			    	
+			    } else { 
+
+//			    	alert("filtrosMdiws : "+filtrosMdiws);
+//		            alert("filtrosSiguo : "+filtrosSiguo);
+			    	
+		            ruta= "/findUnidadSupervisada";
+					metodo= "POST";
+					
+					$("#ruta").val(ruta);
+					$("#metodo").val(metodo);
+					
+			    	actualizarGridUnidadesSupervisadas();
+			    }
+				
+		    }
+			
 		});
 		
 	}	
@@ -392,9 +1073,17 @@ var busquedaUnidadSupervisada = ( function(){
 		var nroITF=$("#baTxtNroITF").val();
 		var nombreUnidad=$("#baTxtRazonSocial").val();
 	    var estadoHidrocarburo=$("#baCmbEstadoRHO").val();
+	    var tipoRevisionSolicitud = $("#cmbTipoRevisionSolicitud").val();
+        var estado = $("#cmbEstadoRevSol").val();
+        var estado2 = $("#cmbEstado").val();
+        var fecD = $("#cmbFechaD").val();
+        var departamento=$("#departamento").val();
+		var provincia=$("#provincia").val();
+		var distrito=$("#distrito").val();
 	    var codigoActividad=$("#baTxtCodigoActividad").val();
 	    var tipoDoc=$("#baCmbTipoDocumento").val();
 	    var nroDoc=$("#baTxtNumeroDocumento").val();
+	    var idAgenteInstalacion = $("#txtIdActivP1").val();
 
 	    if(nroDoc!=""){
 	    	if(tipoDoc=="-1"){
@@ -414,23 +1103,130 @@ var busquedaUnidadSupervisada = ( function(){
 //		$("#gridUnidadesSupervisadas").trigger("reloadGrid");
 		
 		//////////////////////////////////////////////////////////////
-		$data = { codigoOsinerg: codigoOsinerg,
-				   nroPlaca:nroPlaca,
-				   registroHidrocarburos:registroHidrocarburos,
-				   razonSocial:razonSocial,
-				   direccionOperativa:direccionOperativa,
-				   idDepartamento:idDepartamento,
-				   idProvincia:idProvincia,
-				   idDistrito:idDistrito,
-				   expediente:expediente,
-				   nroITF:nroITF, 
-				   nombreUnidad:nombreUnidad, 
-				   estadoHidrocarburo:estadoHidrocarburo, 
-				   actividad:codigoActividad,
-				   tipoDoc:tipoDoc,
-				   nroDoc:nroDoc};
+	    
+        ruta = $("#ruta").val();
+		metodo = $("#metodo").val();
+		  
+	    if(estado2 != "0"){
+	    	$data = { codigoOsinerg: codigoOsinerg,
+					   nroPlaca:nroPlaca,
+					   registroHidrocarburos:registroHidrocarburos,
+					   razonSocial:razonSocial,
+					   direccionOperativa:direccionOperativa,
+					   idDepartamento:idDepartamento,
+					   idProvincia:idProvincia,
+					   idDistrito:idDistrito,
+					   expediente:expediente,
+					   nroITF:nroITF, 
+					   nombreUnidad:nombreUnidad, 
+					   estadoHidrocarburo:estadoHidrocarburo,
+					   tipoRevisionSolicitud : tipoRevisionSolicitud,
+				       estado: "off",
+				       estado2:estado2,
+				       fecD:fecD,
+				       departamento:departamento,
+					   provincia:provincia,
+					   distrito:distrito,
+					   actividad:codigoActividad,
+					   tipoDoc:tipoDoc,
+					   idAgenteInstalacion:idAgenteInstalacion,
+					   nroDoc:nroDoc};
+	    	
+	    } else if(estado != "0"){
+	    	$data = { codigoOsinerg: codigoOsinerg,
+					   nroPlaca:nroPlaca,
+					   registroHidrocarburos:registroHidrocarburos,
+					   razonSocial:razonSocial,
+					   direccionOperativa:direccionOperativa,
+					   idDepartamento:idDepartamento,
+					   idProvincia:idProvincia,
+					   idDistrito:idDistrito,
+					   expediente:expediente,
+					   nroITF:nroITF, 
+					   nombreUnidad:nombreUnidad, 
+					   estadoHidrocarburo:estadoHidrocarburo,
+					   tipoRevisionSolicitud : tipoRevisionSolicitud,
+				       estado:estado,
+					   estado2:"off",
+				       fecD:fecD,
+				       departamento:departamento,
+					   provincia:provincia,
+					   distrito:distrito,
+					   actividad:codigoActividad,
+					   tipoDoc:tipoDoc,
+					   idAgenteInstalacion:idAgenteInstalacion,
+					   nroDoc:nroDoc};
+	    
+	    } else {
+	    	
+	    	//if(fecD == "on"){
+	    		
+    		var data = {
+        			codigoOsinerg: codigoOsinerg,
+        			nroPlaca:nroPlaca,
+        			registroHidrocarburos:registroHidrocarburos,
+        			direccionOperativa:direccionOperativa,
+        			idDepartamento:idDepartamento,
+        			idProvincia:idProvincia,
+        			idDistrito:idDistrito,
+        			nombreUnidad:razonSocial,
+        			ruc:ruc,
+        			// REQF-007 - BITMINDS - Inicio
+        			idSector:idSector,
+        			idSubSector:idSubSector,
+        			idActividad:idActividad,
+                    idAgenteInstalacion:idAgenteInstalacion,
+                    tipoRevisionSolicitud:tipoRevisionSolicitud,
+//                  estado:estado,
+//					estado2:"off",
+//				    fecD:"on",
+                    estado:estado,
+					estado2:"off",
+				    fecD:fecD,
+				    departamento:departamento,
+					provincia:provincia,
+					distrito:distrito,
+                    idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+                    numeroSerie:numeroSerie,
+                    idProducto:idProducto
+                    // REQF-007 - BITMINDS - Fin
+        			};	
+	    		
+//	    	}else{
+//        		
+//        	var data = {
+//        			codigoOsinerg: codigoOsinerg,
+//        			nroPlaca:nroPlaca,
+//        			registroHidrocarburos:registroHidrocarburos,
+//        			direccionOperativa:direccionOperativa,
+//        			idDepartamento:idDepartamento,
+//        			idProvincia:idProvincia,
+//        			idDistrito:idDistrito,
+//        			nombreUnidad:razonSocial,
+//        			ruc:ruc,
+//        			// REQF-007 - BITMINDS - Inicio
+//        			idSector:idSector,
+//        			idSubSector:idSubSector,
+//        			idActividad:idActividad,
+//                    idAgenteInstalacion:idAgenteInstalacion,
+//                    tipoRevisionSolicitud:tipoRevisionSolicitud,
+//                    estado:estado,
+//					estado2:"off",
+//				    fecD:"off",
+//				    departamento:departamento,
+//					provincia:provincia,
+//					distrito:distrito,
+//                    idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+//                    numeroSerie:numeroSerie,
+//                    idProducto:idProducto
+//                    // REQF-007 - BITMINDS - Fin
+//        			};
+//        	}
+	  
+        }
+		
 		///////////////////////////////////////////////////////////////
-		$.post(baseURL  + path + "/findUnidadSupervisada", $data, function(data) {
+		$.post(baseURL  + path + ruta, $data, function(data) {
 			if (data.resultado === 0) {
 				$("#gridUnidadesSupervisadas").trigger("reloadGrid");
 			} else {
@@ -516,32 +1312,150 @@ var busquedaUnidadSupervisada = ( function(){
 		var idSector = $("#cmbSector").val();
 		var idSubSector = $("#cmbSubSector").val();
         var idActividad = $("#cmbActividad").val();
-        var idAgenteInstalacion = $("#cmbAgenteInstalacion").val();
+        //var idAgenteInstalacion = $("#cmbAgenteInstalacion").val();
+        var idAgenteInstalacion = $("#txtIdActivP1").val();
         var idComponenteAlmacenamiento = $("#cmbComponenteAlmacenamiento").val();
+        var tipoRevisionSolicitud = $("#cmbTipoRevisionSolicitud").val();
+        var estado = $("#cmbEstadoRevSol").val();
+        var estado2 = $("#cmbEstado").val();
+        var fecD = $("#cmbFechaD").val();
+        var departamento=$("#departamento").val();
+		var provincia=$("#provincia").val();
+		var distrito=$("#distrito").val();
         var numeroSerie = $("#txtNumSerie").val();
         var idProducto = $("#idProductoSel").val();
         // REQF-007 - BITMINDS - Fin
+     	
+        ruta = $("#ruta").val();
+		metodo = $("#metodo").val();
 		
-		var data = {
-			codigoOsinerg: codigoOsinerg,
-			nroPlaca:nroPlaca,
-			registroHidrocarburos:registroHidrocarburos,
-			direccionOperativa:direccionOperativa,
-			idDepartamento:idDepartamento,
-			idProvincia:idProvincia,
-			idDistrito:idDistrito,
-			nombreUnidad:razonSocial,
-			ruc:ruc,
-			// REQF-007 - BITMINDS - Inicio
-			idSector:idSector,
-			idSubSector:idSubSector,
-			idActividad:idActividad,
-            idAgenteInstalacion:idAgenteInstalacion,
-            idComponenteAlmacenamiento:idComponenteAlmacenamiento,
-            numeroSerie:numeroSerie,
-            idProducto:idProducto
-            // REQF-007 - BITMINDS - Fin
-			};
+        if(estado2 != "0"){
+        	var data = {
+        			codigoOsinerg: codigoOsinerg,
+        			nroPlaca:nroPlaca,
+        			registroHidrocarburos:registroHidrocarburos,
+        			direccionOperativa:direccionOperativa,
+        			idDepartamento:idDepartamento,
+        			idProvincia:idProvincia,
+        			idDistrito:idDistrito,
+        			nombreUnidad:razonSocial,
+        			ruc:ruc,
+        			// REQF-007 - BITMINDS - Inicio
+        			idSector:idSector,
+        			idSubSector:idSubSector,
+        			idActividad:idActividad,
+                    idAgenteInstalacion:idAgenteInstalacion,
+                    tipoRevisionSolicitud:tipoRevisionSolicitud,
+                    estado:"off",
+                    estado2:estado2,
+                    fecD:fecD,
+                   // fecD:"off",
+                    departamento:departamento,
+					provincia:provincia,
+					distrito:distrito,
+                    idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+                    numeroSerie:numeroSerie,
+                    idProducto:idProducto
+                    // REQF-007 - BITMINDS - Fin
+        			};
+        }else if(estado != "0"){
+        	
+        	var data = {
+        			codigoOsinerg: codigoOsinerg,
+        			nroPlaca:nroPlaca,
+        			registroHidrocarburos:registroHidrocarburos,
+        			direccionOperativa:direccionOperativa,
+        			idDepartamento:idDepartamento,
+        			idProvincia:idProvincia,
+        			idDistrito:idDistrito,
+        			nombreUnidad:razonSocial,
+        			ruc:ruc,
+        			// REQF-007 - BITMINDS - Inicio
+        			idSector:idSector,
+        			idSubSector:idSubSector,
+        			idActividad:idActividad,
+                    idAgenteInstalacion:idAgenteInstalacion,
+                    tipoRevisionSolicitud:tipoRevisionSolicitud,
+                    estado:estado,
+                    estado2:"off",
+                    fecD:fecD,
+                    departamento:departamento,
+					provincia:provincia,
+					distrito:distrito,                  
+                    idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+                    numeroSerie:numeroSerie,
+                    idProducto:idProducto
+                    // REQF-007 - BITMINDS - Fin
+        			};
+        
+        } else {
+        	
+//        	if(fecD == "on"){
+//        		
+        		var data = {
+            			codigoOsinerg: codigoOsinerg,
+            			nroPlaca:nroPlaca,
+            			registroHidrocarburos:registroHidrocarburos,
+            			direccionOperativa:direccionOperativa,
+            			idDepartamento:idDepartamento,
+            			idProvincia:idProvincia,
+            			idDistrito:idDistrito,
+            			nombreUnidad:razonSocial,
+            			ruc:ruc,
+            			// REQF-007 - BITMINDS - Inicio
+            			idSector:idSector,
+            			idSubSector:idSubSector,
+            			idActividad:idActividad,
+                        idAgenteInstalacion:idAgenteInstalacion,
+                        tipoRevisionSolicitud:tipoRevisionSolicitud,
+//                        estado:estado,
+//                        estado2:"off",
+//                        fecD:"on",
+                        estado:estado,
+ 					    estado2:"off",
+ 				        fecD:fecD,
+                        departamento:departamento,
+    					provincia:provincia,
+    					distrito:distrito,                   
+                        idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+                        numeroSerie:numeroSerie,
+                        idProducto:idProducto
+                        // REQF-007 - BITMINDS - Fin
+            			};
+//        		
+//        	}else{
+        		
+//        		var data = {
+//            			codigoOsinerg: codigoOsinerg,
+//            			nroPlaca:nroPlaca,
+//            			registroHidrocarburos:registroHidrocarburos,
+//            			direccionOperativa:direccionOperativa,
+//            			idDepartamento:idDepartamento,
+//            			idProvincia:idProvincia,
+//            			idDistrito:idDistrito,
+//            			nombreUnidad:razonSocial,
+//            			ruc:ruc,
+//            			// REQF-007 - BITMINDS - Inicio
+//            			idSector:idSector,
+//            			idSubSector:idSubSector,
+//            			idActividad:idActividad,
+//                        idAgenteInstalacion:idAgenteInstalacion,
+//                        tipoRevisionSolicitud:tipoRevisionSolicitud,
+//                        estado:estado,
+//                        estado2:"off",
+//                        departamento:departamento,
+//    					provincia:provincia,
+//    					distrito:distrito,                   
+//                        idComponenteAlmacenamiento:idComponenteAlmacenamiento,
+//                        numeroSerie:numeroSerie,
+//                        idProducto:idProducto
+                        // REQF-007 - BITMINDS - Fin
+//            			};
+//        	}
+        	
+        }
+//        	
+		
 		// REQF-001 - BITMINDS - Inicio
 		var nombres = ['Id', 'C&Oacute;DIGO OSINERGMIN','REGISTRO DE HIDROCARBURO', 'PLACA', 'ACTIVIDAD', 'AGENTE Y/O INSTALACI&Oacute;N', 'R.U.C.', 'RAZ&Oacute;N SOCIAL','DIRECCI&Oacute;N OPERATIVA', 'UBIGEO'];
 	    var columnas = [
@@ -558,7 +1472,7 @@ var busquedaUnidadSupervisada = ( function(){
 	    ];
 	    // REQF-001 - BITMINDS - Fin
 	    var nombreGrid="UnidadesSupervisadas";
-	    var url = baseURL +path+"/findUnidadSupervisada";
+	    var url = baseURL +path+ ruta;
 	    $("#gridContenedor"+nombreGrid).html("");
         var grid = $("<table>", {
             "id": "grid"+nombreGrid
@@ -574,7 +1488,7 @@ var busquedaUnidadSupervisada = ( function(){
             postData: data,
             hidegrid: false,
             rowNum: 10,
-            mtype:'POST',
+            mtype:metodo,
             pager: "#paginacion"+nombreGrid,
             emptyrecords: "No se encontraron resultados",
             recordtext: "{0} - {1}",
@@ -726,6 +1640,20 @@ jQuery.extend($.fn.fmatter, {
 					}
 				}
 			}
+		}else{
+			var departamento=rowdata.departamento;
+			var provincia=rowdata.provincia;
+			var distrito=rowdata.distrito;
+			if(departamento!=null){
+				html=departamento;
+				if(provincia!=null){
+					html+=" - " + provincia;
+					if(distrito!=null){
+						html+=" - " + distrito;
+					}
+				}
+			}
+			
 		}
 		return html; 
     }

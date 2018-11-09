@@ -51,4 +51,7 @@ public interface UnidadSupervisadaService {
 	// REQF-007 - BITMINDS - Inicio
 	ExportarExcelDTO busquedaExportarExcel(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel);
 	// REQF-007 - BITMINDS- Fin
+	
+	//FABIAN
+	ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud);
 }

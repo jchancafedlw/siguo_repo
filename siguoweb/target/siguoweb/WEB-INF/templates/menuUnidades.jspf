@@ -1,0 +1,8 @@
+<ul id="menubar">  
+    <li> <a data-icon="ui-icon-pencil">Unidades Supervisadas</a>  
+        <ul>  
+            <li><a href="/siguoweb/pages/unidadSupervisada">Mantenimiento</a></li>  
+        </ul>  
+    </li>  
+</ul>
+

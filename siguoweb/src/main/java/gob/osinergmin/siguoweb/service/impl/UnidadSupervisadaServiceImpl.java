@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.service.impl;
 
+import gob.osinergmin.common.util.ExportarExcel;
 import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
 import gob.osinergmin.mdicommon.domain.dto.*;
@@ -111,6 +112,27 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     private OrgaActiModuSeccService orgaActiModuSeccService;
 	// REQF-007 - BITMINDS - Fin
 
+	@Inject
+    private ExportarPruebaHermeticidadService pruebaHermeticidadService;
+	
+	@Inject
+    private ExportarRepruebaGnvService repruebaGnvService;
+	
+	@Inject
+    private ExportarPHEquiposService pruebaHermeticidadEquiposService;
+		
+	@Inject
+    private ExportarPHInspectoresService pruebaHermeticidadInsptsService;
+	
+	@Inject
+    private ExportarIMLInspectoresService imlInspectoresService;
+	
+	@Inject
+    private ExportarProgramaIMLService programaImlService;
+	
+	@Inject
+    private ExportarPruebaGlpService pruebaGlpService;
+	
     @Override
     public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request) {
 
@@ -245,6 +267,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 			UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
 
 			filtroWS.setCodigoOsinerg(filtroUnidad.getCodigoOsinerg());
+			//filtroWS.setRazonSocial(filtroUnidad.getRazonSocial());
 			filtroWS.setCadIdUnidadSupervisada(filtroUnidad.getCadIdUnidadSupervisada());
 			filtroWS.setDireccionOperativa(filtroUnidad.getDireccionOperativa());
 			filtroWS.setIdDepartamento(filtroUnidad.getIdDepartamento());
@@ -320,8 +343,154 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		}
 		return exportarExcelDto;
 	}
+	
 	// REQF-007 - BITMINDS - Fin
+	
+	//FABIAN
+	@Override
+	public ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud) {
+		ExportarExcelDTO exportarExcelDto = null;
+        List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad = null;
+        List<ExportarPHEquiposDTO> exportarPHequipos = null;
+        List<ExportarPHInspectoresDTO> exportarPHInspectores = null; 
+        List<ExportarRepruebaGnvDTO> exportarRpbaGnv = null;
+        List<ExportarProgramaIMLDTO> exportarProgramaIML = null;
+        List<ExportarIMLInspectoresDTO> exportarIMLInsp = null;
+        List<ExportarPruebaGlpDTO> exportarGlp = null;
+        
+		try {
+			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
+			UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
 
+			filtroWS.setCodigoOsinerg(filtroUnidad.getCodigoOsinerg());
+			filtroWS.setCadIdUnidadSupervisada(filtroUnidad.getCadIdUnidadSupervisada());
+			filtroWS.setDireccionOperativa(filtroUnidad.getDireccionOperativa());
+			filtroWS.setIdDepartamento(filtroUnidad.getIdDepartamento());
+			filtroWS.setNroPlaca(filtroUnidad.getNroPlaca());
+			filtroWS.setRazonSocial(filtroUnidad.getRazonSocial());
+			filtroWS.setRegistroHidrocarburos(filtroUnidad.getRegistroHidrocarburos());
+			filtroWS.setIdDistrito(filtroUnidad.getIdDistrito());
+			filtroWS.setIdProvincia(filtroUnidad.getIdProvincia());
+			filtroWS.setExpediente(filtroUnidad.getExpediente());
+			filtroWS.setEstadoHidrocarburo(filtroUnidad.getEstadoHidrocarburo());
+			filtroWS.setActividad(filtroUnidad.getActividad());
+			filtroWS.setNombreUnidad(filtroUnidad.getNombreUnidad());
+			filtroWS.setNroDoc(filtroUnidad.getNroDoc());
+			filtroWS.setTipoDoc(filtroUnidad.getTipoDoc());
+			filtroWS.setRuc(filtroUnidad.getRuc());
+			filtroWS.setStartIndex(filtroUnidad.getStartIndex());
+			filtroWS.setResultsNumber(filtroUnidad.getResultsNumber());
+			filtroWS.setCodigosActividad(filtroUnidad.getCodigosActividad());
+
+			if (filtroUnidad.getIdSector() != null) {
+				filtroWS.setIdSector(filtroUnidad.getIdSector());
+			}
+			if (filtroUnidad.getIdSubSector() != null) {
+				filtroWS.setIdSubSector(filtroUnidad.getIdSubSector());
+				ActividadDTO actividadDTO = new ActividadDTO();
+				actividadDTO.setIdActividadPadre(filtroUnidad.getIdSubSector());
+				List<ActividadDTO> subSectorLst = actividadService.getAllById(actividadDTO);
+				String idsSubSector = "";
+				if (subSectorLst.size() > 0) {
+					for(ActividadDTO subSector : subSectorLst){
+						String codigo="";
+						if (subSector.getIdActividad() != null) {
+							codigo = "'" + subSector.getIdActividad();
+						}
+						if(idsSubSector.indexOf(codigo)==-1){
+							idsSubSector += codigo + "',";
+						}
+					}
+					idsSubSector = idsSubSector.substring(0, idsSubSector.length() - 1);
+				} else {
+					idsSubSector = "'0'";
+				}
+				filtroWS.setIdsSubSector(idsSubSector);
+			}
+			filtroWS.setIdActividad(filtroUnidad.getIdActividad());
+			filtroWS.setIdAgenteInstalacion(filtroUnidad.getIdAgenteInstalacion());
+			filtroWS.setIdComponenteAlmacenamiento(filtroUnidad.getIdComponenteAlmacenamiento());
+			if(filtroUnidad.getIdComponenteAlmacenamiento() != null) {
+				SeccionDTO seccionDto = new SeccionDTO();
+				seccionDto.setIdSeccion(filtroUnidad.getIdComponenteAlmacenamiento());
+				List<OrgaActiModuSeccDTO> orgaActiModuSeccDtoLst = orgaActiModuSeccService.getByIdSeccion(seccionDto);
+				String codigosActividad = "";
+				for (OrgaActiModuSeccDTO orgaActiModuSeccDto : orgaActiModuSeccDtoLst) {
+					String codigo="";
+					if (orgaActiModuSeccDto.getIdActividad().getCodigo() != null) {
+						codigo = "'" + orgaActiModuSeccDto.getIdActividad().getCodigo();
+					}
+					if(codigosActividad.indexOf(codigo)==-1){
+						codigosActividad+=codigo+"',";
+					}
+				}
+				codigosActividad = codigosActividad.substring(0, codigosActividad.length() - 1);
+				filtroWS.setCodigosComponenteAlmacenamiento(codigosActividad);
+			}
+			filtroWS.setNumeroSerie(filtroUnidad.getNumeroSerie());
+			filtroWS.setIdProducto(filtroUnidad.getIdProducto());
+			
+			peticion.setFiltroUnidad(filtroWS);
+			
+			LOG.info("INICIO EXPORTACION O AL MENOS EN PROCESO");
+			
+			if(ListaExportaciones.length > 0) {
+				FiltroUnidadSupervisada filtroUnidadAux = new FiltroUnidadSupervisada();
+				filtroUnidadAux.setFecha(filtroUnidad.getFecha());
+				//tipoRevisionSolicitud
+		        for(String value : ListaExportaciones) {
+		        	if (value.equals("InspMantLimp")){ 
+		        		if(tipoRevisionSolicitud.equals("1") || tipoRevisionSolicitud.equals("0")) {
+			        		exportarProgramaIML = programaImlService.ListarProgramaIML(filtroUnidad);
+			    			exportarIMLInsp = imlInspectoresService.ListarIMLInspectores(filtroUnidad);
+		        		}else {
+		        			exportarProgramaIML = programaImlService.ListarProgramaIML(filtroUnidadAux);
+			    			exportarIMLInsp = imlInspectoresService.ListarIMLInspectores(filtroUnidadAux);
+		        		}
+		        	}
+		        	if (value.equals("PruebaHermeticidad")){
+		        		if(tipoRevisionSolicitud.equals("2") || tipoRevisionSolicitud.equals("0")) {
+			    			exportarPruebaHermeticidad = pruebaHermeticidadService.listarPruebaHermeticidad(filtroUnidad);
+			    			exportarPHequipos = pruebaHermeticidadEquiposService.ListarPHEquipos(filtroUnidad);
+			    			exportarPHInspectores = pruebaHermeticidadInsptsService.ListarPHInspectores(filtroUnidad);
+		        		}else if(tipoRevisionSolicitud.equals("5")){
+			        		exportarPruebaHermeticidad = null;
+				    		exportarPHequipos = null;
+				    		exportarPHInspectores = null;
+		        		}else {
+			        		exportarPruebaHermeticidad = pruebaHermeticidadService.listarPruebaHermeticidad(filtroUnidadAux);
+				    		exportarPHequipos = pruebaHermeticidadEquiposService.ListarPHEquipos(filtroUnidadAux);
+				    		exportarPHInspectores = pruebaHermeticidadInsptsService.ListarPHInspectores(filtroUnidadAux);
+		        		}
+		        	}
+		        	if (value.equals("RepruebaGNV")){ 
+		        		if(tipoRevisionSolicitud.equals("3") || tipoRevisionSolicitud.equals("0")) {
+		        			exportarRpbaGnv = repruebaGnvService.ListarRepruebaGnv(filtroUnidad);
+		        		}else if(tipoRevisionSolicitud.equals("6")){
+		        			exportarRpbaGnv = null;
+		        		}else {
+		        			exportarRpbaGnv = repruebaGnvService.ListarRepruebaGnv(filtroUnidadAux);
+		        		}
+		        	}
+		        	if(value.equals("PruebaGLP")) {
+		        		exportarGlp = pruebaGlpService.ListarPruebaGlp(filtroUnidadAux); 
+		        	}	
+		        }
+	        }
+			
+			ExportarExcel exportarExcelAgentePbaHermeticidad= new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarProgramaIML,exportarIMLInsp,exportarGlp);
+			exportarExcelDto = exportarExcelAgentePbaHermeticidad.generateExcel(ListaExportaciones);
+			LOG.info("FIN EXPORTACION O AL MENOS EN PROCESO");
+			
+			//exportarExcelDto = unidadSupervisadaEndpoint.getResultExportarExcel(peticion,cuenta, exportarExcel);
+
+		} catch (Exception ex) {
+			LOG.error("ERROR", ex);
+		}
+		return exportarExcelDto;
+	}
+	//FABIAN FIN
+		
 	@Override
     public List<PlacaViewDTO> buscarPlacaxUnidadSupervisada(
 	    FiltroUnidadSupervisada unidadSupervisada) {

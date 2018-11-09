@@ -34,6 +34,10 @@ public class ConstantesWeb {
     }
 
     public static class Navegacion {
+		
+		/* Fancytree */
+		public static final String PAGE_REQUISITOS_FRM_SELECT_ACTIVIDADES="unidadSupervisada/common/actividad/popupBusqActividad";
+		
         /* OSINE_SFS-598 - RSIS 2 - Fin */
         public static final String PAGE_SIGUO_VISTA_DESAUTORIZADA="common/unauthorized";
 

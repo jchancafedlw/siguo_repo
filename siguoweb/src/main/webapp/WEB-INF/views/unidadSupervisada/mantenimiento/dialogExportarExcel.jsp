@@ -23,6 +23,9 @@
     <%--<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css"/>--%>
 </head>
 <body>
+	<div id="overlay_loading" style="display:none;">
+    	<div class="fancytree-loading"><span class="fancytree-expander"></span></div>
+    </div>
 <form
         id="formExportarExcel">
 <%--    <div class="container-fluid">
@@ -103,6 +106,54 @@
                             value=""
                     >
                     Componentes de Almacenamiento.
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="InspMantLimp"
+                            name="InspMantLimp"
+                            class="form-check-input"
+                            value="InspMantLimp"
+                    >
+                    Inspecciones/Mantenimientos/Limpieza.
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="PruebaHermeticidad"
+                            name="PruebaHermeticidad"
+                            class="form-check-input"
+                            value="PruebaHermeticidad"
+                    >
+                    Prueba de Hermeticidad de STE.
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="RepruebaGNV"
+                            name="RepruebaGNV"
+                            class="form-check-input"
+                            value="RepruebaGNV"
+                    >
+                    Repruebas de Cilindros de GNV.
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="PruebaGLP"
+                            name="PruebaGLP"
+                            class="form-check-input"
+                            value="PruebaGLP"
+                    >
+                    Inspecciones de Tanques de GLP.
                 </label>
             </div>
         </div>

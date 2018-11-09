@@ -9,6 +9,7 @@ import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadOrganicaFilter;
 //import gob.osinergmin.siguoweb.domain_old.dto.InformeTecnicoDTOview;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
+import gob.osinergmin.siguoweb.dto.ActividadDTO2;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
@@ -21,6 +22,7 @@ import gob.osinergmin.siguoweb.dto.DistritoViewDTO;
 import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaContactoViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
+import gob.osinergmin.siguoweb.dto.FiltroInspMantLimpDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.ModuloXActividadViewDTO;
@@ -33,6 +35,7 @@ import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
+import gob.osinergmin.siguoweb.dto.filter.ActividadFilter;
 import gob.osinergmin.siguoweb.service.*;
 import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
 import gob.osinergmin.siguoweb.service.exception.PersonalException;
@@ -63,6 +66,7 @@ import org.springframework.util.FileCopyUtils;
 import org.springframework.web.bind.annotation.*;
 import gob.osinergmin.mdicommon.remote.FichaTecnicaUnidadOperativaEndpoint;
 
+
 @Controller
 @RequestMapping("/unidadSupervisada")
 public class UnidadSupervisadaController {
@@ -86,6 +90,9 @@ public class UnidadSupervisadaController {
 	@Inject
 	private ProductoService productoService;
 	
+	@Inject
+	private FiltroTipoSolicitudService filtroTipoSolicitudService;
+	
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
 	@Inject
 	OrgaActiModuSeccService orgaActiModuSeccService;
@@ -101,6 +108,9 @@ public class UnidadSupervisadaController {
 	@Inject
 	private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
 	// REQF-007 - BITMINDS - Final
+	
+	@Inject
+	private ActividadServiceNeg actividadServiceNeg;
 	
 	@RequestMapping(method = RequestMethod.GET)
 	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
@@ -136,6 +146,7 @@ public class UnidadSupervisadaController {
 			if(sessionUser){
 				retorno= ConstantesWeb.Navegacion.PAGE_UNIDAD_SUPERVISADA_BUSQUEDA;
 			}else{
+				//retorno= ConstantesWeb.Navegacion.PAGE_UNIDAD_SUPERVISADA_BUSQUEDA;
 				retorno=ConstantesWeb.Navegacion.PAGE_SIGUO_VISTA_DESAUTORIZADA;
 			}
 			
@@ -145,6 +156,36 @@ public class UnidadSupervisadaController {
 		
 		return retorno;
 	}
+	
+	// SYCTEL ASS
+	@RequestMapping(value = "/abrirPopupBusqActividad", method = RequestMethod.GET)
+    public String abrirPopupBusqActividad ( String seleccion, Long idProcedimiento,Long idTramite,HttpSession sesion , HttpServletRequest request , Model model, String codActividad) {       
+        model.addAttribute("seleccion", seleccion);
+        model.addAttribute("idProcedimientoAct", idProcedimiento);
+        model.addAttribute("idTramiteAct", idTramite);
+        return ConstantesWeb.Navegacion.PAGE_REQUISITOS_FRM_SELECT_ACTIVIDADES;
+    }
+	
+	 @RequestMapping(value="/loadActividad",method=RequestMethod.POST)
+	    public @ResponseBody Map<String,Object> loadActividad(ActividadFilter filtro){
+		    log.info("procesando loadActividad");
+		    log.info("idProcedimiento="+filtro.getIdProcedimiento());
+		    log.info("idTramite="+filtro.getIdTramite());
+	        Map<String,Object> retorno=new HashMap<String,Object>();
+	        try{
+	            //ActividadFilter filtro=new ActividadFilter();
+	            int[] auxiliar=new int[1];
+	            auxiliar[0]=0;
+	            List<ActividadDTO2> listado;
+	            listado=actividadServiceNeg.listarActividad(filtro,auxiliar);
+	            retorno.put("filas", listado);
+	            retorno.put("total", auxiliar[0]);
+	        }catch(Exception ex){
+	        	log.error("",ex);
+	        }
+	        return retorno;
+	    }
+	// FIN SYCTEL ASS    
 	
 	public boolean getSesion(Model model,HttpServletRequest request,ServletResponse response,HttpSession session) throws PersonalException, UnidadOrganicaException{
 		log.info("Controlador getSesion");
@@ -156,6 +197,9 @@ public class UnidadSupervisadaController {
 		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_TIPO_ACCION, null);
 		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ACTIVIDAD, null);	
 		session.setAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD, null);	
+		
+		//String j_username = "admingmp";
+        //session.setAttribute("j_username", j_username);
 		
         String username=  gob.osinergmin.siguoweb.util.Constantes.getUsuario(request);
         log.info("username: "+username);
@@ -291,6 +335,149 @@ public class UnidadSupervisadaController {
     		e.getMessage();
     	}
     }
+	
+	//-------------------- LISTADO DE FILTROS DE BUSQUEDA -----------------------
+	
+	@RequestMapping(value="/filtrarXFecInicioResultado",method= RequestMethod.GET)
+	public @ResponseBody Map<String,Object> filtrarXFecInicioResultado(FiltroUnidadSupervisada filtro,int rows, int page,HttpSession session,HttpServletRequest request){
+
+        Map<String,Object> retorno=new HashMap<String,Object>();
+        try{
+	
+            List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarTipoSolicitudXFecInicioResultado(filtro);
+            
+            Long contador = (long) listadoPaginado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<FiltroInspMantLimpDTO> listado = listadoPaginado.subList(indiceInicial, indiceFinal > listadoPaginado.size() ? listadoPaginado.size() : indiceFinal );
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+               
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listado);
+            
+        }catch(Exception ex){
+        	log.error("",ex);
+        }
+        return retorno;
+    }
+	
+	@RequestMapping(value="/filtrarXTipoSolicitud",method= RequestMethod.GET)
+	public @ResponseBody Map<String,Object> filtrarXTipoSolicitud(FiltroUnidadSupervisada filtro,int rows, int page,HttpSession session,HttpServletRequest request){
+
+        Map<String,Object> retorno=new HashMap<String,Object>();
+        try{
+	
+            List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarXTipoSolicitud(filtro);
+            
+            Long contador = (long) listadoPaginado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<FiltroInspMantLimpDTO> listado = listadoPaginado.subList(indiceInicial, indiceFinal > listadoPaginado.size() ? listadoPaginado.size() : indiceFinal );
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+               
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listado);
+            
+        }catch(Exception ex){
+        	log.error("",ex);
+        }
+        return retorno;
+    }
+	
+	@RequestMapping(value="/filtrarTipoSolicitudXEstado",method= RequestMethod.GET)
+	public @ResponseBody Map<String,Object> filtrarTipoSolicitudXEstado(FiltroUnidadSupervisada filtro,int rows, int page,HttpSession session,HttpServletRequest request){
+
+        Map<String,Object> retorno=new HashMap<String,Object>();
+        try{
+		
+            List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarTipoSolicitudXEstado(filtro);
+            
+            Long contador = (long) listadoPaginado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<FiltroInspMantLimpDTO> listado = listadoPaginado.subList(indiceInicial, indiceFinal > listadoPaginado.size() ? listadoPaginado.size() : indiceFinal );
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+               
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listado);
+            
+        }catch(Exception ex){
+        	log.error("",ex);
+        }
+        return retorno;
+    }
+	
+	@RequestMapping(value="/filtrarTipoSolicitudXEstado2",method= RequestMethod.GET)
+	public @ResponseBody Map<String,Object> filtrarTipoSolicitudXEstado2(FiltroUnidadSupervisada filtro,int rows, int page,HttpSession session,HttpServletRequest request){
+
+        Map<String,Object> retorno=new HashMap<String,Object>();
+        try{
+		
+            List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarTipoSolicitudXEstado2(filtro);
+            
+            Long contador = (long) listadoPaginado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<FiltroInspMantLimpDTO> listado = listadoPaginado.subList(indiceInicial, indiceFinal > listadoPaginado.size() ? listadoPaginado.size() : indiceFinal );
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+               
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listado);
+            
+        }catch(Exception ex){
+        	log.error("",ex);
+        }
+        return retorno;
+    }
+	
+	@RequestMapping(value="/filtrarMdiwsSiguo",method= RequestMethod.GET)
+	public @ResponseBody Map<String,Object> filtrarMdiwsSiguo(FiltroUnidadSupervisada filtro,int rows, int page,HttpSession session,HttpServletRequest request){
+
+        Map<String,Object> retorno=new HashMap<String,Object>();
+        try{
+		
+            List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarMdiwsSiguo(filtro);
+            
+            Long contador = (long) listadoPaginado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<FiltroInspMantLimpDTO> listado = listadoPaginado.subList(indiceInicial, indiceFinal > listadoPaginado.size() ? listadoPaginado.size() : indiceFinal );
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+               
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listado);
+            
+        }catch(Exception ex){
+        	log.error("",ex);
+        }
+        return retorno;
+    }
+	//-------------------- FIN LISTADO DE FILTROS DE BUSQUEDA -----------------------
 	
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
 	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
@@ -739,8 +926,14 @@ public class UnidadSupervisadaController {
 			int exportarExcel, String codigoOsinerg, String registroHidrocarburos, String direccionOperativa,
 			String idDepartamento, String idProvincia, String idDistrito, String nombreUnidad, String ruc,
 			String idSector, String idSubSector, String idActividad, String idAgenteInstalacion, String idComponenteAlmacenamiento,
-			String numeroSerie, String idProducto, HttpServletResponse response) {
-		ExportarExcelDTO exportarExcelDto;
+			String numeroSerie, String idProducto,String[] ListaExportaciones, String provincia, String departamento, String distrito,
+			String estado, Date fecha, String tipoRevisionSolicitud, String producto, HttpServletResponse response) {
+		
+		for(String pba : ListaExportaciones){
+			log.info("ListaExportaciones: " + pba);
+		}
+		List<String> StngBytes = null; 
+		ExportarExcelDTO exportarExcelDto, exportarExcelDtoNuevo, exportarExcelDtoGnv;
 		String FILE_NAME = "ReporteUO";
 		String FILE_NAME_EXTENSION = ".xlsx";
 		DateFormat dateFormat1 = new SimpleDateFormat("ddMMyyyyHHmm");
@@ -756,7 +949,15 @@ public class UnidadSupervisadaController {
 		filtro.setIdProvincia(idProvincia);
 		filtro.setIdDistrito(idDistrito);
 		filtro.setNombreUnidad(nombreUnidad);
+		filtro.setRazonSocial(nombreUnidad);
+		filtro.setDepartamento(departamento);
+		filtro.setProvincia(provincia);
+		filtro.setDistrito(distrito);
 		filtro.setRuc(ruc);
+		filtro.setEstado(estado);
+		filtro.setFecha(fecha);
+		filtro.setProducto(producto);
+		
 		if (!idSector.equals("")) {
 			filtro.setIdSector(Long.parseLong(idSector, 10));
 		}
@@ -775,24 +976,57 @@ public class UnidadSupervisadaController {
 		filtro.setNumeroSerie(numeroSerie);
 		if (!idProducto.equals("")) {
 			filtro.setIdProducto(Long.parseLong(idProducto, 10));
-		}
-		exportarExcelDto = unidadSupervisadaService.busquedaExportarExcel(filtro, cuenta, exportarExcel);
-
-		byte[] byteArr = exportarExcelDto.getOutArray();
-		String fileName = FILE_NAME + "-" + dateTimeFmt + FILE_NAME_EXTENSION;
-		String contentType = "application/vnd.ms-excel";
-		String headerKey = "Content-Disposition";
-//		String headerValue = String.format("attachment; filename=\"%s\"", fileName);
+		}		
 
 		try {
-			File file = new File(fileName);
-			FileUtils.writeByteArrayToFile(file, byteArr);
-			InputStream inputStream = FileUtils.openInputStream(file);
-			response.setContentType(contentType);
-			response.setHeader(headerKey, "attachment; filename=" + file.getName());
-			response.setContentLength((int)file.length());
-			FileCopyUtils.copy(inputStream, response.getOutputStream());
+			
+			if(exportarExcel > 0) {
+				log.info("Imprime desde MDIWS");
+				
+				String fileName = FILE_NAME + "-" + dateTimeFmt + FILE_NAME_EXTENSION;
+				String contentType = "application/vnd.ms-excel";
+				String headerKey = "Content-Disposition";
+				String headerValue = String.format("attachment; filename=\"%s\"", fileName);
+				
+				log.info("Exportar Excel busquedaExportarExcel");
+				exportarExcelDto = unidadSupervisadaService.busquedaExportarExcel(filtro, cuenta, exportarExcel);
+				byte[] byteArr = exportarExcelDto.getOutArray();
+			
+				File file = new File(fileName);
+				FileUtils.writeByteArrayToFile(file, byteArr);
+				InputStream inputStream = FileUtils.openInputStream(file);
+				response.setContentType(contentType);
+				response.setHeader(headerKey, "attachment; filename=" + file.getName());
+				response.setContentLength((int)file.length());
+				FileCopyUtils.copy(inputStream, response.getOutputStream());
+				
+				log.info("DESCARGA FINALIZADA MDIWS");
+			}
+			
+			if(ListaExportaciones.length > 0) {
+				log.info("Imprime desde SIGUOWEB");
+				
+				String fileNameN = FILE_NAME + "-" + dateTimeFmt+ 'N' + FILE_NAME_EXTENSION;
+				String contentTypeN = "application/vnd.ms-excel";
+				String headerKeyN = "Content-Disposition";
+				String headerValue = String.format("attachment; filename=\"%s\"", fileNameN);
+				
+				log.info("Exportar Excel busquedaExportarExcelLocal");		
+				exportarExcelDtoNuevo = unidadSupervisadaService.busquedaExportarExcelLocal(filtro, cuenta,exportarExcel, ListaExportaciones, tipoRevisionSolicitud);
+				byte[] byteArrN = exportarExcelDtoNuevo.getOutArray();
+				
+				File fileN = new File(fileNameN);
+				FileUtils.writeByteArrayToFile(fileN, byteArrN);
+				InputStream inputStreamN = FileUtils.openInputStream(fileN);
+				response.setContentType(contentTypeN);
+				response.setHeader(headerKeyN, "attachment; filename=" + fileN.getName());
+				response.setContentLength((int)fileN.length());
+				FileCopyUtils.copy(inputStreamN, response.getOutputStream());
+				
+				log.info("DESCARGA FINALIZADA SIGUOWEB");
+			}
 		} catch (IOException e) {
+			log.error(e.getMessage());
 			e.printStackTrace();
 		}
 	}

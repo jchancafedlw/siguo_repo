@@ -1,5 +1,7 @@
 package gob.osinergmin.siguoweb.dto;
 
+import java.util.Date;
+
 public class FiltroUnidadSupervisada {
 	
 	private String codigoOsinerg;
@@ -31,7 +33,18 @@ public class FiltroUnidadSupervisada {
     private Long idAgenteInstalacion;
     private Long idComponenteAlmacenamiento;
     private String numeroSerie;
+	private String producto;
     private Long idProducto;
+	private String tipoRevisionSolicitud;
+    private String estado;
+    private String estado2;
+    private String fecD;
+    private String departamento;
+	private String provincia;
+	private String distrito;
+	private String descripcionComponenteAlm;
+	private Date fecha;
+
     // REQF-007 - BITMINDS - Fin
 	
 	public String getExpediente() {
@@ -69,6 +82,27 @@ public class FiltroUnidadSupervisada {
 	}
 	public void setTipoDoc(String tipoDoc) {
 		this.tipoDoc = tipoDoc;
+	}
+	
+	public String getProducto() {
+		return producto;
+	}
+	
+	public void setProducto(String producto) {
+		this.producto = producto;
+	}
+	
+	public Date getFecha() {
+		return fecha;
+	}
+	public void setFecha(Date fecha) {
+		this.fecha = fecha;
+	}
+	public String getDescripcionComponenteAlm() {
+		return descripcionComponenteAlm;
+	}
+	public void setDescripcionComponenteAlm(String descripcionComponenteAlm) {
+		this.descripcionComponenteAlm = descripcionComponenteAlm;
 	}
 	public String getNroDoc() {
 		return nroDoc;
@@ -214,5 +248,49 @@ public class FiltroUnidadSupervisada {
 	public void setIdProducto(Long idProducto) {
 		this.idProducto = idProducto;
 	}
+	
+	public String getTipoRevisionSolicitud() {
+		return tipoRevisionSolicitud;
+	}
+	public void setTipoRevisionSolicitud(String tipoRevisionSolicitud) {
+		this.tipoRevisionSolicitud = tipoRevisionSolicitud;
+	}
+	public String getEstado() {
+		return estado;
+	}
+	public void setEstado(String estado) {
+		this.estado = estado;
+	}
+	public String getEstado2() {
+		return estado2;
+	}
+	public void setEstado2(String estado2) {
+		this.estado2 = estado2;
+	}
+	public String getFecD() {
+		return fecD;
+	}
+	public void setFecD(String fecD) {
+		this.fecD = fecD;
+	}
+	public String getDepartamento() {
+		return departamento;
+	}
+	public void setDepartamento(String departamento) {
+		this.departamento = departamento;
+	}
+	public String getProvincia() {
+		return provincia;
+	}
+	public void setProvincia(String provincia) {
+		this.provincia = provincia;
+	}
+	public String getDistrito() {
+		return distrito;
+	}
+	public void setDistrito(String distrito) {
+		this.distrito = distrito;
+	}
+	
 	// REQF-007 - BITMINDS - Final
 }

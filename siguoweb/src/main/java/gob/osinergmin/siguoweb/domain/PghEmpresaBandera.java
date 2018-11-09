@@ -38,6 +38,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "PghEmpresaBandera.findAll", query = "SELECT p FROM PghEmpresaBandera p WHERE p.estado ='1'"),  
     @NamedQuery(name = "PghEmpresaBandera.findByIdEmpresaBandera", query = "SELECT p FROM PghEmpresaBandera p WHERE p.idEmpresaBandera = :idEmpresaBandera AND p.estado ='1'")})
+
 public class PghEmpresaBandera extends Auditoria {
 
     private static final long serialVersionUID = 1L;
@@ -75,6 +76,7 @@ public class PghEmpresaBandera extends Auditoria {
     private String idProvincia;
     @Column(name = "ID_DISTRITO")
     private String idDistrito;
+    
     @OneToMany(mappedBy = "idEmpresaBandera", fetch = FetchType.LAZY)
     private List<PghUnidSupEmprBandera> pghUnidSupeEmprBanderaList;
     

@@ -14,10 +14,11 @@
 	</properties>
 	<profiles>
 		<profile>
+		  <id>siguo</id>
 		  <repositories>
 		   <repository>
 			  <id>nexus</id>
-			  <url> http://developer.osinerg.gob.pe/nexus/content/repositories/releases/</url>
+			  <url>http://developer.osinerg.gob.pe/nexus/content/repositories/releases/</url>
 			</repository>
 		</repositories>
 		</profile>
@@ -902,7 +903,9 @@
 				<includes>
 					 <include>**/messages.properties</include>
 					 <include>**/siguoweb.properties</include>      
-					 <include>**/project.properties</include>                        
+					 <include>**/project.properties</include>   
+					 <include>**/log4j.properties</include>
+					 <include>**/nps_parametros.properties</include>
                      <include>**/persistence-spring.xml</include>
                 </includes>
 			</resource>

@@ -22,6 +22,9 @@ import javax.servlet.http.HttpServletRequest;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 
 public class Constantes {
+	
+	public static final String CONSTANTE_ESTADO_ACTIVO = "1";
+	
 	/* OSINE_SFS-598 - RSIS 02 - Inicio */
 	public static String fecha;
     public static String usuario;
