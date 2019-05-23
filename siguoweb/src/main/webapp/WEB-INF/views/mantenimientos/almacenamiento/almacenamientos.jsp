@@ -22,8 +22,7 @@
 			.display{display:none;}				
 		</style>	
     </head>
-	<body>  	
-    	<input type="hidden" id="correlativoAlmacenamiento" name="correlativoAlmacenamiento" value="${correlativoAlmacenamiento}">
+	<body>
    		<div style="width: 635px;margin-left:1%;">
 			<div class="fila  <c:if test="${tipo=='CO'}">display</c:if>" id="botonesDerecha"  style="margin-bottom:10px;text-align:right;">
         		<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>

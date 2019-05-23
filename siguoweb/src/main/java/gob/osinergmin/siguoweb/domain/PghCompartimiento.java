@@ -4,6 +4,9 @@
  */
 package gob.osinergmin.siguoweb.domain;
 
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
@@ -24,6 +27,8 @@ import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 
 /**
  *
@@ -34,16 +39,96 @@ import javax.persistence.Table;
 @NamedQueries({
     @NamedQuery(name = "PghCompartimiento.findAll", query = "SELECT p FROM PghCompartimiento p"),
     @NamedQuery(name = "PghCompartimiento.findByUnidad", query = "SELECT p FROM PghCompartimiento p " +
-    																		  //" p.pghProductoXCompartimientoList pcl " +
     																		  " where " +
     																		  " p.idAlmacenamiento.idAlmacenamiento=:idAlmacenamiento and " +
     																		  " p.estado=:estado " +
-    																		  " order by p.fechaCreacion")
+    																		  " order by p.fechaCreacion "),
+    @NamedQuery(name = PghCompartimiento.GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO, query = "SELECT t FROM PghCompartimiento t " +
+																						    "LEFT JOIN t.pghProductoXCompartimientoList p " +
+																						    "WHERE t.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																						    "AND p.idProducto.idProducto = :idProducto " +
+																						    "AND t.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																						    "AND t.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																						    "AND t.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																						    "AND t.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																						    "AND p.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																						    "AND p.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																						    "ORDER BY t.idAlmacenamiento.numero, t.numero "
+																							),
+	@NamedQuery(name = PghCompartimiento.GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO, query = "SELECT t FROM PghCompartimiento t " +
+																								    "LEFT JOIN t.pghProductoXCompartimientoList p " +
+																								    "WHERE t.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																								    "AND p.idProducto.idProducto = :idProducto " +
+																								    "AND t.idCompartimiento <> :idCompartimiento " +
+																								    "AND t.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																								    "AND t.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																								    "AND t.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																								    "AND t.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																								    "AND p.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																								    "AND p.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																								    "ORDER BY t.idAlmacenamiento.numero, t.numero "
+																									),
+	@NamedQuery(name = PghCompartimiento.GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO_MANGUERA, query = "SELECT t FROM PghCompartimiento t " +
+																										    "LEFT JOIN t.pghProductoXCompartimientoList p " +
+																										    "WHERE t.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																										    "AND p.idProducto.idProducto = :idProducto " +
+																										    "AND t.idCompartimientoSifonHacia is null " +
+																										    "AND t.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																										    "AND t.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																										    "AND t.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																										    "AND t.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																										    "AND p.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																										    "AND p.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																										    "ORDER BY t.idAlmacenamiento.numero, t.numero "
+																											),
+    @NamedQuery(name = PghCompartimiento.GET_ALL_BY_UNIDAD_SUPERVISADA_PRODUCTO, query = "SELECT t FROM PghCompartimiento t " +
+																					     "LEFT JOIN t.pghProductoXCompartimientoList p " +
+																					     "WHERE t.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																					     "AND p.idProducto.idProducto = :idProducto " +
+																					     "ORDER BY t.idAlmacenamiento.numero, t.numero "
+																					 	 ),
+	@NamedQuery(name = PghCompartimiento.GET_ALL_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO, query = "SELECT t FROM PghCompartimiento t " +
+																							     "LEFT JOIN t.pghProductoXCompartimientoList p " +
+																							     "WHERE t.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																							     "AND p.idProducto.idProducto = :idProducto " +
+																							     "AND t.idCompartimiento <> :idCompartimiento " +
+																							     "ORDER BY t.idAlmacenamiento.numero, t.numero "
+																							 	 ),
+	@NamedQuery(name = PghCompartimiento.FIND_UNIDAD_SUPERVISADA_AND_PRODUCTO, query = "SELECT new gob.osinergmin.siguoweb.dto.ProductoUnidadSupervisadaDTO " +
+																					   "( " +
+																					   "a.idUnidadSupervisada, t.idProducto.idProducto " +
+																					   ") " +
+																					   "FROM PghProductoXCompartimiento t " +
+																					   "LEFT JOIN t.idCompartimiento.idAlmacenamiento a " +
+																					   "WHERE (:idUnidadSupervisada IS NULL OR a.idUnidadSupervisada = '' || :idUnidadSupervisada) " +																				    		
+																					   "AND (:idProducto IS NULL OR t.idProducto.idProducto = '' || :idProducto) " +
+																			       	   "AND t.idCompartimiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			       	   "AND t.idCompartimiento.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			       	   "AND t.idCompartimiento.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																			       	   "AND t.idCompartimiento.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																			       	   "AND t.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			       	   "AND t.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																			       	   "GROUP BY (a.idUnidadSupervisada, t.idProducto.idProducto) "
+																					   ),
+	@NamedQuery(name = PghCompartimiento.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO, query = "SELECT p FROM PghCompartimiento p " +
+					    																" where " +
+					    																" p.idAlmacenamiento.idAlmacenamiento=:idAlmacenamiento " +
+					    																" and p.estado=:estado " +
+					    																" order by p.numero")
     })
 public class PghCompartimiento extends Auditoria {
     /**
 	 * 
 	 */
+	public static final String FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO = "PghCompartimiento.findByUnidadSupervisadaEstado";
+	public static final String GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO = "PghCompartimiento.getActiveByUnidadSupervisadaProducto";
+    public static final String GET_ALL_BY_UNIDAD_SUPERVISADA_PRODUCTO = "PghCompartimiento.getAllByUnidadSupervisadaProducto";
+    public static final String FIND_UNIDAD_SUPERVISADA_AND_PRODUCTO = "PghCompartimiento.finUnidadSupervisadaAndProducto";
+    public static final String GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO = "PghCompartimiento.getActiveByUnidadSupervisadaProductoCompartimientoSifon";
+    public static final String GET_ALL_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO = "PghCompartimiento.getAllByUnidadSupervisadaProductoCompartimiento";
+    public static final String GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO_MANGUERA = "PghCompartimiento.getActiveByUnidadSupervisadaProductoCompartimientoManguera";
+    
+    
 	private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
@@ -84,6 +169,12 @@ public class PghCompartimiento extends Auditoria {
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idTipoEstado;
     // REQF-002 - BITMINDS - Fin
+    @Column(name = "FECHA_PROXIMA_PRUEBA", nullable = true)
+    @Temporal(TemporalType.DATE)
+	private Date fechaProxPruebHermeticidad;
+    
+    @Column(name = "ID_COMPART_SIFON_HACIA", nullable = true)
+    private Long idCompartimientoSifonHacia;
     
     public MdiUnidadMedida getIdUnidMediCompartimiento() {
 		return idUnidMediCompartimiento;
@@ -112,6 +203,16 @@ public class PghCompartimiento extends Auditoria {
         this.terminalCreacion = terminalCreacion;
         this.terminalActualizacion = terminalActualizacion;
         this.posicion = posicion;
+    }
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(idCompartimiento.toString());
+    	String numeroTanque = idAlmacenamiento.getNumero()!=null?idAlmacenamiento.getNumero().toString():" ";
+    	String numeroCompartimiento = numero!=null?numero.toString():" ";
+    	String nombreCompartimiento = "Tanque Nro. " +  numeroTanque + " Compartimiento Nro. " + numeroCompartimiento + " (" + capacidad.toString() + " " + idUnidMediCompartimiento.getAbreviatura() + ")";
+    	genericBeanDTO.setLabel(nombreCompartimiento.toUpperCase());
+    	return genericBeanDTO;
     }
     
     public String getSistemaRecVapores() {
@@ -196,14 +297,30 @@ public class PghCompartimiento extends Auditoria {
     }
     // REQF-002 - BITMINDS - Fin
 
-    @Override
+    public Date getFechaProxPruebHermeticidad() {
+		return fechaProxPruebHermeticidad;
+	}
+    
+	public void setFechaProxPruebHermeticidad(Date fechaProxPruebHermeticidad) {
+		this.fechaProxPruebHermeticidad = fechaProxPruebHermeticidad;
+	}
+	
+    public Long getIdCompartimientoSifonHacia() {
+		return idCompartimientoSifonHacia;
+	}
+    
+	public void setIdCompartimientoSifonHacia(Long idCompartimientoSifonHacia) {
+		this.idCompartimientoSifonHacia = idCompartimientoSifonHacia;
+	}
+	
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idCompartimiento != null ? idCompartimiento.hashCode() : 0);
         return hash;
     }
-
-    @Override
+    
+	@Override
     public boolean equals(Object object) {
         // TODO: Warning - this method won't work in the case the id fields are not set
         if (!(object instanceof PghCompartimiento)) {

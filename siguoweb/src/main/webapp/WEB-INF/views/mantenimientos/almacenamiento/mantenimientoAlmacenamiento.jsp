@@ -45,7 +45,7 @@
                 	<input type="hidden" id="idUMCompartimientoHabilita" name="idUMCompartimientoHabilita" value="${idUMCompartimientoHabilita}">
                 	<!-- REQF-002 - BITMINDS - Inicio -->
                 	<div class="filaForm" style="margin-bottom:10px;">
-	                    <div class="d-block">
+	                    <div class="d-block" id="divNroTanque">
 	                    	<label>Tanque N°:</label>
 	                    	<input type="text" id="idNumeroTanqueAlmacenamiento" name="idNumeroTanqueAlmacenamiento" class="ipt-tnq-small margin-right" value="${almacenamiento.numero}" disabled/>
 	                    </div>
@@ -330,18 +330,7 @@
                			</div>	
                		</div>
                 	<div class="filaForm" style="margin-bottom:10px;">
-            			<div class="d-block">
-	                    	<label>Proxima prueba de hermeticidad: (*)</label>
-	                    	<input 
-	                    		type="text" 
-	                    		id="idProximaPruebaHermeticidadAlmacenamiento" 
-	                    		name="idProximaPruebaHermeticidadAlmacenamiento" 
-	                    		maxlength=30 
-	                    		class="ipt-tnq-small margin-right"
-								validate="[O]"
-	                    		value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${almacenamiento.fechaProxPruebHermeticidad}" />"/>
-	                    </div>
-                     	<div class="d-block offset">
+                     	<div class="d-block">
 	                    	<label>Estado:</label>
 	                    	<select id="idEstadoAlmacenamiento" name="idEstadoAlmacenamiento" class="slct-medium" disabled>
 					      		<option value="">--Seleccione--</option>

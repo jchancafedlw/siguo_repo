@@ -117,6 +117,20 @@ public class UnidadSupervisadaController {
 		String retorno = null;
 		
 		try {
+			//----------------------------------------------------
+	        //----------------------------------------------------
+	        //FRAGMENTO DE CÓDIGO TEMPORAL!!!
+	        //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
+	        //debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
+	        //usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
+	        /*String j_username = "KSILVAP";
+	        session.setAttribute("j_username", j_username);
+	        session.setAttribute("xxp", "IN/MO/EL/CO");
+	        session.setAttribute("listarParametros", "true");
+	        session.setAttribute("modificarParametros", "true");
+	        session.setAttribute("subirArchivos", "true");*/
+	        //----------------------------------------------------
+	        //----------------------------------------------------
 			
 			List<MaestroColumnaViewDTO> listaTiposIdentificacion = maestroColumnaService.buscarTodos(Constantes.DOMINIO_TIPO_IDENTIFICACION);
 			model.addAttribute("listaTiposIdentificacion", listaTiposIdentificacion);

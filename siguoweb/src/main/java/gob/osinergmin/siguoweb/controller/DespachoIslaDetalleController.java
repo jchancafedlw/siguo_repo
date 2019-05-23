@@ -60,9 +60,6 @@ public class DespachoIslaDetalleController {
     @Inject
     private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
     
-    @Inject
-    private UnidadMedidaService unidadMedidaServiceNeg;
-       
 	@RequestMapping(value = "/abrirDetalleIsla", method = RequestMethod.POST)
 	public String abrirDetalleIsla(String accion,DetalleIslaDTO detalle,String atiende, Long numeroIsla, Model model, HttpSession sesion) throws DetalleIslaException {				
 		log.info("procesando GET para RequestMapping2 /abrirTipoDespacho");
@@ -114,6 +111,9 @@ public class DespachoIslaDetalleController {
         			registro.setEstadoMecanico(detalleislaDTO.getEstadoMecanico());
         			registro.setNroManguerasLado1(detalleislaDTO.getNroManguerasLado1());
         			registro.setNroManguerasLado2(detalleislaDTO.getNroManguerasLado2());
+        			registro.setMarca(detalleislaDTO.getMarca());
+        			registro.setModelo(detalleislaDTO.getModelo());
+        			registro.setSerie(detalleislaDTO.getSerie());
         			if(detalleislaDTO.getTipoDespacho()!=null && detalleislaDTO.getTipoDespacho().getIdMaestroColumna()!=null){
         				MaestroColumnaDTO mdimaestro = new MaestroColumnaDTO();
         				mdimaestro.setIdMaestroColumna(detalleislaDTO.getTipoDespacho().getIdMaestroColumna());

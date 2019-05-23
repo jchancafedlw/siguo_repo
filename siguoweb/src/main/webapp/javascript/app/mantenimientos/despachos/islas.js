@@ -450,10 +450,13 @@ var mantenimientoDetalleIsla ={
 			var aux="";
 			aux="_"+accion;
 			var nombres = [
-			                'Tipo de Despacho N°',
+			                'N°',
 			                'id Detalle', 
 			                'idTipoDespacho',
 			                'Tipo de Despacho',
+			                'Marca',
+			                'Modelo',
+			                'Serie',
 			                'Total de Mangueras Lado 1',
 			                'Total de Mangueras Lado 2',
 			                'Eléctrico',
@@ -462,7 +465,7 @@ var mantenimientoDetalleIsla ={
 			                'idIsla'];
 			var columnas = [ {
 				name : "numero",
-				width : 110,
+				width : 20,
 				sortable : false,
 				hidden : false,
 				align : "center"
@@ -480,19 +483,37 @@ var mantenimientoDetalleIsla ={
 				align : "center"
 			},{
 				name : "tipoDespacho.descripcion",
+				width : 100,
+				sortable : false,
+				hidden : false,
+				align : "center"
+			},{
+				name : "marca",
+				width : 130,
+				sortable : false,
+				hidden : false,
+				align : "center"
+			},{
+				name : "modelo",
+				width : 130,
+				sortable : false,
+				hidden : false,
+				align : "center"
+			},{
+				name : "serie",
 				width : 130,
 				sortable : false,
 				hidden : false,
 				align : "center"
 			},{
 				name : "nroManguerasLado1",
-				width : 155,
+				width : 80,
 				sortable : false,
 				hidden : false,
 				align : "center"
 			}, {
 				name : "nroManguerasLado2",
-				width : 155,
+				width : 80,
 				sortable : false,
 				hidden : false,
 				align : "center"
@@ -663,7 +684,10 @@ var mantenimientoDetalleIsla ={
 					estadoElectrico:$("#idElectrico").val(),
 					estadoMecanico:$("#idMecanico").val(),
 					nroManguerasLado1:$("#idTotalMangueraLado1").val(),
-					nroManguerasLado2:$("#idTotalMangueraLado2").val()
+					nroManguerasLado2:$("#idTotalMangueraLado2").val(),
+					marca:$("#marcaDetalleIsla").val(),
+					modelo:$("#modeloDetalleIsla").val(),
+					serie:$("#serieDetalleIsla").val()
 				},
 				beforeSend : muestraLoading,
 				success : function(data) {
@@ -736,6 +760,9 @@ var mantenimientoDetalleIsla ={
 					estadoMecanico:$("#idMecanico_upd").val(),
 					nroManguerasLado1:$("#idTotalMangueraLado1_upd").val(),
 					nroManguerasLado2:$("#idTotalMangueraLado2_upd").val(),
+					marca:$("#marcaDetalleIsla_upd").val(),
+					modelo:$("#modeloDetalleIsla_upd").val(),
+					serie:$("#serieDetalleIsla_upd").val()
 				},
 				beforeSend : muestraLoading,
 				success : function(data) {
@@ -794,7 +821,10 @@ var mantenimientoDetalleIsla ={
 					estado:row.estado,
 					'idIsla.numeroIsla':$("#idNumeroIsla").val(),
 					'idIsla.idIsla':row['idIsla.idIsla'],
-					atiende: $("#atiendeIsla").val()
+					atiende: $("#atiendeIsla").val(),
+					marca:row.marca,
+					modelo:row.modelo,
+					serie:row.serie
 				},
 				beforeSend : loading.open,
 				success : function(data) {
@@ -914,7 +944,7 @@ var mantenimientoProductoDetalleIsla = {
 			               	'Id Detalle Isla',
 			               	'Tipo de Despacho N°',
 			                'Manguera N°',
-			                'Codigo',
+			                '',
 			                'Lado',
 			                'Nombre Corto',
 			                'Nombre Largo'
@@ -949,7 +979,7 @@ var mantenimientoProductoDetalleIsla = {
 				name : "productoDTO.codigo",
 				width : 100,
 				sortable : false,
-				hidden : false,
+				hidden : true,
 				align : "center"
 			},
 			 {
@@ -1072,10 +1102,12 @@ var mantenimientoProductoDetalleIsla = {
 			               	'Id Detalle Isla',
 			               	'Tipo de Despacho N°',
 			                'Manguera N°',
-			                'Codigo',
+			                '',
 			                'Lado',
 			                'Nombre Corto',
-			                'Nombre Largo'
+			                'Nombre Largo',
+			                'Componente de almacenamiento',
+			                'Valor actual del totalizador de ventas'
 			               ];
 			var columnas = [{
 				name : "idDetalleIslaXProducto",
@@ -1098,21 +1130,21 @@ var mantenimientoProductoDetalleIsla = {
 			},
 			 {
 				name : "numero",
-				width : 100,
+				width : 80,
 				sortable : false,
 				hidden : false,
 				align : "center"
 			},
 			 {
 				name : "productoDTO.codigo",
-				width : 100,
+				width : 80,
 				sortable : false,
-				hidden : false,
+				hidden : true,
 				align : "center"
 			},
 			 {
 				name : "lado.descripcion",
-				width : 100,
+				width : 70,
 				sortable : false,
 				hidden : false,
 				align : "center"
@@ -1126,6 +1158,20 @@ var mantenimientoProductoDetalleIsla = {
 			},
 			 {
 				name : "productoDTO.nombreLargo",
+				width : 120,
+				sortable : false,
+				hidden : false,
+				align : "center"
+			},
+			 {
+				name : "componenteAlmacenamientoManguera",
+				width : 150,
+				sortable : false,
+				hidden : false,
+				align : "center"
+			},
+			 {
+				name : "valorActualTotalizadorVentasCadena",
 				width : 100,
 				sortable : false,
 				hidden : false,
@@ -1238,7 +1284,7 @@ var mantenimientoProductoDetalleIsla = {
 			var columnas = [{name : "idProducto",width : 150,sortable : false,hidden: true,align : "center"},
 			                {name : "codigo",width : 150,sortable : false,hidden: false,align : "center"},
 			                {name : "nombreCorto",width : 150,sortable : false,hidden: false,align : "center"},
-			                {name : "nombreLargo", width : 150,sortable : false,hidden: false,align : "center"}
+			                {name : "nombreLargo", width : 240,sortable : false,hidden: false,align : "center"}
 			                ];
 			var url = "/siguoweb/pages/isladetalleproducto/buscarProducto";
 			$('#gridContenedor'+nombreGrid).html("");
@@ -1278,6 +1324,7 @@ var mantenimientoProductoDetalleIsla = {
 	            },
 	            onSelectRow: function(rowid, status) {
 	            	$("#idProductoSeleccionado").val(rowid);
+	            	mantenimientoProductoDetalleIsla.cargarComboComponenteAlmacenamientoManguera(rowid);
 	            },
 	            loadComplete: function(data){
 	            }
@@ -1288,50 +1335,69 @@ var mantenimientoProductoDetalleIsla = {
 			var idDetalleIsla = $('#idDetalleIsla').val();
 			var lado = $('#idLado').val();
 			var idIsla = $('#idIsla').val();
+			var idCompartimientoManguera = $("#idCompartimientoManguera").val();
+			$('#idCompartimientoManguera').removeClass("error");
+			$('#valorActualTotalizadorVentas').removeClass("error");
+			
+			if(idCompartimientoManguera == ''){
+				idCompartimientoManguera = null;
+				$('#idCompartimientoManguera').addClass("error");
+			}
+			var valorActualTotalizadorVentas = $("#valorActualTotalizadorVentas").val();
+			if(valorActualTotalizadorVentas == ''){
+				valorActualTotalizadorVentas = null;
+				$('#valorActualTotalizadorVentas').addClass("error");
+			}
+			
 			var url =  "pages/isladetalleproducto/guardarProducto";
-			if(productoId==""){
+			
+			if(productoId == ""){
 				mensajeGrowl("warn", "Debe seleccionar un producto","");
 			}else{
-				$.ajax({
-					url : baseURL + url ,
-					type : 'post',
-					async: false,
-					data:{
-						lado : lado,
-						idProducto : productoId,
-						idDetalleIsla : idDetalleIsla,
-						idIsla : idIsla
-					},
-					 beforeSend:muestraLoading,
-					success:function(data){
-						ocultaLoading();
-						var GrillaActualizarProductos =$("#gridPantallaProductosAsociados").val(); 
-						if(GrillaActualizarProductos=='editar_TipoDespacho'){
-							if(data.resultado=="SUCCESS"){
-								mensajeGrowl("success","Se agregó un nuevo Producto al registro" ,"");
-								mantenimientoProductoDetalleIsla.cargarProductosAsociadosPorIdDetalle("ProductosAsociadosEnDetalleEditarTipoDespacho","editar_TipoDespacho");
-								$("#dialogBuscarProducto").dialog("close");
-							}else if(data.resultado=="RESTRICT"){
-								mensajeGrowl("warn",data.mensaje ,"");
+				if(valorActualTotalizadorVentas != null && idCompartimientoManguera != null){
+					$.ajax({
+						url : baseURL + url ,
+						type : 'post',
+						async: false,
+						data:{
+							lado : lado,
+							idProducto : productoId,
+							idDetalleIsla : idDetalleIsla,
+							idIsla : idIsla,
+							idCompartimientoManguera : idCompartimientoManguera,
+							valorActualTotalizadorVentas : valorActualTotalizadorVentas
+						},
+						 //beforeSend:muestraLoading,
+						success:function(data){
+							//ocultaLoading();
+							var GrillaActualizarProductos =$("#gridPantallaProductosAsociados").val(); 
+							if(GrillaActualizarProductos=='editar_TipoDespacho'){
+								if(data.resultado=="SUCCESS"){
+									mensajeGrowl("success","Se agregó un nuevo Producto al registro" ,"");
+									mantenimientoProductoDetalleIsla.cargarProductosAsociadosPorIdDetalle("ProductosAsociadosEnDetalleEditarTipoDespacho","editar_TipoDespacho");
+									$("#dialogBuscarProducto").dialog("close");
+								}else if(data.resultado=="RESTRICT"){
+									mensajeGrowl("warn",data.mensaje ,"");
+								}else{
+									 mensajeGrowl("Error", data.mensaje,"");
+								}
+							}else if(GrillaActualizarProductos=='agregar_TipoDespacho'){
+								if(data.resultado=="SUCCESS"){
+									mensajeGrowl("success","Se agregó un nuevo Producto al registro" ,"");
+									mantenimientoProductoDetalleIsla.cargarProductosAsociadosPorIdDetalle("ProductosAsociadosEnDetalle","editar");
+									$("#dialogBuscarProducto").dialog("close");
+								}else if(data.resultado=="RESTRICT"){
+									mensajeGrowl("warn",data.mensaje ,"");
+								}else{
+									 mensajeGrowl("Error", data.mensaje,"");
+								}
 							}else{
-								 mensajeGrowl("Error", data.mensaje,"");
+								
 							}
-						}else if(GrillaActualizarProductos=='agregar_TipoDespacho'){
-							if(data.resultado=="SUCCESS"){
-								mensajeGrowl("success","Se agregó un nuevo Producto al registro" ,"");
-								mantenimientoProductoDetalleIsla.cargarProductosAsociadosPorIdDetalle("ProductosAsociadosEnDetalle","editar");
-								$("#dialogBuscarProducto").dialog("close");
-							}else if(data.resultado=="RESTRICT"){
-								mensajeGrowl("warn",data.mensaje ,"");
-							}else{
-								 mensajeGrowl("Error", data.mensaje,"");
-							}
-						}else{
-							
-						}
-					},
-					error:errorAjax
-				});
+						},
+						error:errorAjax
+					});
+				}
 			}
 		},
 		procesarDesasociarProducto : function(rowid, idGrid, accion) {
@@ -1363,6 +1429,30 @@ var mantenimientoProductoDetalleIsla = {
 				},
 				error : errorAjax
 			});
+	},
+	cargarComboComponenteAlmacenamientoManguera : function(idProducto){
+		var idUnidadSupervisada = $("#IdUnidadSupervisada").val();
+		
+		$.ajax({
+			url : baseURL + "pages/isladetalleproducto/listarCompartimientosUnidadSupervisadaProductoManguera",
+			type : 'post',
+			async : false,
+			data : {
+				idProducto :idProducto,
+				idUnidadSupervisada :idUnidadSupervisada
+			},
+			beforeSend : muestraLoading,
+			success : function(data) {
+				ocultaLoading();
+				if (data.resultado == "SUCCESS") {
+					procesarComboComponenteAlmacenamiento(data)
+				}
+			},
+			error : errorAjax
+		});
+	},
+	validarComponenteAlmacenamientoValorActualTotalizadorVentas: function (){
+		
 	}
 }
 
@@ -1375,3 +1465,39 @@ $(function() {
     });
 	mantenimientoIsla.procesarGridIslas('Islas');
 });
+
+
+function procesarComboComponenteAlmacenamiento(data){
+	cargarSelect(data);
+}
+
+function cargarSelect(data){
+	var dato = null;
+	var options = '';
+	options = optionVacia('--SELECCIONE--');
+	var lista = data.lista;
+	if(lista != null && lista.length && lista.length > 0){
+		arrayData = new Array();
+        for(var i=0; i<lista.length; i++){
+        	dato = { label: null, value: null, valueCode: null };
+        	dato.label = lista[i].label;
+        	dato.value = lista[i].value;
+        	dato.valueCode = nvl(lista[i].valueCode,'');
+        	arrayData[i] = dato;
+        	options += '<option value="'+lista[i].value+'" codigo="'+nvl(lista[i].valueCode,'')+'">'+lista[i].label+"</option>";
+        }
+	}
+	$('#idCompartimientoManguera').html(options);
+}
+
+function nvl(value1, value2){
+	if(value1 == null || value1 == undefined || value1 == 'null'){
+		return value2;
+	}else{
+		return value1;
+	}
+}
+
+function optionVacia(defaultText){
+	return '<option selected value="">' + defaultText + '</option>';
+}

@@ -33,6 +33,7 @@ public class CompartimientoViewDTO {
 
 	private Integer index;   
 	private Integer indexAlmacenamiento;
+	private Date fechaProxPruebHermeticidad;
 	
 	public CompartimientoViewDTO(){    	
     }
@@ -223,6 +224,14 @@ public class CompartimientoViewDTO {
 
 	public void setNumTrazabilidad(Long numTrazabilidad) {
 	    this.numTrazabilidad = numTrazabilidad;
+	}
+
+	public Date getFechaProxPruebHermeticidad() {
+		return fechaProxPruebHermeticidad;
+	}
+
+	public void setFechaProxPruebHermeticidad(Date fechaProxPruebHermeticidad) {
+		this.fechaProxPruebHermeticidad = fechaProxPruebHermeticidad;
 	}
 	
 //    private Long idAlmacenamiento;

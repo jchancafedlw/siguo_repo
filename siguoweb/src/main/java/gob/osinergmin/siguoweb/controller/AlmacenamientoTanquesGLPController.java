@@ -1,5 +1,17 @@
 package gob.osinergmin.siguoweb.controller;
 
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.TanqueGlpDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.TanqueGlpService;
+import gob.osinergmin.siguoweb.service.UnidadMedidaService;
+import gob.osinergmin.siguoweb.service.exception.UnidadMedidaException;
+import gob.osinergmin.siguoweb.util.Constantes;
+import gob.osinergmin.siguoweb.util.ConstantesWeb;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.net.Inet4Address;
@@ -20,19 +32,6 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-
-import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.BalonesGLPDTO;
-import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
-import gob.osinergmin.mdicommon.domain.dto.TanqueGlpDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
-import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
-import gob.osinergmin.siguoweb.service.TanqueGlpService;
-import gob.osinergmin.siguoweb.service.UnidadMedidaService;
-import gob.osinergmin.siguoweb.service.exception.UnidadMedidaException;
-import gob.osinergmin.siguoweb.util.Constantes;
-import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
 @Controller
 @RequestMapping("/tanqueGlp")
@@ -109,7 +108,7 @@ public class AlmacenamientoTanquesGLPController {
         	model.addAttribute("mesLst", mesLst);
         
         // Combo Um Capacidad Total
-        String[] umCapacidadArr = Constantes.ABREVIATURA_UM_CAPACIDAD.split(",");
+        String[] umCapacidadArr = Constantes.UM_METROS3.split(",");
         List<UnidadMedidaDTO> umCapacidadLst = new ArrayList <UnidadMedidaDTO>();
         for (int i = 0; i < umCapacidadArr.length; i++) {
         	List<UnidadMedidaDTO> umLst = unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(umCapacidadArr[i]);
@@ -161,6 +160,14 @@ public class AlmacenamientoTanquesGLPController {
         if(tipoCertificadorLst!=null && tipoCertificadorLst.size()>0)
         	model.addAttribute("tipoCertificadorLst", tipoCertificadorLst);
         
+        List<GenericBeanDTO> listadoEmpresas = null;
+        List<MaestroColumnaDTO> pruebaTanqueGlpLst = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_PRUEBA, Constantes.APPLICACION_SIBAD, Constantes.CODIGO_TPGLP);
+        if(pruebaTanqueGlpLst != null && pruebaTanqueGlpLst.size() > 0){
+        	MaestroColumnaDTO pruebaTanqueGlp = pruebaTanqueGlpLst.get(0);
+        	listadoEmpresas = tanqueGlpService.getListadoEmpresasAcreditadosPorInacal(pruebaTanqueGlp.getIdMaestroColumna());
+        }
+        model.addAttribute("organismoInspeccionAcreditadoInacalLst", listadoEmpresas);
+        
         // Model
         if(accion.equals(Constantes.ACCION_NUEVO)){
         	model.addAttribute("tanqueGlpDTO", tanqueGlpDTO);
@@ -184,7 +191,14 @@ public class AlmacenamientoTanquesGLPController {
         	UsuarioDTO usuarioDto = new UsuarioDTO();
         	usuarioDto.setCodigo(Constantes.getUsuario(request));
         	usuarioDto.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-			
+        	boolean flag = estaEnRangoCapacidadTotalTanqueGlp(tanqueGlpDTO);
+        	
+        	if(!flag){
+        		resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+        		resultado.put(ConstantesWeb.VV_MENSAJE, getMensajeValidacion());
+        		return resultado;
+        	}
+        	
 			if (accion.equals(Constantes.ACCION_NUEVO)) {
 				tanqueGlpDTO.setEstado(Constantes.CONSTANTE_ACTIVO);
 
@@ -234,4 +248,40 @@ public class AlmacenamientoTanquesGLPController {
         }
     	return resultado;
     }
+    
+    private boolean estaEnRangoCapacidadTotalTanqueGlp(TanqueGlpDTO tanqueGlpDTO){
+    	boolean resultado = false;
+    	String rangoCapacidad = "";
+    	String arrRangoCapacidad[] = null;
+    	List<MaestroColumnaDTO> rangoCapacidadTotalTanqueGlpLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_RAN_CAP_TOT_TANQ_GLP,Constantes.APPLICACION);
+        if(rangoCapacidadTotalTanqueGlpLst != null && rangoCapacidadTotalTanqueGlpLst.size()>0){
+        	rangoCapacidad = rangoCapacidadTotalTanqueGlpLst.get(0).getCodigo();
+        	arrRangoCapacidad = rangoCapacidad.split("-");
+        	BigDecimal bd1 = new BigDecimal(arrRangoCapacidad[0]);
+        	BigDecimal bd2 = new BigDecimal(arrRangoCapacidad[1]);
+        	
+        	int i = tanqueGlpDTO.getCapacidadTotal().compareTo(bd1);
+        	int j = bd2.compareTo(tanqueGlpDTO.getCapacidadTotal());
+        	
+        	if(( i >= 0 ) && ( j >= 0)){
+        		resultado = true;
+        	}
+        	
+        }
+    	return resultado;
+    }
+    
+    private String getMensajeValidacion(){
+    	String mensaje = "";
+    	String rangoCapacidad = "";
+    	String arrRangoCapacidad[] = null;
+    	List<MaestroColumnaDTO> rangoCapacidadTotalTanqueGlpLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_RAN_CAP_TOT_TANQ_GLP,Constantes.APPLICACION);
+    	if(rangoCapacidadTotalTanqueGlpLst != null && rangoCapacidadTotalTanqueGlpLst.size()>0){
+    		rangoCapacidad = rangoCapacidadTotalTanqueGlpLst.get(0).getCodigo();
+        	arrRangoCapacidad = rangoCapacidad.split("-");
+        	mensaje = "La Capacidad Total debe ser mayor o igual a "+ arrRangoCapacidad[0] + " m3 y menor o igual a "+ arrRangoCapacidad[1] + " m3.";
+    	}
+    	return mensaje;
+    }
+    
 }

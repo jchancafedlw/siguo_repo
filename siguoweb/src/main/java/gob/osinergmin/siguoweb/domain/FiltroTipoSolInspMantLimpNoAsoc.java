@@ -16,8 +16,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "FiltroTipoSolInspMantLimpNoAsoc.findByFilterAll", query = "SELECT f FROM FiltroTipoSolInspMantLimpNoAsoc f"),
     @NamedQuery(name = "FiltroTipoSolInspMantLimpNoAsoc.findByFilterIdActividad", query = "SELECT f FROM FiltroTipoSolInspMantLimpNoAsoc f WHERE f.idActividad =:idAgenteInstalacion and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),   
-    @NamedQuery(name = "FiltroTipoSolInspMantLimpNoAsoc.findByFilterUnidSup", query = "SELECT f FROM FiltroTipoSolInspMantLimpNoAsoc f WHERE upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),
-
+    @NamedQuery(name = "FiltroTipoSolInspMantLimpNoAsoc.findByFilterUnidSup", query = "SELECT f FROM FiltroTipoSolInspMantLimpNoAsoc f WHERE upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento")
 })
 public class FiltroTipoSolInspMantLimpNoAsoc {
 	@Id

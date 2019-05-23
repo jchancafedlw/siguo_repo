@@ -36,7 +36,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "PghAspersor.findAll", query = "SELECT p FROM PghAspersor p"),
     @NamedQuery(name = "PghAspersor.findByIdUnidadSupervisada", query = "SELECT p FROM PghAspersor p LEFT JOIN p.idTanque taq WHERE p.estado = '1' AND (taq.estado = '1' or taq.estado is null) and (p.estadoAspersor = '1' or p.estadoUbicacion = '1') and p.idUnidadSupervisada = :idUnidadSupervisada"),    
-    @NamedQuery(name = "PghAspersor.findByIdAspersor", query = "SELECT p FROM PghAspersor p WHERE p.idAspersor = :idAspersor AND p.idUnidadSupervisada = :idUnidadSupervisada "),
+    @NamedQuery(name = "PghAspersor.findByIdAspersor", query = "SELECT p FROM PghAspersor p WHERE p.idAspersor = :idAspersor AND p.idUnidadSupervisada = :idUnidadSupervisada ")
  })
 public class PghAspersor extends Auditoria {
 

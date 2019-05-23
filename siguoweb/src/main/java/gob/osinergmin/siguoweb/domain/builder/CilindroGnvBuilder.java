@@ -1,11 +1,15 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.*;
+import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
+import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.domain.*;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -69,17 +73,6 @@ public class CilindroGnvBuilder {
             if (pghCilindroGnv.getFechaInstalacion() != null) {
                 cilindroGnvDto.setFechaInstalacion(pghCilindroGnv.getFechaInstalacion());
             }
-            if (pghCilindroGnv.getIdMesFabricacion() != null) {
-                MaestroColumnaDTO maestroColumnaDto02 = new MaestroColumnaDTO();
-                maestroColumnaDto02.setIdMaestroColumna(pghCilindroGnv.getIdMesFabricacion().getIdMaestroColumna());
-                maestroColumnaDto02.setCodigo(pghCilindroGnv.getIdMesFabricacion().getCodigo());
-                maestroColumnaDto02.setDescripcion(pghCilindroGnv.getIdMesFabricacion().getDescripcion());
-                maestroColumnaDto02.setDominio(pghCilindroGnv.getIdMesFabricacion().getDominio());
-                cilindroGnvDto.setIdMesFabricacion(maestroColumnaDto02);
-            }
-            if (pghCilindroGnv.getAnioFabricacion() != null) {
-                cilindroGnvDto.setAnioFabricacion(pghCilindroGnv.getAnioFabricacion());
-            }
             if (pghCilindroGnv.getIdTipoCilindro() != null) {
                 MaestroColumnaDTO maestroColumnaDto03 = new MaestroColumnaDTO();
                 maestroColumnaDto03.setIdMaestroColumna(pghCilindroGnv.getIdTipoCilindro().getIdMaestroColumna());
@@ -140,17 +133,15 @@ public class CilindroGnvBuilder {
             if (pghCilindroGnv.getFechaProximaReprueba() != null) {
                 cilindroGnvDto.setFechaProximaReprueba(pghCilindroGnv.getFechaProximaReprueba());
             }
-            if (cilindroGnvDto.getIdMesFabricacion() != null && cilindroGnvDto.getAnioFabricacion() != null) {
-                cilindroGnvDto.setMesAnioFabricacionFmt(
-                        cilindroGnvDto.getIdMesFabricacion().getCodigo() + " - " + cilindroGnvDto.getAnioFabricacion());
-            } else if (cilindroGnvDto.getIdMesFabricacion() != null) {
-                cilindroGnvDto.setMesAnioFabricacionFmt(cilindroGnvDto.getIdMesFabricacion().getCodigo());
-            } else if (cilindroGnvDto.getAnioFabricacion() != null) {
-                cilindroGnvDto.setMesAnioFabricacionFmt(cilindroGnvDto.getAnioFabricacion().toString());
-            }
             if (cilindroGnvDto.getCapacidad() != null && cilindroGnvDto.getIdUmCapacidad() != null) {
                 cilindroGnvDto.setCapacidadFmt(
                         cilindroGnvDto.getCapacidad() + " " + cilindroGnvDto.getIdUmCapacidad().getNombreCorto());
+            }
+            if(pghCilindroGnv.getFechaCertificacionFabricacion() != null){
+            	cilindroGnvDto.setFechaCertificacionFabricacion(pghCilindroGnv.getFechaCertificacionFabricacion());
+            }
+            if(pghCilindroGnv.getIdUnidadPresionReprueba() != null){
+            	cilindroGnvDto.setIdUnidadPresionReprueba(pghCilindroGnv.getIdUnidadPresionReprueba());
             }
         }
         return cilindroGnvDto;
@@ -174,11 +165,10 @@ public class CilindroGnvBuilder {
                         new MdiMaestroColumna(cilindroGnvDto.getIdTipoEstado().getIdMaestroColumna()));
             }
             pghCilindroGnv.setFechaInstalacion(cilindroGnvDto.getFechaInstalacion());
-            if (cilindroGnvDto.getIdMesFabricacion().getIdMaestroColumna() != null) {
-                pghCilindroGnv.setIdMesFabricacion(
-                        new MdiMaestroColumna(cilindroGnvDto.getIdMesFabricacion().getIdMaestroColumna()));
+            
+            if(cilindroGnvDto.getFechaCertificacionFabricacion() != null){
+            	pghCilindroGnv.setFechaCertificacionFabricacion(cilindroGnvDto.getFechaCertificacionFabricacion());
             }
-            pghCilindroGnv.setAnioFabricacion(cilindroGnvDto.getAnioFabricacion());
             if (cilindroGnvDto.getIdPaisFabricacion().getIdMaestroColumna() != null) {
                 pghCilindroGnv.setIdPaisFabricacion(
                         new MdiMaestroColumna(cilindroGnvDto.getIdPaisFabricacion().getIdMaestroColumna()));
@@ -202,6 +192,7 @@ public class CilindroGnvBuilder {
                         new MdiMaestroColumna(cilindroGnvDto.getIdTipoResultado().getIdMaestroColumna()));
             }
             pghCilindroGnv.setFechaProximaReprueba(cilindroGnvDto.getFechaProximaReprueba());
+            pghCilindroGnv.setIdUnidadPresionReprueba(cilindroGnvDto.getIdUnidadPresionReprueba());
         }
         return pghCilindroGnv;
     }

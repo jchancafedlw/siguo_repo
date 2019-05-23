@@ -10,6 +10,7 @@ import java.util.Date;
 import java.util.List;
 
 import javax.persistence.Basic;
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -26,10 +27,6 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 
-import org.springframework.format.annotation.DateTimeFormat;
-
-import javax.persistence.CascadeType;
-
 /**
  * 
  * @author lchancayauri
@@ -37,8 +34,17 @@ import javax.persistence.CascadeType;
 @Entity
 @Table(name = "PGH_ALMACENAMIENTO") //findByUnidad
 @NamedQueries({ @NamedQuery(name = "PghAlmacenamiento.findAll", query = "SELECT p FROM PghAlmacenamiento p"),
-				@NamedQuery(name = "PghAlmacenamiento.findByUnidad", query = "SELECT p FROM PghAlmacenamiento p where p.idUnidadSupervisada=:idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion")})
+				@NamedQuery(name = "PghAlmacenamiento.findByUnidad", query = "SELECT p FROM PghAlmacenamiento p "
+																			+ "where p.idUnidadSupervisada=:idUnidadSupervisada "
+																			+ "and p.estado=:estado order by p.fechaCreacion "),
+				@NamedQuery(name = PghAlmacenamiento.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO, query = "SELECT p FROM PghAlmacenamiento p "
+																									+ "where p.idUnidadSupervisada=:idUnidadSupervisada "
+																									+ "and p.estado=:estado order by p.numero ")
+			 })
 public class PghAlmacenamiento extends Auditoria {
+	
+	public static final String FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO = "PghAlmacenamiento.findByUnidadSupervisadaEstado";
+	
 	private static final long serialVersionUID = 1L;
 	@Id
 	@Basic(optional = false)
@@ -122,9 +128,6 @@ public class PghAlmacenamiento extends Auditoria {
     private Long proteccionCatodica;
     @Column(name = "PROTECCION_REVESTIMIENTO")
     private Long proteccionRevestimiento;
-	@Column(name = "F_PROX_PRUEB_HERMETICIDAD", nullable = false)
-    @Temporal(TemporalType.DATE)
-	private Date fechaProxPruebHermeticidad;
 	@JoinColumn(name = "ID_TIPO_ESTADO")
 	@ManyToOne(fetch = FetchType.LAZY)
 	private MdiMaestroColumna idTipoEstado;
@@ -150,8 +153,12 @@ public class PghAlmacenamiento extends Auditoria {
   
 	private List<PghCompartimiento> pghCompartimientoList;
 
-	public PghAlmacenamiento() {
+    public PghAlmacenamiento() {
 	}
+    
+    public PghAlmacenamiento(Long idAlmacenamiento) {
+        this.idAlmacenamiento = idAlmacenamiento;
+    }
 
 	public Long getIdAlmacenamiento() {
 		return idAlmacenamiento;
@@ -371,14 +378,6 @@ public class PghAlmacenamiento extends Auditoria {
 		this.proteccionRevestimiento = proteccionRevestimiento;
 	}
 
-	public Date getFechaProxPruebHermeticidad() {
-		return fechaProxPruebHermeticidad;
-	}
-
-	public void setFechaProxPruebHermeticidad(Date fechaProxPruebHermeticidad) {
-		this.fechaProxPruebHermeticidad = fechaProxPruebHermeticidad;
-	}
-	
 	public BigDecimal getEjeMayor() {
 		return ejeMayor;
 	}

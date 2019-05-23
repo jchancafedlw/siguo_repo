@@ -1,29 +1,17 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.TanqueGlpDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
-import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
-import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
-import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghTanqueGlp;
-import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
-import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
-import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
-import gob.osinergmin.siguoweb.service.impl.BalonesGLPServiceImpl;
-import gob.osinergmin.siguoweb.util.Constantes;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.util.CollectionUtils;
 
 /**
  * Convierte de PghAlmacenamiento a AlmacenamientoViewDTO y viceversa
@@ -89,6 +77,12 @@ public class TanqueGlpBuilder {
 			if (pghTanqueGlp.getIdUmEspesor() != null) {
 				tanqueGlpDTO.setIdUmEspesor(pghTanqueGlp.getIdUmEspesor());
 			}
+			if (pghTanqueGlp.getEspesorCabezal() != null) {
+				tanqueGlpDTO.setEspesorCabezal(pghTanqueGlp.getEspesorCabezal());
+			}
+			if (pghTanqueGlp.getIdUmEspesorCabezal() != null) {
+				tanqueGlpDTO.setIdUmEspesorCabezal(pghTanqueGlp.getIdUmEspesorCabezal());
+			}
 			tanqueGlpDTO.setIdTipoInstalacion(pghTanqueGlp.getIdTipoInstalacion());
 			tanqueGlpDTO.setIdNormaDisenioFabricacion(pghTanqueGlp.getIdNormaDisenioFabricacion());
 			if (pghTanqueGlp.getPorcentajeRadiografiado() != null) {
@@ -149,6 +143,7 @@ public class TanqueGlpBuilder {
 				tanqueGlpDTO.setCapacidadTotalFmtd(
 						pghTanqueGlp.getCapacidadTotal() + " " + pghTanqueGlp.getIdUmCapacidadTotal().getAbreviatura());
 			}
+			tanqueGlpDTO.setIdOrganismoInspeccionAcreditadoInacal(pghTanqueGlp.getIdOrganismoInspeccionAcreditadoInacal());
 		}
 		return tanqueGlpDTO;
 	}
@@ -195,6 +190,12 @@ public class TanqueGlpBuilder {
 			}
 			if (tanqueGlpDTO.getIdUmEspesor() != null) {
 				pghTanqueGlp.setIdUmEspesor(tanqueGlpDTO.getIdUmEspesor());
+			}
+			if (tanqueGlpDTO.getEspesorCabezal() != null) {
+				pghTanqueGlp.setEspesorCabezal(tanqueGlpDTO.getEspesorCabezal());
+			}
+			if (tanqueGlpDTO.getIdUmEspesorCabezal() != null) {
+				pghTanqueGlp.setIdUmEspesorCabezal(tanqueGlpDTO.getIdUmEspesorCabezal());
 			}
 			pghTanqueGlp.setIdTipoInstalacion(tanqueGlpDTO.getIdTipoInstalacion());
 			pghTanqueGlp.setIdNormaDisenioFabricacion(tanqueGlpDTO.getIdNormaDisenioFabricacion());
@@ -245,6 +246,7 @@ public class TanqueGlpBuilder {
 				mdiUnidadMedida.setIdUnidadMedida(tanqueGlpDTO.getIdUmCapacidadTotal().getIdUnidadMedida());
 				pghTanqueGlp.setIdUmCapacidadTotal(mdiUnidadMedida);
 			}
+			pghTanqueGlp.setIdOrganismoInspeccionAcreditadoInacal(tanqueGlpDTO.getIdOrganismoInspeccionAcreditadoInacal());
 		}
 		return pghTanqueGlp;
 	}

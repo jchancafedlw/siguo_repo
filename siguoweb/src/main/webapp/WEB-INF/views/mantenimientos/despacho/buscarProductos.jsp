@@ -61,6 +61,24 @@
                         </select>
                     </div>
                 </div>
+                <div class="filaForm" style="margin-bottom:10px;">
+               		<div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Componente de almacenamiento (*):</label>
+                    </div>
+                    <div>
+                        <select id="idCompartimientoManguera" name="idCompartimientoManguera" class="divcombo" validate="[O]" style="width: 400px;">
+                        	<option value="">--SELECCIONE--</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="filaForm" style="margin-bottom:10px;">
+               		<div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Valor actual del totalizador de ventas (*):</label>
+                    </div>
+                    <div>
+                        <input type="text" id="valorActualTotalizadorVentas" name="valorActualTotalizadorVentas" validate="[O]" class="ipt-tnq-small two-digits" value="" maxlength="10"  />
+                    </div>
+                </div>
 			</form>
 		</div>
 		<div class="botones" style="margin-top: 15px;">

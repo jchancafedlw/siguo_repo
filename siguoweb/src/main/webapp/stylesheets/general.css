@@ -1,13 +1,13 @@
 /**
 * Resumen		
 * Objeto			: general.css
-* Descripción		: Página que tiene estilos para los formularios.
-* Fecha de Creación	: 01/08/2016.
-* PR de Creación	: OSINE_SFS-598-RSIS18.
+* Descripciï¿½n		: Pï¿½gina que tiene estilos para los formularios.
+* Fecha de Creaciï¿½n	: 01/08/2016.
+* PR de Creaciï¿½n	: OSINE_SFS-598-RSIS18.
 * Autor				: GMD.
 * =====================================================================================================================================================================
 * Modificaciones |
-* Motivo         |  Fecha        |   Nombre                     |     Descripción
+* Motivo         |  Fecha        |   Nombre                     |     Descripciï¿½n
 * =====================================================================================================================================================================
 *         
 */
@@ -440,3 +440,436 @@ background-image: url('../images/list-remove.png');
     flex-direction: column;
 }
 /* REQF-007 - BITMINDS - Fin */
+
+.left-align
+{
+	text-align: left;
+}
+
+.right-align
+{
+	text-align: right;
+}
+
+.defaultWidth
+{
+	width: 180px!important;
+}
+
+.buttons {
+    margin: 5px;
+}
+
+.buttons td {
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+.form-table {
+    margin: 10px;
+}
+
+.form-table td {
+    padding: 2px;
+}
+
+.marginZeroUp
+{
+	margin-top: 0px!important;
+}
+
+.marginZeroDown
+{
+	margin-bottom: 0px!important;
+}
+
+.input-width, .select-width {
+    width: 200px!important;
+}
+
+.very-short-input-width, .very-short-select-width {
+    width: 50px!important;
+}
+
+.short-input-width, .short-select-width {
+    width: 100px!important;
+}
+
+.long-input-width, .long-select-width {
+    width: 300px!important;
+}
+
+.very-long-input-width, .very-long-select-width {
+    width: 500px!important;
+}
+
+.much-very-long-input-width, .much-very-long-select-width {
+    width: 750px!important;
+}
+
+.textarea-width {
+	width: 200px!important;
+}
+
+.long-textarea-width {
+	width: 300px!important;
+}
+
+.very-long-textarea-width {
+	width: 550px!important;
+}
+
+.much-very-long-textarea-width {
+	width: 750px!important;
+}
+
+.very-long-textarea-height {
+	height: 120px!important;
+}
+
+.input-readonly {
+    background-color: #d9d9d9 !important;
+}
+
+.bold-label-left {
+	font-size: 12px;
+	color: #01215E;	
+	font-weight: bold;
+	text-align: left;
+}
+
+.hidden 
+{
+	display: none;
+}
+
+.superTitle
+{
+	font-size: 16px!important;
+	font-weight: bold!important;
+}
+
+.allWidthPossible
+{
+	width: 100%!important;
+}
+
+.littleHeight 
+{
+	height: 5px;
+}
+
+.panelMensaje {
+    width: 100%!important;
+}
+
+.panelMensaje h3 {
+    background: #016AA3!important;
+    color: #FFF!important;
+    border: 2px solid #002C53!important;
+}
+
+.panelMensaje p {
+    margin: 0px!important;
+}
+
+.panelMensaje ul, .panelMensaje ol {
+    margin-top: 5px!important;
+    margin-bottom: 0px!important;
+}
+
+.panelMensaje p.panelMensaje-consideraciones {
+    padding: 8px!important;
+    background: rgb(235, 248, 254)!important;
+}
+
+.panelMensaje p.panelMensaje-errores {
+    padding: 8px!important;
+    background: #FF9966!important;
+}
+
+.panelMensaje p.panelMensaje-registro {
+    padding: 8px!important;
+    background: #FFF!important;
+}
+
+.semaforoRojo
+{
+	height: 12px;
+	width: 12px;
+	background-color: #F81E18;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: inline-block;
+}
+
+.semaforoNaranja
+{
+	height: 12px;
+	width: 12px;
+	background-color: #FCDCB2;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: inline-block;
+}
+
+.semaforoAmbar
+{
+	height: 12px;
+	width: 12px;
+	background-color: #FBFBB4;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: inline-block;
+}
+
+.semaforoVerde
+{
+	height: 12px;
+	width: 12px;
+	background-color: #00FF80;
+	border-radius: 50%;
+	border: 1px solid black;
+	display: inline-block;
+}
+
+<!--Estilos para grÃ¡ficos de existencias de combustibles-->
+@import "nib"
+* {
+	box-sizing: border-box;
+}
+.green {
+	margin-top: 15px;
+}
+.green .progress,
+.red .progress,
+.orange .progress,
+.ambar .progress{
+  	position: relative;
+  	border-radius: 50%;
+}
+.green .progress,
+.red .progress,
+.orange .progress, 
+.ambar .progress{
+  	width: 180px;
+  	height: 180px;
+}
+.green .progress {
+  	border: 5px solid #53fc53;
+}
+.green .progress {
+  	box-shadow: 0 0 20px #029502;
+}
+.green .progress,
+.red .progress,
+.orange .progress,
+.ambar .progress  {
+  	transition: all 1s ease;
+}
+.green .progress .inner,
+.red .progress .inner,
+.orange .progress .inner,
+.ambar .progress .inner {
+  	position: absolute;
+  	overflow: hidden;
+  	z-index: 2;
+  	border-radius: 50%;
+}
+.green .progress .inner,
+.red .progress .inner,
+.orange .progress .inner,
+.ambar .progress .inner {
+  	width: 170px;
+  	height: 170px;
+}
+.green .progress .inner,
+.red .progress .inner,
+.orange .progress .inner,
+.ambar .progress .inner {
+  	border: 5px solid #ffffff;
+}
+.green .progress .inner,
+.red .progress .inner,
+.orange .progress .inner,
+.ambar .progress .inner {
+  	transition: all 1s ease;
+}
+.green .progress .inner .water,
+.red .progress .inner .water,
+.orange .progress .inner .water,
+.ambar .progress .inner .water {
+  	position: absolute;
+    z-index: 1;
+    width: 300%;
+    height: 300%;
+    left: -100%;
+    border-radius: 48%;
+  	-webkit-animation-iteration-count: infinite;
+  	animation-iteration-count: infinite;
+  	-webkit-animation-timing-function: linear;
+  	animation-timing-function: linear;
+  	-webkit-animation-name: spin;
+  	animation-name: spin;
+}
+.green .progress .inner .water {
+  	top: 25%;
+}
+.green .progress .inner .water,
+.red .progress .inner .water,
+.orange .progress .inner .water,
+.ambar .progress .inner .water {
+  	transition: all 1s ease;
+}
+.green .progress .inner .water,
+.red .progress .inner .water,
+.orange .progress .inner .water,
+.ambar .progress .inner .water {
+  	-webkit-animation-duration: 10s;
+  	animation-duration: 10s;
+}
+.green .progress .inner .water {
+  	box-shadow: 0 0 20px #848484;
+}
+.green .progress .inner .glare,
+.red .progress .inner .glare,
+.orange .progress .inner .glare,
+.ambar .progress .inner .glare {
+  	position: absolute;
+  	top: -120%;
+  	left: -120%;
+  	z-index: 5;
+  	width: 200%;
+  	height: 200%;
+  	-webkit-transform: rotate(45deg);
+  	transform: rotate(45deg);
+  	border-radius: 50%;
+}
+.green .progress .inner .glare,
+.red .progress .inner .glare,
+.orange .progress .inner .glare,
+.ambar .progress .inner .glare {
+  	background-color: #ffff00;
+  	opacity:0.01;
+}
+.green .progress .inner .glare,
+.red .progress .inner .glare,
+.orange .progress .inner .glare,
+.ambar .progress .inner .glare {
+  	transition: all 1s ease;
+}
+.green .progress .inner .percent,
+.red .progress .inner .percent,
+.orange .progress .inner .percent,
+.ambar .progress .inner .percent {
+  	position: absolute;
+  	top: 0;
+  	left: 0;
+  	width: 100%;
+  	height: 100%;
+  	font-weight: bold;
+  	text-align: center;
+}
+.green .progress .inner .percent,
+.red .progress .inner .percent,
+.orange .progress .inner .percent,
+.ambar .progress .inner .percent {
+  	line-height: 240px;
+  	font-size: 50px;
+}
+.green .progress .inner .percent {
+  	color: #03c603;
+}
+.green .progress .inner .percent {
+  	text-shadow: 0 0 10px #029502;
+}
+.green .progress .inner .percent,
+.red .progress .inner .percent,
+.orange .progress .inner .percent,
+.ambar .progress .inner .percent {
+  	transition: all 1s ease;
+}
+.red {
+  	margin-top: 15px;
+}
+.red .progress {
+  	border: 5px solid #ed3b3b;
+}
+.red .progress {
+  	box-shadow: 0 0 20px #7a0b0b;
+}
+.red .progress .inner .water {
+  	top: 75%;
+}
+.red .progress .inner .water {
+  	box-shadow: 0 0 20px #848484;
+}
+.red .progress .inner .percent {
+  	color: #a30f0f;
+}
+.red .progress .inner .percent {
+  	text-shadow: 0 0 10px #7a0b0b;
+}
+.orange {
+  	margin-top: 15px;
+}
+.orange .progress {
+  	border: 5px solid #ff7e00;
+}
+.orange .progress {
+  	box-shadow: 0 0 20px #7e320a;
+}
+.orange .progress .inner .water {
+  	top: 50%;
+}
+.orange .progress .inner .water {
+  	box-shadow: 0 0 20px #848484;
+}
+.orange .progress .inner .percent {
+  	color: #ff7e00;
+}
+.orange .progress .inner .percent {
+  	text-shadow: 0 0 10px #7e320a;
+}
+.ambar {
+  	margin-top: 15px;
+}
+.ambar .progress {
+  	border: 5px solid #ffff00;
+}
+.ambar .progress {
+  	box-shadow: 0 0 20px #ffff00;
+}
+.ambar .progress .inner .water {
+  	top: 50%;
+}
+.ambar .progress .inner .water {
+  	box-shadow: 0 0 20px #848484;
+}
+.ambar .progress .inner .percent {
+  	color: #ffff00;
+}
+.ambar .progress .inner .percent {
+  	text-shadow: 0 0 10px #ffff00;
+}
+
+@-webkit-keyframes spin {
+  	from {
+    	-webkit-transform: rotate(0deg);
+    	transform: rotate(0deg);
+  	}
+  	to {
+    	-webkit-transform: rotate(360deg);
+    	transform: rotate(360deg);
+  	}
+}
+@keyframes spin {
+  from {
+    	-webkit-transform: rotate(0deg);
+    	transform: rotate(0deg);
+  }
+  to {
+    	-webkit-transform: rotate(360deg);
+    	transform: rotate(360deg);
+  }
+}

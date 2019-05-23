@@ -21,6 +21,9 @@ $(function(){
 	    	mantenimientoProductoDetalleIsla.procesarGridProductosBusqueda("ProductosDetalleIslas_buscarProducto");
 	    }
 	});
+	
+	$('#valorActualTotalizadorVentas').numeric(constant.valida.alphanum.decimalTanques);
+	
 });
 function validarGuardarProducto(){
 	confirmer.open("¿Ud. est&aacute; seguro de asociar un nuevo Producto ?","mantenimientoProductoDetalleIsla.asociarProducto()");

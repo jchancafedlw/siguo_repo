@@ -38,6 +38,7 @@
                     <div>
                         <input type="text" id="idNumeroIsla" name="idNumeroIsla" class="ipt-tnq-small" value="${numeroisla}" disabled />
                     </div>
+                    
                 </div>
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
@@ -54,6 +55,31 @@
                             </c:forEach>
                         </select>
                     </div>
+                     <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Marca: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="marcaDetalleIsla" name="marcaDetalleIsla" class="ipt-tnq-small" validate="[O]" maxlength="50" value=""  />
+                    </div>
+                </div>
+               
+               <div class="filaForm" style="margin-bottom:10px;">
+                   <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Modelo: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="modeloDetalleIsla" name="modeloDetalleIsla" class="ipt-tnq-small" validate="[O]" maxlength="50" value=""  />
+                    </div>
+                    <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Serie: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="serieDetalleIsla" name="serieDetalleIsla" class="ipt-tnq-small" validate="[O]" maxlength="50" value=""  />
+                    </div>
+                </div>
+                
+                <div class="filaForm" style="margin-bottom:10px;">
+                    
                 </div>
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
@@ -65,8 +91,6 @@
                             <option value="0">NO</option>
                         </select>
                     </div>
-                </div>
-                <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Mecánico:</label>
                     </div>
@@ -78,13 +102,15 @@
                     </div>
                 </div>
                 <div class="filaForm" style="margin-bottom:10px;">
+                    
+                </div>
+                <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Total mangueras Lado 1:</label>
                     </div>
                     <div>
                         <input type="text" id="idTotalMangueraLado1" name="idTotalMangueraLado1" class="ipt-tnq-small" maxlength="3"  />
                     </div>
-                </div>
                 <c:choose>
 					<c:when test="${atiende=='DOS LADOS'}">
 	                 <div class="filaForm">
@@ -100,6 +126,8 @@
 							<input type="hidden" id="idTotalMangueraLado2" name="idTotalMangueraLado2" class="ipt-tnq-small" maxlength="3" value="0" />			
 					</c:otherwise>
 				</c:choose>
+                </div>
+                
                  <div class="txt-obligatorio">(*) Campos obligatorios</div>                 
                  <div id="botonDetalleIsla" class="botones" style="margin-top:10px;">
                     <div style="display: inline-block;">

@@ -30,10 +30,7 @@
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
     </listener>
-    <filter>
-        <filter-name>SecurityFilter</filter-name>
-        <filter-class>gob.osinergmin.seguridadsfh.filter.SecurityFilter</filter-class>
-    </filter>
+    
     <filter>
         <filter-name>encodingFilter</filter-name>
         <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>
@@ -47,49 +44,17 @@
         </init-param>
     </filter>
     
-    <!-- comentar -->
-    
     <filter-mapping>
         <filter-name>encodingFilter</filter-name>
         <url-pattern>/*</url-pattern>
     </filter-mapping>
     
-    <!-- /////////////////// -->
-<!--     <filter> -->
-<!--         <filter-name>autoLoginFilter</filter-name> -->
-<!--         <filter-class>gob.osinergmin.common.filter.AutoLoginFilter</filter-class> -->
-<!--         <init-param> -->
-<!--             <param-name>checkClientIP</param-name> -->
-<!--             <param-value>false</param-value> -->
-<!--         </init-param> -->
-<!--         <init-param> -->
-<!--             <param-name>checkDate</param-name> -->
-<!--             <param-value>true</param-value> -->
-<!--         </init-param> -->
-<!--         <init-param> -->
-<!--             <param-name>invalidParamPage</param-name> -->
-<!--             <param-value>/error/invalidAutoLogin.html</param-value> -->
-<!--         </init-param> -->
-<!--     </filter> -->
-    <!--  
-    <filter>
-        <filter-name>springSecurityFilterChain</filter-name>
-        <filter-class>org.springframework.web.filter.DelegatingFilterProxy</filter-class>
-    </filter>
-    -->
-    <!--  
-    <filter-mapping>
-        <filter-name>springSecurityFilterChain</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
-    -->
-<!--     <filter-mapping> -->
-<!--         <filter-name>autoLoginFilter</filter-name> -->
-<!--         <url-pattern>/*</url-pattern> -->
-<!--     </filter-mapping> -->
-    <!-- Handles all requests into the application -->
-    
   <!-- COMENTAR -->
+      
+    <filter>
+        <filter-name>SecurityFilter</filter-name>
+        <filter-class>gob.osinergmin.seguridadsfh.filter.SecurityFilter</filter-class>
+    </filter>
   
   <filter-mapping>
         <filter-name>SecurityFilter</filter-name>
@@ -112,7 +77,18 @@
         <url-pattern>/*</url-pattern>
     </filter-mapping>
   
-  <!-- ////////////////////////////////////// -->  
+    <!--  
+  	<filter>
+	  <filter-name>autoLoginFilter</filter-name>
+	  <filter-class>gob.osinergmin.common.security.filter.AutoLoginFilter</filter-class>
+	</filter>
+	
+	<filter-mapping>
+		<filter-name>autoLoginFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	-->
+	
     <servlet>
         <servlet-name>Spring MVC Dispatcher Servlet</servlet-name>
         <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
@@ -137,6 +113,10 @@
     </servlet-mapping>
     <session-config>
         <session-timeout>30</session-timeout>
+        <cookie-config>
+			<http-only>true</http-only>
+			<!--  <secure>true</secure> -->
+		</cookie-config>
     </session-config>
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>

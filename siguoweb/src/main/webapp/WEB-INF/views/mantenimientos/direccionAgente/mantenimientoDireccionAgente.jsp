@@ -17,15 +17,105 @@
 <html>
 	<head>
 		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/direccionAgente/mantenimientoDireccionAgente.js" />" charset="utf-8"></script>
+		<script src="https://maps.googleapis.com/maps/api/js?key=${keyApiGoogleMaps}&libraries=places&callback=initMap" async defer></script>
 		<style>	
 			.contenedorMantDA {overflow:hidden;margin:0 auto;width:100%;}			
 			.divIzqMantDA{float:left; width:33%;text-align:left;padding: 0;}
+			.divIzqMantDA2{float:left; width:50%;text-align:left;padding: 0;}
 			.divDerMantDA{float:right;width:33%;text-align:left;}
+			.divDerMantDA2{float:right;width:50%;text-align:left;}
 			.divCentMantDA{display:inline-block;width:33%;text-align:left;}
+			.divCentMantDA2{display:inline-block;width:50%;text-align:left;}
 			.divInfMantDA{float:left;width:100%;}
+			.divInfMantDA2{width:66%;}
 			.leftDA{margin-left:5px;}
 			.display{display:none;}	
-
+	      #map {
+	        width:270px; 
+	        height:270px;
+	        margin-top:20px;
+	      }
+	      #description {
+	        font-family: Roboto;
+	        font-size: 15px;
+	        font-weight: 300;
+	      }
+	
+	      #infowindow-content .title {
+	        font-weight: bold;
+	      }
+	
+	      #infowindow-content {
+	        display: none;
+	      }
+	
+	      #map #infowindow-content {
+	        display: inline;
+	      }
+	
+	      .pac-card {
+	        margin: 10px 10px 0 0;
+	        border-radius: 2px 0 0 2px;
+	        box-sizing: border-box;
+	        -moz-box-sizing: border-box;
+	        outline: none;
+	        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+	        background-color: #fff;
+	        font-family: Roboto;
+	      }
+	
+	      #pac-container {
+	        padding-bottom: 12px;
+	        margin-right: 12px;
+	        background-color: #FFF;
+		    z-index: 20;
+		    position: fixed;
+		    display: inline-block;
+		    float: left;
+	      }
+	
+	      .pac-controls {
+	        display: inline-block;
+	        padding: 5px 11px;
+	      }
+		  .modal{
+		    z-index: 20;   
+		  }
+		  .modal-backdrop{
+		    z-index: 10;        
+		  }​
+	
+	      .pac-controls label {
+	        font-family: Roboto;
+	        font-size: 13px;
+	        font-weight: 280;
+	      }
+	
+	      #pac-input {
+	        background-color: #fff;
+	        font-family: Roboto;
+	        font-size: 15px;
+	        font-weight: 300;
+	        margin-left: 12px;
+	        padding: 0 11px 0 13px;
+	        text-overflow: ellipsis;
+	        width: 220px;
+	      }
+	
+	      #pac-input:focus {
+	        border-color: #4d90fe;
+	      }
+	
+	      #title {
+	        color: #fff;
+	        background-color: #4d90fe;
+	        font-size: 25px;
+	        font-weight: 500;
+	        padding: 6px 12px;
+	      }
+	      #target {
+	        width: 345px;
+	      }
 		</style>
 	</head>
 	<body>
@@ -278,92 +368,85 @@
 						</div>
 					</div>
 				</div>
-				<div class="divInfMantVA">
-					<div class="divIzqMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"></div>
-			                 <div class="ipt-medium leftDA">
-		                     	<div style="width:522px;" id="divRadioTipoCoordenada">
-				                 	<c:forEach items="${listaTipoCoordenada}" var="tc">
-					                 	<div style="width:200px;">					                 		
-					                 		<input id="${tc.idMaestroColumna}" type="radio" name="tipoCoordenada" codigo="${tc.codigo}" 
-				                 				${coordenadaAgente.tipoCoordenada.idMaestroColumna == tc.idMaestroColumna ? 'checked' : ''}>
-					                 		<label for="${tc.idMaestroColumna}" class="radio">Coordenada ${tc.descripcion}</label>				                 						                 		
-					                 	</div>
-				                 	</c:forEach>
-			                 	</div>
-			                 </div>
-	             		</div>
+					<div class="divInfMantVA">
+						<div class="divIzqMantDA">
+							<div class="filaForm">
+				                 <div class="lbl-small"></div>
+				                 <div class="ipt-medium leftDA">
+			                     	<div style="width:522px;" id="divRadioTipoCoordenada">
+					                 	<c:forEach items="${listaTipoCoordenada}" var="tc">
+						                 	<div style="width:200px;">					                 		
+						                 		<input id="${tc.idMaestroColumna}" type="radio" name="tipoCoordenada" codigo="${tc.codigo}" 
+					                 				${coordenadaAgente.tipoCoordenada.idMaestroColumna == tc.idMaestroColumna ? 'checked' : ''}>
+						                 		<label for="${tc.idMaestroColumna}" class="radio">Coordenada ${tc.descripcion}</label>				                 						                 		
+						                 	</div>
+					                 	</c:forEach>
+				                 	</div>
+				                 </div>
+		             		</div>
+						</div>
+					</div>
+					<div class="divInfMantDA2">
+					<div class="divInfMantDA" style="margin-left: 20px;">
+						<div class="divIzqMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Latitud:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                 	 <input type="hidden" id="idPuntoDA" value="${puntoAgente.idPunto}" />
+				                     <input id="txtPuntoX" name="coordenadaX" maxlength="20" type="text" value="${puntoAgente.coordenadaX}" style="margin-left: -20px;"/>
+				                 </div>
+				                 <div id="idMsjeLatitud"></div>
+		             		</div>
+						</div>
+			             <div class="divCentMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Longitud:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                     <input id="txtPuntoY" name="coordenadaY" maxlength="20" type="text" value="${puntoAgente.coordenadaY}" style="margin-left: -20px;"/>
+				                 </div>
+			             	</div>
+						</div>	
+					</div>
+					<div class="divInfMantDA" style="margin-left: 20px;">
+						<div class="divIzqMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Zona:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                     <input id="txtZonaPunto" name="" maxlength="50" type="text" value="${puntoAgente.zonautm}" style="margin-left: -20px;"/>
+				                 </div>
+		             		</div>
+						</div>
+			             <div class="divCentMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Banda:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                     <input id="txtBandaPunto" name="" maxlength="1" type="text" value="${puntoAgente.bandautm}" style="margin-left: -20px;"/>
+				                 </div>
+			             	</div>
+						</div>	
+					</div>
+					<div class="divInfMantDA" style="margin-left: 20px;">
+						<div class="divIzqMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Northing:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                     <input id="txtNorthingPunto" name="norteutm" maxlength="50" type="text" value="${puntoAgente.norteutm}" style="margin-left: -20px;"/>
+				                 </div>
+		             		</div>
+						</div>				
+			             <div class="divCentMantDA2">
+							<div class="filaForm">
+				                 <div class="lbl-small"><label>Easting:</label></div>
+				                 <div class="ipt-medium leftDA">
+				                     <input id="txtEastingPunto" name="esteutm" maxlength="50" type="text" value="${puntoAgente.esteutm}" style="margin-left: -20px;"/>
+				                 </div>
+			             	</div>
+						</div>	
 					</div>
 				</div>
-				<div class="divInfMantDA" style="margin-left: 20px;">
-					<div class="divIzqMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>X:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                 	 <input type="hidden" id="idPuntoDA" value="${puntoAgente.idPunto}" />
-			                     <input id="txtPuntoX" name="coordenadaX" maxlength="20" type="text" value="${puntoAgente.coordenadaX}" />
-			                 </div>
-			                 <div id="idMsjeLatitud"></div>
-	             		</div>
-					</div>
-					<div class="divDerMantDA">
-						<div class="filaForm">
-		             	</div>
-					</div>
-		             <div class="divCentMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>Y:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                     <input id="txtPuntoY" name="coordenadaY" maxlength="20" type="text" value="${puntoAgente.coordenadaY}" />
-			                 </div>
-		             	</div>
-					</div>	
-				</div>
-				<div class="divInfMantDA" style="margin-left: 20px;">
-					<div class="divIzqMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>Zona:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                     <input id="txtZonaPunto" name="" maxlength="50" type="text" value="${puntoAgente.zonautm}" />
-			                 </div>
-	             		</div>
-					</div>
-						
-					<div class="divDerMantDA">
-						<div class="filaForm">
-		             	</div>
-					</div>
-		             <div class="divCentMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>Banda:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                     <input id="txtBandaPunto" name="" maxlength="1" type="text" value="${puntoAgente.bandautm}" />
-			                 </div>
-		             	</div>
-					</div>	
-				</div>
-				<div class="divInfMantDA" style="margin-left: 20px;">
-					<div class="divIzqMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>Northing:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                     <input id="txtNorthingPunto" name="norteutm" maxlength="50" type="text" value="${puntoAgente.norteutm}" />
-			                 </div>
-	             		</div>
-					</div>						
-					<div class="divDerMantDA">
-						<div class="filaForm">
-		             	</div>
-					</div>
-		             <div class="divCentMantDA">
-						<div class="filaForm">
-			                 <div class="lbl-small"><label>Easting:</label></div>
-			                 <div class="ipt-medium leftDA">
-			                     <input id="txtEastingPunto" name="esteutm" maxlength="50" type="text" value="${puntoAgente.esteutm}" />
-			                 </div>
-		             	</div>
-					</div>	
+				<div id="mapaGoogle" style="display: none;">
+						<input id="pac-input" type="text" placeholder="B&uacute;squeda" style="position: absolute; left: -2000px; top: -1000px;">
+		                <div id ="map"></div> 
 				</div>
 			</form>
 		</div>

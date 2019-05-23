@@ -16,8 +16,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "FiltroSolicitudesNoAsoc.findByFilterAll", query = "SELECT f FROM FiltroSolicitudesNoAsoc f where f.tipoPrueba <>:fecD or f.tipoPrueba is null "),                                   
     @NamedQuery(name = "FiltroSolicitudesNoAsoc.findByFilterIdActividad", query = "SELECT f FROM FiltroSolicitudesNoAsoc f where (f.tipoPrueba <>:fecD or f.tipoPrueba is null)  and f.idActividad =:idAgenteInstalacion and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),
-    @NamedQuery(name = "FiltroSolicitudesNoAsoc.findByFilterUnidSup", query = "SELECT f FROM FiltroSolicitudesNoAsoc f where (f.tipoPrueba <>:fecD or f.tipoPrueba is null) and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),
-
+    @NamedQuery(name = "FiltroSolicitudesNoAsoc.findByFilterUnidSup", query = "SELECT f FROM FiltroSolicitudesNoAsoc f where (f.tipoPrueba <>:fecD or f.tipoPrueba is null) and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento")
 })
 
 public class FiltroSolicitudesNoAsoc {

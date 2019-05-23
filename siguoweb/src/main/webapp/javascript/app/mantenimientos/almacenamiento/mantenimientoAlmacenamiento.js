@@ -108,7 +108,7 @@ $(function() {
 	
 	// REQF-003 - BITMINDS - Inicio
 	$('#idFechaInstalacionAlmacenamiento').datepicker();
-	$('#idProximaPruebaHermeticidadAlmacenamiento').datepicker();
+	//$('#idProximaPruebaHermeticidadAlmacenamiento').datepicker();
 	// REQF-003 - BITMINDS - Fin
 	
 	
@@ -216,8 +216,8 @@ function guardarAlmacenamiento(accion) {
         	idPared: $('#idParedAlmacenamiento').val(),
         	proteccionPintura: $('#idProteccionPinturaAlmacenamiento').is(":checked") ? '1' : '0',
         	proteccionCatodica: $('#idProteccionCatodicaAlmacenamiento').is(":checked") ? '1' : '0',
-        	proteccionRevestimiento: $('#idRevestimientoAlmacenamiento').is(":checked") ? '1' : '0',
-        	fechaProxPruebHermeticidad: $('#idProximaPruebaHermeticidadAlmacenamiento').val()
+        	proteccionRevestimiento: $('#idRevestimientoAlmacenamiento').is(":checked") ? '1' : '0'
+        	//fechaProxPruebHermeticidad: $('#idProximaPruebaHermeticidadAlmacenamiento').val()
         	// REQF-002 - BITMINDS - Fin  
 	};
 	

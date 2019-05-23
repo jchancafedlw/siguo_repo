@@ -35,6 +35,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javax.inject.Inject;
 import javax.persistence.Query;
 
@@ -190,6 +191,7 @@ import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 			return total_mangueras;
 		}
 		
+		@SuppressWarnings("unchecked")
 		@Override
 		@Transactional(readOnly=true)
 		public List<DetalleIslaDTO> findDetalleIsla(DetalleIslaFilter filtro) throws DetalleIslaException {

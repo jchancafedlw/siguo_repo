@@ -1,10 +1,16 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
+
 import gob.osinergmin.mdicommon.domain.dto.ActividadDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
-import gob.osinergmin.siguoweb.domain.*;
+import gob.osinergmin.siguoweb.domain.MdiActividad;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
+import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
+import gob.osinergmin.siguoweb.domain.PghCilindroGnv;
+import gob.osinergmin.siguoweb.domain.PghCilindroGnvModulo;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

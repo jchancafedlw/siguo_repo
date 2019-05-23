@@ -15,6 +15,8 @@ package gob.osinergmin.siguoweb.service;
 
 import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+
 import java.util.List;
 
 public interface ProductoService {
@@ -30,4 +32,7 @@ public interface ProductoService {
 	public List<ProductoDTO> buscarProducto(ProductoFilter producto);
 	public List<ProductoDTO> buscarProductoCompartimiento(ProductoFilter producto);
    /* OSINE_SFS-598 - RSIS 17 - Fin */
+	
+	public List<GenericBeanDTO> listarProductosBean(String estadoProducto) throws Exception;
+
 }

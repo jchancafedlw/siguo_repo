@@ -12,6 +12,8 @@
 *
 */
 
+var urlCompartimientosByUnidadSupervisada = baseURL + 'pages/almacenamiento/listarCompartimientosUnidadSupervisadaProductoBean2/';
+
 $(function() {
 	boton.closeDialog();
 	$('#btnGuardarCompartimiento').click(function() {validaGuardarCompartimiento('insertar');});
@@ -24,6 +26,14 @@ $(function() {
 	$('#idCapacidadCompartimiento').numeric(constant.valida.alphanum.decimalTanques);
 	
 	twoDigits();
+	$('#idProximaPruebaHermeticidadCompartimiento').datepicker();
+	
+});
+
+//
+$('#idProductoExistenteMC').change(function() {
+	alert('change');
+	cargarComponenteAlmacenamiento(this.value);
 });
 
 function abrirBusquedaProductoCompartimientoMC() {
@@ -75,7 +85,11 @@ function validaGuardarCompartimiento(accion){
 }
 
 function guardarCompartimiento(accion) {
-		
+	
+	var idCompartimientoSifonHacia = $('#idCompartimientoSifonHacia').val();
+	if(idCompartimientoSifonHacia == ""){
+		idCompartimientoSifonHacia = null;
+	}
     $.ajax({
         url:baseURL + "pages/almacenamiento/guardarCompartimiento",
         type:'post',
@@ -84,7 +98,6 @@ function guardarCompartimiento(accion) {
         data:{
         	accion: accion,
         	capacidadAlmacenamiento						: $('#idCapacidadAlmacenamiento').val(),
-        	
         	idCompartimiento							: $('#idCompartimiento').val(),
         	'idAlmacenamiento.idAlmacenamiento'			: $('#idAlmacenamientoCompartimiento').val(),
         	numeroSerie									: $('#idNumeroSerieCompartimiento').val(),
@@ -93,7 +106,9 @@ function guardarCompartimiento(accion) {
         	capacidad									: $('#idCapacidadCompartimiento').val(),
         	'idUnidMediCompartimiento.idUnidadMedida'	: $('#idUMCompartimiento').val(),
         	idProductoXCompartimiento					: $('#idProductoXCompartimiento').val(),
-        	'idTipoEstado.idMaestroColumna'				: $('#idTipoEstado').val()
+        	'idTipoEstado.idMaestroColumna'				: $('#idTipoEstado').val(),
+        	fechaProxPruebHermeticidad					: $('#idProximaPruebaHermeticidadCompartimiento').val(),
+        	idCompartimientoSifonHacia					: idCompartimientoSifonHacia
         },
         beforeSend:muestraLoading,
         success:function(data){
@@ -106,7 +121,6 @@ function guardarCompartimiento(accion) {
             		$('#idCapacidadCompartimiento').val('');
                 	$('#idExclusivo').val('');
                 	$('#idSistemaRecVapores').val('');
-                	$('#idNumeroCompartimiento').val(parseInt($('#idNumeroCompartimiento').val())+1);
             		mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',$('#idAlmacenamientoCompartimiento').val());            		
             		$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
             	}else if(accion=='modificar'){
@@ -126,3 +140,7 @@ function guardarCompartimiento(accion) {
         error:errorAjax
     });
 }
+
+
+
+

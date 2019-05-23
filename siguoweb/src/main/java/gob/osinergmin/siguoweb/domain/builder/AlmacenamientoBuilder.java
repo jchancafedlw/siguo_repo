@@ -2,18 +2,14 @@ package gob.osinergmin.siguoweb.domain.builder;
 
 import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
-import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
-import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
-import gob.osinergmin.siguoweb.service.impl.BalonesGLPServiceImpl;
 import gob.osinergmin.siguoweb.util.Constantes;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -113,7 +109,6 @@ public class AlmacenamientoBuilder {
 			almacenamiento.setProteccionPintura(almacenamientoPgh.getProteccionPintura());
 			almacenamiento.setProteccionCatodica(almacenamientoPgh.getProteccionCatodica());
 			almacenamiento.setProteccionRevestimiento(almacenamientoPgh.getProteccionRevestimiento());
-			almacenamiento.setFechaProxPruebHermeticidad(almacenamientoPgh.getFechaProxPruebHermeticidad());
 			if (almacenamiento.getIdMesFabricacion() != null && almacenamiento.getAnioFabricacion() != null) {
                 almacenamiento.setMesAnioFabricacion(almacenamiento.getIdMesFabricacion().getCodigo() + " - " + almacenamiento.getAnioFabricacion());
             }
@@ -244,7 +239,6 @@ public class AlmacenamientoBuilder {
 			if (almacenamientoDTO.getProteccionRevestimiento() != null) {
 				almacenamiento.setProteccionRevestimiento(almacenamientoDTO.getProteccionRevestimiento());
 			}
-			almacenamiento.setFechaProxPruebHermeticidad(almacenamientoDTO.getFechaProxPruebHermeticidad());
 			// REQF-002 - BITMINDS - Fin
 		}
 		return almacenamiento;

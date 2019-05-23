@@ -70,6 +70,10 @@ public class DetalleIslaBuilder {
 				detalleislaDTO.setEstado(detalle.getEstado());
 				detalleislaDTO.setNroManguerasLado1(detalle.getNroManguerasLado1());
 				detalleislaDTO.setNroManguerasLado2(detalle.getNroManguerasLado2());
+				detalleislaDTO.setNumero(detalle.getNumero());
+				detalleislaDTO.setModelo(detalle.getModelo());
+				detalleislaDTO.setSerie(detalle.getSerie());
+				detalleislaDTO.setMarca(detalle.getMarca());
 				if(detalle.getIdIsla() !=null && detalle.getIdIsla().getIdIsla() !=null){
 					IslaDTO islaDTOTM = new IslaDTO();
 					islaDTOTM.setIdIsla(detalle.getIdIsla().getIdIsla());
@@ -116,6 +120,9 @@ public class DetalleIslaBuilder {
 				maestro.setDescripcion(detalleisladt.getTipoDespacho().getDescripcion());
 				pgdetalleisla.setTipoDespacho(maestro);
 			}
+			pgdetalleisla.setModelo(detalleisladt.getModelo());
+			pgdetalleisla.setSerie(detalleisladt.getSerie());
+			pgdetalleisla.setMarca(detalleisladt.getMarca());
 		}
 		return pgdetalleisla;
 	}

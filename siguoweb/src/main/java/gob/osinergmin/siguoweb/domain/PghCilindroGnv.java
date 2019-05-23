@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.domain;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.Date;
@@ -54,11 +55,6 @@ public class PghCilindroGnv extends Auditoria {
     @Column(name = "FECHA_INSTALACION")
     @Temporal(TemporalType.DATE)
     private Date fechaInstalacion;
-    @JoinColumn(name = "ID_MES_FABRICACION")
-    @ManyToOne(fetch = FetchType.LAZY)
-    private MdiMaestroColumna idMesFabricacion;
-    @Column(name = "ANIO_FABRICACION")
-    private Short anioFabricacion;
     @JoinColumn(name = "ID_PAIS_FABRICACION")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idPaisFabricacion;
@@ -90,7 +86,12 @@ public class PghCilindroGnv extends Auditoria {
     @Column(name = "FECHA_PROXIMA_REPRUEBA")
     @Temporal(TemporalType.DATE)
     private Date fechaProximaReprueba;
-
+    @Column(name = "FECHA_CERTIF_FABRIC")
+    @Temporal(TemporalType.DATE)
+    private Date fechaCertificacionFabricacion;
+    @Column(name = "ID_UNIDAD_PRESION_REPRUEBA")
+    private Long idUnidadPresionReprueba;
+    
     public PghCilindroGnv() {
     }
 
@@ -160,22 +161,6 @@ public class PghCilindroGnv extends Auditoria {
 
     public void setFechaInstalacion(Date fechaInstalacion) {
         this.fechaInstalacion = fechaInstalacion;
-    }
-
-    public MdiMaestroColumna getIdMesFabricacion() {
-        return idMesFabricacion;
-    }
-
-    public void setIdMesFabricacion(MdiMaestroColumna idMesFabricacion) {
-        this.idMesFabricacion = idMesFabricacion;
-    }
-
-    public Short getAnioFabricacion() {
-        return anioFabricacion;
-    }
-
-    public void setAnioFabricacion(Short anioFabricacion) {
-        this.anioFabricacion = anioFabricacion;
     }
 
     public MdiMaestroColumna getIdPaisFabricacion() {
@@ -274,7 +259,23 @@ public class PghCilindroGnv extends Auditoria {
         this.fechaProximaReprueba = fechaProximaReprueba;
     }
 
-    @Override
+    public Date getFechaCertificacionFabricacion() {
+		return fechaCertificacionFabricacion;
+	}
+
+	public void setFechaCertificacionFabricacion(Date fechaCertificacionFabricacion) {
+		this.fechaCertificacionFabricacion = fechaCertificacionFabricacion;
+	}
+
+	public Long getIdUnidadPresionReprueba() {
+		return idUnidadPresionReprueba;
+	}
+
+	public void setIdUnidadPresionReprueba(Long idUnidadPresionReprueba) {
+		this.idUnidadPresionReprueba = idUnidadPresionReprueba;
+	}
+
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idCilindroGnv != null ? idCilindroGnv.hashCode() : 0);

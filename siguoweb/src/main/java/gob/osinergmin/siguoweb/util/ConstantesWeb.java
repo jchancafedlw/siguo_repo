@@ -63,7 +63,8 @@ public class ConstantesWeb {
         public static final String PAGE_MANTENIMIENTO_MODULO = "mantenimientos/modulos/busqueda";
         public static final String PAGE_MANTENIMIENTO_MODULO_EDITAR = "mantenimientos/modulos/edicion";
         public static final String PAGE_MANTENIMIENTO_MODULO_DETALLE = "mantenimientos/modulos/detalle";
-
+        public static final String PAGE_PERMISO_RIC_MASIVO_BUSQUEDA ="permisoRicMasivo/mantenimiento/busqueda";
+        
         /* OSINE_SFS-598 - RSIS 04 - Inicio */
         public static final String PAGE_CONTENIDO = "unidadSupervisada/mantenimiento/modulo";
         public static final String PAGE_MANTENIMIENTO_DATOS_GENERALES = "mantenimientos/datosGenerales/datosGenerales";
@@ -169,10 +170,16 @@ public class ConstantesWeb {
         public static final String PAGE_ABRIR_CILINDROCL = "mantenimientos/cilindroCl/cilindroCl";
         public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROCL = "mantenimientos/cilindroCl/mantenimientoCilindroCl";
         public static final String PAGE_ABRIR_BUSCARPRODUCTO_CILINDROCL = "mantenimientos/cilindroCl/buscarProducto";
+        public static final String PAGE_ABRIR_DIALOG_JUSTIFICACION_PERMISO_EVP = "permisoRicMasivo/mantenimiento/dialogJustificacionPermisoEvp";
+        public static final String PAGE_ABRIR_DIALOG_BUSCAR_UNIDAD_SUPERVISADA = "permisoRicMasivo/mantenimiento/dialogBuscarUnidadSupervisada";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_GRUPOCILINDROCL = "mantenimientos/cilindroCl/mantenimientoGrupoCilindroCl";
         // REQF-006 - BITMINDS - Fin
         // REQF-007 - BITMINDS - Inicio
         public static final String PAGE_ABRIR_DIALOG_EXPORTAR_EXCEL = "unidadSupervisada/mantenimiento/dialogExportarExcel";
         // REQF-007 - BITMINDS - Fin
+        
+        public static final String PAGE_PANEL_CONTROL_INVENTARIO_COMBUSTIBLES = "inventarioCombustibles/panelControl/panelControl";
+        public static final String PAGE_CONSULTA_RIC = "inventarioCombustibles/consultaRic/consultaRic";
     }
     /* OSINE_SFS-598 - RSIS 18 - Inicio */
 
@@ -223,7 +230,11 @@ public class ConstantesWeb {
                 "Si elimina el Compartimiento, tambien se eliminar&aacute; su Producto. ¿Ud. est&aacute; seguro de eliminar este registro?";
 
         public static final String MSG_OPERATION_RESTRICT_DIRECCION_AGENTE="La Unidad Operativa solo puede tener una Direccion Legal";
-
+        
+        public static final String MSG_VALIDACION_CANTIDAD_MAXIMA_REGISTRAR_RACK="No puede registrar m&aacute;s de 3 Racks de cilindros GLP..";
+        
+        public static final String MSG_VALIDACION_MODULO_CERO_CILINDRO = "No se puede agregar nuevos modulos de cilindros GNV si existen modulos que tienen cero (0) cilindros de GNV registrados.";
+        
     }
     /* OSINE_SFS-598 - RSIS 18 - Fin */
 }

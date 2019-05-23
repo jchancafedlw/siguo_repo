@@ -40,6 +40,7 @@
                 	<input type="hidden" id="idExistenteMC" name="idExistenteMC" value="${idExistenteMC}">
                 	<input type="hidden" id="idProductoExistenteMC" name="idProductoExistenteMC" value="${idProductoExistenteMC}">
                 	<input type="hidden" id="idProductoXCompartimiento" name="idProductoXCompartimiento" value="">
+                	<input type="hidden" id="contextPath" value="${contextPath}" />
                 	
                 <div class="filaForm">
                     <div style="width:140px;"><label >Tanque N°:</label></div>
@@ -57,8 +58,8 @@
                     
                     <div class="lbl-ap-espacio"></div>
                     
-                    <div style="width:140px;"><label>Compartimiento N°:</label></div>
-                    <div>
+                    <div style="width:140px;" id="divLblNroCompartimiento"><label>Compartimiento N°:</label></div>
+                    <div id="divNroCompartimiento">
                         <input type="text" id="idNumeroCompartimiento" name="idNumeroCompartimiento" class="ipt-tnq-small" value="${compartimiento.numero}" disabled />
                     </div>
                 </div> 
@@ -103,7 +104,14 @@
                         </select>
                     </div> 
                 </div>
-                
+                <c:if test="${visualizarFechaHermeticidad=='S'}">
+	                <div class="filaForm">
+	                    <div style="width:140px;"><label >Proxima prueba de hermeticidad(*):</label></div>
+	                    <div>
+	                    	<input type="text" id="idProximaPruebaHermeticidadCompartimiento" name="idProximaPruebaHermeticidadCompartimiento" class="ipt-tnq-small margin-right" maxlength=30 validate="[O]" value='<fmtj:formatDate pattern="dd/MM/yyyy" value="${compartimiento.fechaProxPruebHermeticidad}" />' />
+	                    </div>
+	                </div>
+               </c:if>                 
 			</form> 
 			<c:if test="${accionCompartimiento=='insertar'}"> 
 				<div style="text-align: center;">
@@ -154,7 +162,22 @@
 			            <span>Eliminar Producto</span>
 					</div>
 				</div>
-				
+				<p>&nbsp;</p>
+				<div class="filaForm">
+					<table>
+						<tr>
+							<td>
+								<label>Tiene sifon hacia (Seleccionar solo en caso exista sifón): </label>
+							</td>
+							<td>
+								<select id="idCompartimientoSifonHacia" name="idCompartimientoSifonHacia" style="width:390px;" class="slct-medium">
+                           	 		<option value="">--Seleccione--</option>
+                        		</select>
+                        	</td>
+	                	</tr>
+	                </table>
+                    	
+	            </div>
 			</c:if>
         </div>
         <div class="txt-obligatorio">(*) Campos obligatorios</div>

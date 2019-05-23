@@ -5,8 +5,9 @@
  */
 package gob.osinergmin.siguoweb.domain;
 
-import java.io.Serializable;
+import java.math.BigDecimal;
 import java.util.Date;
+
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -20,10 +21,7 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
 
 /**
@@ -62,7 +60,14 @@ public class PghDetalleIslaXProducto extends Auditoria {
     @JoinColumn(name = "ID_DETALLE_ISLA", referencedColumnName = "ID_DETALLE_ISLA")
     @ManyToOne(fetch = FetchType.LAZY)
     private PghDetalleIsla idDetalleIsla;
-
+    @Column(name = "CA_VALOR_INICIAL_TOT_VENTAS", nullable = true)
+    private BigDecimal valorInicialTotalizadorVentas;
+    @Column(name = "CA_VALOR_ACTUAL_TOT_VENTAS", nullable = true)
+    private BigDecimal valorActualTotalizadorVentas;
+    @JoinColumn(name = "ID_COMPARTIMIENTO_MANGUERA", referencedColumnName = "ID_COMPARTIMIENTO")
+    @ManyToOne(fetch = FetchType.LAZY)
+    private PghCompartimiento idCompartimientoManguera;
+    
     public PghDetalleIslaXProducto() {
     }
 
@@ -117,7 +122,34 @@ public class PghDetalleIslaXProducto extends Auditoria {
         this.idDetalleIsla = idDetalleIsla;
     }
 
-    @Override
+    public BigDecimal getValorInicialTotalizadorVentas() {
+		return valorInicialTotalizadorVentas;
+	}
+
+	public void setValorInicialTotalizadorVentas(
+			BigDecimal valorInicialTotalizadorVentas) {
+		this.valorInicialTotalizadorVentas = valorInicialTotalizadorVentas;
+	}
+
+	public BigDecimal getValorActualTotalizadorVentas() {
+		return valorActualTotalizadorVentas;
+	}
+
+	public void setValorActualTotalizadorVentas(
+			BigDecimal valorActualTotalizadorVentas) {
+		this.valorActualTotalizadorVentas = valorActualTotalizadorVentas;
+	}
+
+	public PghCompartimiento getIdCompartimientoManguera() {
+		return idCompartimientoManguera;
+	}
+
+	public void setIdCompartimientoManguera(
+			PghCompartimiento idCompartimientoManguera) {
+		this.idCompartimientoManguera = idCompartimientoManguera;
+	}
+
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idDetalleIslaXProducto != null ? idDetalleIslaXProducto.hashCode() : 0);

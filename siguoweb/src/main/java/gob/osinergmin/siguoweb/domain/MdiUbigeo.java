@@ -13,8 +13,11 @@
 */
 
 package gob.osinergmin.siguoweb.domain;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+
 import java.io.Serializable;
 import java.util.List;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.EmbeddedId;
@@ -52,11 +55,54 @@ import javax.xml.bind.annotation.XmlRootElement;
                 "WHERE " +
                 " u.mdiUbigeoPK.idDistrito != '00' and " +
                 " u.mdiUbigeoPK.idDepartamento = :idDepartamento and " +
-                " u.mdiUbigeoPK.idProvincia = :idProvincia ")    
-   
+                " u.mdiUbigeoPK.idProvincia = :idProvincia "),
+    @NamedQuery(name = MdiUbigeo.FIND_BY_NAME_DEPARTAMENTO, query = "SELECT t FROM MdiUbigeo t " +
+														    		"WHERE t.mdiUbigeoPK.idProvincia = '00' " +
+																	"AND t.mdiUbigeoPK.idDistrito = '00' " +
+																	"AND (UPPER(CONVERT(t.nombre, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreUbigeo, 'US7ASCII')) || '%' ) " +
+																	"AND (:estadoUbigeo IS NULL OR t.estado IS NULL OR t.estado = '' || :estadoUbigeo) "
+																	),
+	@NamedQuery(name = MdiUbigeo.FIND_BY_NAME_PROVINCIA, query = "SELECT t FROM MdiUbigeo t " +
+																 "WHERE t.mdiUbigeoPK.idProvincia <> '00' " +
+																 "AND t.mdiUbigeoPK.idDistrito = '00' " +
+																 "AND (UPPER(CONVERT(t.nombre, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreUbigeo, 'US7ASCII')) || '%' ) " +
+																 "AND (:estadoUbigeo IS NULL OR t.estado IS NULL OR t.estado = '' || :estadoUbigeo) "
+																 ),
+	@NamedQuery(name = MdiUbigeo.FIND_BY_NAME_DISTRITO, query = "SELECT t FROM MdiUbigeo t " +
+																"WHERE t.mdiUbigeoPK.idProvincia <> '00' " +
+																"AND t.mdiUbigeoPK.idDistrito <> '00' " +
+																"AND (UPPER(CONVERT(t.nombre, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreUbigeo, 'US7ASCII')) || '%' ) " +
+																"AND (:estadoUbigeo IS NULL OR t.estado IS NULL OR t.estado = '' || :estadoUbigeo) "
+																),
+	@NamedQuery(name = MdiUbigeo.GET_DEPARTAMENTOS, query = "SELECT t FROM MdiUbigeo t " +
+															"WHERE t.mdiUbigeoPK.idProvincia = '00' " +
+															"AND t.mdiUbigeoPK.idDistrito = '00' " +
+															"AND (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) "
+															),
+	@NamedQuery(name = MdiUbigeo.GET_PROVINCIAS_BY_DEPARTAMENTO, query = "SELECT t FROM MdiUbigeo t " +
+																		 "WHERE t.mdiUbigeoPK.idDistrito = '00' " +
+																		 "AND t.mdiUbigeoPK.idDepartamento = :idDepartamento " +
+																		 "AND t.mdiUbigeoPK.idProvincia <> '00' " +
+																		 "AND (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) "
+																		 ),
+	@NamedQuery(name = MdiUbigeo.GET_DISTRITOS_BY_PROVINCIA, query = "SELECT t FROM MdiUbigeo t " +
+																	 "WHERE t.mdiUbigeoPK.idDepartamento = :idDepartamento " +
+																	 "AND t.mdiUbigeoPK.idProvincia = :idProvincia " +
+																	 "AND t.mdiUbigeoPK.idDistrito <> '00' " +
+																	 "AND (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) "
+																	 )
 })
 public class MdiUbigeo implements Serializable {
+	
 	private static final long serialVersionUID = 1L;
+	
+	public static final String FIND_BY_NAME_DEPARTAMENTO = "MdiUbigeo.finByNameDepartamento";
+	public static final String FIND_BY_NAME_PROVINCIA = "MdiUbigeo.finByNameProvincia";
+	public static final String FIND_BY_NAME_DISTRITO = "MdiUbigeo.finByNameDistrito";
+	public static final String GET_DEPARTAMENTOS = "MdiUbigeo.getDepartamentos";
+	public static final String GET_PROVINCIAS_BY_DEPARTAMENTO = "MdiUbigeo.getProvinciasByDepartamento";
+	public static final String GET_DISTRITOS_BY_PROVINCIA = "MdiUbigeo.getDistritosByProvincia";
+	
 	@EmbeddedId
     protected MdiUbigeoPK mdiUbigeoPK;
     @Column(name = "NOMBRE")
@@ -76,6 +122,13 @@ public class MdiUbigeo implements Serializable {
 
     public MdiUbigeo(String idDepartamento, String idProvincia, String idDistrito) {
         this.mdiUbigeoPK = new MdiUbigeoPK(idDepartamento, idProvincia, idDistrito);
+    }
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(mdiUbigeoPK.getIdDepartamento() + mdiUbigeoPK.getIdProvincia() + mdiUbigeoPK.getIdDistrito());
+    	genericBeanDTO.setLabel(nombre);
+    	return genericBeanDTO;
     }
 
     public MdiUbigeoPK getMdiUbigeoPK() {

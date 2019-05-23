@@ -15,13 +15,14 @@
 var cilindroGnvModulo = {
     grid: function (gridId) {
         var colNames = [
-            "idModulo", "Nº de Módulo", "Cantidad de Cilindros", "Capacidad Total del Módulo"
+            "idModulo", "Nº de Módulo", "Tipo de cilindro ", "Cantidad de Cilindros", "Capacidad Total del Módulo"
         ];
         var colModel = [
             { name : "idModulo", width : 80, sortable : false, hidden: true, align : "center" },
             { name : "numeroFmt", width : 130, sortable : false, hidden: false, align : "center" },
-            { name : "numeroCilindros", width : 140, sortable : false, hidden: false, align : "center" },
-            { name : "capacidadTotal", width : 160, sortable : false, hidden: false, align : "center" }
+            { name : "idTipoCilindro.descripcion", width : 80, sortable : false, hidden: false, align : "center" },
+            { name : "numeroCilindros", width : 120, sortable : false, hidden: false, align : "center" },
+            { name : "capacidadTotal", width : 150, sortable : false, hidden: false, align : "center" }
         ];
         var url = baseURL + "pages/cilindroGnv/buscarCilindroGnvModulo";
         var postData = {
@@ -91,32 +92,39 @@ var cilindroGnvModulo = {
         });
     },
     guardarModulo: function (accion) {
-        var data = {
-            accion: accion,
-            "idUnidadSupervisada.idUnidadSupervisada": $("#IdUnidadSupervisada").val(),
-            "idActividad.idActividad": $("#IdActividad").val(),
-            // idTipoCilindro: $("#idTipoCilindro").val(),
-            "idTipoCilindro.idMaestroColumna": "1204"
-        };
-
-        $.ajax({
-            url:baseURL + "pages/cilindroGnv/guardarModuloCilindroGnv",
-            type:'post',
-            async:false,
-            dataType:'json',
-            data: data,
-            beforeSend:muestraLoading,
-            success:function(data){
-                ocultaLoading();
-                if(data.resultado=="SUCCESS"){
-                    mensajeGrowl("success", data.mensaje, "");
-                    cilindroGnvModulo.grid("CilindroGnvModulo");
-                }else{
-                    mensajeGrowl("error", data.mensaje, "");
-                }
-            },
-            error:errorAjax
-        });
+    	
+    	var validar = $('#formModuloCilindroGnv').validateAllForm("#validaMsjModuloCilindroGnv");
+    	
+        if (validar){
+        	
+        	var data = {
+                    accion: accion,
+                    "idUnidadSupervisada.idUnidadSupervisada": $("#IdUnidadSupervisada").val(),
+                    "idActividad.idActividad": $("#IdActividad").val(),
+                    "idTipoCilindro.idMaestroColumna": $("#idTipoCilindroModulo").val()
+            };
+        	
+        	$.ajax({
+                url:baseURL + "pages/cilindroGnv/guardarModuloCilindroGnv",
+                type:'post',
+                async:false,
+                dataType:'json',
+                data: data,
+                beforeSend:muestraLoading,
+                success:function(data){
+                    ocultaLoading();
+                    if(data.resultado=="SUCCESS"){
+                        mensajeGrowl("success", data.mensaje, "");
+                        cilindroGnvModulo.grid("CilindroGnvModulo");
+                        $("#idTipoCilindroModulo").val('');
+                    }else{
+                        mensajeGrowl("error", data.mensaje, "");
+                    }
+                },
+                error:errorAjax
+            });
+        }
+        
     },
     validarEliminar: function (rowid){
         confirmer.open(constant.preguntaConfirmacion.remove,"cilindroGnvModulo.procesarEliminar('"+rowid+"')");
@@ -155,6 +163,34 @@ $(function(){
         $('#dialogModuloCilindroGnv').dialog('destroy');
         cilindroGnv.grid("CilindroGnv");
     });
+    
+    $("#idTipoCilindroModulo").change(function () {
+        var codigo = $('option:selected', this).attr('codigo');
+        
+        if (codigo != "" && codigo != undefined && codigo != 'undefined'){
+        	var data = {
+            		codigoTipoCilindro: codigo
+            };
+            
+            $.ajax({
+                url: baseURL + "pages/cilindroGnv/getTipoMaterialCilindroLst",
+                type: 'POST',
+                async: false,
+                data: data,
+                success:function(data){
+                    $("#idTipoMaterialModulo").val(data['tipoMaterialCilindroLst'][0].descripcion);
+                    $("#idTipoMaterialModuloSel").val(data['tipoMaterialCilindroLst'][0].idMaestroColumna);
+                },
+                error:errorAjax
+            })
+        }else{
+        	$("#idTipoMaterialModulo").val('');
+            $("#idTipoMaterialModuloSel").val('');
+        }
+        
+        
+    });   
+    
     cilindroGnvModulo.grid("CilindroGnvModulo");
     confirmer.start();
 });

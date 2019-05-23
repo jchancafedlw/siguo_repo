@@ -18,7 +18,7 @@ var cilindroGnv = {
         $("link[href*='bootstrap.min.css']").remove();
 
         var colNames = [
-			"idCilindroGnv", "idModulo", "Nº de Módulo", "Nº de Cilindro", "Mes - Año de Fabricación",
+			"idCilindroGnv", "idModulo", "Nº de Módulo", "Nº de Cilindro", "Fecha de certificación de fabricación",
 			"Nº Serie", "Capacidad", "Estado"
 		];
 		var colModel = [
@@ -26,7 +26,7 @@ var cilindroGnv = {
 			{ name : "idModulo.idModulo", width : 50, sortable : false, hidden: true, align : "center" },
             { name : "moduloFmt", width : 120, sortable : false, hidden: false, align : "center" },
 			{ name : "numero", width : 70, sortable : false, hidden: false, align : "center" },
-			{ name : "mesAnioFabricacionFmt", width : 150, sortable : false, hidden: false, align : "center" },
+			{ name : "fechaCertificacionFabricacion", width : 150, sortable : false, hidden: false, align : "center", formatter:'date', formatoptions:{srcformat:"Y-m-d",newformat:"d/m/Y"} },
 			{ name : "numeroSerie", width : 120, sortable : false, hidden: false, align : "center" },
 			{ name : "capacidadFmt", width : 80, sortable : false, hidden: false, align : "center" },
 			{ name : "idTipoEstado.descripcion", width : 120, sortable : false, hidden: false, align : "center" }
@@ -128,7 +128,7 @@ var cilindroGnv = {
 					draggable: true,
 					autoOpen: true,
 					height:"auto",
-					width: "500px",
+					width: "540px",
 					modal: true,
 					dialogClass: 'dialogModal',
 					title: titleDialog,
@@ -200,6 +200,7 @@ var cilindroGnv = {
 						$('#btnCerrarMantenimiento').attr('disabled', false);
 						break;
 					case constant.accion.modificar:
+						$('#idModulo').attr('disabled', true);
 						$('#btnGuardarMantenimiento').parent().addClass('d-none');
 						break;
 					default:
@@ -235,12 +236,35 @@ var cilindroGnv = {
             },
             error:errorAjax
         });
+    },
+    validarRegistroNuevoModulo: function() {
+    	var data = {
+    		idUnidadSupervisada: $('#IdUnidadSupervisada').val()
+    	};
+    	$.ajax({
+    	    url:baseURL + "pages/cilindroGnv/validarRegistroNuevoModulo",
+    	    type:'post',
+    	    async:false,
+    	    dataType:'json',
+    	    data: data,
+    	    beforeSend:muestraLoading,
+    	    success:function(data){
+    	          ocultaLoading();
+    	          if(data.resultado=="SUCCESS"){
+    	        	  cilindroGnv.abrirDialogModulo();
+    	          }else {
+    	             mensajeGrowl("error", data.mensaje, "");
+    	          }
+    	     },
+    	     error:errorAjax
+    	});
     }
 }
 
 $(function(){
 	$('#btnNuevoModulo').click(function(){
 		cilindroGnv.abrirDialogModulo();
+		//cilindroGnv.validarRegistroNuevoModulo();
 	});
 	$('#btnNuevoCilindroGnv').click(function(){
 		cilindroGnv.abrirDialogMantenimiento('insertar', '', 'gridCilindroGnv');

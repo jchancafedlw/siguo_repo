@@ -3,4 +3,9 @@
   <persistence-unit name="gob.osinergmin.siguoweb:default" transaction-type="RESOURCE_LOCAL">
     <provider>org.hibernate.ejb.HibernatePersistence</provider>
   </persistence-unit>
+  
+  <persistence-unit name="gob.osinergmin.sisseg:default" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.ejb.HibernatePersistence</provider>
+  </persistence-unit>
+  
 </persistence>

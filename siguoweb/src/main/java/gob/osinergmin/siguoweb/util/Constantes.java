@@ -12,14 +12,14 @@
 * 
 */ 
 package gob.osinergmin.siguoweb.util;
-import java.math.BigInteger;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+
 import java.net.Inet4Address;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.servlet.http.HttpServletRequest;
-import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 
 public class Constantes {
 	
@@ -69,7 +69,7 @@ public class Constantes {
 	public static final String ESTADO_NO_VIGENTE = "No Vigente";
 	public static final String APPLICACION_SPACE_SIGUO="SIGUO";
 	public static final String CONSTANTE_ARCHIVO_CRITERIO = "archivoCriterio";
-	
+    
 	/* OSINE_SFS-598 - RSIS 06 - Fin */
 	public static final String ACCION_TIPO_NUEVO = "IN";
 	public static final String ACCION_TIPO_MODIFICAR = "MO";
@@ -129,6 +129,30 @@ public class Constantes {
     public static final String INACTIVO = "INACTIVO";
     public static final String ESTADO_ACTIVO = "1";
     public static final String ESTADO_INACTIVO = "0";
+    public static final String ESTADO_TODOS = "X";
+    public static final String VALOR_SI = "S";
+    public static final String VALOR_NO = "N";
+    
+    public String getESTADO_ACTIVO(){
+		return ESTADO_ACTIVO;
+	}
+    
+    public String getESTADO_INACTIVO(){
+		return ESTADO_INACTIVO;
+	}
+    
+    public String getESTADO_TODOS(){
+		return ESTADO_TODOS;
+	}
+    
+    public String getVALOR_SI(){
+		return VALOR_SI;
+	}
+    
+    public String getVALOR_NO(){
+		return VALOR_NO;
+	}
+    
     /* OSINE_SFS-598 - Fin */
     public static final Long ID_ENTIDAD_GFHL=new Long(1);
     public static final Long ID_ENTIDAD_GO=new Long(2);
@@ -321,4 +345,295 @@ public class Constantes {
 	/* OSINE_SFS-598 - RSIS 10 - Inicio */
 	public static final String ID_PRINCIPAL_DATO_CONTACTO = "1";
 	/* OSINE_SFS-598 - RSIS 10 - Fin */
+	public static final String DOMINIO_CANT_MAXIMA_REG_RACK = "CANT_MAXIMA_REG_RACK";
+	public static final Long VALOR_CANT_MAXIMA_REG_RACK_TEMP = new Long(3);
+	public static final String CODIGO_TINS01 = "TINS01";
+	public static final String UM_PRESION="PSI";
+	public static final Integer CANTIDAD_ANIOS_SUMAR = new Integer(5);
+	public static final String DOMINIO_RAN_CAP_TOT_TANQ_GLP = "RAN_CAP_TOT_TANQ_GLP";
+	public static final String DOMINIO_ORG_INS_ACR_INACAL = "ORG_INS_ACR_INACAL";
+	public static final String DOMINIO_CANT_ANIOS_SUM_FEC_PROX_REPRUEBA = "CANT_ANIOS_SUM_REP";
+	public static final String DOMINIO_CAPACIDAD_MAXIMA_CILINDRO_CL = "CAP_MAX_CILINDRO_CL";
+	
+	public static final String APLICACION_SIGUO = "SIGUO";
+	public static final String FECHA_MINIMA = "01/01/1000";
+	
+	public static final String NOMBRE_SI = "Sí";
+    public static final String NOMBRE_NO = "No";
+	public static final String NOMBRE_ESTADO_ACTIVO = "Activo";
+    public static final String NOMBRE_ESTADO_INACTIVO = "Inactivo";
+    
+    public String getNOMBRE_SI(){
+		return NOMBRE_SI;
+	}
+    
+    public String getNOMBRE_NO(){
+		return NOMBRE_NO;
+	}
+    
+    public String getNOMBRE_ESTADO_ACTIVO(){
+		return NOMBRE_ESTADO_ACTIVO;
+	}
+	
+	public String getNOMBRE_ESTADO_INACTIVO(){
+		return NOMBRE_ESTADO_INACTIVO;
+	}
+	
+	public static final String CODIGO_TIPO_OPERACION_INVENTARIO_COMBUSTIBLES_MODIFICACION = "M";
+	
+	public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO = "1381";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL = "1382";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_INOPERATIVO = "1383";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO = "1388";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_INOPERATIVO = "1389";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_ABANDONO = "1390";
+    public static final String CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_MANTENIMIENTO = "1391";
+	
+    //constante de código de color por defecto de los productos
+    public static final String DOMINIO_COLOR_POR_DEFECTO_PRODUCTO = "CO_COL_DEF_PRODUCTO";
+    public static final String CODIDO_COLOR_POR_DEFECTO_PRODUCTO = "CP";
+    
+	//constantes de tipos de niveles de existencia de combustible
+	public static final String DOMINIO_TIPOS_NIVEL_EXISTENCIA_COMBUSTIBLE = "TIP_NIVEL_EXIST_COMB";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DEPARTAMENTO = "1D";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_PROVINCIA = "2P";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DISTRITO = "3X";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_ZONA_GEOGRAFICA = "4Z";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_EVP = "5E";
+	public static final String CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_COMPARTIMIENTO = "6C";
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DEPARTAMENTO(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DEPARTAMENTO;
+	}
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_PROVINCIA(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_PROVINCIA;
+	}
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DISTRITO(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_DISTRITO;
+	}
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_ZONA_GEOGRAFICA(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_ZONA_GEOGRAFICA;
+	}
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_EVP(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_EVP;
+	}
+	
+	public String getCODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_COMPARTIMIENTO(){
+		return CODIGO_TIPO_NIVEL_EXISTENCIA_COMBUSTIBLE_POR_COMPARTIMIENTO;
+	}
+	
+	//constantes de tipos de umbral de alertas por nivel de existencia de combustible
+	public static final String DOMINIO_TIPOS_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE = "TIP_UMB_ALE_EXI_COMB";
+	public static final String CODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_NUMERO = "1N";
+	public static final String CODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_PORCENTAJE = "2P";
+	
+	public String getCODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_NUMERO(){
+		return CODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_NUMERO;
+	}
+	
+	public String getCODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_PORCENTAJE(){
+		return CODIGO_TIPO_UMBRAL_ALERTAS_NIVEL_EXISTENCIA_COMBUSTIBLE_PORCENTAJE;
+	}
+	
+	//constantes de riesgos por nivel de existencia de combustible
+	public static final String DOMINIO_RIESGOS_NIVEL_EXISTENCIA_COMBUSTIBLE = "RIESGO_NIV_EXIS_COMB";
+	public static final String CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ALTO = "1A";
+	public static final String CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_MEDIO = "2M";
+	public static final String CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_BAJO = "3B";
+	public static final String CODIGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO = "4O";
+	public static final String NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_ALTO = "NIVEL CON RIESGO ALTO";
+	public static final String NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_MEDIO = "NIVEL CON RIESGO MEDIO";
+	public static final String NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_BAJO = "NIVEL CON RIESGO BAJO";
+	public static final String NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO = "NIVEL ADECUADO";
+	
+	public String getCODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ALTO(){
+		return CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ALTO;
+	}
+	
+	public String getCODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_MEDIO(){
+		return CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_MEDIO;
+	}
+	
+	public String getCODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_BAJO(){
+		return CODIGO_RIESGO_NIVEL_EXISTENCIA_COMBUSTIBLE_BAJO;
+	}
+	
+	public String getCODIGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO(){
+		return CODIGO_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO;
+	}
+	
+	public String getNOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_ALTO(){
+		return NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_ALTO;
+	}
+	
+	public String getNOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_MEDIO(){
+		return NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_MEDIO;
+	}
+	
+	public String getNOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_BAJO(){
+		return NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_RIESGO_BAJO;
+	}
+	
+	public String getNOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO(){
+		return NOMBRE_NIVEL_EXISTENCIA_COMBUSTIBLE_ADECUADO;
+	}
+	
+	//constantes de riesgos por nivel de existencia de combustible
+	public static final String DOMINIO_FRECUENCIAS_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE = "FREC_ALER_EXIST_COMB";
+	public static final String CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_DIARIA = "1D";
+	public static final String CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_SEMANAL = "2S";
+	public static final String CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_MENSUAL = "3M";
+	
+	public String getCODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_DIARIA(){
+		return CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_DIARIA;
+	}
+	
+	public String getCODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_SEMANAL(){
+		return CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_SEMANAL;
+	}
+	
+	public String getCODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_MENSUAL(){
+		return CODIGO_FRECUENCIA_ENVIO_EMAILS_ALERTA_NIVEL_EXISTENCIA_COMBUSTIBLE_MENSUAL;
+	}
+	
+	//constantes de tipos de reporte del RIC
+	public static final String DOMINIO_TIPOS_REPORTE_RIC = "TIPO_REPORTE_RIC";
+	public static final String CODIGO_TIPO_REPORTE_RIC_CONSULTA_REGISTROS_DIARIOS = "1R";
+	public static final String CODIGO_TIPO_REPORTE_RIC_REGISTROS_HORA_CORTE_FUERA_RANGO = "2H";
+	public static final String CODIGO_TIPO_REPORTE_RIC_RANKING_MODIFICACIONES_RIC = "3M";
+	public static final String CODIGO_TIPO_REPORTE_RIC_RANKING_MENSAJES_CONFIRMACION_HORA_CORTE_RIC = "4H";
+	public static final String CODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP = "5S";
+	
+	public String getCODIGO_TIPO_REPORTE_RIC_CONSULTA_REGISTROS_DIARIOS(){
+		return CODIGO_TIPO_REPORTE_RIC_CONSULTA_REGISTROS_DIARIOS;
+	}
+	
+	public String getCODIGO_TIPO_REPORTE_RIC_REGISTROS_HORA_CORTE_FUERA_RANGO(){
+		return CODIGO_TIPO_REPORTE_RIC_REGISTROS_HORA_CORTE_FUERA_RANGO;
+	}
+	
+	public String getCODIGO_TIPO_REPORTE_RIC_RANKING_MODIFICACIONES_RIC(){
+		return CODIGO_TIPO_REPORTE_RIC_RANKING_MODIFICACIONES_RIC;
+	}
+	
+	public String getCODIGO_TIPO_REPORTE_RIC_RANKING_MENSAJES_CONFIRMACION_HORA_CORTE_RIC(){
+		return CODIGO_TIPO_REPORTE_RIC_RANKING_MENSAJES_CONFIRMACION_HORA_CORTE_RIC;
+	}
+	
+	public String getCODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP(){
+		return CODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP;
+	}
+	
+	//constantes de tipos de umbral de alertas por nivel de existencia de combustible
+	public static final String DOMINIO_UMBRALES_DEFAULT_NIVELES_EXISTENCIA_COMBUSTIBLE = "UMB_DEF_NIV_EXI_COMB";
+	public static final String CODIGO_UMBRAL_DEFAULT_NIVELES_EXISTENCIA_COMBUSTIBLE_RIESGO_ALTO = "RA";
+	public static final String CODIGO_UMBRAL_DEFAULT_NIVELES_EXISTENCIA_COMBUSTIBLE_RIESGO_MEDIO = "RM";
+	public static final String CODIGO_UMBRAL_DEFAULT_NIVELES_EXISTENCIA_COMBUSTIBLE_RIESGO_BAJO = "RB";
+	
+	//otras constantes de dominios del RIC
+	public static final String DOMINIO_CANALES_REGISTRO_INVENTARIO_COMBUSTIBLES = "CANAL_REG_INV_COMB";
+    public static final String DOMINIO_TIPOS_OPERACION_INVENTARIO_COMBUSTIBLES = "TIPO_OPER_INV_COMB";
+    
+    //otras constantes de dominios del SIGUO
+    public static final String DOMINIO_TIPOS_DIRECCION = "TIPO_DIRECCION";
+    public static final String CODIGO_TIPO_DIRECCION_INSTALACION = "TDIR02";
+    public static final String DOMINIO_ESTADOS_PRODUCTO_COMPARTIMIENTO = "TIPO_ESTADO_PRODUCTO";
+    public static final String CODIGO_ESTADO_PRODUCTO_COMPARTIMIENTO_OPERATIVO = "TEPROD-01";
+    public static final String DOMINIO_ESTADOS_TANQUE_CL = "TIPO_ESTADO_TANCL";
+    public static final String CODIGO_ESTADO_TANQUE_CL_OPERATIVO = "TETCL-01";
+    public static final String CODIGO_ESTADO_TANQUE_CL_OPERATIVO_PARCIAL = "TETCL-02";
+    
+    //constantes de extensiones de archivos
+  	public static final String EXTENSION_ARCHIVO_PDF = "pdf";
+  	public static final String EXTENSION_ARCHIVO_DOC = "doc";
+  	public static final String EXTENSION_ARCHIVO_DOCX = "docx";
+  	public static final String EXTENSION_ARCHIVO_XLS = "xls";
+  	public static final String EXTENSION_ARCHIVO_XLSX = "xlsx";
+  	public static final String EXTENSION_ARCHIVO_TXT = "txt";
+  	public static final String EXTENSION_ARCHIVO_ZIP = "zip";
+  	public static final String EXTENSION_ARCHIVO_RAR = "rar";
+  	public static final String EXTENSION_ARCHIVO_XML = "xml";
+  	public static final String EXTENSION_ARCHIVO_JPG = "jpg";
+  	public static final String EXTENSION_ARCHIVO_JPEG = "jpeg";
+  	public static final String EXTENSION_ARCHIVO_BMP = "bmp";
+  	public static final String EXTENSION_ARCHIVO_PNG = "png";
+  	public static final String EXTENSION_ARCHIVO_GIF = "gif";
+  	public static final String EXTENSION_ARCHIVO_JASPER = "jrxml";
+  	
+  	public String getEXTENSION_ARCHIVO_PDF(){
+		return EXTENSION_ARCHIVO_PDF;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_DOC(){
+		return EXTENSION_ARCHIVO_DOC;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_DOCX(){
+		return EXTENSION_ARCHIVO_DOCX;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_XLS(){
+		return EXTENSION_ARCHIVO_XLS;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_XLSX(){
+		return EXTENSION_ARCHIVO_XLSX;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_TXT(){
+		return EXTENSION_ARCHIVO_TXT;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_ZIP(){
+		return EXTENSION_ARCHIVO_ZIP;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_RAR(){
+		return EXTENSION_ARCHIVO_RAR;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_XML(){
+		return EXTENSION_ARCHIVO_XML;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_JPG(){
+		return EXTENSION_ARCHIVO_JPG;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_JPEG(){
+		return EXTENSION_ARCHIVO_JPEG;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_BMP(){
+		return EXTENSION_ARCHIVO_BMP;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_PNG(){
+		return EXTENSION_ARCHIVO_PNG;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_GIF(){
+		return EXTENSION_ARCHIVO_GIF;
+	}
+  	
+  	public String getEXTENSION_ARCHIVO_JASPER(){
+		return EXTENSION_ARCHIVO_JASPER;
+	}
+  	
+  	//constantes de tipo de confirmación de registro diario por unidad supervisada
+  	public static String CODIGO_TIPO_CONFIRMACION_REGISTRO_DIARIO_INVENTARIO_COMBUSTIBLES_UNIDAD_SUPERVISADA_POR_HORA_CORTE = "H";
+  	public static String NOMBRE_TIPO_CONFIRMACION_REGISTRO_DIARIO_INVENTARIO_COMBUSTIBLES_UNIDAD_SUPERVISADA_POR_HORA_CORTE = "Por hora de corte";
+  	//constantes de aplicación de prueba de hermeticidad 
+  	public static String TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD = "APLICA_PRUEB_HERMET";
+  	public static String PARAMETRO_APLICA_FECHA_HERMETICIDAD_SI = "S";
+  	public static String PARAMETRO_APLICA_FECHA_HERMETICIDAD_NO = "N";
+  	//constantes de aplicación de listado de empresas acreditados por el INACAL.
+  	public static String DOMINIO_TIPO_PRUEBA = "TIPO_PRUEBA";
+  	public static String CODIGO_TPGLP = "TPGLP";
+  	public static final String APPLICACION_SIBAD = "SIBAD";
+  	
 }

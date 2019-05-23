@@ -4,6 +4,7 @@ import gob.osinergmin.mdicommon.domain.dto.TanqueGlpDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.domain.PghTanqueGlp;
 import gob.osinergmin.siguoweb.domain.builder.TanqueGlpBuilder;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.TanqueGlpService;
 import gob.osinergmin.siguoweb.util.Constantes;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 
 import javax.inject.Inject;
+import javax.persistence.Query;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -130,4 +132,45 @@ public class TanqueGlpServiceImpl implements TanqueGlpService{
         }
 		return resultado;
 	}
+	
+	@SuppressWarnings("unchecked")
+	@Override
+	@Transactional
+	public List<GenericBeanDTO> getListadoEmpresasAcreditadosPorInacal(Long idMaestroColumnaPruebaTanqueGlp){
+		 List<GenericBeanDTO> resultadoLst = null;
+		 GenericBeanDTO genericBean = null;
+		 try {
+			 Map<String, Object> parametros = new HashMap<String, Object>();
+			 parametros.put("idMaestroColumnaPruebaTanqueGlp", idMaestroColumnaPruebaTanqueGlp);
+			 StringBuilder sqlNativeQuery = new StringBuilder();
+		     sqlNativeQuery.append("SELECT ");
+		     sqlNativeQuery.append("EA.ID_EMPRESA_ACREDITADA, PJ.RAZON_SOCIAL ");
+			 sqlNativeQuery.append("FROM ");
+			 sqlNativeQuery.append("PGH_EMPRESA_ACREDITADA EA , MDI_PERSONA_JURIDICA PJ ");
+			 sqlNativeQuery.append("WHERE ");
+			 sqlNativeQuery.append("EXISTS ( ");
+			 sqlNativeQuery.append("SELECT 1 FROM PGH_ALCANCE_ACREDITACION AA ");
+			 sqlNativeQuery.append("WHERE ");
+			 sqlNativeQuery.append("EA.ID_EMPRESA_ACREDITADA = AA.ID_EMPRESA_ACREDITADA ");
+			 sqlNativeQuery.append("AND AA.ID_TIPO_PRUEBA = ? ) ");
+			 sqlNativeQuery.append("AND EA.ID_PERSONA_JURIDICA = PJ.ID_PERSONA_JURIDICA ");
+		     Query query = crudService.getEm().createNativeQuery(sqlNativeQuery.toString());
+		     query.setParameter(1, idMaestroColumnaPruebaTanqueGlp);
+		     List<Object[]> resultado = query.getResultList();
+		     if(resultado != null && resultado.size() > 0){
+		    	 resultadoLst = new ArrayList<GenericBeanDTO>();
+		    	 for(Object[] arrObject :resultado){
+		    		 genericBean = new GenericBeanDTO();
+		    		 genericBean.setValue(arrObject[0].toString());
+		    		 genericBean.setLabel(arrObject[1].toString());
+		    		 genericBean.setLongValue(new Long(arrObject[0].toString()));
+		    		 resultadoLst.add(genericBean);
+		    	 }
+		     }
+			}catch(Exception e){
+				LOG.error("Error getListadoEmpresasAcreditadosPorInacal: "+e.getMessage());
+			}
+		 return resultadoLst;
+	}
+	
 }

@@ -103,6 +103,15 @@ public class PghDetalleIsla extends Auditoria {
     @ManyToOne(fetch = FetchType.LAZY)
     private PghIsla idIsla;
 
+    @Column(name = "DE_MARCA")
+    private String marca;
+    
+    @Column(name = "DE_MODELO")
+    private String modelo;
+    
+    @Column(name = "DE_SERIE")
+    private String serie;
+    
     public PghDetalleIsla() {
     }
 
@@ -188,7 +197,31 @@ public class PghDetalleIsla extends Auditoria {
         this.idIsla = idIsla;
     }
 
-    @Override
+    public String getMarca() {
+		return marca;
+	}
+
+	public void setMarca(String marca) {
+		this.marca = marca;
+	}
+
+	public String getModelo() {
+		return modelo;
+	}
+
+	public void setModelo(String modelo) {
+		this.modelo = modelo;
+	}
+
+	public String getSerie() {
+		return serie;
+	}
+
+	public void setSerie(String serie) {
+		this.serie = serie;
+	}
+
+	@Override
     public int hashCode() {
         int hash = 0;
         hash += (idDetalleIsla != null ? idDetalleIsla.hashCode() : 0);

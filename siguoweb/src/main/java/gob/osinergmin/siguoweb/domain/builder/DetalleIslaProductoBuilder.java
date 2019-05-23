@@ -3,22 +3,24 @@ package gob.osinergmin.siguoweb.domain.builder;
 import java.util.ArrayList;
 import java.util.List;
 
+import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaProductoDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.MdiProducto;
+import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghDetalleIsla;
 import gob.osinergmin.siguoweb.domain.PghDetalleIslaXProducto;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 
 public class DetalleIslaProductoBuilder {
 
 	public static DetalleIslaProductoDTO toDetalleIslaProductoDTO(PghDetalleIslaXProducto pghDetalleIslaXProducto){
 		DetalleIslaProductoDTO detalleIslaProductoDTO = new DetalleIslaProductoDTO();
-		
-		detalleIslaProductoDTO.setIdDetalleIslaXProducto(pghDetalleIslaXProducto.getIdDetalleIslaXProducto());
-		if(pghDetalleIslaXProducto!=null){
+		if(pghDetalleIslaXProducto != null){
+			detalleIslaProductoDTO.setIdDetalleIslaXProducto(pghDetalleIslaXProducto.getIdDetalleIslaXProducto());
 			if(pghDetalleIslaXProducto.getIdLado()!=null){
 			  MaestroColumnaDTO   maestroColumnaDTO = new MaestroColumnaDTO();
 			  maestroColumnaDTO.setIdMaestroColumna(pghDetalleIslaXProducto.getIdLado().getIdMaestroColumna());
@@ -39,7 +41,20 @@ public class DetalleIslaProductoBuilder {
 				detalleIslaDTO.setIdDetalleIsla(pghDetalleIslaXProducto.getIdDetalleIsla().getIdDetalleIsla());
 				detalleIslaProductoDTO.setIdDetalleIsla(detalleIslaDTO);
 			}
-			
+			if(pghDetalleIslaXProducto.getIdCompartimientoManguera() != null){
+				CompartimientoDTO compartimientoDTO = new CompartimientoDTO();
+				compartimientoDTO.setIdCompartimiento(pghDetalleIslaXProducto.getIdCompartimientoManguera().getIdCompartimiento());
+				GenericBeanDTO genericBeanDTO = pghDetalleIslaXProducto.getIdCompartimientoManguera().getGenericBeanDTO();
+				detalleIslaProductoDTO.setComponenteAlmacenamientoManguera(genericBeanDTO.getLabel());
+			}
+			detalleIslaProductoDTO.setValorActualTotalizadorVentas(pghDetalleIslaXProducto.getValorActualTotalizadorVentas());
+			detalleIslaProductoDTO.setValorInicialTotalizadorVentas(pghDetalleIslaXProducto.getValorInicialTotalizadorVentas());
+			if(pghDetalleIslaXProducto.getValorActualTotalizadorVentas()!= null){
+				detalleIslaProductoDTO.setValorActualTotalizadorVentasCadena(pghDetalleIslaXProducto.getValorActualTotalizadorVentas().toString());
+			}
+			if(pghDetalleIslaXProducto.getValorInicialTotalizadorVentas() != null){
+				detalleIslaProductoDTO.setValorInicialTotalizadorVentasCadena(pghDetalleIslaXProducto.getValorInicialTotalizadorVentas().toString());
+			}
 		}
 		return detalleIslaProductoDTO;
 	}
@@ -77,6 +92,13 @@ public class DetalleIslaProductoBuilder {
 				mdiProducto.setNombreLargo(detalleIslaProductoDTO.getProductoDTO().getNombreLargo());
 				pghDetalleIslaXProducto.setIdProducto(mdiProducto);
 			}
+			if(detalleIslaProductoDTO.getIdCompartimientoManguera() != null){
+				PghCompartimiento pghCompartimiento = new PghCompartimiento();
+				pghCompartimiento.setIdCompartimiento(detalleIslaProductoDTO.getIdCompartimientoManguera().getIdCompartimiento());
+				pghDetalleIslaXProducto.setIdCompartimientoManguera(pghCompartimiento);
+			}
+			pghDetalleIslaXProducto.setValorActualTotalizadorVentas(detalleIslaProductoDTO.getValorActualTotalizadorVentas());
+			pghDetalleIslaXProducto.setValorInicialTotalizadorVentas(detalleIslaProductoDTO.getValorInicialTotalizadorVentas());
 		}
 		return pghDetalleIslaXProducto;
 	}

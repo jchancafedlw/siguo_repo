@@ -9,7 +9,6 @@ import java.math.BigInteger;
 import java.util.Date;
 
 import javax.persistence.Basic;
-import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -20,7 +19,6 @@ import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
-import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
@@ -123,7 +121,12 @@ public class PghTanqueGlp extends Auditoria {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "ID_UM_CAPACIDAD_TOTAL")
     private MdiUnidadMedida idUmCapacidadTotal;
-
+    @Column(name = "ESPESOR_CABEZAL")
+    private BigDecimal espesorCabezal;
+	@Column(name = "ID_UM_ESPESOR_CABEZAL")
+	private Long idUmEspesorCabezal;
+	@Column(name = "ID_ORG_INSP_ACRED_INACAL")
+	private Long idOrganismoInspeccionAcreditadoInacal;
 	
 	public PghTanqueGlp() {
 	}
@@ -423,6 +426,31 @@ public class PghTanqueGlp extends Auditoria {
 
 	public void setIdUmCapacidadTotal(MdiUnidadMedida idUmCapacidadTotal) {
 		this.idUmCapacidadTotal = idUmCapacidadTotal;
+	}
+
+	public BigDecimal getEspesorCabezal() {
+		return espesorCabezal;
+	}
+
+	public void setEspesorCabezal(BigDecimal espesorCabezal) {
+		this.espesorCabezal = espesorCabezal;
+	}
+
+	public Long getIdUmEspesorCabezal() {
+		return idUmEspesorCabezal;
+	}
+
+	public void setIdUmEspesorCabezal(Long idUmEspesorCabezal) {
+		this.idUmEspesorCabezal = idUmEspesorCabezal;
+	}
+
+	public Long getIdOrganismoInspeccionAcreditadoInacal() {
+		return idOrganismoInspeccionAcreditadoInacal;
+	}
+
+	public void setIdOrganismoInspeccionAcreditadoInacal(
+			Long idOrganismoInspeccionAcreditadoInacal) {
+		this.idOrganismoInspeccionAcreditadoInacal = idOrganismoInspeccionAcreditadoInacal;
 	}
 
 	@Override

@@ -38,15 +38,14 @@
                     <div>
                         <input type="text" id="idNumeroIsla" name="idNumeroIsla" class="ipt-tnq-small"  value="${detalle.idIsla.numeroIsla}"  disabled />
                     </div>
-                </div>
-                <div class="filaForm" style="margin-bottom:10px;">
-                    <div class="lbl-tnq-medium cajatipodespacho">
+ 					<div class="lbl-tnq-medium cajatipodespacho">
                         <label>Tipo de Despacho N°:</label>
                     </div>
                     <div>
                         <input type="text" id="idNumeroDetalleIsla" name="idNumeroDetalleIsla" class="ipt-tnq-small" value="${detalle.numero}" disabled />
                     </div>
                 </div>
+
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Tipo de Despacho: (*)</label>
@@ -62,7 +61,29 @@
                             </c:forEach>
                         </select>
                     </div>
+                    <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Marca: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="marcaDetalleIsla_upd" name="marcaDetalleIsla_upd" class="ipt-tnq-small" validate="[O]" maxlength="50" value="${detalle.marca}"  />
+                    </div>
                 </div>
+                
+                <div class="filaForm" style="margin-bottom:10px;">
+                   <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Modelo: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="modeloDetalleIsla_upd" name="modeloDetalleIsla_upd" class="ipt-tnq-small" validate="[O]" maxlength="50" value="${detalle.modelo}"  />
+                    </div>
+                    <div class="lbl-tnq-medium cajatipodespacho">
+                        <label>Serie: (*)</label>
+                    </div>
+                    <div>
+                        <input type="text" id="serieDetalleIsla_upd" name="serieDetalleIsla_upd" class="ipt-tnq-small" validate="[O]" maxlength="50" value="${detalle.serie}"  />
+                    </div>
+                </div>
+                
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Eléctrico:</label>
@@ -81,8 +102,6 @@
 						</c:choose>
                         </select>
                     </div>
-                </div>
-                <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Mecánico:</label>
                     </div>
@@ -101,6 +120,10 @@
                         </select>
                     </div>
                 </div>
+                <!--  
+                <div class="filaForm" style="margin-bottom:10px;">
+                </div>
+                -->
                 <div class="filaForm" style="margin-bottom:10px;">
                     <div class="lbl-tnq-medium cajatipodespacho">
                         <label>Total mangueras Lado 1:</label>
@@ -108,23 +131,22 @@
                     <div>
                         <input type="text" id="idTotalMangueraLado1_upd" name="idTotalMangueraLado1_upd" class="ipt-tnq-small" maxlength="3" value="${detalle.nroManguerasLado1}"  />
                     </div>
-                </div>
+                    
                 <c:choose>
-	                <c:when test="${atiende=='DOS LADOS'}">
-		                <div class="filaForm">
-		                    <div class="lbl-tnq-medium cajatipodespacho">
-		                        <label>Total mangueras Lado 2:</label>
-		                    </div>
-		                    <div>
-		                        <input type="text" id="idTotalMangueraLado2_upd" name="idTotalMangueraLado2_upd" class="ipt-tnq-small" maxlength="3" value="${detalle.nroManguerasLado2}" />
-		                    </div>
+					<c:when test="${atiende=='DOS LADOS'}">
+		                <div class="lbl-tnq-medium cajatipodespacho">
+		                    <label>Total mangueras Lado 2:</label>
 		                </div>
-	                </c:when>
-	                <c:otherwise>
+		                <div>
+		                    <input type="text" id="idTotalMangueraLado2_upd" name="idTotalMangueraLado2_upd" class="ipt-tnq-small" maxlength="3" value="${detalle.nroManguerasLado2}" />
+		                </div>
+					</c:when>	
+					<c:otherwise>
 						<input type="hidden" id="idTotalMangueraLado2_upd" name="idTotalMangueraLado2_upd" class="ipt-tnq-small" maxlength="3" value="0" />                
-	                </c:otherwise>
-                 </c:choose>
-                 <div class="txt-obligatorio">(*) Campos obligatorios</div>
+					</c:otherwise>
+                </c:choose>
+                </div>
+                <div class="txt-obligatorio">(*) Campos obligatorios</div>
             </form>
         </div>
         <!--  btn Agregar Producto -->

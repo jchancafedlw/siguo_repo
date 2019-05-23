@@ -37,9 +37,45 @@ $(function() {
     $('#longitud').numeric(constant.valida.alphanum.decimalTanques);
     $('#diametroExterior').numeric(constant.valida.alphanum.decimalTanques);
     $('#espesor').numeric(constant.valida.alphanum.decimalTanques);
+    $('#espesorCabezal').numeric(constant.valida.alphanum.decimalTanques);
     $('#porcentajeRadiografiado').numeric(constant.valida.alphanum.decimalTanques);
     $('#presionPruebaHidrostat').numeric(constant.valida.alphanum.decimalTanques);
     $('#maxPresionTrabajoAdmisible').numeric(constant.valida.alphanum.decimalTanques);
+    
+    var codigo = $("#idTipoCertificador option:selected").attr('codigo');
+    if(codigo == constant.tipoCertificador.empresaCertificacion){
+    	$('#idRowBlank').hide();
+    	$('#idRowOrganismoAcreditadoInacal').show();
+    	$('#idRowNombreCertificador').hide();
+    }else if(codigo == constant.tipoCertificador.inspectorAsme){
+    	$('#idRowBlank').hide();
+    	$('#idRowOrganismoAcreditadoInacal').hide();
+    	$('#idRowNombreCertificador').show();
+    }else if (codigo == ""){
+    	$('#idRowBlank').show();
+    	$('#idRowNombreCertificador').hide();
+    	$('#idRowNombreCertificador').hide();
+    }
+    $('#idTipoCertificador').change(function() {
+    	codigo = $('option:selected', this).attr('codigo');
+    	if(codigo == constant.tipoCertificador.empresaCertificacion ){
+    		$('#idRowBlank').hide();
+    		$('#idRowOrganismoAcreditadoInacal').show();
+        	$('#idRowNombreCertificador').hide();
+        	$('#nombreCertificador').val('');
+    	}else if(codigo == constant.tipoCertificador.inspectorAsme){
+    		$('#idRowBlank').hide();
+    		$('#idRowOrganismoAcreditadoInacal').hide();
+        	$('#idRowNombreCertificador').show();
+        	$('#idOrganismoInspeccionAcreditadoInacal').val('');
+    	}else if(codigo == ""){
+    		$('#idRowBlank').show();
+    		$('#idRowOrganismoAcreditadoInacal').hide();
+    		$('#idRowNombreCertificador').hide();
+    		$('#idOrganismoInspeccionAcreditadoInacal').val('');
+        	$('#nombreCertificador').val('');
+    	}
+    });
     twoDigits();
 });
 
@@ -63,6 +99,8 @@ function guardarTanqueGlp(accion) {
         idTipoAcero: $('#idTipoAcero').val(),
         espesor: $('#espesor').val(),
         idUmEspesor: $('#idUmEspesor').val(),
+        espesorCabezal: $('#espesorCabezal').val(),
+        idUmEspesorCabezal: $('#idUmEspesorCabezal').val(),
         idTipoInstalacion: $('#idTipoInstalacion').val(),
         idNormaDisenioFabricacion: $('#idNormaDisenioFabricacion').val(),
         porcentajeRadiografiado: $('#porcentajeRadiografiado').val(),
@@ -77,7 +115,8 @@ function guardarTanqueGlp(accion) {
         equipamentoTanque03: $('#equipamentoTanque03').is(":checked") ? '1' : '0',
         equipamentoTanque04: $('#equipamentoTanque04').is(":checked") ? '1' : '0',
         equipamentoTanque05: $('#equipamentoTanque05').is(":checked") ? '1' : '0',
-        equipamentoTanque06: $('#equipamentoTanque06').is(":checked") ? '1' : '0'
+        equipamentoTanque06: $('#equipamentoTanque06').is(":checked") ? '1' : '0',
+        idOrganismoInspeccionAcreditadoInacal: $('#idOrganismoInspeccionAcreditadoInacal').val()
     };
     if ($('#fechaInstalacion').val() !== "") {
         data.fechaInstalacion = reverseDate($('#fechaInstalacion').val());

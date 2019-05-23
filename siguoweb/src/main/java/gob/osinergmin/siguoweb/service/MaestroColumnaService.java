@@ -38,4 +38,7 @@ public interface MaestroColumnaService {
 	 * @throws MaestroColumnaException
 	 */
 	public MaestroColumnaViewDTO buscarPorParametros(String dominio, String codigo, int maxresults) throws MaestroColumnaException;
+
+	public MaestroColumnaViewDTO buscarDominioUnico(String dominio) throws MaestroColumnaException;
+	
 }

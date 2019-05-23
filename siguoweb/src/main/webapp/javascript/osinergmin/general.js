@@ -72,6 +72,10 @@ var constant = {
 	        'edit':"¿Ud. est&aacute; seguro de registrar estos cambios?",
 	        'remove':"¿Ud. est&aacute; seguro de eliminar el registro seleccionado?"
 	    },
+	    tipoCertificador:{
+	        'empresaCertificacion':"TCERT-01",
+	        'inspectorAsme':"TCERT-02"
+	    },
 		valida:{
 	        alphanum:{
 	            nombre:{

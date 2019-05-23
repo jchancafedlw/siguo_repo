@@ -1,4 +1,6 @@
 var colSumCapacidad=0;
+var cantidadRacksCilindro=0;
+var cantidadMaximaRegistroRack=0;
 var mantenimientoGalonesGLP = ( function(){ 
 	var path="pages/balonesGLP";
 
@@ -82,6 +84,8 @@ var mantenimientoGalonesGLP = ( function(){
 	        loadComplete: function(data){
 	        	numeroNumeroRack=data.registros+1;
 	        	colSumCapacidad=data.sumaCapacitad;
+	        	cantidadRacksCilindro=data.cantidadRacks;
+	        	cantidadMaximaRegistroRack=data.cantidadMaximaRegistroRack;
 	        	$('#contextMenuBalonGLP').parent().css('opacity',1);
 	        	$('#contextMenuBalonGLP').parent().remove();
 	        	if($('#tipo').val()!='CO'){                           
@@ -102,9 +106,37 @@ var mantenimientoGalonesGLP = ( function(){
 	    });    
 	}	
 	
-	function dialogFormularioBalonGLP(accion,rowid,idGrid){	
-		if(accion=='insertar' && colSumCapacidad>=720) {
-			mensajeGrowl("warn", "La cantidad máxima permitida de Balones es 720.", "");
+	function dialogFormularioBalonGLP(accion,rowid,idGrid){
+		var msg = "La cantidad máxima permitida de Balones es 720";
+		var msgRack = "No puede registrar más de 3 Racks de cilindros GLP.";
+		var optMensaje = false;
+		var flagRacksCilindro = false;
+		var flagColSumCapacidad = false;
+		
+		if (colSumCapacidad >= 720){
+			optMensaje = true;
+			flagColSumCapacidad = true;
+		}
+		
+		if((cantidadRacksCilindro + 1) > cantidadMaximaRegistroRack){
+			optMensaje = true;
+			flagRacksCilindro = true;
+		}
+		
+		if(optMensaje){
+			if (flagColSumCapacidad && flagRacksCilindro){
+				msg = msg + " y " + msgRack;
+			}
+			if (flagColSumCapacidad && !flagRacksCilindro){
+				msg = msg + ".";
+			}
+			if (!flagColSumCapacidad && flagRacksCilindro){
+				msg = msgRack;
+			}
+		}
+		
+		if(accion=='insertar' && optMensaje) {
+			mensajeGrowl("warn", msg, "");
 		} else{
 			var row=$('#'+idGrid).jqGrid("getRowData",rowid);
 			switch (accion){

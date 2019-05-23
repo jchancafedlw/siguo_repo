@@ -20,16 +20,17 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
-import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
-import gob.osinergmin.siguoweb.dto.ProvinciaViewDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 import gob.osinergmin.siguoweb.service.AlmacenamientoService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.NivelExistenciaCombustibleService;
 import gob.osinergmin.siguoweb.service.ProductoService;
 import gob.osinergmin.siguoweb.service.UnidadMedidaService;
 import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
 import gob.osinergmin.siguoweb.service.exception.UnidadMedidaException;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
+
 import java.beans.PropertyEditorSupport;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -41,15 +42,18 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -72,6 +76,9 @@ public class AlmacenamientoTanquesController {
     @Inject
     private AlmacenamientoService almacenamientoService;
     
+	@Inject
+	private NivelExistenciaCombustibleService nivelExistenciaCombustibleService;
+	
     String mensajeError="";
     
     @RequestMapping(value = "/abrirAlmacenamiento", method = RequestMethod.GET)
@@ -195,12 +202,6 @@ public class AlmacenamientoTanquesController {
 				listaAlmacenamiento = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
 			}
 
-			Long numeroAlmacenamiento=0L;
-			for(AlmacenamientoDTO registro: listaAlmacenamiento){
-				numeroAlmacenamiento++;
-				registro.setNumero(BigInteger.valueOf(numeroAlmacenamiento.intValue()));
-			}
-			
 			int indiceInicial = -1;
 			int indiceFinal = -1;
 			Long contador = (long)listaAlmacenamiento.size();
@@ -320,8 +321,26 @@ public class AlmacenamientoTanquesController {
         model.addAttribute("idAlmacenamientoCompartimiento", compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
         model.addAttribute("idNumeroTanqueCompartimiento", compartimiento.getIdAlmacenamiento().getNumero());
         model.addAttribute("idCapacidadAlmacenamiento", compartimiento.getIdAlmacenamiento().getCapacidad());
-                
+        
+        String visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_NO;
+        List<MaestroColumnaDTO> lstTipoInstalacionAplicaPruebaHermeticidad = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD, Constantes.APPLICACION);
+        if (lstTipoInstalacionAplicaPruebaHermeticidad != null && lstTipoInstalacionAplicaPruebaHermeticidad.size() > 0){
+        	List<MaestroColumnaDTO> lstUbicacionTanque = maestroColumnaServiceNeg.findByIdMaestroColumna(compartimiento.getIdAlmacenamiento().getIdUbicacionTanque());
+        	if (lstUbicacionTanque != null && lstUbicacionTanque.size() > 0){
+        		MaestroColumnaDTO ubicacionTanque = lstUbicacionTanque.get(0);
+        		for(MaestroColumnaDTO tipoInstalacion : lstTipoInstalacionAplicaPruebaHermeticidad){
+                	if(tipoInstalacion.getCodigo().equals(ubicacionTanque.getCodigo())){
+                		visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_SI;
+                		break;
+                	}
+                }
+        	}
+        }
+        model.addAttribute("visualizarFechaHermeticidad", visualizarFechaHermeticidad);
+        
         if(accion.equals(Constantes.ACCION_MODIFICAR) || accion.equals(Constantes.ACCION_CONSULTAR)){
+        	CompartimientoDTO temp = almacenamientoService.getCompartimientoById(compartimiento.getIdCompartimiento());
+        	compartimiento.setFechaProxPruebHermeticidad(temp.getFechaProxPruebHermeticidad());
         	model.addAttribute("compartimiento", compartimiento);
         }
         
@@ -368,17 +387,20 @@ public class AlmacenamientoTanquesController {
 				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
 				listaCompartimiento = almacenamientoService.listarCompartimientos(compartimientoDTO);    
 				
+				AlmacenamientoDTO a = almacenamientoService.getAlmacenamientoById(idAlmacenamiento);
+				
 				if(listaCompartimiento!=null && listaCompartimiento.size()>0)
 					map.put("UMCompartimiento", listaCompartimiento.get(0).getIdUnidMediCompartimiento().getIdUnidadMedida());
 			}
 			listaActualizar=new ArrayList<CompartimientoDTO>();
 			listaActualizar.addAll(listaCompartimiento);
-			Long numeroCompartimiento=0L;
+			/********************************************************************************************/
+			/*Long numeroCompartimiento=0L;
 			for(CompartimientoDTO registro: listaCompartimiento){
 				numeroCompartimiento++;
 				registro.setNumero(BigInteger.valueOf(numeroCompartimiento.intValue()));
-			}
-			
+			}*/
+			/********************************************************************************************/
 			int indiceInicial = -1;
 			int indiceFinal = -1;
 			Long contador = (long)listaCompartimiento.size();
@@ -793,4 +815,34 @@ public class AlmacenamientoTanquesController {
 
         });
     }
+    
+    @RequestMapping(value = "/listarCompartimientosUnidadSupervisadaProductoBean2/{idUnidadSupervisada}/{idProducto}/{idCompartimiento}/{soloActivos}")
+    public @ResponseBody List<GenericBeanDTO> listarCompartimientosProductoUnidadSupervisadaBean2(@PathVariable Long idUnidadSupervisada, @PathVariable Long idProducto, @PathVariable Long idCompartimiento, @PathVariable Boolean soloActivos){
+    	List<GenericBeanDTO> result = null;
+    	try{
+    		result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoBean2(idUnidadSupervisada, idProducto, idCompartimiento, soloActivos.booleanValue());
+    	}catch(Exception ex){
+    		log.error("Ocurró un error al procesar el RequestMapping /panelControlInventarioCombustibles/listarCompartimientosProductoUnidadSupervisadaBean", ex);
+    	}
+		return result;
+    }
+    
+    @RequestMapping(value = "/procesarCompartimientosUnidadSupervisadaProducto", method = RequestMethod.POST)
+    public @ResponseBody  Map<String, Object> procesarCompartimientosProductoUnidadSupervisada(Long idUnidadSupervisada, Long idProducto, Long idCompartimiento, Boolean soloActivos){
+    	List<GenericBeanDTO> result = null;
+    	Map<String,Object> resultado = new HashMap<String, Object>();
+    	CompartimientoDTO compartimientoDTO = null;
+    	try {
+    		resultado.put("resultado", ConstantesWeb.SUCCESS);
+    		compartimientoDTO = almacenamientoService.getCompartimientoById(idCompartimiento);
+			result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoBean2(idUnidadSupervisada, idProducto, idCompartimiento, soloActivos.booleanValue());
+		} catch (Exception ex) {
+			resultado.put("resultado", ConstantesWeb.ERROR);
+			log.error("Ocurró un error al procesar el RequestMapping /almacenamiento/procesarCompartimientosUnidadSupervisadaProducto", ex);
+		}
+    	resultado.put("lista", result);
+    	resultado.put("compartimiento", compartimientoDTO);
+    	return resultado;
+    }
+    
 }

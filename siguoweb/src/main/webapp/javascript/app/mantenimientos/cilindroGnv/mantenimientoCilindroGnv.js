@@ -12,6 +12,8 @@
  *
  */
 
+var cantidadAniosSumarFechaProximaReprueba = null;
+
 var mantenimientoCilindroGnv = {
     tipoMaterial: function(codigo) {
         var data = {
@@ -56,8 +58,6 @@ var mantenimientoCilindroGnv = {
                 'idUnidadSupervisada.idUnidadSupervisada': $("#IdUnidadSupervisada").val(),
                 numeroSerie: $("#numeroSerie").val(),
                 'idTipoEstado.idMaestroColumna': $("#idTipoEstado").val(),
-                'idMesFabricacion.idMaestroColumna': $("#idMesFabricacion").val(),
-                anioFabricacion: $("#anioFabricacion").val(),
                 'idPaisFabricacion.idMaestroColumna': $("#idPaisFabricacion").val(),
                 'idTipoCilindro.idMaestroColumna': $("#idTipoCilindro").val(),
                 'idTipoMaterial.idMaestroColumna': $("#idTipoMaterialSel").val(),
@@ -67,13 +67,19 @@ var mantenimientoCilindroGnv = {
                 empresaCertificadoraReprueba: $("#empresaCertificadoraReprueba").val(),
                 presionReprueba: $("#presionReprueba").val(),
                 'idTipoResultado.idMaestroColumna': $("#idTipoResultado").val(),
-                fechaProximaReprueba: reverseDate($("#fechaProximaReprueba").val())
+                idUnidadPresionReprueba : $("#idUMPresionReprueba").val()
             };
         if ($('#fechaInstalacion').val() !== "") {
             data.fechaInstalacion = reverseDate($('#fechaInstalacion').val());
         }
         if ($("#fechaReprueba").val() !== "") {
             data.fechaReprueba = reverseDate($("#fechaReprueba").val());
+        }
+        if ($("#fechaCertificacionFabricacion").val() !== "") {
+            data.fechaCertificacionFabricacion = reverseDate($("#fechaCertificacionFabricacion").val());
+        }
+        if ($("#fechaProximaReprueba").val() !== "") {
+            data.fechaProximaReprueba = reverseDate($("#fechaProximaReprueba").val());
         }
         $.ajax({
             url:baseURL + "pages/cilindroGnv/guardarMantenimientoCilindroGnv",
@@ -94,6 +100,25 @@ var mantenimientoCilindroGnv = {
             },
             error:errorAjax
         });
+    },
+    establecerFechaProximaReprueba: function(fechaReprueba, fechaCertificacionFabricacion){
+    	if(fechaReprueba == '' || fechaReprueba == null){
+    		fechaReprueba = $("#fechaReprueba").val();
+    	}
+    	if(fechaCertificacionFabricacion == '' || fechaCertificacionFabricacion == null){
+    		fechaCertificacionFabricacion = $("#fechaCertificacionFabricacion").val();
+    	}
+    	if(cantidadAniosSumarFechaProximaReprueba != null && cantidadAniosSumarFechaProximaReprueba != ''){
+    		var fechaProximaReprueba = null;
+    		if(fechaReprueba != '' && fechaReprueba != null){
+    			fechaProximaReprueba =  fechaReprueba.substring(0, 6) + (new Number(fechaReprueba.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+    		}else if(fechaCertificacionFabricacion != '' && fechaCertificacionFabricacion != null){
+    			fechaProximaReprueba =  fechaCertificacionFabricacion.substring(0, 6) + (new Number(fechaCertificacionFabricacion.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+    		}
+    		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+    	}else{
+    		mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
+    	}
     }
 }
 $(function(){
@@ -108,11 +133,12 @@ $(function(){
         // Remover bootstrap.min.css cargado en los dialogs para evitar conflictos con general.css
         $("link[href*='bootstrap.min.css']").remove();
     });
+    $('#fechaCertificacionFabricacion').datepicker();
     $('#fechaInstalacion').datepicker();
     $('#fechaReprueba').datepicker();
     $('#fechaProximaReprueba').datepicker();
     $('#numeroSerie').alphanum(constant.valida.alphanum.alfanumerico);
-    $('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
+    //$('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
     $('#capacidad').numeric(constant.valida.alphanum.decimalTanques);
     $('#presionReprueba').numeric(constant.valida.alphanum.decimalTanques);
 
@@ -134,10 +160,42 @@ $(function(){
             error:errorAjax
         })
     });
+    
+    $("#idModulo").change(function () {
+    	var codigo = '';
+    	var valor = $(this).val();
+    	if(valor != ''){
+    		codigo = $('option:selected', this).attr('idTipoCilindro');
+    		$("#idTipoCilindro").val(codigo);
+    		$( "#idTipoCilindro" ).change();
+    	}else{
+    		$("#idTipoCilindro").val('');
+    		$("#idTipoMaterial").val('');
+    	}
+    });
+    
     if ($("#idTipoCilindro").val() != "") {
         var codigo = $('option:selected', $("#idTipoCilindro")).attr('codigo');
         mantenimientoCilindroGnv.tipoMaterial(codigo);
     }
+    
+    cantidadAniosSumarFechaProximaReprueba = null;
+	$.ajax({
+	      url: baseURL + "pages/cilindroGnv/obtenerNumeroAniosSumarFechaProximaReprueba",
+	      type: 'POST',
+	      async: false,
+	      success: function (data) {
+	    	  if(data != null && data != ''){
+	    		  cantidadAniosSumarFechaProximaReprueba = data;
+	    	  }else{
+	    		  mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
+	    	  }
+	      },
+	      error:function (data){
+	    	  mensajeGrowl("error", "su sesi&#243;n ha expirado", "");
+	      }
+	}); 
+	
     twoDigits();
     confirmer.start();
 });

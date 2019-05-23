@@ -15,8 +15,7 @@
 package gob.osinergmin.siguoweb.service;
 
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
-import gob.osinergmin.siguoweb.service.exception.AspersorException;
-import gob.osinergmin.siguoweb.service.exception.MaestroColumnaException;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 
 import java.util.List;
 
@@ -30,4 +29,9 @@ public interface MaestroColumnaServiceNeg {
 	public List<MaestroColumnaDTO> findByIdMaestroColumna(Long idMaestroColumna);
 	public List<MaestroColumnaDTO> buscarByDominioByAplicacionByCodigo(String dominioSupervMuestPeriodo, String aplicacionInps,String codigoPeriodo);
 	public List<MaestroColumnaDTO> findByDominioAplicacionDescripcion(String dominio,String aplicacion,String descripcion);
+	
+	public List<GenericBeanDTO> listarDatosGenericosBean(String aplicacion, String dominioDatosGenericos, String estadoDatoGenerico, String ordenDatoGenerico) throws Exception;
+	public MaestroColumnaDTO obtenerDatoGenerico(Long idMaestroColumna) throws Exception;
+	public MaestroColumnaDTO obtenerDatoGenerico(String aplicacion, String dominioDatosGenericos, String codigoDatoGenerico) throws Exception;
+	
 }

@@ -44,7 +44,7 @@
 								validate="[O]">
 				      			<option value="">--Seleccione--</option>
 								<c:forEach items="${cilindroGnvModuloLst}" var="cmg">
-									<option value='${cmg.idModulo}' <c:if test="${(cilindroGnvDto.idModulo.idModulo == cmg.idModulo)}">selected</c:if>>${cmg.numeroFmt}</option>
+									<option value='${cmg.idModulo}' idTipoCilindro='${cmg.idTipoCilindro.idMaestroColumna}' <c:if test="${(cilindroGnvDto.idModulo.idModulo == cmg.idModulo)}">selected</c:if>>${cmg.numeroFmt}</option>
 								</c:forEach>
 				    		</select>
 						  </div>
@@ -89,32 +89,19 @@
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaInstalacion}" />"/>
 						  </div>
 			    	</div>
-  				    <div class="col-4">
+			    	<div class="col-4">
 				  		<div class="form-group">
-				    		<label for="idMesFabricacion">Mes de certificación de fabricación</label>
- 	                		<select 
- 	                			id="idMesFabricacion"
- 	                			name="idMesFabricacion"
- 	                			class="form-control">
-				      			<option value="">--Seleccione--</option>
-								<c:forEach items="${mesLst}" var="mf">
-									<option value='${mf.idMaestroColumna}' <c:if test="${cilindroGnvDto.idMesFabricacion.idMaestroColumna == mf.idMaestroColumna}">selected</c:if>>${mf.descripcion}</option>
-								</c:forEach>
-				    		</select>
-						  </div>
-			    	</div>
-  				    <div class="col-4">
-				  		<div class="form-group">
-				    		<label for="anioFabricacion">Año de certificación de fabricación</label>
+				    		<label for="fechaCertificacionFabricacion">Fecha de certificaci&oacute;n de fabricaci&oacute;n</label>
 						    <input 
 						    	type="text"  
-						    	id="anioFabricacion"
-						    	name="anioFabricacione"
+						    	id="fechaCertificacionFabricacion"
+						    	name="fechaCertificacionFabricacion"
+						    	onchange="mantenimientoCilindroGnv.establecerFechaProximaReprueba(null, this.value)"
 		  					   	class="form-control"
 								maxlength=4
-		  					   	value="${cilindroGnvDto.anioFabricacion}">
+		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaCertificacionFabricacion}" />">
 						  </div>
-			    	</div>	
+			    	</div>
 				</div>
 				<div class="row">
 					<div class="col-12">
@@ -140,7 +127,7 @@
 									id="idTipoCilindro"
 									name="idTipoCilindro"
 									class="form-control"
-									validate="[O]">
+									validate="[O]" disabled>
 								<option value="">--Seleccione--</option>
 								<c:forEach items="${tipoCilindroLst}" var="tc">
 									<option value='${tc.idMaestroColumna}' codigo='${tc.codigo}' <c:if test="${(cilindroGnvDto.idTipoCilindro.idMaestroColumna == tc.idMaestroColumna)}">selected</c:if>>${tc.descripcion}</option>
@@ -205,7 +192,7 @@
 				<div class="row">
 					<div class="col-8">
 				  		<div class="form-group">
-				    		<label for="empresaCertificadoraReprueba">Empresa Certificadora de la Reprueba</label>
+				    		<label for="empresaCertificadoraReprueba">Centro de Revisi&oacute;n Peri&oacute;dica de Cilindros</label>
 						    <input 
 						    	type="text"  
 						    	id="empresaCertificadoraReprueba"
@@ -223,8 +210,9 @@
 						    	type="text"  
 						    	id="fechaReprueba"
 						    	name="fechaReprueba"
+						    	onchange="mantenimientoCilindroGnv.establecerFechaProximaReprueba(this.value, null)"
 		  					   	class="form-control"
-								value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaReprueba}"/>"/>
+								value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaReprueba}"/>" />
 						  </div>
 			    	</div>
   				    <div class="col-4">
@@ -236,9 +224,22 @@
 						    	name="presionReprueba"
 		  					   	class="form-control two-digits"
 		  					   	value="${cilindroGnvDto.presionReprueba}">
-						  </div>
+						</div>
 			    	</div>
-  				    <div class="col-4">
+			    	<div class="col-4">
+			    		<div class="form-group">
+			    			<label for="idUMPresionReprueba">Unidad de medida</label>
+			    			<select id="idUMPresionReprueba" name="idUMPresionReprueba" class="form-control">
+								<option value="">--Seleccione--</option>
+								<c:forEach items="${listadoUMPresionReprueba}" var="ml">
+								<option value='${ml.idUnidadMedida}' <c:if test="${(cilindroGnvDto.idUnidadPresionReprueba == ml.idUnidadMedida)}">selected</c:if>>${ml.nombreCorto}</option>
+								</c:forEach>
+							</select>
+			    		</div>
+			    	</div>
+				</div>
+				<div class="row">
+					<div class="col-4">
 				  		<div class="form-group">
 				    		<label for="idTipoResultado">Resultado de reprueba</label>
  	                		<select 
@@ -251,18 +252,16 @@
 								</c:forEach>
 				    		</select>
 						  </div>
-			    	</div>					
-				</div>
-				<div class="row">
+			    	</div>
+			    	
   				    <div class="col-4">
 				  		<div class="form-group">
-				    		<label for="fechaProximaReprueba">Fecha de proxima reprueba (*)</label>
+				    		<label for="fechaProximaReprueba">Fecha de proxima reprueba</label>
 						    <input 
 						    	type="text"  
 						    	id="fechaProximaReprueba"
 						    	name="fechaProximaReprueba"
 		  					   	class="form-control"
-								validate="[O]"
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaProximaReprueba}"/>">
 						  </div>
 			    	</div>

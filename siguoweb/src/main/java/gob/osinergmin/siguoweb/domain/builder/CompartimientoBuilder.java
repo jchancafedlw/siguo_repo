@@ -1,10 +1,18 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.*;
-import gob.osinergmin.siguoweb.domain.*;
+import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
+import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
+import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
+import gob.osinergmin.siguoweb.domain.PghCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
-import gob.osinergmin.siguoweb.service.impl.AlmacenamientoServiceImpl;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,12 +46,19 @@ public class CompartimientoBuilder {
 		CompartimientoDTO compartimientoDTO = null;
 		if(compartimientoPgh!=null){
 			compartimientoDTO = new CompartimientoDTO();
+			compartimientoDTO.setNumero(compartimientoPgh.getNumero());
 			compartimientoDTO.setIdCompartimiento(compartimientoPgh.getIdCompartimiento());
 			compartimientoDTO.setExclusivo(compartimientoPgh.getExclusivo());
 			compartimientoDTO.setSistemaRecVapores(compartimientoPgh.getSistemaRecVapores());
 			compartimientoDTO.setCapacidad(compartimientoPgh.getCapacidad());
 			compartimientoDTO.setEstado(compartimientoPgh.getEstado());
-
+			compartimientoDTO.setFechaProxPruebHermeticidad(compartimientoPgh.getFechaProxPruebHermeticidad());
+			compartimientoDTO.setIdCompartimientoSifonHacia(compartimientoPgh.getIdCompartimientoSifonHacia());
+			if(compartimientoPgh.getFechaProxPruebHermeticidad() != null){
+				String formattedDate = new SimpleDateFormat("dd/MM/yyyy").format(compartimientoPgh.getFechaProxPruebHermeticidad());
+				compartimientoDTO.setFechaProxPruebHermeticidadDDMMYYYY(formattedDate);
+			}
+			
 			if(compartimientoPgh.getIdUnidMediCompartimiento()!=null){
 				UnidadMedidaDTO unidad = new UnidadMedidaDTO();
 				unidad.setIdUnidadMedida(compartimientoPgh.getIdUnidMediCompartimiento().getIdUnidadMedida());
@@ -113,11 +128,14 @@ public class CompartimientoBuilder {
 		PghCompartimiento compartimientoPgh = null;
 		if(compartimientoDTO!=null){
 			compartimientoPgh = new PghCompartimiento();
+			compartimientoPgh.setNumero(compartimientoDTO.getNumero());
 			compartimientoPgh.setIdCompartimiento(compartimientoDTO.getIdCompartimiento());
 			compartimientoPgh.setExclusivo(compartimientoDTO.getExclusivo());
 			compartimientoPgh.setSistemaRecVapores(compartimientoDTO.getSistemaRecVapores());
 			compartimientoPgh.setCapacidad(compartimientoDTO.getCapacidad());
 			compartimientoPgh.setEstado(compartimientoDTO.getEstado());
+			compartimientoPgh.setFechaProxPruebHermeticidad(compartimientoDTO.getFechaProxPruebHermeticidad());
+			compartimientoPgh.setIdCompartimientoSifonHacia(compartimientoDTO.getIdCompartimientoSifonHacia());
 			if(compartimientoDTO.getIdUnidMediCompartimiento()!=null){
 				MdiUnidadMedida unidad = new MdiUnidadMedida();
 				unidad.setIdUnidadMedida(compartimientoDTO.getIdUnidMediCompartimiento().getIdUnidadMedida());
@@ -160,6 +178,7 @@ public class CompartimientoBuilder {
 			compView.setFechaActualizacion(pghComp.getFechaActualizacion());
 			compView.setUsuarioActualizacion(pghComp.getUsuarioActualizacion());
 			compView.setUsuarioCreacion(pghComp.getUsuarioCreacion());
+			compView.setFechaProxPruebHermeticidad(pghComp.getFechaProxPruebHermeticidad());
 		}
 		return compView;
 	}
@@ -201,6 +220,7 @@ public class CompartimientoBuilder {
 			pgComp.setCapacidad(compView.getCapacidad());
 			pgComp.setEstado(compView.getEstado());
 			pgComp.setPosicion(compView.getPosicion());
+			pgComp.setFechaProxPruebHermeticidad(compView.getFechaProxPruebHermeticidad());
 			if(compView.getIdAlmacenamiento()!=null){
 				PghAlmacenamiento pghAlm = new PghAlmacenamiento();
 				pghAlm.setIdAlmacenamiento(compView.getIdAlmacenamiento());

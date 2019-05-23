@@ -13,9 +13,11 @@
 package gob.osinergmin.siguoweb.domain;
 
 import gob.osinergmin.mdicommon.domain.dto.RociadorDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 
 import java.util.Date;
 import java.util.List;
+
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -59,8 +61,19 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MdiUnidadSupervisada.findByObservacion", query = "SELECT m FROM MdiUnidadSupervisada m WHERE m.observacion = :observacion"),
     @NamedQuery(name = "MdiUnidadSupervisada.findByIdZona", query = "SELECT m FROM MdiUnidadSupervisada m WHERE m.idZona = :idZona"),
     @NamedQuery(name = "MdiUnidadSupervisada.findByIdTipoDireccionActividad", query = "SELECT m FROM MdiUnidadSupervisada m WHERE m.idTipoDireccionActividad = :idTipoDireccionActividad"),
-    @NamedQuery(name = "MdiUnidadSupervisada.findByIdEtapa", query = "SELECT m FROM MdiUnidadSupervisada m WHERE m.idEtapa = :idEtapa")})
+    @NamedQuery(name = "MdiUnidadSupervisada.findByIdEtapa", query = "SELECT m FROM MdiUnidadSupervisada m WHERE m.idEtapa = :idEtapa"),
+	@NamedQuery(name = MdiUnidadSupervisada.FIND_BY_NAME_AND_CODIGO, query = "SELECT t FROM MdiUnidadSupervisada t " +
+																			 "WHERE " +
+																			 "( " +
+																			 "UPPER(CONVERT(t.nombreUnidad, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreUnidadSupervisada, 'US7ASCII')) || '%' " +
+																			 "OR (:nombreUnidadSupervisada IS NULL OR UPPER(t.codigoOsinergmin) LIKE '%' || UPPER(:nombreUnidadSupervisada) || '%') " +
+																			 ") " +
+																		   	 "AND (:estadoUnidadSupervisada IS NULL OR t.estado = '' || :estadoUnidadSupervisada) "
+																		   	 )
+})
 public class MdiUnidadSupervisada extends Auditoria {
+	
+	public static final String FIND_BY_NAME_AND_CODIGO = "MdiUnidadSupervisada.findByNameAndCodigo";
 
     private static final long serialVersionUID = 1L;
     @Size(max = 12)
@@ -132,6 +145,9 @@ public class MdiUnidadSupervisada extends Auditoria {
     private List<PghRociador> pghRociadorList;
     /* OSINE_SFS-598 - RSIS 28 - Fin */
     
+    @OneToMany(mappedBy = "idUnidadSupervisada", fetch = FetchType.LAZY)
+    private List<PghPermisoRicMasivo> pghPermisoRicMasivoList;
+    
     public MdiUnidadSupervisada() {
     }
 
@@ -147,7 +163,14 @@ public class MdiUnidadSupervisada extends Auditoria {
         this.terminalCreacion = terminalCreacion;
         this.estado = estado;
     }
-
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(idUnidadSupervisada.toString());
+    	genericBeanDTO.setLabel(nombreUnidad + " (" + codigoOsinergmin + ")");
+    	return genericBeanDTO;
+    }
+    
     public String getCodigoOsinergmin() {
         return codigoOsinergmin;
     }
@@ -394,6 +417,16 @@ public class MdiUnidadSupervisada extends Auditoria {
         this.idActividad = idActividad;
     }
 
+    @XmlTransient
+	public List<PghPermisoRicMasivo> getPghPermisoRicMasivoList() {
+		return pghPermisoRicMasivoList;
+	}
+
+	public void setPghPermisoRicMasivoList(
+			List<PghPermisoRicMasivo> pghPermisoRicMasivoList) {
+		this.pghPermisoRicMasivoList = pghPermisoRicMasivoList;
+	}
+	
 	@Override
     public int hashCode() {
         int hash = 0;

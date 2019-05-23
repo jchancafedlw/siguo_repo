@@ -1,7 +1,13 @@
 package gob.osinergmin.siguoweb.service.impl;
 
+import gob.osinergmin.common.util.QueryParameter;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
-import gob.osinergmin.mdicommon.domain.dto.*;
+import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
+import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.in.ObtenerProductosInRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerProductosOutRO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
@@ -18,6 +24,7 @@ import gob.osinergmin.siguoweb.domain.builder.CompartimientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.ProductoXCompartimientoBuilder;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 import gob.osinergmin.siguoweb.dto.ProductoCompartimientoViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.AlmacenamientoService;
@@ -27,11 +34,15 @@ import gob.osinergmin.siguoweb.service.builderWS.ProductoCompartimientoWSBuilder
 import gob.osinergmin.siguoweb.service.exception.AlmacenamientoException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 import gob.osinergmin.siguoweb.util_old.Constantes;
+
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import javax.inject.Inject;
 import javax.persistence.Query;
@@ -41,8 +52,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
-
-import static gob.osinergmin.siguoweb.util.Constantes.*;
 
 @Service
 public class AlmacenamientoServiceImpl implements AlmacenamientoService{
@@ -79,7 +88,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         
 		try{
 			if(filtro.getIdUnidadSupervisada()!=null && !filtro.getIdUnidadSupervisada().equals("")){
-                query = crudService.getEm().createNamedQuery("PghAlmacenamiento.findByUnidad");
+                query = crudService.getEm().createNamedQuery(PghAlmacenamiento.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO);
             }
 			if(filtro.getIdUnidadSupervisada()!=null){
 	        	query.setParameter("idUnidadSupervisada",filtro.getIdUnidadSupervisada());
@@ -111,8 +120,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setIdTipoEstado(
         			new MdiMaestroColumna(tipoEstadoInoperativoLst.get(0).getIdMaestroColumna()));
 			// REQF-002 - BITMINDS - Fin
-        	crudService.create(registro);
-			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
+        	synchronized (this) {
+        		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
+        		registro.setNumero(bigIntegerNumero);
+        		registro = crudService.create(registro);
+    			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
+			}
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
 			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
         }catch(Exception ex){
@@ -121,6 +134,32 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             LOG.error("error guardarAlmacenamientoTanque",ex);
         }
 		return retorno;
+	}
+	
+	@SuppressWarnings("unchecked")
+	@Transactional
+	private BigInteger getNumeroTanque(Long idUnidadSupervisada){
+		BigInteger respuesta = BigInteger.ZERO; 
+		StringBuilder sqlNativeQuery = new StringBuilder();
+		sqlNativeQuery.append("SELECT ");
+		sqlNativeQuery.append("COUNT(0)+1, MAX(A.NUMERO)+1 ");
+		sqlNativeQuery.append("FROM ");
+		sqlNativeQuery.append("PGH_ALMACENAMIENTO A ");
+		sqlNativeQuery.append("WHERE ");
+		sqlNativeQuery.append("A.ID_UNIDAD_SUPERVISADA  = :idUnidadSupervisada ");
+		sqlNativeQuery.append("AND A.ESTADO = '1' ");
+		List<Object[]> lstObj = crudService.findByNativeQuery(sqlNativeQuery.toString(), QueryParameter.with("idUnidadSupervisada",idUnidadSupervisada).parameters());
+		if(lstObj != null && lstObj.size() >0){
+			Object[] arrObj = lstObj.get(0);
+		    if(arrObj[0] != null ){
+		    	if(arrObj[1] != null){
+		    		respuesta = new BigInteger(arrObj[1].toString());
+		    	}else{
+		    		respuesta = new BigInteger(arrObj[0].toString());
+		    	}
+		    }
+		}
+		return respuesta;
 	}
 	
 	@Override
@@ -257,8 +296,21 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            registro.setProteccionPintura(almacenamiento.getProteccionPintura());
 	            registro.setProteccionCatodica(almacenamiento.getProteccionCatodica());
 	            registro.setProteccionRevestimiento(almacenamiento.getProteccionRevestimiento());
-	            registro.setFechaProxPruebHermeticidad(almacenamiento.getFechaProxPruebHermeticidad());
 				// REQF-002 - BITMINDS - Fin
+        	}
+        	List<PghCompartimiento> lista = listarPghCompartimiento(almacenamiento);
+        	if(registro.getIdUbicacionTanque() != null){
+        		List<MaestroColumnaDTO> lstUbicacionTanqueEnSuperficie = maestroColumnaServiceNeg.findByIdMaestroColumna(registro.getIdUbicacionTanque());
+        		Set<String> setApliPruebaHermeticidad = getSetAplicaPruebaHermeticidad();
+        		if(setApliPruebaHermeticidad != null && setApliPruebaHermeticidad.size() > 0){
+        			if(!setApliPruebaHermeticidad.contains(lstUbicacionTanqueEnSuperficie.get(0).getCodigo())){
+        				for(PghCompartimiento pghCompartimiento : lista){
+                			pghCompartimiento.setFechaProxPruebHermeticidad(null);
+                			pghCompartimiento.setDatosAuditoria(usuario);
+                			crudService.update(pghCompartimiento);
+                		}
+        			}
+        		}
         	}
             crudService.update(registro);
 			retorno.put("Almacenamiento",AlmacenamientoBuilder.toAlmacenamientoDto(registro));
@@ -298,18 +350,61 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         return retorno;
 	}
 	
+	@SuppressWarnings("unchecked")
 	@Override
 	@Transactional
-	public List<CompartimientoDTO> listarCompartimientos(CompartimientoDTO almacenamiento) {
+	public List<CompartimientoDTO> listarCompartimientos(CompartimientoDTO compartimientoDTO) {
 		LOG.info("listarCompartimientos");
         List<CompartimientoDTO> listado=null;
         try{
-        	Query query = getFindQueryCompartimiento(almacenamiento);
+        	Query query = getFindQueryCompartimiento(compartimientoDTO);
         	listado= CompartimientoBuilder.toListCompartimientoDto(query.getResultList());
         }catch(Exception e){
             LOG.error("error en listarCompartimientos",e);
         }
-        return listado;
+        return procesarFechaHermeticidad(listado, compartimientoDTO);
+	}
+	
+	@Transactional
+	private List<CompartimientoDTO> procesarFechaHermeticidad(List<CompartimientoDTO> lista, CompartimientoDTO almacenamiento){
+		List<CompartimientoDTO> resultado = new ArrayList<CompartimientoDTO>();
+		try{
+			Set<String> setAplicaPruebaHermeticidad = getSetAplicaPruebaHermeticidad();
+			PghCompartimiento compart = null;
+			GenericBeanDTO generic = null;
+			PghAlmacenamiento registro = crudService.find(almacenamiento.getIdAlmacenamiento().getIdAlmacenamiento(), PghAlmacenamiento.class);
+			List<MaestroColumnaDTO>  listaUbicacionTanque = maestroColumnaServiceNeg.findByIdMaestroColumna(registro.getIdUbicacionTanque());
+			MaestroColumnaDTO ubicacionTanque = listaUbicacionTanque.get(0);
+			String flag = gob.osinergmin.siguoweb.util.Constantes.VALOR_NO;
+			if(setAplicaPruebaHermeticidad.contains(ubicacionTanque.getCodigo())){
+				flag = gob.osinergmin.siguoweb.util.Constantes.VALOR_SI;
+			}
+			for(CompartimientoDTO compartimientoDTO :lista){
+				if(compartimientoDTO.getIdCompartimientoSifonHacia() != null){
+					compart = crudService.find(compartimientoDTO.getIdCompartimientoSifonHacia(), PghCompartimiento.class);
+					generic = compart.getGenericBeanDTO();
+					compartimientoDTO.setComponenteAlmacenamientoSifon(generic.getLabel());
+				}
+				if(flag.equals(gob.osinergmin.siguoweb.util.Constantes.VALOR_NO)){
+					compartimientoDTO.setFechaProxPruebHermeticidadDDMMYYYY("NO APLICA");
+				}
+				resultado.add(compartimientoDTO);
+			}
+		}catch(Exception e){
+			return lista;
+		}
+		return resultado;
+	}
+	
+	@Override
+	@Transactional
+	public Set<String> getSetAplicaPruebaHermeticidad(){
+		Set<String> set = new HashSet<String>();
+		List<MaestroColumnaDTO> lstTipoInstalacionAplicaPruebaHermeticidad = maestroColumnaServiceNeg.findByDominioAplicacion(gob.osinergmin.siguoweb.util.Constantes.TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD, gob.osinergmin.siguoweb.util.Constantes.APPLICACION);
+		for(MaestroColumnaDTO aplicaPruebaHermeticidad : lstTipoInstalacionAplicaPruebaHermeticidad){
+			set.add(aplicaPruebaHermeticidad.getCodigo());
+		}
+		return set;
 	}
 	
 	private Query getFindQueryCompartimiento(CompartimientoDTO filtro){
@@ -319,7 +414,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		try{
 			if(filtro.getIdAlmacenamiento().getIdAlmacenamiento()!=null && 
 					!filtro.getIdAlmacenamiento().getIdAlmacenamiento().equals("")){
-                query = crudService.getEm().createNamedQuery("PghCompartimiento.findByUnidad");
+                query = crudService.getEm().createNamedQuery(PghCompartimiento.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO);
             }
 			
 			if(filtro.getIdAlmacenamiento().getIdAlmacenamiento()!=null && 
@@ -447,8 +542,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			registro.setIdTipoEstado(
 			        new MdiMaestroColumna(tipoEstadoProductoInoperativoLst.get(0).getIdMaestroColumna()));
 			// REQF-002 - BITMINDS - Fin
-        	crudService.create(registro);
-			retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(registro));
+			synchronized (this) {
+				BigInteger numeroCompartimiento = getNumeroCompartimiento(compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
+				registro.setNumero(numeroCompartimiento);
+				registro = crudService.create(registro);
+				retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(registro));
+			}
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
 			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
         }catch(Exception ex){
@@ -457,6 +556,32 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             LOG.error("error guardarCompartimientoTanque",ex);
         }
 		return retorno;
+	}
+	
+	@SuppressWarnings("unchecked")
+	@Transactional
+	private BigInteger getNumeroCompartimiento(Long idAlmacenamiento){
+		BigInteger respuesta = BigInteger.ZERO;
+		StringBuilder sqlNativeQuery = new StringBuilder();
+		sqlNativeQuery.append("SELECT ");
+		sqlNativeQuery.append("COUNT(0)+1, MAX(C.NUMERO)+1 ");
+		sqlNativeQuery.append("FROM ");
+		sqlNativeQuery.append("PGH_COMPARTIMIENTO C ");
+		sqlNativeQuery.append("WHERE ");
+		sqlNativeQuery.append("C.ID_ALMACENAMIENTO  = :idAlmacenamiento ");
+		sqlNativeQuery.append("AND C.ESTADO = '1' ");
+		List<Object[]> lstObj = crudService.findByNativeQuery(sqlNativeQuery.toString(), QueryParameter.with("idAlmacenamiento", idAlmacenamiento).parameters());
+		if(lstObj != null && lstObj.size() >0){
+			Object[] arrObj = lstObj.get(0);
+		    if(arrObj[0] != null ){
+		    	if(arrObj[1] != null){
+		    		respuesta = new BigInteger(arrObj[1].toString());
+		    	}else{
+		    		respuesta = new BigInteger(arrObj[0].toString());
+		    	}
+		    }
+		}
+		return respuesta;
 	}
 	
 	@Override
@@ -475,6 +600,9 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setExclusivo(compartimiento.getExclusivo());
         	registro.setSistemaRecVapores(compartimiento.getSistemaRecVapores());
         	registro.setCapacidad(compartimiento.getCapacidad());
+        	registro.setFechaProxPruebHermeticidad(compartimiento.getFechaProxPruebHermeticidad());
+        	registro.setIdCompartimientoSifonHacia(compartimiento.getIdCompartimientoSifonHacia());
+        	
         	// REQF-002 - BTIMINDS - Inicio
 			if (compartimiento.getIdTipoEstado() != null) {
 				registro.setIdTipoEstado(new MdiMaestroColumna(compartimiento.getIdTipoEstado().getIdMaestroColumna()));
@@ -509,15 +637,14 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	PghCompartimiento registro = crudService.find(compartimiento.getIdCompartimiento(), PghCompartimiento.class);
             registro.setEstado(estado);
             registro.setDatosAuditoria(usuario);
+            registro.setIdCompartimientoSifonHacia(null);
             crudService.update(registro);
             retorno = CompartimientoBuilder.toCompartimientoDto(registro);
-            
             if(eliminarProducto){
             	ProductoXCompartimientoDTO filtro = new ProductoXCompartimientoDTO();
             	filtro.setIdCompartimiento(compartimiento.getIdCompartimiento());
             	for(ProductoXCompartimientoDTO productoXCompartimiento : listarProductosXCompartimiento(filtro)){
-                    eliminarProductoXCompartimiento(
-                    		productoXCompartimiento.getIdProductoXCompartimiento(), ConstantesWeb.CONSTANTE_INACTIVO, usuario);
+                    eliminarProductoXCompartimiento(productoXCompartimiento.getIdProductoXCompartimiento(), ConstantesWeb.CONSTANTE_INACTIVO, usuario);
             	}
             }
         }catch(Exception ex){
@@ -622,13 +749,17 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			String estado,UsuarioDTO usuario) {
 		ProductoXCompartimientoDTO retorno = null;
         try{
-        	PghProductoXCompartimiento registro =
-					crudService.find(idProductoXCompartimiento, PghProductoXCompartimiento.class);
+        	PghProductoXCompartimiento registro = crudService.find(idProductoXCompartimiento, PghProductoXCompartimiento.class);
             registro.setEstado(estado);
             registro.setDatosAuditoria(usuario);
             crudService.update(registro);
             retorno = ProductoXCompartimientoBuilder.toProductoXCompartimientoDto(registro);
-            
+            if(registro.getIdCompartimiento() != null){
+            	PghCompartimiento compartimiento = crudService.find(registro.getIdCompartimiento().getIdCompartimiento(), PghCompartimiento.class);
+            	compartimiento.setDatosAuditoria(usuario);
+            	compartimiento.setIdCompartimientoSifonHacia(null);
+            	crudService.update(compartimiento);
+            }
         }catch(Exception ex){
             LOG.error("error eliminarCompartimientoTanque",ex);
         }
@@ -1142,5 +1273,57 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		}
 		return idCompartimiento;
 	}	
+	
+	@Override
+	@Transactional
+	public CompartimientoDTO getCompartimientoById(Long idCompartimiento){
+		CompartimientoDTO compartimientoDTO = null;
+		PghCompartimiento registro = crudService.find(idCompartimiento, PghCompartimiento.class);
+		compartimientoDTO = CompartimientoBuilder.toCompartimientoDto(registro);
+		return compartimientoDTO;
+	}
+	
+	@SuppressWarnings("unchecked")
+	@Transactional
+	private List<PghCompartimiento> listarPghCompartimiento(AlmacenamientoDTO almacenamientoDTO) {
+		LOG.info("listarCompartimientos");
+        List<PghCompartimiento> listado = null;
+        try{
+        	Query query = getFindQueryCompartimientoAlmacenamiento(almacenamientoDTO);
+        	listado= query.getResultList();
+        }catch(Exception e){
+            LOG.error("error en listarCompartimientos",e);
+        }
+        return listado;
+	}
+	
+	private Query getFindQueryCompartimientoAlmacenamiento(AlmacenamientoDTO filtro){
+		LOG.info("getFindQueryCompartimiento");
+        Query query=null;
+        
+		try{
+			if(filtro.getIdAlmacenamiento()!=null && !filtro.getIdAlmacenamiento().equals("")){
+                query = crudService.getEm().createNamedQuery("PghCompartimiento.findByUnidad");
+            }
+			
+			if(filtro.getIdAlmacenamiento() != null && !filtro.getIdAlmacenamiento().equals("")){
+				query.setParameter("estado", "1");
+	        	query.setParameter("idAlmacenamiento",filtro.getIdAlmacenamiento());
+	        }
+		}catch(Exception e){
+			LOG.error("Error getFindQueryCompartimientoAlmacenamiento: "+e.getMessage());
+		}
+		
+		return query;
+	}
+	
+	@Override
+	@Transactional
+	public AlmacenamientoDTO getAlmacenamientoById(Long idAlmacenamiento){
+		AlmacenamientoDTO almacenamientoDTO = null;
+		PghAlmacenamiento registro = crudService.find(idAlmacenamiento, PghAlmacenamiento.class);
+		almacenamientoDTO = AlmacenamientoBuilder.toAlmacenamientoDto(registro);
+		return almacenamientoDTO;
+	}
 	
 }

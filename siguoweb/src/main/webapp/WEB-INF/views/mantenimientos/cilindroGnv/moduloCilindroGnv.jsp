@@ -26,6 +26,11 @@
 <form
 		id="formModuloCilindroGnv">
 	<div class="container-fluid">
+		<div class="row from-group">
+			<div class="col-12">
+				<div id="validaMsjModuloCilindroGnv" class="errorMensaje" style="display: none"></div>
+			</div>
+		</div>
 		<div class="row">
 			<div class="col-6">
 				<div class="form-group">
@@ -39,6 +44,38 @@
 							disabled>
 				</div>
 			</div>
+			
+			<div class="col-6">
+				<div class="form-group">
+						<label for="idTipoCilindroModulo">Tipo de Cilindro (*)</label>
+							<select
+									id="idTipoCilindroModulo"
+									name="idTipoCilindroModulo"
+									class="form-control"
+									validate="[O]">
+								<option value="">--Seleccione--</option>
+								<c:forEach items="${tipoCilindroLst}" var="tc">
+									<option value='${tc.idMaestroColumna}' codigo='${tc.codigo}' >${tc.descripcion}</option>
+								</c:forEach>
+						</select>
+				</div>
+			</div>
+		</div>
+		<div class="row">	
+			<div class="col-12">
+				<div class="form-group">
+						<label for="idTipoMaterialModulo">Material</label>
+							<input type="hidden" id="idTipoMaterialModuloSel" name="idTipoMaterialModuloSel" value="">
+							<textarea
+									class="form-control osi-textarea"
+									rows="2"
+									id="idTipoMaterialModulo"
+									value="plop"
+									disabled></textarea>
+				</div>
+			</div>
+		</div>
+		<div class="row">	
 			<div class="col-6 align-self-end">
 				<div class="form-group">
 					<input

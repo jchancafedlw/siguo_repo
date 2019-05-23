@@ -1,8 +1,8 @@
 package gob.osinergmin.siguoweb.service;
 
-import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.TanqueGlpDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 
 import java.util.List;
 import java.util.Map;
@@ -24,5 +24,7 @@ public interface TanqueGlpService {
 	public Map<String, Object> updateTanqueGlp(TanqueGlpDTO tanqueGlpDto, UsuarioDTO usuarioDto);
 	
 	public TanqueGlpDTO deleteTanqueGlp(Long idTanqueGlp, String estado, UsuarioDTO usuarioDto);
+
+	public List<GenericBeanDTO> getListadoEmpresasAcreditadosPorInacal(Long idMaestroColumnaPruebaTanqueGlp);
 	
 }

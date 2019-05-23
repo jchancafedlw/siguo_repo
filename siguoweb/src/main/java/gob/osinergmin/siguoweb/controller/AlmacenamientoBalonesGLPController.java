@@ -24,7 +24,9 @@ import java.util.Map;
 import gob.osinergmin.mdicommon.domain.dto.BalonesGLPDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.service.BalonesGLPService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaService;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
@@ -48,6 +50,8 @@ public class AlmacenamientoBalonesGLPController {
 	
 	@Inject
 	private BalonesGLPService balonesGLPService;
+	@Inject
+	private MaestroColumnaService maestroColumnaService;
 	
 	private BalonesGLPDTO nuevoBalonDto;
 	
@@ -74,29 +78,44 @@ public class AlmacenamientoBalonesGLPController {
 															HttpSession session, Model model){
 		Map<String, Object> salida = new HashMap<String, Object>();
 		try{
-			BalonesGLPDTO guardarBalonGLP = new BalonesGLPDTO();
 			
-			UsuarioDTO usuarioDTO = new UsuarioDTO();
-	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
-	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+			List<BalonesGLPDTO> listaBalonesGLPDTO = balonesGLPService.listar(nuevoBalonDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+			Long cantidadMaximaRegistroRack = 0L;
+			MaestroColumnaViewDTO  maestroColumnaViewDTO  = maestroColumnaService.buscarDominioUnico(Constantes.DOMINIO_CANT_MAXIMA_REG_RACK);
+			if(maestroColumnaViewDTO != null) {
+				cantidadMaximaRegistroRack = new Long(maestroColumnaViewDTO.getCodigo());
+			}else {
+				cantidadMaximaRegistroRack = Constantes.VALOR_CANT_MAXIMA_REG_RACK_TEMP;
+			}
+			if (listaBalonesGLPDTO.size() > (cantidadMaximaRegistroRack - 1)) {
+				salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+				salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_VALIDACION_CANTIDAD_MAXIMA_REGISTRAR_RACK);
+			}else {
+				BalonesGLPDTO guardarBalonGLP = new BalonesGLPDTO();
+				
+				UsuarioDTO usuarioDTO = new UsuarioDTO();
+		        usuarioDTO.setCodigo(Constantes.getUsuario(request));
+		        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+				
+		        guardarBalonGLP.setIdBalon(nuevoBalonDto.getIdBalon());
+		        guardarBalonGLP.setNumeroRack(nuevoBalonDto.getNumeroRack());
+		        
+		        ProductoDTO producto=new ProductoDTO();
+		        producto.setIdProducto(nuevoBalonDto.getIdProducto().getIdProducto());
+		        guardarBalonGLP.setIdProducto(producto);
+		        
+		        guardarBalonGLP.setCantidadBalones(nuevoBalonDto.getCantidadBalones());
+		        guardarBalonGLP.setEstado(Constantes.ESTADO_ACTIVO);
+		        guardarBalonGLP.setIdUnidadSupervisada(nuevoBalonDto.getIdUnidadSupervisada());
+		        // REQF-003 - BITMINDS - Inicio
+		        //guardarBalonGLP.setCapacidad(nuevoBalonDto.getCantidadBalones()*10);
+		        guardarBalonGLP.setCapacidad(nuevoBalonDto.getCapacidad());
+		        guardarBalonGLP.setNombreMarca(nuevoBalonDto.getNombreMarca());
+		        // REQF-003 - BITMINDS - Fin	
+		        
+		        salida= balonesGLPService.guardarBalonGLP(guardarBalonGLP, usuarioDTO);
+			}
 			
-	        guardarBalonGLP.setIdBalon(nuevoBalonDto.getIdBalon());
-	        guardarBalonGLP.setNumeroRack(nuevoBalonDto.getNumeroRack());
-	        
-	        ProductoDTO producto=new ProductoDTO();
-	        producto.setIdProducto(nuevoBalonDto.getIdProducto().getIdProducto());
-	        guardarBalonGLP.setIdProducto(producto);
-	        
-	        guardarBalonGLP.setCantidadBalones(nuevoBalonDto.getCantidadBalones());
-	        guardarBalonGLP.setEstado(Constantes.ESTADO_ACTIVO);
-	        guardarBalonGLP.setIdUnidadSupervisada(nuevoBalonDto.getIdUnidadSupervisada());
-	        // REQF-003 - BITMINDS - Inicio
-	        //guardarBalonGLP.setCapacidad(nuevoBalonDto.getCantidadBalones()*10);
-	        guardarBalonGLP.setCapacidad(nuevoBalonDto.getCapacidad());
-	        guardarBalonGLP.setNombreMarca(nuevoBalonDto.getNombreMarca());
-	        // REQF-003 - BITMINDS - Fin	
-	        
-	        salida= balonesGLPService.guardarBalonGLP(guardarBalonGLP, usuarioDTO);
 		} catch (Exception e) {
 		   salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
 		   salida.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
@@ -164,6 +183,13 @@ public class AlmacenamientoBalonesGLPController {
 		List<BalonesGLPDTO> listaBalonesGLPDTO = new ArrayList<BalonesGLPDTO>();
 		try {
 			log.info("Controlador: Entrando al listar.....");
+			Long cantidadMaximaRegistroRack = 0L;
+			MaestroColumnaViewDTO  maestroColumnaViewDTO  = maestroColumnaService.buscarDominioUnico(Constantes.DOMINIO_CANT_MAXIMA_REG_RACK);
+			if(maestroColumnaViewDTO != null) {
+				cantidadMaximaRegistroRack = new Long(maestroColumnaViewDTO.getCodigo());
+			}else {
+				cantidadMaximaRegistroRack = Constantes.VALOR_CANT_MAXIMA_REG_RACK_TEMP;
+			}
 			
 			listaBalonesGLPDTO  = balonesGLPService.listar(idUnidadSupervisada);
 			
@@ -189,6 +215,8 @@ public class AlmacenamientoBalonesGLPController {
 			}
 			
 			map.put("sumaCapacitad", sumaCapacitad);
+			map.put("cantidadRacks", numeroRacks);
+			map.put("cantidadMaximaRegistroRack", cantidadMaximaRegistroRack);
 			map.put("total", numeroFilas);
 			map.put("pagina", page);
 			map.put("registros", contador);

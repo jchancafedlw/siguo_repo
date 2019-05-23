@@ -13,6 +13,7 @@
 
 package gob.osinergmin.siguoweb.controller;
 
+import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaProductoDTO;
 import gob.osinergmin.mdicommon.domain.dto.IslaDTO;
@@ -21,17 +22,17 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.ui.DetalleIslaProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
-import gob.osinergmin.siguoweb.domain.PghDetalleIsla;
-import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 import gob.osinergmin.siguoweb.service.DetalleIslaProductoService;
 import gob.osinergmin.siguoweb.service.DetalleIslaService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.NivelExistenciaCombustibleService;
 import gob.osinergmin.siguoweb.service.ProductoService;
-import gob.osinergmin.siguoweb.service.UnidadMedidaService;
 import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
+import java.math.BigDecimal;
 import java.net.Inet4Address;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -67,13 +68,10 @@ public class DespachoIslaDetalleProductoController {
     private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
     
     @Inject
-    private UnidadMedidaService unidadMedidaServiceNeg;
+	private NivelExistenciaCombustibleService nivelExistenciaCombustibleService;
     
     @Inject
     private ProductoService productoService;
-    
-    @Inject
-    private CrudService crudService;
     
     //Metodo usado para AgregarProducto
 	@RequestMapping(value = "/abrirDetalleIslaProducto", method = RequestMethod.POST)
@@ -272,16 +270,17 @@ public class DespachoIslaDetalleProductoController {
 	}
 	
 	@RequestMapping(value="/guardarProducto", method=RequestMethod.POST)
-	public @ResponseBody Map<String, Object> guardarProducto(Long idProducto, Long lado,Long idIsla  , Long idDetalleIsla, HttpSession session, HttpServletRequest request) throws DetalleIslaProductoException{
+	public @ResponseBody Map<String, Object> guardarProducto(Long idProducto, Long lado, Long idIsla , Long idDetalleIsla, Long idCompartimientoManguera, BigDecimal valorActualTotalizadorVentas, HttpSession session, HttpServletRequest request) throws DetalleIslaProductoException{
 		Map<String,Object> retorno = new HashMap<String,Object>();
 		try {
 			UsuarioDTO usuarioDTO = new UsuarioDTO();
+			CompartimientoDTO compartimientoDTO = null;
 	        usuarioDTO.setCodigo(Constantes.getUsuario(request));
 	        usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
 	        DetalleIslaProductoDTO detalleIslaProductoDTO = new DetalleIslaProductoDTO();
 			ProductoDTO productoDTO = new ProductoDTO();
 			productoDTO.setIdProducto(idProducto);
-			PghDetalleIsla pghDetalleIsla = crudService.find(idDetalleIsla, PghDetalleIsla.class);
+			//PghDetalleIsla pghDetalleIsla = crudService.find(idDetalleIsla, PghDetalleIsla.class);
 			DetalleIslaDTO detalleIslaDTO = new DetalleIslaDTO();
 			IslaDTO islaDTO = new IslaDTO();
 			islaDTO.setIdIsla(idIsla);
@@ -289,9 +288,16 @@ public class DespachoIslaDetalleProductoController {
 			detalleIslaDTO.setIdDetalleIsla(idDetalleIsla);
 			MaestroColumnaDTO maestroColumnaDTO = new MaestroColumnaDTO();
 			maestroColumnaDTO.setIdMaestroColumna(lado);
+			if(idCompartimientoManguera != null){
+				compartimientoDTO = new CompartimientoDTO();
+				compartimientoDTO.setIdCompartimiento(idCompartimientoManguera);
+			}
 			detalleIslaProductoDTO.setProductoDTO(productoDTO);
 			detalleIslaProductoDTO.setLado(maestroColumnaDTO);
 			detalleIslaProductoDTO.setIdDetalleIsla(detalleIslaDTO);
+			detalleIslaProductoDTO.setValorActualTotalizadorVentas(valorActualTotalizadorVentas);
+			detalleIslaProductoDTO.setValorInicialTotalizadorVentas(valorActualTotalizadorVentas);
+			detalleIslaProductoDTO.setIdCompartimientoManguera(compartimientoDTO);
 			retorno = detalleislaproductoservice.guardarDetalleIslaProducto(detalleIslaProductoDTO, usuarioDTO);
 		} catch (Exception e) {
 			log.error("Error en guardarProducto", e);
@@ -324,4 +330,20 @@ public class DespachoIslaDetalleProductoController {
 			}
 			  return retorno;
 		}
+	 
+	@RequestMapping(value = "/listarCompartimientosUnidadSupervisadaProductoManguera", method = RequestMethod.POST)
+	public @ResponseBody  Map<String, Object> listarCompartimientosUnidadSupervisadaProductoManguera(Long idUnidadSupervisada, Long idProducto){
+		List<GenericBeanDTO> result = null;
+		Map<String,Object> resultado = new HashMap<String, Object>();
+		try {
+			result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoMangueraBean(idUnidadSupervisada, idProducto);
+			resultado.put("resultado", ConstantesWeb.SUCCESS);
+		} catch (Exception ex) {
+			log.error("Ocurró un error al procesar el RequestMapping /almacenamiento/listarCompartimientosUnidadSupervisadaProductoManguera", ex);
+			resultado.put("resultado", ConstantesWeb.ERROR);
+		}
+		resultado.put("lista", result);
+		return resultado;
+	}
+	
 }

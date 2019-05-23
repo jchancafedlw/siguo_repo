@@ -14,20 +14,11 @@
 package gob.osinergmin.siguoweb.service;
 
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaProductoDTO;
-import gob.osinergmin.mdicommon.domain.dto.IslaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
-
-import gob.osinergmin.siguoweb.domain.PghDetalleIsla;
-import gob.osinergmin.siguoweb.service.exception.DetalleIslaException;
-import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
-import gob.osinergmin.siguoweb.service.exception.IslaException;
-
-import gob.osinergmin.mdicommon.domain.dto.DetalleIslaDTO;
-import gob.osinergmin.mdicommon.domain.ui.DetalleIslaFilter;
 import gob.osinergmin.mdicommon.domain.ui.DetalleIslaProductoFilter;
+import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
 
 import java.util.List;
-//import java.util.Map;
 import java.util.Map;
 
 public interface DetalleIslaProductoService {
@@ -36,5 +27,4 @@ public interface DetalleIslaProductoService {
 	public Map<String,Object> guardarDetalleIslaProducto(DetalleIslaProductoDTO detalleIslaProductoDTO, UsuarioDTO usuarioDTO) throws DetalleIslaProductoException;
 	public DetalleIslaProductoDTO eliminarProducto(Long idProducto, UsuarioDTO usuario) throws DetalleIslaProductoException;
 
-	
 }

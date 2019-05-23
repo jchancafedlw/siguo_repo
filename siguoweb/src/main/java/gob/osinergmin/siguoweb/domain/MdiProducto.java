@@ -5,9 +5,11 @@
  */
 package gob.osinergmin.siguoweb.domain;
 
-import java.io.Serializable;
-import java.util.Date;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
+
 import java.util.List;
+
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -16,15 +18,11 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType;
 import javax.validation.constraints.NotNull;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.bind.annotation.XmlTransient;
@@ -53,9 +51,86 @@ import javax.xml.bind.annotation.XmlTransient;
     @NamedQuery(name = "MdiProducto.findByNivel", query = "SELECT m FROM MdiProducto m WHERE m.nivel = :nivel"),
     @NamedQuery(name = "MdiProducto.findByEstado", query = "SELECT m FROM MdiProducto m WHERE m.estado = :estado"),
     @NamedQuery(name = "MdiProducto.findByIdentificador", query = "SELECT m FROM MdiProducto m WHERE m.identificador = :identificador "),
-    @NamedQuery(name = "MdiProducto.findByEstadoCilindro", query = "SELECT m FROM MdiProducto m WHERE m.codigo=52 and m.estado = :estado")})
+    @NamedQuery(name = "MdiProducto.findByEstadoCilindro", query = "SELECT m FROM MdiProducto m WHERE m.codigo=52 and m.estado = :estado"),
+    @NamedQuery(name = MdiProducto.GET_PRODUCTOS, query = "SELECT t FROM MdiProducto t WHERE :estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado"),
+    @NamedQuery(name = MdiProducto.GET_ALL_BY_NAME_AND_STATE, query = "SELECT t FROM MdiProducto t " +
+    																  "WHERE (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) " +
+    																  "AND " +
+																	  "( " +
+																	  "(:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreLargo, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																	  "OR (:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreCorto, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																	  ") " 
+    															      ),
+    @NamedQuery(name = MdiProducto.GET_ACTIVE_BY_UNIDAD_SUPERVISADA, query = "SELECT t FROM MdiProducto t " +
+																			 "WHERE t.idProducto.idProducto IN " +
+																			 "( " +
+																			 "	SELECT pc.idProducto " +
+																			 "	FROM PghProductoXCompartimiento pc " +
+																			 "	WHERE pc.idCompartimiento.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																			 "	AND pc.idCompartimiento.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			 "	AND pc.idCompartimiento.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																			 "	AND pc.idCompartimiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			 "	AND pc.idCompartimiento.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																			 "	AND pc.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																			 "	AND pc.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																			 ") " +
+																			 "ORDER BY t.nombreLargo "
+																			 ),
+	@NamedQuery(name = MdiProducto.GET_ALL_BY_UNIDAD_SUPERVISADA, query = "SELECT t FROM MdiProducto t " +
+																	      "WHERE t.idProducto.idProducto IN " +
+																	      "( " +
+																	      " SELECT pc.idProducto " +
+																	      " FROM PghProductoXCompartimiento pc " +
+																	      " WHERE pc.idCompartimiento.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																	      ") " +
+																	      "ORDER BY t.nombreLargo "
+																	   	  ),
+	@NamedQuery(name = MdiProducto.GET_ACTIVE_BY_NAME_AND_UNIDAD_SUPERVISADA, query = "SELECT t FROM MdiProducto t " +
+																					  "WHERE t.idProducto.idProducto IN " +
+																					  "( " +
+																					  "	SELECT pc.idProducto " +
+																					  "	FROM PghProductoXCompartimiento pc " +
+																					  "	WHERE pc.idCompartimiento.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																					  "AND " +
+																					  "( " +
+																					  "(:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreLargo, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																					  "OR (:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreCorto, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																					  ") " +
+																					  "	AND pc.idCompartimiento.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																					  "	AND pc.idCompartimiento.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+																					  "	AND pc.idCompartimiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																					  "	AND pc.idCompartimiento.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																					  "	AND pc.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+																					  "	AND pc.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+																					  ") " +
+																					  "ORDER BY t.nombreLargo "
+																					  ),
+	@NamedQuery(name = MdiProducto.GET_ALL_BY_NAME_AND_UNIDAD_SUPERVISADA, query = "SELECT t FROM MdiProducto t " +
+																			       "WHERE t.idProducto.idProducto IN " +
+																			       "( " +
+																			       " SELECT pc.idProducto " +
+																			       " FROM PghProductoXCompartimiento pc " +
+																			       " WHERE pc.idCompartimiento.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+																			       ") " +
+																			       "AND " +
+																				   "( " +
+																				   "(:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreLargo, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																				   "OR (:nombreProducto IS NULL OR UPPER(CONVERT(t.nombreCorto, 'US7ASCII')) LIKE '%' || UPPER(CONVERT(:nombreProducto, 'US7ASCII')) || '%') " +
+																				   ") " +
+																			       "ORDER BY t.nombreLargo "
+																			   	   )
+})
 public class MdiProducto extends Auditoria {
+	
     private static final long serialVersionUID = 1L;
+    
+    public static final String GET_PRODUCTOS = "MdiProducto.getProductos";
+    public static final String GET_ALL_BY_NAME_AND_STATE = "MdiProducto.getAllByNameAndState";
+    public static final String GET_ACTIVE_BY_UNIDAD_SUPERVISADA = "MdiProducto.getActiveByUnidadSupervisada";
+    public static final String GET_ALL_BY_UNIDAD_SUPERVISADA = "MdiProducto.getAllByUnidadSupervisada";
+    public static final String GET_ACTIVE_BY_NAME_AND_UNIDAD_SUPERVISADA = "MdiProducto.getActiveByNameAndUnidadSupervisada";
+    public static final String GET_ALL_BY_NAME_AND_UNIDAD_SUPERVISADA = "MdiProducto.getAllByNameAndUnidadSupervisada";
+    
     @Id
     @Basic(optional = false)
     @NotNull
@@ -77,6 +152,8 @@ public class MdiProducto extends Auditoria {
     @Basic(optional = false)
     @Column(name = "NIVEL")
     private int nivel;
+    @Column(name = "CO_COLOR", nullable = true, length = 7)
+    private String codigoColor;
     @Basic(optional = false)
     @Column(name = "ESTADO")
     private String estado;
@@ -129,6 +206,14 @@ public class MdiProducto extends Auditoria {
         this.nivel = nivel;
         this.estado = estado;
     }
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(idProducto.toString());
+    	genericBeanDTO.setValueCode(codigoColor);
+    	genericBeanDTO.setLabel(nombreLargo);
+    	return genericBeanDTO;
+    }
 
     public String getDedicado() {
         return dedicado;
@@ -178,7 +263,15 @@ public class MdiProducto extends Auditoria {
         this.nivel = nivel;
     }
 
-    public String getEstado() {
+    public String getCodigoColor() {
+		return codigoColor;
+	}
+
+	public void setCodigoColor(String codigoColor) {
+		this.codigoColor = codigoColor;
+	}
+
+	public String getEstado() {
         return estado;
     }
 

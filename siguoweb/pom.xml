@@ -6,29 +6,32 @@
 	<version>1.0.0-SNAPSHOT</version>
 	<name>${artifactId} ${version}</name>
 	<url>http://www.osinerg.gob.pe</url>
-	<packaging>war</packaging>	
+	<packaging>war</packaging>
+	
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<nexus.url>http://developer.osinerg.gob.pe/nexus/content/groups/public</nexus.url>
+		<java.source.version>1.6</java.source.version>
+		<maven.compiler.plugin.version>2.3.2</maven.compiler.plugin.version>
 		<spring.version>3.1.0.RELEASE</spring.version>
-		<cxf.version>2.6.10</cxf.version>		
+		<cxf.version>2.6.10</cxf.version>
+		<mdi.common.version>1.1.31</mdi.common.version>
+        <security-utils.version>1.0.0</security-utils.version>	
 	</properties>
-	<profiles>
-		<profile>
-		  <id>siguo</id>
-		  <repositories>
-		   <repository>
-			  <id>nexus</id>
-			  <url>http://developer.osinerg.gob.pe/nexus/content/repositories/releases/</url>
-			</repository>
-		</repositories>
-		</profile>
-   </profiles>
+	
+    <repositories>
+		<repository>
+			<id>osinergmin</id>
+			<url>${nexus.url}</url>
+		</repository>
+	</repositories>
+	
 	<dependencies>
 		<!-- mdicommon -->
 		<dependency>
 			<groupId>gob.osinergmin</groupId>
 			<artifactId>mdicommon</artifactId>
-			<version>1.1.20</version>
+			<version>${mdi.common.version}</version>
 		</dependency>
 		<!-- mdicommon -->
 		<dependency>
@@ -882,6 +885,11 @@
             <artifactId>dom4j</artifactId>
             <version>1.6.1</version>
         </dependency>
+        <dependency>
+			<groupId>pe.gob.osinergmin</groupId>
+			<artifactId>security-utils</artifactId>
+			<version>${security-utils.version}</version>
+		</dependency>
     </dependencies>    
     <build>
 		<finalName>${artifactId}</finalName>
@@ -889,10 +897,11 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<version>2.0.2</version>
+				<version>${maven.compiler.plugin.version}</version>
 				<configuration>
-					<source>1.6</source>
-					<target>1.6</target>
+					<source>${java.source.version}</source>
+					<target>${java.source.version}</target>
+					<encoding>${project.build.sourceEncoding}</encoding>
 				</configuration>
 			</plugin>
 		</plugins>

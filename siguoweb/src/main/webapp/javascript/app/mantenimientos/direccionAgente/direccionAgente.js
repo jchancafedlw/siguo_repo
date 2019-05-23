@@ -217,3 +217,169 @@ $(function(){
 	boton.closeDialog();
 	direccionAgente.inicio();
 });
+
+var map = null;
+var markerStart = null;
+var markers = [];	
+
+function initMap() {
+	var coordinate = {lat: -10.206251, lng: -75.638710};
+	
+	mapV = document.getElementById('map');
+	
+	map = new google.maps.Map(mapV, {
+       center: coordinate,
+       zoom: 5,
+       mapTypeId: 'roadmap',
+       disableDefaultUI: true
+    });
+	
+    markerStart = new google.maps.Marker({
+        position: coordinate,
+        draggable: true,
+        animation: google.maps.Animation.DROP,
+        map: map
+    });
+    
+    setCoordinate(markerStart);
+    
+    initAutocomplete();
+    
+    var latitud = $('#txtPuntoX').val();
+	var longitud = $('#txtPuntoY').val();
+	if(latitud != '' && longitud != ''){
+		initMarker(latitud, longitud, true);
+	}
+    
+    $('#txtPuntoX, #txtPuntoY').change(function() {
+    	var latitud = $('#txtPuntoX').val();
+    	var longitud = $('#txtPuntoY').val();
+    	if(latitud != '' && longitud != ''){
+    		initMarker(latitud, longitud, true);
+    	}
+	}); 
+    
+    $("#dialogMantenimientoDireccionAgente").dialog({
+    	close: function( event, ui ) {
+	    	eliminarMarkers();
+	    	$("#mapaGoogle").hide();
+    	}
+    }); 
+    
+}
+
+function initAutocomplete() {
+    // Create the search box and link it to the UI element.
+    var input = document.getElementById('pac-input');
+    var searchBox = new google.maps.places.SearchBox(input);
+    map.controls[google.maps.ControlPosition.TOP_LEFT].push(input);
+
+    // Bias the SearchBox results towards current map's viewport.
+    map.addListener('bounds_changed', function() {
+      searchBox.setBounds(map.getBounds());
+    });
+
+    // Listen for the event fired when the user selects a prediction and retrieve
+    // more details for that place.
+    searchBox.addListener('places_changed', function() {
+      var places = searchBox.getPlaces();
+
+      if (places.length == 0) {
+        return;
+      }
+      
+      markerStart.setMap(null);
+      
+      // Clear out the old markers.
+      eliminarMarkers();
+      markers = [];
+
+      // For each place, get the icon, name and location.
+      var bounds = new google.maps.LatLngBounds();
+      places.forEach(function(place) {
+        if (!place.geometry) {
+          console.log("Returned place contains no geometry");
+          return;
+        }
+        var icon = {
+          url: place.icon,
+          size: new google.maps.Size(71, 71),
+          origin: new google.maps.Point(0, 0),
+          anchor: new google.maps.Point(17, 34),
+          scaledSize: new google.maps.Size(25, 25)
+        };
+        
+        // creates a draggable marker to the given coords
+        var vMarker = new google.maps.Marker({
+            map: map,
+            position: place.geometry.location,
+            draggable: true,
+            animation: google.maps.Animation.DROP
+          });
+     	// Create a marker for each place.
+        markers.push(vMarker);
+
+        if (place.geometry.viewport) {
+          // Only geocodes have viewport.
+          bounds.union(place.geometry.viewport);
+        } else {
+          bounds.extend(place.geometry.location);
+        }
+        
+        //Set Coordinate of marker
+        setCoordinate(vMarker);
+
+        // centers the map on markers coords
+        map.setCenter(vMarker.position);
+
+        // adds the marker on the map
+        vMarker.setMap(map);
+      });
+      map.fitBounds(bounds);
+  });
+}
+  
+function setCoordinate(marker){
+	if(marker == null){
+	    markerStart.setMap(map);
+	    marker = markerStart;
+	    map.setZoom(5);
+	}
+	// adds a listener to the marker
+    // gets the coords when drag event ends
+    // then updates the input with the new coords
+	map.panTo(marker.position);
+    google.maps.event.addListener(marker, 'dragend', function (evt) {
+        $("#txtPuntoX").val(evt.latLng.lat().toFixed(6));
+        $("#txtPuntoY").val(evt.latLng.lng().toFixed(6));
+        map.panTo(evt.latLng);
+    });
+    marker.addListener('click', function(evt) {
+        $("#txtPuntoX").val(evt.latLng.lat().toFixed(6));
+        $("#txtPuntoY").val(evt.latLng.lng().toFixed(6));
+        map.panTo(evt.latLng);
+    });  
+}
+
+function initMarker(latitud, longitud, eliminarMark){
+	if(eliminarMark){
+		eliminarMarkers();
+	}
+	markers = [];
+	map.setZoom(5);
+	var markerIni = new google.maps.Marker({
+        position: {lat: parseFloat(latitud), lng: parseFloat(longitud)},
+        draggable: true,
+        animation: google.maps.Animation.DROP,
+        map: map
+    });
+	markers.push(markerIni);
+	markerStart.setMap(null);
+	setCoordinate(markerIni);
+}
+
+function eliminarMarkers(){
+	markers.forEach(function(marker) {
+	    marker.setMap(null);
+	});
+}

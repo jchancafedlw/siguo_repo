@@ -16,8 +16,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 @NamedQueries({
     @NamedQuery(name = "FiltroTipoSolicitudXEstadoPhGnvGlp.findByFilterXEstado", query = "SELECT f FROM FiltroTipoSolicitudXEstadoPhGnvGlp f  where f.estado =:estado and f.tipoPrueba =:tipoRevisionSolicitud"),                           
     @NamedQuery(name = "FiltroTipoSolicitudXEstadoPhGnvGlp.findByFilterIdActividad", query = "SELECT f FROM FiltroTipoSolicitudXEstadoPhGnvGlp f where f.idActividad = :idAgenteInstalacion and f.estado = :estado and f.tipoPrueba = :tipoRevisionSolicitud and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),
-    @NamedQuery(name = "FiltroTipoSolicitudXEstadoPhGnvGlp.findByFilterUnidSup", query = "SELECT f FROM FiltroTipoSolicitudXEstadoPhGnvGlp f where f.estado =:estado and f.tipoPrueba =:tipoRevisionSolicitud and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento"),
-	
+    @NamedQuery(name = "FiltroTipoSolicitudXEstadoPhGnvGlp.findByFilterUnidSup", query = "SELECT f FROM FiltroTipoSolicitudXEstadoPhGnvGlp f where f.estado =:estado and f.tipoPrueba =:tipoRevisionSolicitud and upper(f.codigoOsinergmin) LIKE :codigoOsinerg and upper(f.ruc) LIKE :ruc and upper(f.razonSocial) LIKE :nombreUnidad and upper(f.registroHidrocarburo) LIKE :registroHidrocarburos and upper(f.distrito) LIKE :distrito and upper(f.provincia) LIKE :provincia and upper(f.departamento) LIKE :departamento")
 })
 public class FiltroTipoSolicitudXEstadoPhGnvGlp {
 

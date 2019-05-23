@@ -6,6 +6,15 @@ public class ProductoUnidadSupervisadaDTO {
     private Long idProducto;
     private String estado;
 
+    public ProductoUnidadSupervisadaDTO(){
+    	
+    }
+    
+    public ProductoUnidadSupervisadaDTO(Long idUnidadSupervisada, Long idProducto){
+		this.idUnidadSupervisada = idUnidadSupervisada;
+		this.idProducto = idProducto;
+	}
+    
     public Long getIdUnidadSupervisada() {
 	return idUnidadSupervisada;
     }

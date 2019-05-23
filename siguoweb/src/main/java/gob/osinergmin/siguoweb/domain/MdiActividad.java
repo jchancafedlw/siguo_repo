@@ -53,8 +53,7 @@ import org.codehaus.jackson.annotate.JsonIgnore;
         
 		// SYCTEL-ASS
         @NamedQuery(name = "MdiActividad.findAll2", query = "SELECT m FROM MdiActividad m WHERE m.estado=:estado order by m.nombre"),
-        @NamedQuery(name = "MdiActividad.countAll", query = "SELECT count(m.idActividad) FROM MdiActividad m WHERE m.estado=:estado"),
-      
+        @NamedQuery(name = "MdiActividad.countAll", query = "SELECT count(m.idActividad) FROM MdiActividad m WHERE m.estado=:estado")
 })
 public class MdiActividad extends Auditoria {
     private static final long serialVersionUID = 1L;

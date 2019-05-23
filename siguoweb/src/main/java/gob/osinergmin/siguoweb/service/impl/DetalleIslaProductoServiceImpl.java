@@ -14,52 +14,37 @@
 package gob.osinergmin.siguoweb.service.impl;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaDTO;
 import gob.osinergmin.mdicommon.domain.dto.DetalleIslaProductoDTO;
-import gob.osinergmin.mdicommon.domain.dto.IslaDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
-import gob.osinergmin.mdicommon.domain.ui.DetalleIslaFilter;
 import gob.osinergmin.mdicommon.domain.ui.DetalleIslaProductoFilter;
-import gob.osinergmin.mdicommon.domain.ui.IslaFilter;
 import gob.osinergmin.siguoweb.domain.PghDetalleIsla;
 import gob.osinergmin.siguoweb.domain.PghDetalleIslaXProducto;
-import gob.osinergmin.siguoweb.domain.PghIsla;
-import gob.osinergmin.siguoweb.domain.builder.DetalleIslaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleIslaProductoBuilder;
-import gob.osinergmin.siguoweb.domain.builder.IslaBuilder;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.DetalleIslaProductoService;
 import gob.osinergmin.siguoweb.service.DetalleIslaService;
-import gob.osinergmin.siguoweb.service.IslaService;
-import gob.osinergmin.siguoweb.service.UnidadMedidaService;
+import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
-import gob.osinergmin.siguoweb.service.exception.DetalleIslaException;
-import gob.osinergmin.siguoweb.service.exception.DetalleIslaProductoException;
-import gob.osinergmin.siguoweb.service.exception.IslaException;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javax.inject.Inject;
 import javax.persistence.Query;
 
-//import oracle.jdbc.OracleTypes;
-
-import org.jfree.util.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.aop.ThrowsAdvice;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
-
-import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 	
 
-	@Service("DetalleIslaProductoService")
-	public class DetalleIslaProductoServiceImpl implements DetalleIslaProductoService{
+@Service("DetalleIslaProductoService")
+public class DetalleIslaProductoServiceImpl implements DetalleIslaProductoService{
 	
 		private static final Logger LOG = LoggerFactory.getLogger(DetalleIslaProductoServiceImpl.class);
 		
@@ -72,8 +57,6 @@ import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 		@Inject
 		private  CrudService crud;
 		
-		@Inject
-		private UnidadMedidaService unidadMedidaService;
 		
 		@Override
 		@Transactional(readOnly=true)
@@ -269,5 +252,5 @@ import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 			
 			return detalleproductoDTO;
 		}
-	
-	}
+
+}

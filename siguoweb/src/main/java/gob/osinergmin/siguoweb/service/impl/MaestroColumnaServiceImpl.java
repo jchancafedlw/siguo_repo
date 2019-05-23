@@ -1,17 +1,5 @@
 package gob.osinergmin.siguoweb.service.impl;
 
-import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
-import gob.osinergmin.mdicommon.domain.in.ObtenerMaestrosColumnaInRO;
-import gob.osinergmin.mdicommon.domain.out.ObtenerMaestrosColumnaOutRO;
-import gob.osinergmin.mdicommon.remote.MaestroColumnaEndpoint;
-import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
-import gob.osinergmin.siguoweb.exception.WebServiceException;
-import gob.osinergmin.siguoweb.service.MaestroColumnaService;
-import gob.osinergmin.siguoweb.service.builderWS.MaestroColumnaWSBuilder;
-import gob.osinergmin.siguoweb.service.exception.EmpresaSupervisadaException;
-import gob.osinergmin.siguoweb.service.exception.MaestroColumnaException;
-import gob.osinergmin.siguoweb.util.Constantes;
-
 import java.util.List;
 
 import javax.inject.Inject;
@@ -19,7 +7,16 @@ import javax.inject.Inject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
+
+import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
+import gob.osinergmin.mdicommon.domain.in.ObtenerMaestrosColumnaInRO;
+import gob.osinergmin.mdicommon.domain.out.ObtenerMaestrosColumnaOutRO;
+import gob.osinergmin.mdicommon.remote.MaestroColumnaEndpoint;
+import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
+import gob.osinergmin.siguoweb.service.MaestroColumnaService;
+import gob.osinergmin.siguoweb.service.builderWS.MaestroColumnaWSBuilder;
+import gob.osinergmin.siguoweb.service.exception.MaestroColumnaException;
+import gob.osinergmin.siguoweb.util.Constantes;
 
 @Service("MaestroColumnaService")
 public class MaestroColumnaServiceImpl implements MaestroColumnaService{
@@ -83,6 +80,35 @@ public class MaestroColumnaServiceImpl implements MaestroColumnaService{
 		return maestroView;
 	}
 
+	@Override
+	public MaestroColumnaViewDTO buscarDominioUnico(String dominio) throws MaestroColumnaException{
+		List<MaestroColumnaViewDTO> listaColumna = null;
+		MaestroColumnaViewDTO maestroColumnaViewDTO = null;
+		try{
+			LOG.info("inicio buscarDominioUnico");
+			ObtenerMaestrosColumnaInRO peticion = new ObtenerMaestrosColumnaInRO();
+			peticion.setDominio(dominio);
+			peticion.setAplicacion(Constantes.APPLICACION);
+			ObtenerMaestrosColumnaOutRO response = maestroColumnaEndpoint.obtenerMaestrosColumna(peticion);
+			if(response!=null && BaseConstantesOutBean.SUCCESS.equals(response.getCodigoResultado())){
+				listaColumna =  MaestroColumnaWSBuilder.getListMaestroColumnaBO(response.getListaColumnas());
+				if(listaColumna != null && listaColumna.size() > 0) {
+					maestroColumnaViewDTO = listaColumna.get(0);
+				}
+			}else{
+				throw new MaestroColumnaException("Error al consumir web service buscarTodos " + response.getMensaje());
+			}
+			LOG.info("fin buscarDominioUnico");
+		}catch(MaestroColumnaException ex){
+			LOG.error("error buscarTodos", ex);
+			throw ex;
+		}catch(Exception ex){
+			LOG.error("error buscarDominioUnico", ex);
+			throw new MaestroColumnaException(ex);
+		}		
+		return maestroColumnaViewDTO;
+	}
+	
 	@Override
 	public MaestroColumnaViewDTO buscarPorParametros(String dominio,
 			String codigo, int maxresults) throws MaestroColumnaException {

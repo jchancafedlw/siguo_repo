@@ -15,33 +15,41 @@
 package gob.osinergmin.siguoweb.service.impl;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.builder.MaestroColumnaBuilder;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.service.exception.MaestroColumnaException;
 import gob.osinergmin.siguoweb.util.Constantes;
+import gob.osinergmin.common.util.QueryParameter;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
 import gob.osinergmin.mdicommon.domain.in.ObtenerMaestrosColumnaInRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerMaestrosColumnaOutRO;
 import gob.osinergmin.mdicommon.remote.MaestroColumnaEndpoint;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import javax.inject.Inject;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service("maestroColumnaServiceNeg")
+@Transactional(rollbackFor = Exception.class)
 public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
     private static final Logger LOG = LoggerFactory.getLogger(MaestroColumnaServiceNegImpl.class);
     
     @Inject
     private MaestroColumnaEndpoint maestroColumnaEndpoint;
-    
     @Inject
-	private CrudService crudService;   
+	private CrudService crudService;
+    @Inject	
+	private gob.osinergmin.siguoweb.service.common.CrudService crud;
     
     @Override
     @Transactional(readOnly=true)
@@ -202,4 +210,59 @@ public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
 		return maestroColumnaDTO;
 	}
 	/* OSINE_SFS-598 - RSIS 8 - Fin */
+	
+	@Override
+	public List<GenericBeanDTO> listarDatosGenericosBean(String aplicacion, String dominioDatosGenericos, String estadoDatoGenerico, String ordenDatoGenerico) throws Exception{
+    	List<GenericBeanDTO> datosGenericos = new ArrayList<GenericBeanDTO>();
+
+    	if(estadoDatoGenerico != null && estadoDatoGenerico.equals(Constantes.ESTADO_TODOS)){
+    		estadoDatoGenerico = null;
+    	}
+    	
+    	List<MdiMaestroColumna> results = (List<MdiMaestroColumna>)crud.findByNamedQuery(MdiMaestroColumna.GET_DATOS_GENERICOS,
+    			QueryParameter.with("aplicacion", aplicacion)
+    			.and("dominio", dominioDatosGenericos)
+    			.and("estado", estadoDatoGenerico)
+    			.parameters(), 
+    			null, null, ordenDatoGenerico, null);
+    	
+    	if(results != null && results.size() > 0){
+    		for(MdiMaestroColumna maestroColumna : results){
+    			datosGenericos.add(maestroColumna.getGenericBeanDTO());
+    		}
+    	}
+    	
+    	return datosGenericos;
+    }
+	
+	@Override
+    public MaestroColumnaDTO obtenerDatoGenerico(Long idMaestroColumna) throws Exception{
+		MaestroColumnaDTO maestroColumnaDTO = null;
+        if(idMaestroColumna != null){
+        	MdiMaestroColumna mdiMaestroColumna = crud.find(idMaestroColumna, MdiMaestroColumna.class);
+        	maestroColumnaDTO = mdiMaestroColumna.getMaestroColumnaDTO();
+        }
+    	return maestroColumnaDTO;
+    }
+	
+	@Override
+    public MaestroColumnaDTO obtenerDatoGenerico(String aplicacion, String dominioDatosGenericos, String codigoDatoGenerico) throws Exception{
+		MaestroColumnaDTO maestroColumnaDTO = null;
+        if(aplicacion != null && !aplicacion.equals("") && dominioDatosGenericos != null && !dominioDatosGenericos.equals("") && codigoDatoGenerico != null && !codigoDatoGenerico.equals("")){
+        	List<MdiMaestroColumna> results = (List<MdiMaestroColumna>)crud.findByNamedQuery(MdiMaestroColumna.GET_BY_CODIGO,
+        			QueryParameter.with("aplicacion", aplicacion)
+        			.and("dominio", dominioDatosGenericos)
+        			.and("codigo", codigoDatoGenerico)
+        			.and("estado", Constantes.ESTADO_ACTIVO)
+        			.parameters(), 
+        			null, null, null, null);
+        	
+        	if(results != null && results.size() > 0){
+        		MdiMaestroColumna mdiMaestroColumna = results.get(0);
+            	maestroColumnaDTO = mdiMaestroColumna.getMaestroColumnaDTO();
+        	}
+        }
+    	return maestroColumnaDTO;
+    }
+	
 }

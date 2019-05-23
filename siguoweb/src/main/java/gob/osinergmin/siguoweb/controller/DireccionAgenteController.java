@@ -12,12 +12,6 @@
 * 
 */
 package gob.osinergmin.siguoweb.controller;
-import java.net.Inet4Address;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 import gob.osinergmin.mdicommon.domain.dto.CoordenadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
@@ -35,18 +29,24 @@ import gob.osinergmin.siguoweb.service.UbigeoService;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
+import java.net.Inet4Address;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
 
-import org.eclipse.jetty.util.log.Log;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Controller
 @RequestMapping("/direccionAgente")
@@ -62,6 +62,9 @@ public class DireccionAgenteController {
 	
 	@Inject
 	private UbigeoService ubigeoService;
+	
+	@Value("${key.api.google.maps}")
+	private String KEY_API_GOOGLE_MAPS;
 	
 	@RequestMapping(value = "/abrirDireccionAgente", method = RequestMethod.GET)
 	public String abrirDireccionAgente(Long idUnidadSupervisada, Model model, HttpSession sesion) {				
@@ -116,6 +119,7 @@ public class DireccionAgenteController {
             model.addAttribute("listaTipoDireccion", listaTipoDireccion);
             model.addAttribute("listaTipoCoordenada", listaTipoCoordenada);
 			model.addAttribute("accionDireccionUnidadSupervisada", accion);
+			model.addAttribute("keyApiGoogleMaps", KEY_API_GOOGLE_MAPS);
         	model.addAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA));
 		} catch (Exception ex) {
 			log.error("", ex);

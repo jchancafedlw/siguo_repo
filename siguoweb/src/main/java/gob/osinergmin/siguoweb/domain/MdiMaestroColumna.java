@@ -14,6 +14,9 @@
 
 package gob.osinergmin.siguoweb.domain;
 
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -44,10 +47,26 @@ import javax.xml.bind.annotation.XmlRootElement;
                     "WHERE mc.dominio = :dominio " +
                     "and mc.aplicacion = :aplicacion " +
                     "and mc.descripcion= :descripcion " +
-                    "and mc.estado='1' order by mc.descripcion ")
+                    "and mc.estado='1' order by mc.descripcion "),
+    @NamedQuery(name = MdiMaestroColumna.GET_DATOS_GENERICOS, query = "SELECT t FROM MdiMaestroColumna t " +
+    																  "WHERE t.dominio = :dominio " +
+    																  "AND t.aplicacion = :aplicacion " +
+    																  "AND (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) "
+    																  ),
+    @NamedQuery(name = MdiMaestroColumna.GET_BY_CODIGO, query = "SELECT t FROM MdiMaestroColumna t " +
+    															"WHERE t.dominio = :dominio " +
+    															"AND t.codigo = :codigo " +
+    															"AND t.aplicacion = :aplicacion " +
+    															"AND (:estado IS NULL OR t.estado IS NULL OR t.estado = '' || :estado) "
+    															)
 })
 public class MdiMaestroColumna extends Auditoria {
+	
 	private static final long serialVersionUID = 1L;
+	
+	public static final String GET_DATOS_GENERICOS = "MdiMaestroColumna.getDatosGenericos";
+	public static final String GET_BY_CODIGO = "MdiMaestroColumna.getByCodigo";
+	
 	@Size(max = 200)
     @Column(name = "DESCRIPCION")
     private String descripcion;
@@ -93,6 +112,25 @@ public class MdiMaestroColumna extends Auditoria {
     public MdiMaestroColumna(Long idMaestroColumna,String descripcion) {
         this.idMaestroColumna = idMaestroColumna;
         this.descripcion = descripcion;
+    }
+    
+    public MaestroColumnaDTO getMaestroColumnaDTO(){
+    	MaestroColumnaDTO maestroColumnaDTO = new MaestroColumnaDTO();
+    	maestroColumnaDTO.setIdMaestroColumna(idMaestroColumna);
+    	maestroColumnaDTO.setCodigo(codigo);
+    	maestroColumnaDTO.setDominio(dominio);
+    	maestroColumnaDTO.setAplicacion(aplicacion);
+    	maestroColumnaDTO.setDescripcion(descripcion);
+    	maestroColumnaDTO.setEstado(estado);
+    	return maestroColumnaDTO;
+    }
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(idMaestroColumna.toString());
+    	genericBeanDTO.setValueCode(codigo);
+    	genericBeanDTO.setLabel(descripcion);
+    	return genericBeanDTO;
     }
     
     public String getDescripcion() {

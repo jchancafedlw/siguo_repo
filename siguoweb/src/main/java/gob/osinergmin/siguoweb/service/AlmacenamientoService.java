@@ -3,16 +3,15 @@ package gob.osinergmin.siguoweb.service;
 import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
-import gob.osinergmin.mdicommon.domain.dto.TanqueDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.exception.AlmacenamientoException;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /**
  * Clase de servicio local para almacenamiento
@@ -105,6 +104,11 @@ public interface AlmacenamientoService {
 	 * @throws AlmacenamientoException
 	 */
 	public Long eliminarCompartimiento(Long idCompartimiento, UsuarioViewDTO usuario) throws AlmacenamientoException;
-	
+
+	public CompartimientoDTO getCompartimientoById(Long idCompartimiento);
+
+	public AlmacenamientoDTO getAlmacenamientoById(Long idAlmacenamiento);
+
+	public Set<String> getSetAplicaPruebaHermeticidad();
 
 }

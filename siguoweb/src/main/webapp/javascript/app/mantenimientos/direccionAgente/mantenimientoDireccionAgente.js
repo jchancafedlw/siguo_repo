@@ -145,7 +145,9 @@ var mantDireccionAgente = (function(){
 			        $('#txtNorthingPunto').attr("validate","[O]");
 			        $('#txtEastingPunto').prop("disabled", false);
 					$('#txtEastingPunto').attr('readonly', false);
-			        $('#txtEastingPunto').attr("validate","[O]");       
+			        $('#txtEastingPunto').attr("validate","[O]");   
+			        
+			        $("#mapaGoogle").hide();
 		     } else if($('input[name=tipoCoordenada]:checked').attr('codigo') == constant.tipoCoordenada.geo){
 		       $('#txtPuntoX').prop("disabled", false);
 		        $('#txtPuntoX').attr('readonly', false);
@@ -171,7 +173,9 @@ var mantDireccionAgente = (function(){
 				$('#txtZonaPunto').val("");
 				$('#txtBandaPunto').val("");
 				$('#txtNorthingPunto').val("");
-				$('#txtEastingPunto').val("");*/	
+				$('#txtEastingPunto').val("");*/
+				
+				$("#mapaGoogle").show();
 		     }
 		  } else {
 			    $('#txtPuntoX').prop("disabled", true);
@@ -190,7 +194,8 @@ var mantDireccionAgente = (function(){
 				$('#txtNorthingPunto').attr('readonly', true);
 				$('#txtEastingPunto').removeAttr("validate"); 
 		        $('#txtEastingPunto').attr("disabled", true);
-				$('#txtEastingPunto').attr('readonly', true);	  
+				$('#txtEastingPunto').attr('readonly', true);
+				$("#mapaGoogle").hide();
 		  }	  
 	}
 	

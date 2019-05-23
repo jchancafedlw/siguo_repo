@@ -17,15 +17,15 @@ var cilindroCl = {
 			$("link[href*='bootstrap.min.css']").remove();
 
 			var colNames = [
-				"idCilindroCl", "Nº Cilindro","Capacidad de Cilindro", "Estado" 
+				"idGrupoCilindroCl", "Cantidad", "Producto", "Capacidad Total"
 			];
 			var colModel = [
-				{ name : "idCilindroCl", width : 90, sortable : false, hidden: true, align : "center" },
-				{ name : "numero", width : 100, sortable : false, hidden: false, align : "center" },
-				{ name : "capacidad", width : 200, sortable : false, hidden: false, align : "center" },
-				{ name : "idTipoEstado.descripcion", width : 140, sortable : false, hidden: false, align : "center" }
+				{ name : "idGrupoCilindroCl", width : 90, sortable : false, hidden: true, align : "center" },
+				{ name : "cantidad", width : 100, sortable : false, hidden: false, align : "center" },
+				{ name : "idProducto.nombreLargo", width : 200, sortable : false, hidden: false, align : "center" },
+				{ name : "capacidadTotal", width : 140, sortable : false, hidden: false, align : "center" }
 			];
-			var url = baseURL + "pages/cilindroCl/buscarCilindroCl";
+			var url = baseURL + "pages/grupoCilindroCl/buscarGrupoCilindroCl";
 			var postData = {
 					idUnidadSupervisada: $('#IdUnidadSupervisada').val()
 				};
@@ -98,7 +98,7 @@ var cilindroCl = {
 		abrirDialogMantenimiento: function(accion, rowId, gridId){
 			var tipoAlmacenamiento = "Cilindro de CL";
 			var titleDialog;
-			var url = baseURL + "pages/cilindroCl/abrirMantenimientoCilindroCl";
+			var url = baseURL + "pages/grupoCilindroCl/abrirMantenimientoGrupoCilindroCl";
 			var row = $("#" + gridId).jqGrid("getRowData", rowId);
             switch (accion) {
                 case constant.accion.insertar:
@@ -116,7 +116,7 @@ var cilindroCl = {
             }
             var data = {
                 accion: accion,
-                idCilindroCl: row.idCilindroCl
+                idGrupoCilindroCl: row.idGrupoCilindroCl
             };
 	        $.ajax({
 	            url:url,
@@ -126,7 +126,7 @@ var cilindroCl = {
 	            beforeSend:loading.open,
 	            success:function(data){
 	                loading.close();
-                    $('#idCilindroClSel').val(row.idCilindroCl);
+                    $('#idGrupoCilindroClSel').val(row.idGrupoCilindroCl);
 	                $("#dialogMantenimientoCilindroCl").html(data);
 	    			$('#dialogMantenimientoCilindroCl').dialog({
 	    				resizable: false,
@@ -145,18 +145,14 @@ var cilindroCl = {
                     switch (accion) {
                         case constant.accion.insertar:
                             $('#btnEditarMantenimiento').parent().addClass('d-none');
-                            $('#numero').val($('#correlativoCilindroCl').val());
-                            $('#idTipoEstado').attr('disabled', true);
                             break;
                         case constant.accion.consultar:
-                            $('#numero').val(row.numero);
-                            $('#formMantenimientoCilindroCl input, #formMantenimientoCilindroCl select').attr('disabled', true);
+                            $('#formMantenimientoGrupoCilindroCl input').attr('disabled', true);
                             $('#btnGuardarMantenimiento, #btnEditarMantenimiento').parent().addClass('d-none');
                             $("#btnAbrirBuscarProducto").parent().addClass('d-none');
                             $('#btnCerrarMantenimiento').attr('disabled', false);
                             break;
                         case constant.accion.modificar:
-                            $('#numero').val(row.numero);
                             $('#btnGuardarMantenimiento').parent().addClass('d-none');
                             break;
                         default:
@@ -172,10 +168,10 @@ var cilindroCl = {
         procesarEliminar: function (rowid){
             var row = $('#gridCilindroCl').jqGrid('getRowData', rowid);
             var data = {
-                idCilindroCl: row.idCilindroCl
+            		idGrupoCilindroCl: row.idGrupoCilindroCl
             };
             $.ajax({
-                url:baseURL + "pages/cilindroCl/deleteCilindroCl",
+                url:baseURL + "pages/grupoCilindroCl/deleteGrupoCilindroCl",
                 type:'post',
                 async:false,
                 dataType:'json',

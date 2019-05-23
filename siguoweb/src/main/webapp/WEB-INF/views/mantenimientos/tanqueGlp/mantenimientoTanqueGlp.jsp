@@ -110,7 +110,7 @@
    	     		                <select id="idUmCapacidadTotal" name="idUmCapacidadTotal" class="form-control" validate="[O]">
 		                            <option value="">--Seleccione--</option>
 		                            <c:forEach items="${umCapacidadLst}" var="umc">
-		                                <option value='${umc.idUnidadMedida}' <c:if test="${(tanqueGlpDTO.idUmCapacidadTotal.idUnidadMedida == umc.idUnidadMedida)}">selected</c:if>>${umc.nombreLargo}</option>
+		                                <option value='${umc.idUnidadMedida}' <c:if test="${(tanqueGlpDTO.idUmCapacidadTotal.idUnidadMedida == umc.idUnidadMedida)}">selected</c:if>>${umc.nombreCorto}</option>
 	                                </c:forEach>
 	                        	</select>
 				  			</div>
@@ -236,7 +236,7 @@
 			    	<div class="row">
 			    		<div class="col-7">
 			    			<div class="form-group">
-				    			<label for="espesor">Espesor</label>
+				    			<label for="espesor">Espesor de Cuerpo</label>
 				    			<input 
 				    				type="text" 
 				    				class="form-control two-digits" 
@@ -258,8 +258,36 @@
 			    		</div>
 			    	</div>
 			    </div>
+ 				<div class="col-4">
+			    	<div class="row">
+			    		<div class="col-7">
+			    			<div class="form-group">
+				    			<label for="espesorCabezal">Espesor de Cabezal</label>
+				    			<input 
+				    				type="text" 
+				    				class="form-control two-digits" 
+				    				id="espesorCabezal" 
+				    				name="espesorCabezal"
+				    				value="${tanqueGlpDTO.espesorCabezal}">
+				  			</div>
+			    		</div>
+			    		<div class="col-5 no-padding-left">
+			    			<div class="form-group">
+				    			<label for="idUmEspesorCabezal">&nbsp;</label>
+     			   	     		<select id="idUmEspesorCabezal" name="idUmEspesorCabezal" class="form-control">
+		                            <option value="">--Seleccione--</option>
+		                            <c:forEach items="${umTipoAceroLst}" var="umtace">
+		                                <option value='${umtace.idUnidadMedida}' <c:if test="${(tanqueGlpDTO.idUmEspesorCabezal == umtace.idUnidadMedida)}">selected</c:if>>${umtace.nombreCorto}</option>
+	                                </c:forEach>
+	                        	</select>
+				  			</div>
+			    		</div>
+			    	</div>
+			    </div>	    
+			  </div>
+			  <div class="row">
 			  	<div class="col-4">
-			  	 	<div class="form-group">
+			  	  <div class="form-group">
 				    	<label for="idTipoInstalacion">Tipo de Instalación (*)</label>
         		        <select id="idTipoInstalacion" name="idTipoInstalacion" class="form-control" validate="[O]">
                          <option value="">--Seleccione--</option>
@@ -268,9 +296,7 @@
                          </c:forEach>
                     	</select>
 				  </div>
-			  	</div>		    
-			  </div>
-			  <div class="row">
+			  	</div>
   			  	<div class="col-4">
 			  	 	<div class="form-group">
 				    	<label for="idNormaDisenioFabricacion">Norma de Diseño y Fabricación (*)</label>
@@ -308,7 +334,7 @@
 			  	</div>
 	  			<div class="col-4">
  					<div class="form-group">
-				    	<label for="maxPresionTrabajoAdmisible">Max. presión de trabajo admisible (PSI)</label>
+				    	<label for="maxPresionTrabajoAdmisible">Presi&oacute;n de Diseño (PSI)</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control two-digits" 
@@ -336,17 +362,22 @@
 			  			<div class="col">
 						 	<div class="form-group">
 						    	<label for="idTipoCertificador">Certificado por:</label>
-								<select id="idTipoCertificador" name="idTipoCertificador" class="form-control">
-		                         <option value="">--Seleccione--</option>
+								<select id="idTipoCertificador" name="idTipoCertificador" class="form-control" style="width: 226.25px !important;">
+		                         <option value="" codigo="">--Seleccione--</option>
 		                  	        <c:forEach items="${tipoCertificadorLst}" var="tcert">
-		                             	<option value='${tcert.idMaestroColumna}'  <c:if test="${(tanqueGlpDTO.idTipoCertificador == tcert.idMaestroColumna)}">selected</c:if>>${tcert.descripcion}</option>
+		                             	<option value='${tcert.idMaestroColumna}'  codigo='${tcert.codigo}' <c:if test="${(tanqueGlpDTO.idTipoCertificador == tcert.idMaestroColumna)}">selected</c:if>>${tcert.descripcion}</option>
 			                         </c:forEach>
 		                    	</select>
 						  </div>
 			  			</div>
-			  			<div class="col">
+			  			<div class="col" id="idRowBlank" style="display:none;">
 			  				<div class="form-group">
-				    			<label for="nombreCertificador">&nbsp;</label>
+			  					<label >&nbsp;</label>
+			  				</div>
+			  			</div>
+			  			<div class="col" id="idRowNombreCertificador">
+			  				<div class="form-group">
+				    			<label for="nombreCertificador">Nombre y Apellido del inspector</label>
 				    			<input 
 				    				type="text" 
 				    				class="form-control" 
@@ -355,6 +386,17 @@
 				    				value="${tanqueGlpDTO.nombreCertificador}">
 				  			</div>
 			  			</div>
+					   	<div class="col" id="idRowOrganismoAcreditadoInacal" style="display:none;">
+						  <div class="form-group">
+						    <label for="idOrganismoInspeccionAcreditadoInacal">Org. de Inspec. Acreditados por el INACAL</label>
+			 	                <select id="idOrganismoInspeccionAcreditadoInacal" name="idOrganismoInspeccionAcreditadoInacal" class="form-control">
+						      		<option value="">--Seleccione--</option>
+							           	<c:forEach items="${organismoInspeccionAcreditadoInacalLst}" var="oia">
+			                           		<option value='${oia.value}' <c:if test="${(tanqueGlpDTO.idOrganismoInspeccionAcreditadoInacal == oia.longValue)}">selected</c:if>>${oia.label}</option>
+			                    		</c:forEach>
+						    	</select>
+						  </div>
+					    </div>
 			  		</div>
 			  	</div>
 			  </div>
