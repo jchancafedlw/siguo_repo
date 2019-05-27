@@ -241,6 +241,48 @@ public final class CustomJsonUtil extends JsonUtil {
         }
     }
 	
+	public static String buildJSONModificacionesCapacidadCompraScop(List<ConsultaRicDTO> lista, Long totalRecords, Integer page, Integer recordsPerPage) {
+        try {
+        	long numRecords = totalRecords.intValue();
+        	long numPages = 0;
+            if (numRecords > 0) {
+                if (numRecords % recordsPerPage == 0) {
+                    numPages = numRecords / recordsPerPage;
+                } else {
+                    numPages = (numRecords / recordsPerPage) + 1;
+                }
+            }
+
+            List<JqGridDataRowDTO> rows = new ArrayList<JqGridDataRowDTO>();
+            JqGridDataRowDTO row = null;
+            List<String> cells = null;
+            for(ConsultaRicDTO dto : lista){
+                row = new JqGridDataRowDTO();
+                row.setId(dto.getIdCausalBloqueoCapacidadCompraScop().toString());
+                
+                cells = new ArrayList<String>();	
+                cells.add(dto.getIdCausalBloqueoCapacidadCompraScop().toString());
+                cells.add(dto.getCodigoOsinergminUnidadSupervisada() + " - " + dto.getNombreUnidadSupervisada());
+                cells.add(dto.getNombreProducto());
+                cells.add(dto.getNombreComponenteAlmacenamiento());
+                cells.add(dto.getFechaCorteRegistroDiarioInventarioCombustiblesString());
+                cells.add(dto.getTipoOperacionModificacionCapacidadCompraScop());
+                cells.add(dto.getFechaOperacionModificacionCapacidadCompraScopString());
+                cells.add(dto.getCapacidadImplicadaOperacionModificacionCapacidadCompraScopString());
+                cells.add(dto.getEstadoCausalBloqueoCapacidadCompraScop());
+                cells.add(dto.getEstadoOperacionModificacionCapacidadCompraScop());
+                row.setCell(cells);
+                rows.add(row);
+            }
+
+            JqGridDataDTO dataDTO = new JqGridDataDTO(page, numPages, numRecords, rows);
+            return convertObjectToJSON(dataDTO);
+        } catch (Exception ex) {
+        	logger.error("No se puede convertir a JSON el listado de las Modificaciones de capacidad de compra en el SCOP", ex);
+            return null;
+        }
+    }
+	
 	public static String buildJSONRegistrosDiariosInventarioCombustiblesRankingModificacionesRic(List<ConsultaRicDTO> lista, Long totalRecords, Integer page, Integer recordsPerPage) {
         try {
         	long numRecords = totalRecords.intValue();

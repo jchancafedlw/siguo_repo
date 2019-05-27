@@ -40,6 +40,8 @@
 		<input type="hidden" id="nombreProducto-shadow-registrosHoraCorteFueraRango" />
 		<input type="hidden" id="idProducto-rankingModificacionesRic" />
 		<input type="hidden" id="nombreProducto-shadow-rankingModificacionesRic" />
+		<input type="hidden" id="idProducto-modificacionesCapacidadCompraScop" />
+		<input type="hidden" id="nombreProducto-shadow-modificacionesCapacidadCompraScop" />
 		<input type="hidden" id="idZonaGeografica" />
 		<input type="hidden" id="idUnidadSupervisada" />
 		<input type="hidden" id="nombreZonaGeografica-shadow" />
@@ -78,58 +80,13 @@
 						</tr>
 					</table>
 					<table id="consultaRegistrosDiarios-table" class="form-table marginZeroUp" style="display: none;">
-						<!--
-						<tr>
-							<td class="defaultWidth">
-								<label for="idDepartamento-consultaRegistrosDiarios">Departamento:</label>
-							</td>
-							<td>
-								<select id="idDepartamento-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Todos--</option>
-								</select>
-							</td>
-							<td class="right-align defaultWidth">
-								<label for="idProvincia-consultaRegistrosDiarios">Provincia:</label>
-							</td>
-							<td>
-								<select id="idProvincia-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Todos--</option>
-								</select>
-							</td>
-							<td class="right-align defaultWidth">
-								<label for="idDistrito-consultaRegistrosDiarios">Distrito:</label>
-							</td>
-							<td>
-								<select id="idDistrito-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Todos--</option>
-								</select>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label for="idZonaGeografica-consultaRegistrosDiarios">Zona geogr&aacute;fica:</label>
-							</td>
-							<td>
-								<select id="idZonaGeografica-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Todos--</option>
-								</select>
-							</td>
-							<td class="right-align defaultWidth">
-								<label for="codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios">C&oacute;digo Osinergmin del EVP:</label>
-							</td>
-							<td colspan="3">
-								<input type="hidden" id="idUnidadSupervisada-consultaRegistrosDiarios" />
-								<input type="text" id="codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios" class="short-input-width" />
-							</td>
-						</tr>
-						-->
 						<tr>
 							<td class="defaultWidth">
 								<label for="codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios">C&oacute;digo Osinergmin del EVP:</label>
 							</td>
 							<td colspan="5">
 								<input type="hidden" id="idUnidadSupervisada-consultaRegistrosDiarios" />
-								<input type="text" id="codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios" class="short-input-width"  onchange="cargarProductosPorUnidadSupervisada(this.value, 'consultaRegistrosDiarios')"/>
+								<input type="text" id="codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios" class="short-input-width" onchange="cargarProductosPorUnidadSupervisada(this.value, 'consultaRegistrosDiarios')"/>
 							</td>
 						</tr>
 						<tr>
@@ -188,7 +145,7 @@
 							</td>
 							<td>
 								<select id="idTipoCanalMaestro-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Seleccione--</option>
+									<option value="">--Todos--</option>
 								</select>
 							</td>
 							<td class="right-align defaultWidth">
@@ -196,7 +153,7 @@
 							</td>
 							<td>
 								<select id="idTipoOperacionMaestro-consultaRegistrosDiarios" class="long-select-width">
-									<option value="">--Seleccione--</option>
+									<option value="">--Todos--</option>
 								</select>
 							</td>
 							<td class="right-align defaultWidth">
@@ -228,7 +185,7 @@
 							<td>
 								<input type="text" id="nombreProducto-registrosHoraCorteFueraRango" class="input-width" onchange="eliminarValidacion(this)"/>
 							</td>
-							<td>
+							<td class="right-align defaultWidth">
 								<label for="periodoRegistroDiarioInventarioCombustiblesDesde-registrosHoraCorteFueraRango">Periodo: Desde</label>
 							</td>
 							<td colspan="3">
@@ -315,6 +272,79 @@
 							</td>
 						</tr>
 					</table>
+					<table id="modificacionesCapacidadCompraScop-table" class="form-table marginZeroUp" style="display: none;">
+						<tr>
+							<td class="defaultWidth">
+								<label for="codigoOsinergminUnidadSupervisada-modificacionesCapacidadCompraScop">C&oacute;digo Osinergmin del EVP:</label>
+							</td>
+							<td colspan="5">
+								<input type="hidden" id="idUnidadSupervisada-modificacionesCapacidadCompraScop" />
+								<input type="text" id="codigoOsinergminUnidadSupervisada-modificacionesCapacidadCompraScop" class="short-input-width" onchange="cargarProductosPorUnidadSupervisada(this.value, 'modificacionesCapacidadCompraScop')"/>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<label for="nombreProducto-modificacionesCapacidadCompraScop">Producto:</label>
+							</td>
+							<td>
+								<input type="text" id="nombreProducto-modificacionesCapacidadCompraScop" class="input-width" onchange="eliminarValidacion(this)"/>
+							</td>
+							<td class="right-align defaultWidth">
+								<label for="idCompartimiento-modificacionesCapacidadCompraScop">Componente de almacenamiento:</label>
+							</td>
+							<td colspan="3">
+								<select id="idCompartimiento-modificacionesCapacidadCompraScop" class="very-long-select-width">
+									<option value="">--Todos--</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<label for="fechaCorteRegistroDiarioInventarioCombustiblesDesde-modificacionesCapacidadCompraScop">Fecha de corte: Desde</label>
+							</td>
+							<td>
+								<input type="text" id="fechaCorteRegistroDiarioInventarioCombustiblesDesde-modificacionesCapacidadCompraScop" class="short-input-width" />
+								&nbsp;&nbsp;&nbsp;Hasta
+								<input type="text" id="fechaCorteRegistroDiarioInventarioCombustiblesHasta-modificacionesCapacidadCompraScop" class="short-input-width" />
+							</td>
+							<td class="right-align defaultWidth">
+								<label for="tipoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop">Tipo de operaci&oacute;n:</label>
+							</td>
+							<td colspan="3">
+								<select id="tipoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop" class="select-width">
+									<option value="">--Todos--</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<label for="fechaOperacionModificacionCapacidadCompraScopDesde-modificacionesCapacidadCompraScop">Fecha de operaci&oacute;n:</label>
+							</td>
+							<td>
+								<input type="text" id="fechaOperacionModificacionCapacidadCompraScopDesde-modificacionesCapacidadCompraScop" class="short-input-width" />
+								&nbsp;&nbsp;&nbsp;Hasta
+								<input type="text" id="fechaOperacionModificacionCapacidadCompraScopHasta-modificacionesCapacidadCompraScop" class="short-input-width" />
+							</td>
+							<td class="right-align defaultWidth">
+								<label for="estadoCausalBloqueoCapacidadCompraScop-modificacionesCapacidadCompraScop">Estado de causal:</label>
+							</td>
+							<td colspan="3">
+								<select id="estadoCausalBloqueoCapacidadCompraScop-modificacionesCapacidadCompraScop" class="select-width">
+									<option value="">--Todos--</option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<td>
+								<label for="estadoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop">Estado de operaci&oacute;n:</label>
+							</td>
+							<td>
+								<select id="estadoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop" class="select-width">
+									<option value="">--Todos--</option>
+								</select>
+							</td>
+						</tr>
+					</table>
 					<table class="buttons">
 						<tr>
 							<td>
@@ -353,6 +383,10 @@
 			<div id="rankingMensajesConfirmacionHoraCorteRic-grid-div" class="allWidthPossible" style="display: none;">
 				<table id="rankingMensajesConfirmacionHoraCorteRic-grid"></table>
 				<div id="rankingMensajesConfirmacionHoraCorteRic-pager"></div>
+			</div>
+			<div id="modificacionesCapacidadCompraScop-grid-div" class="allWidthPossible" style="display: none;">
+				<table id="modificacionesCapacidadCompraScop-grid"></table>
+				<div id="modificacionesCapacidadCompraScop-pager"></div>
 			</div>
 			<!-- Popup de Niveles de existencia -->                        
 	    	<div id="rankingMensajesConfirmacionHoraCorteRic-ric-dialog-form" title='Registros diarios de Inventario de combustibles'>

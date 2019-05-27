@@ -9,12 +9,12 @@ var codigoTipoReporteRicRankingModificacionesRic = $('#codigoTipoReporteRicRanki
 var codigoTipoReporteRicRankingMensajesConfirmacionHoraCorteRic = $('#codigoTipoReporteRicRankingMensajesConfirmacionHoraCorteRic').val();
 var codigoTipoReporteRicModificacionesCapacidadCompraScop = $('#codigoTipoReporteRicModificacionesCapacidadCompraScop').val();
 var urlTiposReporteRic = contextPath + '/pages/consultaRic/listarTiposReporteRicBean/';
-//var urlDepartamentos = contextPath + '/pages/consultaRic/listarDepartamentosBean/';
-//var urlProvincias = contextPath + '/pages/consultaRic/listarProvinciasBean/';
-//var urlDistritos = contextPath + '/pages/consultaRic/listarDistritosBean/';
 var urlCompartimientosByUnidadSupervisada = contextPath + '/pages/consultaRic/listarCompartimientosUnidadSupervisadaProductoBean/';
 var urlTiposCanalRic = contextPath + '/pages/consultaRic/listarTiposCanalRicBean/';
 var urlTiposOperacionRic = contextPath + '/pages/consultaRic/listarTiposOperacionRicBean/';
+var urlTiposOperacionModificacionCapacidadCompraScop = contextPath + '/pages/consultaRic/listarTiposOperacionModificacionCapacidadCompraScopBean';
+var urlEstadosOperacionModificacionCapacidadCompraScop = contextPath + '/pages/consultaRic/listarEstadosOperacionModificacionCapacidadCompraScopBean';
+var urlEstadosCausalBloqueoCapacidadCompraScop = contextPath + '/pages/consultaRic/listarEstadosCausalBloqueoCapacidadCompraScopBean';
 
 $(document).ready(function() {
 	//asociación de eventos a controles
@@ -29,6 +29,8 @@ $(document).ready(function() {
 				buscarRankingModificacionesRic();
 			}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingMensajesConfirmacionHoraCorteRic){
 				buscarRankingMensajesConfirmacionHoraCorteRic();
+			}else if(codigoTipoReporteRic == codigoTipoReporteRicModificacionesCapacidadCompraScop){
+				buscarModificacionesCapacidadCompraScop();
 			}else{
 				mensajeGrowl("error", "No est&aacute; habilitado el tipo de consulta seleccionado", "");
 			}
@@ -56,7 +58,18 @@ $(document).ready(function() {
 		}
 	});
 	
-	//para generar el autocomplete de productos(registros diarios)
+	$('#idProducto-modificacionesCapacidadCompraScop').change(function() {
+		cargarCompartimientosModificacionesCapacidadCompraScop(this.value,'');
+	});
+	
+	$('#nombreProducto-modificacionesCapacidadCompraScop').change(function() {
+		if(this.value == ''){
+			var options = Osinergmin.ui.utils.optionVacia('--Todos--');
+			$('#idCompartimiento-modificacionesCapacidadCompraScop').html(options);
+		}
+	});
+	
+	//para generar el autocomplete de productos (registros diarios)
   	$('#nombreProducto-consultaRegistrosDiarios').autocomplete({
 			source: function(request, response){
 				$('#idProducto-consultaRegistrosDiarios').val('');
@@ -109,22 +122,7 @@ $(document).ready(function() {
 				.appendTo(ul);
 	};
 	
-	$('#filtrarPorProducto-rankingModificacionesRic').change(function() {
-		$('#rankingModificacionesRic-grid').jqGrid('clearGridData');
-		if(this.value == codigoNo){
-			$('#idProducto-rankingModificacionesRic-tr').hide();
-			configurarGrillaRankingModificaciones(1);
-		}else{
-			$('#idProducto-rankingModificacionesRic-tr').show();
-			var idUnidadSupervisada = $('#idUnidadSupervisada-rankingModificacionesRic').val();
-			if($('#idUnidadSupervisada-rankingModificacionesRic').val() != ''){
-				Osinergmin.ui.utils.cargarCombo(urlProductosByUnidadSupervisada + idUnidadSupervisada + '/'+ 'true', $('#idProducto-rankingModificacionesRic'), '--Todos--', null, null, null, null, true, null, null, null);
-			}	
-			configurarGrillaRankingModificaciones(2);
-		}
-	});
-	
-	//para generar el autocomplete de productos(registros hora corte fuera rango)
+	//para generar el autocomplete de productos (registros hora corte fuera rango)
   	$('#nombreProducto-registrosHoraCorteFueraRango').autocomplete({
 			source: function(request, response){
 				$('#idProducto-registrosHoraCorteFueraRango').val('');
@@ -177,7 +175,7 @@ $(document).ready(function() {
 				.appendTo(ul);
 	};
 	
-	//para generar el autocomplete de productos(ranking de modificaciones)
+	//para generar el autocomplete de productos (ranking de modificaciones)
   	$('#nombreProducto-rankingModificacionesRic').autocomplete({
 			source: function(request, response){
 				$('#idProducto-rankingModificacionesRic').val('');
@@ -245,16 +243,59 @@ $(document).ready(function() {
 		}
 	});
 	
-	
-	/*
-	$('#idDepartamento-consultaRegistrosDiarios').change(function() {
-    	cargarProvinciasConsultaRegistrosDiarios(this.value);
-    });
-	
-    $('#idProvincia-consultaRegistrosDiarios').change(function() {
-    	cargarDistritosConsultaRegistrosDiarios(this.value);
-    });
-    */
+	//para generar el autocomplete de productos (modificaciones de capacidad de compra en el SCOP)
+  	$('#nombreProducto-modificacionesCapacidadCompraScop').autocomplete({
+			source: function(request, response){
+				$('#idProducto-modificacionesCapacidadCompraScop').val('');
+				$.ajax({
+					url: contextPath + '/pages/consultaRic/productosJSON?idUnidadSupervisada=' + $('#idUnidadSupervisada-modificacionesCapacidadCompraScop').val() + '&estadoProducto=1&term=' + encodeURIComponent(request.term),
+					dataType: "json",
+					success: function(data){
+						$('#nombreProducto-modificacionesCapacidadCompraScop').removeClass('ui-autocomplete-loading');
+						if(data && data.length && data.length > 0){
+  						response($.map(data, function(item){
+  							return {
+  								label: item.label.replace(
+										new RegExp(
+											'(?![^&;]+;)(?!<[^<>]*)(' +
+											$.ui.autocomplete.escapeRegex(request.term) +
+											')(?![^<>]*>)(?![^&;]+;)', 'gi'
+										), '<strong>$1</strong>' ),
+									value: $('<div>').html(item.value).text(),
+	    							option: $('<div>').html(item.label).text()
+  							};
+  						}));
+						}else{
+							$('#nombreProducto-modificacionesCapacidadCompraScop').autocomplete('close');
+						}
+					}
+				});
+			},
+			minLength: 3,
+			focus: function(event, ui){
+				event.preventDefault();
+				$('#nombreProducto-modificacionesCapacidadCompraScop').val(ui.item.option);
+			},
+			select: function(event, ui){
+				event.preventDefault();
+				$('#idProducto-modificacionesCapacidadCompraScop').val(ui.item.value);
+				$('#nombreProducto-modificacionesCapacidadCompraScop').val(ui.item.option);
+				$('#nombreProducto-shadow-modificacionesCapacidadCompraScop').val(ui.item.option);
+				cargarCompartimientosModificacionesCapacidadCompraScop(ui.item.value, $('#idUnidadSupervisada-modificacionesCapacidadCompraScop').val());
+			},
+			open: function(){
+				$(this).removeClass('ui-corner-all').addClass('ui-corner-top');
+			},
+			close: function(){
+				$(this).removeClass('ui-corner-top').addClass('ui-corner-all');
+			}
+		}).data('ui-autocomplete')._renderItem = function(ul, item){
+			return $('<li></li>')
+				.data('ui-autocomplete-item', item)
+				.append('<a>' + item.label + '</a>')
+				.appendTo(ul);
+	};
+
     //para inicializar los datepickers
 	Osinergmin.ui.utils.setSimpleMonthPicker($('#periodoRegistroDiarioInventarioCombustiblesDesde-consultaRegistrosDiarios'));
 	Osinergmin.ui.utils.setSimpleMonthPicker($('#periodoRegistroDiarioInventarioCombustiblesHasta-consultaRegistrosDiarios'));
@@ -272,12 +313,18 @@ $(document).ready(function() {
 	Osinergmin.ui.utils.setSimpleMonthPicker($('#periodoRegistroDiarioInventarioCombustiblesHasta-rankingModificacionesRic'));
 	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaCorteRegistroDiarioInventarioCombustiblesDesde-rankingModificacionesRic'));
 	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaCorteRegistroDiarioInventarioCombustiblesHasta-rankingModificacionesRic'));
-    
+	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaCorteRegistroDiarioInventarioCombustiblesDesde-modificacionesCapacidadCompraScop'));
+	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaCorteRegistroDiarioInventarioCombustiblesHasta-modificacionesCapacidadCompraScop'));
+	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaOperacionModificacionCapacidadCompraScopDesde-modificacionesCapacidadCompraScop'));
+	Osinergmin.ui.utils.setSimpleDatePicker($('#fechaOperacionModificacionCapacidadCompraScopHasta-modificacionesCapacidadCompraScop'));
+	
 	//para cargar los combos
     Osinergmin.ui.utils.cargarCombo(urlTiposReporteRic + 'true', $('#idTipoReporteRicMaestro'), '--Seleccione--', null, null, null, null, true, mostrarFiltrosBusqueda, null, null);
-    //Osinergmin.ui.utils.cargarCombo(urlDepartamentos + 'true', $('#idDepartamento-consultaRegistrosDiarios'), '--Todos--', null, null, null, null, true, cargarProvinciasConsultaRegistrosDiarios, null, null);
     Osinergmin.ui.utils.cargarCombo(urlTiposCanalRic + 'true', $('#idTipoCanalMaestro-consultaRegistrosDiarios'), '--Todos--', null, null, null, null, true, null, null, null);
     Osinergmin.ui.utils.cargarCombo(urlTiposOperacionRic + 'true', $('#idTipoOperacionMaestro-consultaRegistrosDiarios'), '--Todos--', null, null, null, null, true, null, null, null);
+    Osinergmin.ui.utils.cargarCombo(urlTiposOperacionModificacionCapacidadCompraScop, $('#tipoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop'), '--Todos--', null, null, null, null, true, null, null, null);
+    Osinergmin.ui.utils.cargarCombo(urlEstadosOperacionModificacionCapacidadCompraScop, $('#estadoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop'), '--Todos--', null, null, null, null, true, null, null, null);
+    Osinergmin.ui.utils.cargarCombo(urlEstadosCausalBloqueoCapacidadCompraScop, $('#estadoCausalBloqueoCapacidadCompraScop-modificacionesCapacidadCompraScop'), '--Todos--', null, null, null, null, true, null, null, null);
     
     //grilla de consulta de registros diarios
     $('#consultaRegistrosDiarios-grid').jqGrid({
@@ -287,13 +334,7 @@ $(document).ready(function() {
         height: 300,
         width: 1880,
         colNames: [
-			/*
-			'Departamento',
-            'Provincia',
-            'Distrito',
-            'Zona geogr&aacute;fica',
-            */
-            'Codigo del historial',
+			'Codigo del historial',
             'EVP',
 			'Producto', 
             'Componente de almacenamiento',
@@ -317,25 +358,7 @@ $(document).ready(function() {
             'Estado'
         ],
         colModel: [  
-			/*
 			{
-			    name: 'departamento', index: 'departamento',
-			    width: 200, align: 'left', sortable: false
-			},
-			{
-                name: 'provincia', index: 'provincia',
-                width: 200, align: 'left', sortable: false
-            },
-            {
-                name: 'distrito', index: 'distrito',
-                width: 200, align: 'left', sortable: false
-            },
-            {
-                name: 'zonaGeografica', index: 'zonaGeografica',
-                width: 200, align: 'left', sortable: false
-            },
-            */
-            {
                 name: 'idHistorialRegistroDiarioInventarioCombustibles', index: 'idHistorialRegistroDiarioInventarioCombustibles',
                 width: 80, align: 'center', sortable: false
             },
@@ -468,13 +491,7 @@ $(document).ready(function() {
         height: 300,
         width: 1880,
         colNames: [
-			/*
-			'Departamento',
-            'Provincia',
-            'Distrito',
-            'Zona geogr&aacute;fica',
-            */
-            'Codigo del registro',
+			'Codigo del registro',
             'EVP',
 			'Producto', 
             'Componente de almacenamiento',
@@ -495,25 +512,7 @@ $(document).ready(function() {
             'N&uacute;mero de RHO'
         ],
         colModel: [  
-			/*
 			{
-			    name: 'departamento', index: 'departamento',
-			    width: 200, align: 'left', sortable: false
-			},
-			{
-                name: 'provincia', index: 'provincia',
-                width: 200, align: 'left', sortable: false
-            },
-            {
-                name: 'distrito', index: 'distrito',
-                width: 200, align: 'left', sortable: false
-            },
-            {
-                name: 'zonaGeografica', index: 'zonaGeografica',
-                width: 200, align: 'left', sortable: false
-            },
-            */
-            {
                 name: 'idRegistroDiarioInventarioCombustibles', index: 'idRegistroDiarioInventarioCombustibles',
                 width: 80, align: 'center', sortable: false
             },
@@ -937,6 +936,103 @@ $(document).ready(function() {
         }
     });
     
+    //grilla de modificaciones de capacidad de compra en el SCOP
+    $('#modificacionesCapacidadCompraScop-grid').jqGrid({
+        datatype: 'json',
+        autowidth: false,
+        shrinkToFit: false,
+        height: 300,
+        width: 1420,
+        colNames: [
+			'Codigo de la causal',
+            'EVP',
+			'Producto', 
+            'Componente de almacenamiento',
+            'Fecha y hora de corte',
+            'Tipo de operaci&oacute;n',
+            'Fecha y hora de operaci&oacute;n',
+            'Capacidad de compra implicada',
+            'Estado de causal',
+            'Estado de operaci&oacute;n'
+        ],
+        colModel: [  
+			{
+                name: 'idCausalBloqueoCapacidadCompraScop', index: 'idCausalBloqueoCapacidadCompraScop',
+                width: 80, align: 'center', sortable: false
+            },
+            {
+                name: 'evp', index: 'evp',
+                width: 200, align: 'left', sortable: false
+            },
+            {
+                name: 'nombreProducto', index: 'nombreProducto',
+                width: 200, align: 'left', sortable: false
+            },
+            {
+                name: 'nombreComponenteAlmacenamiento', index: 'nombreComponenteAlmacenamiento',
+                width: 300, align: 'left', sortable: false
+            },
+            {
+                name: 'fechaCorteRegistroDiarioInventarioCombustiblesString', index: 'fechaCorteRegistroDiarioInventarioCombustiblesString',
+                width: 80, align: 'center', sortable: false
+            },
+            {
+                name: 'tipoOperacionModificacionCapacidadCompraScop', index: 'tipoOperacionModificacionCapacidadCompraScop',
+                width: 100, align: 'center', sortable: false
+            },
+            {
+                name: 'fechaOperacionModificacionCapacidadCompraScopString', index: 'fechaOperacionModificacionCapacidadCompraScopString',
+                width: 80, align: 'center', sortable: false
+            },
+            {
+                name: 'capacidadImplicadaOperacionModificacionCapacidadCompraScopString', index: 'capacidadImplicadaOperacionModificacionCapacidadCompraScopString',
+                width: 100, align: 'right', sortable: false
+            },
+            {
+                name: 'estadoCausalBloqueoCapacidadCompraScop', index: 'estadoCausalBloqueoCapacidadCompraScop',
+                width: 100, align: 'center', sortable: false
+            },
+            {
+                name: 'estadoOperacionModificacionCapacidadCompraScop', index: 'estadoOperacionModificacionCapacidadCompraScop',
+                width: 100, align: 'center', sortable: false
+            }
+        ],
+        sortname: 'idCausalBloqueoCapacidadCompraScop',
+        sortorder: 'desc',
+        autoencode: true,
+        rowNum: 10,
+        rowList: [10, 20, 30],
+        rownumbers: true,
+        mtype: 'GET',
+        pager: '#modificacionesCapacidadCompraScop-pager',
+        pgbuttons: true,
+        pgtext: true,
+        pginput: false,
+        viewrecords: true,
+        hidegrid: false,
+        loadtext: 'Cargando...',
+        emptyrecords: 'No se encontr&oacute; resultados',
+        caption: 'Aumento/disminuci&oacute;n de capacidad de compra en el SCOP',
+		beforeRequest: function(){
+			return false;
+		}
+    });
+    
+    $('#modificacionesCapacidadCompraScop-grid').jqGrid('navGrid', '#modificacionesCapacidadCompraScop-pager', {
+        edit:		false,
+        add:		false,
+        del:		false,
+        search:		false,
+        view:		false,
+        refresh:	false
+    }).navButtonAdd('#modificacionesCapacidadCompraScop-pager', { caption: 'Exportar a Excel&nbsp;&nbsp;', buttonicon: 'ui-icon-arrowthickstop-1-s', onClickButton: exportarModificacionesCapacidadCompraScop, title: 'Exportar a Excel'});
+    
+    $('#modificacionesCapacidadCompraScop-grid').jqGrid('setGridParam', {
+        beforeRequest: function() {
+            return true;
+        }
+    });
+    
 });
   	
 function eliminarValidacion(p){
@@ -953,12 +1049,6 @@ function buttonViewDetailFormatter(cellvalue, options, rowObject){
 function limpiarFiltrosBusqueda(){
 	var options = Osinergmin.ui.utils.optionVacia('--Todos--');
 	//limpieza de filtros de consulta de registros diarios
-	/*
-	$('#idDepartamento-consultaRegistrosDiarios').val('');
-	$('#idProvincia-consultaRegistrosDiarios').html(options);
-	$('#idDistrito-consultaRegistrosDiarios').html(options);
-	$('#idZonaGeografica-consultaRegistrosDiarios').val('');
-	*/
 	$('#idUnidadSupervisada-consultaRegistrosDiarios').val('');
 	$('#codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios').val('');
 	$('#idProducto-consultaRegistrosDiarios').val('');
@@ -1004,6 +1094,21 @@ function limpiarFiltrosBusqueda(){
 	$('#idUnidadSupervisada-rankingMensajesConfirmacionHoraCorteRic').val('');
 	$('#codigoOsinergminUnidadSupervisada-rankingMensajesConfirmacionHoraCorteRic').val('');
 	$('#rankingMensajesConfirmacionHoraCorteRic-grid').jqGrid('clearGridData');
+	//limpieza de filtros de modificaciones de capacidad de compra en el SCOP
+	$('#idUnidadSupervisada-modificacionesCapacidadCompraScop').val('');
+	$('#codigoOsinergminUnidadSupervisada-modificacionesCapacidadCompraScop').val('');
+	$('#idProducto-modificacionesCapacidadCompraScop').val('');
+	$('#nombreProducto-modificacionesCapacidadCompraScop').val('');
+	$('#nombreProducto-shadow-modificacionesCapacidadCompraScop').val('');
+	$('#idCompartimiento-modificacionesCapacidadCompraScop').html(options);
+	$('#fechaCorteRegistroDiarioInventarioCombustiblesDesde-modificacionesCapacidadCompraScop').val('');
+	$('#fechaCorteRegistroDiarioInventarioCombustiblesHasta-modificacionesCapacidadCompraScop').val('');
+	$('#fechaOperacionModificacionCapacidadCompraScopDesde-modificacionesCapacidadCompraScop').val('');
+	$('#tipoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop').val('');
+	$('#fechaOperacionModificacionCapacidadCompraScopHasta-modificacionesCapacidadCompraScop').val('');
+	$('#estadoCausalBloqueoCapacidadCompraScop-modificacionesCapacidadCompraScop').val('');
+	$('#estadoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop').val('');
+	$('#modificacionesCapacidadCompraScop-grid').jqGrid('clearGridData');
 }
 
 function configurarGrillaRankingModificaciones(modo){
@@ -1023,30 +1128,42 @@ function mostrarFiltrosBusqueda(idTipoReporteRic){
 		$('#registrosHoraCorteFueraRango-table').hide();
 		$('#rankingModificacionesRic-table').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-table').hide();
+		$('#modificacionesCapacidadCompraScop-table').hide();
 		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val(codigoSi);
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRegistrosHoraCorteFueraRango){
 		$('#consultaRegistrosDiarios-table').hide();
 		$('#registrosHoraCorteFueraRango-table').show();
 		$('#rankingModificacionesRic-table').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-table').hide();
+		$('#modificacionesCapacidadCompraScop-table').hide();
 		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val('');
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingModificacionesRic){
 		$('#consultaRegistrosDiarios-table').hide();
 		$('#registrosHoraCorteFueraRango-table').hide();
 		$('#rankingModificacionesRic-table').show();
 		$('#rankingMensajesConfirmacionHoraCorteRic-table').hide();
+		$('#modificacionesCapacidadCompraScop-table').hide();
 		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val('');
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingMensajesConfirmacionHoraCorteRic){
 		$('#consultaRegistrosDiarios-table').hide();
 		$('#registrosHoraCorteFueraRango-table').hide();
 		$('#rankingModificacionesRic-table').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-table').show();
+		$('#modificacionesCapacidadCompraScop-table').hide();
+		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val('');
+	}else if(codigoTipoReporteRic == codigoTipoReporteRicModificacionesCapacidadCompraScop){
+		$('#consultaRegistrosDiarios-table').hide();
+		$('#registrosHoraCorteFueraRango-table').hide();
+		$('#rankingModificacionesRic-table').hide();
+		$('#rankingMensajesConfirmacionHoraCorteRic-table').hide();
+		$('#modificacionesCapacidadCompraScop-table').show();
 		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val('');
 	}else{
 		$('#consultaRegistrosDiarios-table').hide();
 		$('#registrosHoraCorteFueraRango-table').hide();
 		$('#rankingModificacionesRic-table').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-table').hide();
+		$('#modificacionesCapacidadCompraScop-table').hide();
 		$('#vigenteHistorialRegistroDiarioInventarioCombustibles-consultaRegistrosDiarios').val('');
 	}
 	mostrarGridConsulta(codigoTipoReporteRic);
@@ -1059,30 +1176,42 @@ function mostrarGridConsulta(codigoTipoReporteRic){
 		$('#registrosHoraCorteFueraRango-grid-div').hide();
 		$('#rankingModificacionesRic-grid-div').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').hide();
+		$('#modificacionesCapacidadCompraScop-grid-div').hide();
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRegistrosHoraCorteFueraRango){
 		$('#sinRegistrosConsulta-table').hide();
 		$('#consultaRegistrosDiarios-grid-div').hide();
 		$('#registrosHoraCorteFueraRango-grid-div').show();
 		$('#rankingModificacionesRic-grid-div').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').hide();
+		$('#modificacionesCapacidadCompraScop-grid-div').hide();
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingModificacionesRic){
 		$('#sinRegistrosConsulta-table').hide();
 		$('#consultaRegistrosDiarios-grid-div').hide();
 		$('#registrosHoraCorteFueraRango-grid-div').hide();
 		$('#rankingModificacionesRic-grid-div').show();
 		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').hide();
+		$('#modificacionesCapacidadCompraScop-grid-div').hide();
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingMensajesConfirmacionHoraCorteRic){
 		$('#sinRegistrosConsulta-table').hide();
 		$('#consultaRegistrosDiarios-grid-div').hide();
 		$('#registrosHoraCorteFueraRango-grid-div').hide();
 		$('#rankingModificacionesRic-grid-div').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').show();
+		$('#modificacionesCapacidadCompraScop-grid-div').hide();
+	}else if(codigoTipoReporteRic == codigoTipoReporteRicModificacionesCapacidadCompraScop){
+		$('#sinRegistrosConsulta-table').hide();
+		$('#consultaRegistrosDiarios-grid-div').hide();
+		$('#registrosHoraCorteFueraRango-grid-div').hide();
+		$('#rankingModificacionesRic-grid-div').hide();
+		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').hide();
+		$('#modificacionesCapacidadCompraScop-grid-div').show();
 	}else{
 		$('#sinRegistrosConsulta-table').show();
 		$('#consultaRegistrosDiarios-grid-div').hide();
 		$('#registrosHoraCorteFueraRango-grid-div').hide();
 		$('#rankingModificacionesRic-grid-div').hide();
 		$('#rankingMensajesConfirmacionHoraCorteRic-grid-div').hide();
+		$('#modificacionesCapacidadCompraScop-grid-div').hide();
 	}
 }
 
@@ -1124,6 +1253,22 @@ function cargarCompartimientosConsultaRegistrosDiarios(idProducto, idUnidadSuper
 	}	
 }
 
+function cargarCompartimientosModificacionesCapacidadCompraScop(idProducto, idUnidadSupervisada){
+    //para limpiar el combo de compartimientos
+	var options = Osinergmin.ui.utils.optionVacia('--Todos--');
+	$('#idCompartimiento-modificacionesCapacidadCompraScop').html(options);
+	if(idUnidadSupervisada == ''){
+		idUnidadSupervisada = $('#idUnidadSupervisada-modificacionesCapacidadCompraScop').val();
+	}
+	if(idProducto == ''){
+		idProducto = $('#idProducto-modificacionesCapacidadCompraScop').val();
+	}
+	//para llenar el combo de compartimientos
+	if(idUnidadSupervisada != null && idUnidadSupervisada != '' && idProducto != null && idProducto != ''){
+		Osinergmin.ui.utils.cargarCombo(urlCompartimientosByUnidadSupervisada + idUnidadSupervisada + '/' + idProducto +'/true', $('#idCompartimiento-modificacionesCapacidadCompraScop'), "--Todos--", null, null, null, null, true, null, null, null);
+	}	
+}
+
 function verDetalleRankingModificacionesRic(idUnidadSupervisada, idProducto, evp, nombreProducto){
 	var grid = $('#rankingModificacionesRic-ric-grid');
 	$('#nombreUnidadSupervisada-rankingModificacionesRic-ric-td').html(evp);
@@ -1144,28 +1289,6 @@ function verDetalleRankingModificacionesRic(idUnidadSupervisada, idProducto, evp
     }).trigger('reloadGrid');
 }
 
-/*
-function cargarProvinciasConsultaRegistrosDiarios(codigoDepartamentoUbigeo){
-	//para limpiar el combo de provincias
-	var options = Osinergmin.ui.utils.optionVacia('--Todos--');
-	$('#idProvincia-consultaRegistrosDiarios').html(options);
-	$('#idDistrito-consultaRegistrosDiarios').html(options);
-	//para llenar el combo de provincias
-	if(codigoDepartamentoUbigeo != null && codigoDepartamentoUbigeo != ''){
-		Osinergmin.ui.utils.cargarCombo(urlProvincias + codigoDepartamentoUbigeo + '/true', $('#idProvincia-consultaRegistrosDiarios'), '--Todos--', null, null, null, null, true, cargarDistritosConsultaRegistrosDiarios, null, null);
-	}
-}
-
-function cargarDistritosConsultaRegistrosDiarios(codigoProvinciaUbigeo){
-	//para limpiar el combo de distritos
-	var options = Osinergmin.ui.utils.optionVacia('--Todos--');
-	$('#idDistrito-consultaRegistrosDiarios').html(options);
-	//para llenar el combo de distritos
-	if(codigoProvinciaUbigeo != null && codigoProvinciaUbigeo != ''){
-		Osinergmin.ui.utils.cargarCombo(urlDistritos + codigoProvinciaUbigeo + '/true', $('#idDistrito-consultaRegistrosDiarios'), '--Todos--', null, null, null, null, true, null, null, null);
-	}
-}
-*/
 function exportarRegistrosDiarios(){
 	exportar('consultaRegistrosDiarios-grid');
 }
@@ -1180,6 +1303,10 @@ function exportarRankingModificacionesRic(){
 
 function exportarRankingMensajesConfirmacionHoraCorteRic(){
 	exportar('rankingMensajesConfirmacionHoraCorteRic-grid');
+}
+
+function exportarModificacionesCapacidadCompraScop(){
+	exportar('modificacionesCapacidadCompraScop-grid');
 }
 
 function exportar(grid){
@@ -1244,6 +1371,17 @@ function buscarRankingModificacionesRic(){
 	}
 }
 
+function buscarModificacionesCapacidadCompraScop(){
+	var codigoTipoReporteRic = $('#idTipoReporteRicMaestro option:selected').attr('codigo');
+		
+	if(validarProductoSeleccionado(codigoTipoReporteRic)){
+	    $('#modificacionesCapacidadCompraScop-grid').jqGrid('setGridParam', {
+	        url: contextPath + '/pages/consultaRic/buscar?' + serializarCamposBusqueda(codigoTipoReporteRic),
+	        page: 1
+	    }).trigger('reloadGrid');
+	}
+}
+
 function validarProductoSeleccionado(codigoTipoReporteRic){
 	var tipoReporte = null;
 	if(codigoTipoReporteRic == codigoTipoReporteRicConsultaRegistrosDiarios){
@@ -1252,6 +1390,8 @@ function validarProductoSeleccionado(codigoTipoReporteRic){
 		tipoReporte = 'registrosHoraCorteFueraRango';
 	}else if(codigoTipoReporteRic == codigoTipoReporteRicRankingModificacionesRic){
 		tipoReporte = 'rankingModificacionesRic';
+	}else if(codigoTipoReporteRic == codigoTipoReporteRicModificacionesCapacidadCompraScop){
+		tipoReporte = 'modificacionesCapacidadCompraScop';
 	}
 	
 	var idProducto_text				= $('#idProducto-' + tipoReporte),
@@ -1295,12 +1435,6 @@ function serializarCamposBusqueda(codigoTipoReporteRic){
 			periodoRegistroDiarioInventarioCombustiblesHasta = periodoRegistroDiarioInventarioCombustiblesHasta_tipoReporte.substring(3, 7) + periodoRegistroDiarioInventarioCombustiblesHasta_tipoReporte.substring(0, 2);
 		}
 		serialized = 'idTipoReporteRicMaestro=' + encodeURIComponent($('#idTipoReporteRicMaestro').val())
-			/*
-			+ '&idDepartamento=' + encodeURIComponent($('#idDepartamento-consultaRegistrosDiarios').val())
-			+ '&idProvincia=' + encodeURIComponent($('#idProvincia-consultaRegistrosDiarios').val())
-			+ '&idDistrito=' + encodeURIComponent($('#idDistrito-consultaRegistrosDiarios').val())
-			+ '&idZonaGeografica=' + encodeURIComponent($('#idZonaGeografica-consultaRegistrosDiarios').val())
-			*/
 			+ '&idUnidadSupervisada=' + encodeURIComponent($('#idUnidadSupervisada-consultaRegistrosDiarios').val())
 			+ '&codigoOsinergminUnidadSupervisada=' + encodeURIComponent($('#codigoOsinergminUnidadSupervisada-consultaRegistrosDiarios').val())
 			+ '&idProducto=' + encodeURIComponent($('#idProducto-consultaRegistrosDiarios').val())
@@ -1356,6 +1490,19 @@ function serializarCamposBusqueda(codigoTipoReporteRic){
 		serialized = 'idTipoReporteRicMaestro=' + encodeURIComponent($('#idTipoReporteRicMaestro').val())
 			+ '&idUnidadSupervisada=' + encodeURIComponent($('#idUnidadSupervisada-rankingMensajesConfirmacionHoraCorteRic').val())
 			+ '&codigoOsinergminUnidadSupervisada=' + encodeURIComponent($('#codigoOsinergminUnidadSupervisada-rankingMensajesConfirmacionHoraCorteRic').val());
+	}else if(codigoTipoReporteRic == codigoTipoReporteRicModificacionesCapacidadCompraScop){
+		serialized = 'idTipoReporteRicMaestro=' + encodeURIComponent($('#idTipoReporteRicMaestro').val())
+			+ '&idUnidadSupervisada=' + encodeURIComponent($('#idUnidadSupervisada-modificacionesCapacidadCompraScop').val())
+			+ '&codigoOsinergminUnidadSupervisada=' + encodeURIComponent($('#codigoOsinergminUnidadSupervisada-modificacionesCapacidadCompraScop').val())
+			+ '&idProducto=' + encodeURIComponent($('#idProducto-modificacionesCapacidadCompraScop').val())
+	 		+ '&idCompartimiento=' + encodeURIComponent($('#idCompartimiento-modificacionesCapacidadCompraScop').val())
+			+ '&fechaCorteRegistroDiarioInventarioCombustiblesDesde=' + encodeURIComponent($('#fechaCorteRegistroDiarioInventarioCombustiblesDesde-modificacionesCapacidadCompraScop').val())
+	 		+ '&fechaCorteRegistroDiarioInventarioCombustiblesHasta=' + encodeURIComponent($('#fechaCorteRegistroDiarioInventarioCombustiblesHasta-modificacionesCapacidadCompraScop').val())
+			+ '&fechaOperacionModificacionCapacidadCompraScopDesde=' + encodeURIComponent($('#fechaOperacionModificacionCapacidadCompraScopDesde-modificacionesCapacidadCompraScop').val())
+	 		+ '&tipoOperacionModificacionCapacidadCompraScop=' + encodeURIComponent($('#tipoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop').val())
+	 		+ '&fechaOperacionModificacionCapacidadCompraScopHasta=' + encodeURIComponent($('#fechaOperacionModificacionCapacidadCompraScopHasta-modificacionesCapacidadCompraScop').val())
+	 		+ '&estadoCausalBloqueoCapacidadCompraScop=' + encodeURIComponent($('#estadoCausalBloqueoCapacidadCompraScop-modificacionesCapacidadCompraScop').val())
+			+ '&estadoOperacionModificacionCapacidadCompraScop=' + encodeURIComponent($('#estadoOperacionModificacionCapacidadCompraScop-modificacionesCapacidadCompraScop').val());
 	}
 	return serialized;
 }

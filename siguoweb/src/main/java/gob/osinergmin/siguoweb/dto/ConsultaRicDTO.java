@@ -77,12 +77,19 @@ public class ConsultaRicDTO implements Serializable {
     private Long numeroModificacionesRegistroDiarioInventarioCombustibles;
     private String estadoConfirmacionRegistroDiarioInventarioCombustiblesUnidadSupervisada;
     private String nombreEstadoConfirmacionRegistroDiarioInventarioCombustiblesUnidadSupervisada;
-    private String usuario;
-    private String terminal;
-    private Boolean anular;
     private String numeroRho;
     private Long idEstadoRho;
     private String nombreEstadoRho;
+    private String fechaCorteRegistroDiarioInventarioCombustiblesString;
+    private Integer idCausalBloqueoCapacidadCompraScop;
+    private String tipoOperacionModificacionCapacidadCompraScop;
+    private String fechaOperacionModificacionCapacidadCompraScopString;
+    private String capacidadImplicadaOperacionModificacionCapacidadCompraScopString;
+    private String estadoCausalBloqueoCapacidadCompraScop;
+    private String estadoOperacionModificacionCapacidadCompraScop;
+    private String usuario;
+    private String terminal;
+    private Boolean anular;
     
     public ConsultaRicDTO() {
     } 
@@ -709,30 +716,6 @@ public class ConsultaRicDTO implements Serializable {
 		this.nombreEstadoConfirmacionRegistroDiarioInventarioCombustiblesUnidadSupervisada = nombreEstadoConfirmacionRegistroDiarioInventarioCombustiblesUnidadSupervisada;
 	}
 
-	public String getUsuario() {
-		return usuario;
-	}
-
-	public void setUsuario(String usuario) {
-		this.usuario = usuario;
-	}
-
-	public String getTerminal() {
-		return terminal;
-	}
-
-	public void setTerminal(String terminal) {
-		this.terminal = terminal;
-	}
-
-	public Boolean getAnular() {
-		return anular;
-	}
-
-	public void setAnular(Boolean anular) {
-		this.anular = anular;
-	}
-
 	public String getNumeroRho() {
 		return numeroRho;
 	}
@@ -755,6 +738,93 @@ public class ConsultaRicDTO implements Serializable {
 
 	public void setNombreEstadoRho(String nombreEstadoRho) {
 		this.nombreEstadoRho = nombreEstadoRho;
+	}
+	
+	public String getFechaCorteRegistroDiarioInventarioCombustiblesString() {
+		return fechaCorteRegistroDiarioInventarioCombustiblesString;
+	}
+
+	public void setFechaCorteRegistroDiarioInventarioCombustiblesString(
+			String fechaCorteRegistroDiarioInventarioCombustiblesString) {
+		this.fechaCorteRegistroDiarioInventarioCombustiblesString = fechaCorteRegistroDiarioInventarioCombustiblesString;
+	}
+
+	public Integer getIdCausalBloqueoCapacidadCompraScop() {
+		return idCausalBloqueoCapacidadCompraScop;
+	}
+
+	public void setIdCausalBloqueoCapacidadCompraScop(
+			Integer idCausalBloqueoCapacidadCompraScop) {
+		this.idCausalBloqueoCapacidadCompraScop = idCausalBloqueoCapacidadCompraScop;
+	}
+
+	public String getTipoOperacionModificacionCapacidadCompraScop() {
+		return tipoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public void setTipoOperacionModificacionCapacidadCompraScop(
+			String tipoOperacionModificacionCapacidadCompraScop) {
+		this.tipoOperacionModificacionCapacidadCompraScop = tipoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public String getFechaOperacionModificacionCapacidadCompraScopString() {
+		return fechaOperacionModificacionCapacidadCompraScopString;
+	}
+
+	public void setFechaOperacionModificacionCapacidadCompraScopString(
+			String fechaOperacionModificacionCapacidadCompraScopString) {
+		this.fechaOperacionModificacionCapacidadCompraScopString = fechaOperacionModificacionCapacidadCompraScopString;
+	}
+
+	public String getCapacidadImplicadaOperacionModificacionCapacidadCompraScopString() {
+		return capacidadImplicadaOperacionModificacionCapacidadCompraScopString;
+	}
+
+	public void setCapacidadImplicadaOperacionModificacionCapacidadCompraScopString(
+			String capacidadImplicadaOperacionModificacionCapacidadCompraScopString) {
+		this.capacidadImplicadaOperacionModificacionCapacidadCompraScopString = capacidadImplicadaOperacionModificacionCapacidadCompraScopString;
+	}
+
+	public String getEstadoCausalBloqueoCapacidadCompraScop() {
+		return estadoCausalBloqueoCapacidadCompraScop;
+	}
+
+	public void setEstadoCausalBloqueoCapacidadCompraScop(
+			String estadoCausalBloqueoCapacidadCompraScop) {
+		this.estadoCausalBloqueoCapacidadCompraScop = estadoCausalBloqueoCapacidadCompraScop;
+	}
+
+	public String getEstadoOperacionModificacionCapacidadCompraScop() {
+		return estadoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public void setEstadoOperacionModificacionCapacidadCompraScop(
+			String estadoOperacionModificacionCapacidadCompraScop) {
+		this.estadoOperacionModificacionCapacidadCompraScop = estadoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public String getUsuario() {
+		return usuario;
+	}
+
+	public void setUsuario(String usuario) {
+		this.usuario = usuario;
+	}
+
+	public String getTerminal() {
+		return terminal;
+	}
+
+	public void setTerminal(String terminal) {
+		this.terminal = terminal;
+	}
+
+	public Boolean getAnular() {
+		return anular;
+	}
+
+	public void setAnular(Boolean anular) {
+		this.anular = anular;
 	}
 
 	@Override

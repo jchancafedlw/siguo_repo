@@ -30,6 +30,11 @@ public class FiltroConsultaRicDTO implements Serializable {
     private Long idTipoOperacionMaestro;
     private String vigenteHistorialRegistroDiarioInventarioCombustibles;
     private String filtrarPorProductoRankingModificacionesRic;
+    private String tipoOperacionModificacionCapacidadCompraScop;
+    private Date fechaOperacionModificacionCapacidadCompraScopDesde;
+    private Date fechaOperacionModificacionCapacidadCompraScopHasta;
+    private String estadoCausalBloqueoCapacidadCompraScop;
+    private String estadoOperacionModificacionCapacidadCompraScop;
     private String usuario;
 
     private SortOrder sortOrder;
@@ -209,6 +214,51 @@ public class FiltroConsultaRicDTO implements Serializable {
 			String filtrarPorProductoRankingModificacionesRic) {
 		this.filtrarPorProductoRankingModificacionesRic = filtrarPorProductoRankingModificacionesRic;
 	}
+	
+	public String getTipoOperacionModificacionCapacidadCompraScop() {
+		return tipoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public void setTipoOperacionModificacionCapacidadCompraScop(
+			String tipoOperacionModificacionCapacidadCompraScop) {
+		this.tipoOperacionModificacionCapacidadCompraScop = tipoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public Date getFechaOperacionModificacionCapacidadCompraScopDesde() {
+		return fechaOperacionModificacionCapacidadCompraScopDesde;
+	}
+
+	public void setFechaOperacionModificacionCapacidadCompraScopDesde(
+			Date fechaOperacionModificacionCapacidadCompraScopDesde) {
+		this.fechaOperacionModificacionCapacidadCompraScopDesde = fechaOperacionModificacionCapacidadCompraScopDesde;
+	}
+
+	public Date getFechaOperacionModificacionCapacidadCompraScopHasta() {
+		return fechaOperacionModificacionCapacidadCompraScopHasta;
+	}
+
+	public void setFechaOperacionModificacionCapacidadCompraScopHasta(
+			Date fechaOperacionModificacionCapacidadCompraScopHasta) {
+		this.fechaOperacionModificacionCapacidadCompraScopHasta = fechaOperacionModificacionCapacidadCompraScopHasta;
+	}
+
+	public String getEstadoCausalBloqueoCapacidadCompraScop() {
+		return estadoCausalBloqueoCapacidadCompraScop;
+	}
+
+	public void setEstadoCausalBloqueoCapacidadCompraScop(
+			String estadoCausalBloqueoCapacidadCompraScop) {
+		this.estadoCausalBloqueoCapacidadCompraScop = estadoCausalBloqueoCapacidadCompraScop;
+	}
+
+	public String getEstadoOperacionModificacionCapacidadCompraScop() {
+		return estadoOperacionModificacionCapacidadCompraScop;
+	}
+
+	public void setEstadoOperacionModificacionCapacidadCompraScop(
+			String estadoOperacionModificacionCapacidadCompraScop) {
+		this.estadoOperacionModificacionCapacidadCompraScop = estadoOperacionModificacionCapacidadCompraScop;
+	}
 
 	public String getUsuario() {
 		return usuario;
@@ -286,10 +336,21 @@ public class FiltroConsultaRicDTO implements Serializable {
 				+ ", idTipoOperacionMaestro=" + idTipoOperacionMaestro
 				+ ", vigenteHistorialRegistroDiarioInventarioCombustibles="
 				+ vigenteHistorialRegistroDiarioInventarioCombustibles
-				+ ", usuario=" + usuario + ", sortOrder=" + sortOrder
-				+ ", sortField=" + sortField + ", rowsPerPage=" + rowsPerPage
-				+ ", startPage=" + startPage + ", busquedaRealizada="
-				+ busquedaRealizada + "]";
+				+ ", filtrarPorProductoRankingModificacionesRic="
+				+ filtrarPorProductoRankingModificacionesRic
+				+ ", tipoOperacionModificacionCapacidadCompraScop="
+				+ tipoOperacionModificacionCapacidadCompraScop
+				+ ", fechaOperacionModificacionCapacidadCompraScopDesde="
+				+ fechaOperacionModificacionCapacidadCompraScopDesde
+				+ ", fechaOperacionModificacionCapacidadCompraScopHasta="
+				+ fechaOperacionModificacionCapacidadCompraScopHasta
+				+ ", estadoCausalBloqueoCapacidadCompraScop="
+				+ estadoCausalBloqueoCapacidadCompraScop
+				+ ", estadoOperacionModificacionCapacidadCompraScop="
+				+ estadoOperacionModificacionCapacidadCompraScop + ", usuario="
+				+ usuario + ", sortOrder=" + sortOrder + ", sortField="
+				+ sortField + ", rowsPerPage=" + rowsPerPage + ", startPage="
+				+ startPage + ", busquedaRealizada=" + busquedaRealizada + "]";
 	}
 
 }

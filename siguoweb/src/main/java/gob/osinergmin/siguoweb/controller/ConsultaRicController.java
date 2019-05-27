@@ -292,6 +292,39 @@ public class ConsultaRicController {
         return result;
     }
     
+    @RequestMapping(value = "/listarTiposOperacionModificacionCapacidadCompraScopBean")
+    public @ResponseBody List<GenericBeanDTO> listarTiposOperacionModificacionCapacidadCompraScopBean(){
+    	List<GenericBeanDTO> result = null;
+        try{
+        	result = maestroColumnaService.listarDatosGenericosScopBean(Constantes.DOMINIO_TIPOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO);
+        }catch(Exception ex){
+        	LOG.error("Ocurrió un error al procesar el RequestMapping /consultaRic/listarTiposOperacionModificacionCapacidadCompraScopBean", ex);
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/listarEstadosOperacionModificacionCapacidadCompraScopBean")
+    public @ResponseBody List<GenericBeanDTO> listarEstadosOperacionModificacionCapacidadCompraScopBean(){
+    	List<GenericBeanDTO> result = null;
+        try{
+        	result = maestroColumnaService.listarDatosGenericosScopBean(Constantes.DOMINIO_ESTADOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO);
+        }catch(Exception ex){
+        	LOG.error("Ocurrió un error al procesar el RequestMapping /consultaRic/listarEstadosOperacionModificacionCapacidadCompraScopBean", ex);
+        }
+        return result;
+    }
+    
+    @RequestMapping(value = "/listarEstadosCausalBloqueoCapacidadCompraScopBean")
+    public @ResponseBody List<GenericBeanDTO> listarEstadosCausalBloqueoCapacidadCompraScopBean(){
+    	List<GenericBeanDTO> result = null;
+        try{
+        	result = maestroColumnaService.listarDatosGenericosScopBean(Constantes.DOMINIO_ESTADOS_CAUSAL_BLOQUEO_CAPACIDAD_COMPRA_UO);
+        }catch(Exception ex){
+        	LOG.error("Ocurrió un error al procesar el RequestMapping /consultaRic/listarEstadosCausalBloqueoCapacidadCompraScopBean", ex);
+        }
+        return result;
+    }
+    
     @RequestMapping(value = "/obtenerIdUnidadSupervisada/{codigoOsinergminUnidadSupervisada}", method = RequestMethod.GET)
     public @ResponseBody Map<String, String> obtenerIdUnidadSupervisada(@PathVariable String codigoOsinergminUnidadSupervisada) throws Exception {
         LOG.info("Procesando GET para RequestMapping /consultaRic/obtenerIdUnidadSupervisada");
@@ -352,6 +385,11 @@ public class ConsultaRicController {
             @RequestParam(value = "idTipoOperacionMaestro", required = false)									Long		idTipoOperacionMaestro,
             @RequestParam(value = "vigenteHistorialRegistroDiarioInventarioCombustibles", required = false)		String		vigenteHistorialRegistroDiarioInventarioCombustibles,
             @RequestParam(value = "filtrarPorProductoRankingModificacionesRic", required = false)				String		filtrarPorProductoRankingModificacionesRic,
+            @RequestParam(value = "fechaOperacionModificacionCapacidadCompraScopDesde", required = false)		Date		fechaOperacionModificacionCapacidadCompraScopDesde,
+            @RequestParam(value = "tipoOperacionModificacionCapacidadCompraScop", required = false)				String		tipoOperacionModificacionCapacidadCompraScop,
+            @RequestParam(value = "fechaOperacionModificacionCapacidadCompraScopHasta", required = false)		Date		fechaOperacionModificacionCapacidadCompraScopHasta,
+            @RequestParam(value = "estadoCausalBloqueoCapacidadCompraScop", required = false)					String      estadoCausalBloqueoCapacidadCompraScop,
+            @RequestParam(value = "estadoOperacionModificacionCapacidadCompraScop", required = false)			String      estadoOperacionModificacionCapacidadCompraScop,
             @RequestParam(value = "busquedaRealizada", required = false)										String      busquedaRealizada,
             @RequestParam(value = "page", required = true)														Integer     page,
             @RequestParam(value = "rows", required = true)														Integer     recordsPerPage,
@@ -384,6 +422,11 @@ public class ConsultaRicController {
             filtros.setIdTipoOperacionMaestro(idTipoOperacionMaestro);
             filtros.setVigenteHistorialRegistroDiarioInventarioCombustibles(vigenteHistorialRegistroDiarioInventarioCombustibles);
             filtros.setFiltrarPorProductoRankingModificacionesRic(filtrarPorProductoRankingModificacionesRic);
+            filtros.setFechaOperacionModificacionCapacidadCompraScopDesde(fechaOperacionModificacionCapacidadCompraScopDesde);
+            filtros.setTipoOperacionModificacionCapacidadCompraScop(tipoOperacionModificacionCapacidadCompraScop);
+            filtros.setFechaOperacionModificacionCapacidadCompraScopHasta(fechaOperacionModificacionCapacidadCompraScopHasta);
+            filtros.setEstadoCausalBloqueoCapacidadCompraScop(estadoCausalBloqueoCapacidadCompraScop);
+            filtros.setEstadoOperacionModificacionCapacidadCompraScop(estadoOperacionModificacionCapacidadCompraScop);
             filtros.setUsuario(Constantes.getUsuario(request));
             filtros.setBusquedaRealizada(busquedaRealizada);
             filtros.setStartPage(page);
@@ -394,9 +437,7 @@ public class ConsultaRicController {
             
             LOG.debug("buscando con filtros: " + filtros.toString());
             request.getSession().setAttribute("filtrosConsultaRic", filtros);
-            
-    		
-    		
+
             Long totalRecords = new Long(0);
             MaestroColumnaDTO maestroColumnaDTO = maestroColumnaService.obtenerDatoGenerico(idTipoReporteRicMaestro);
             if(maestroColumnaDTO != null && maestroColumnaDTO.getCodigo() != null){
@@ -413,7 +454,7 @@ public class ConsultaRicController {
             	}else if(maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_REPORTE_RIC_RANKING_MENSAJES_CONFIRMACION_HORA_CORTE_RIC)){
             		totalRecords = registroInventarioCombustiblesService.getCantidadRankingMensajesConfirmacionHoraCorteRic(filtros);
             	}else if(maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP)){
-            		//totalRecords = registroInventarioCombustiblesService.getCantidadHistorialRegistrosDiariosInventarioCombustibles(filtros);
+            		totalRecords = registroInventarioCombustiblesService.getCantidadModificacionesCapacidadCompraScop(filtros);
             	}
             }
             
@@ -433,8 +474,8 @@ public class ConsultaRicController {
                 		resultado = registroInventarioCombustiblesService.listarRankingMensajesConfirmacionHoraCorteRic(filtros);
                 		json = CustomJsonUtil.buildJSONRankingMensajesConfirmacionHoraCorteRic(resultado, totalRecords, page, recordsPerPage);
                 	}else if(maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP)){
-                		//resultado = registroInventarioCombustiblesService.listarHistorialRegistrosDiariosInventarioCombustibles(filtros);
-                		//json = CustomJsonUtil.buildJSONConsultaRegistrosDiarios(resultado, totalRecords, page, recordsPerPage);
+                		resultado = registroInventarioCombustiblesService.listarModificacionesCapacidadCompraScop(filtros);
+                		json = CustomJsonUtil.buildJSONModificacionesCapacidadCompraScop(resultado, totalRecords, page, recordsPerPage);
                 	}else{
                 		json = CustomJsonUtil.emptyJSONForJqGrid();
                 	}
@@ -528,7 +569,7 @@ public class ConsultaRicController {
             			archivoConsultaRic = registroInventarioCombustiblesService.generarListadoRankingMensajesConfirmacionHoraCorteRic(filtros);
             			nombreArchivo = "Ranking de mensajes de confirmación por hora de corte en el RIC" + "." + Constantes.EXTENSION_ARCHIVO_XLSX;
             		}else if(maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_REPORTE_RIC_MODIFICACIONES_CAPACIDAD_COMPRA_SCOP)){
-            			
+            			archivoConsultaRic = registroInventarioCombustiblesService.generarListadoModificacionesCapacidadCompraScop(filtros);
             			nombreArchivo = "Aumento/disminución de capacidad de compra en el SCOP" + "." + Constantes.EXTENSION_ARCHIVO_XLSX;
             		}
             	}

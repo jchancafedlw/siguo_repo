@@ -143,9 +143,7 @@ public class RegistroInventarioCombustiblesServiceImpl implements RegistroInvent
     	
     	return count;
 	}
-	
-	
-	
+
 	@Override
 	public Long getCantidadRankingModificacionesRic(FiltroConsultaRicDTO filtroConsultaRicDTO) throws Exception {
 		Long idUnidadSupervisada = filtroConsultaRicDTO.getIdUnidadSupervisada();
@@ -158,7 +156,7 @@ public class RegistroInventarioCombustiblesServiceImpl implements RegistroInvent
 		String filtrarPorProducto = filtroConsultaRicDTO.getFiltrarPorProductoRankingModificacionesRic();
 		String estadoActivo = Constantes.ESTADO_ACTIVO;
 		//obtención del query en SQL nativo
-		String nativeQuery = obtenerNativeQueryConsultaGetCantidadRankingModificacionesRic(idUnidadSupervisada, idProducto, periodoRegistroDiarioInventarioCombustiblesDesde, periodoRegistroDiarioInventarioCombustiblesHasta, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, idTipoOperacionMaestro, filtrarPorProducto, estadoActivo);
+		String nativeQuery = this.obtenerNativeQueryConsultaGetCantidadRankingModificacionesRic(idUnidadSupervisada, idProducto, periodoRegistroDiarioInventarioCombustiblesDesde, periodoRegistroDiarioInventarioCombustiblesHasta, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, idTipoOperacionMaestro, filtrarPorProducto, estadoActivo);
 		//obtención de parámetros para el query
 		Map<String, Object> parameters = this.obtenerQueryParametersConsultaGetCantidadRankingModificacionesRic(idUnidadSupervisada, idProducto, periodoRegistroDiarioInventarioCombustiblesDesde, periodoRegistroDiarioInventarioCombustiblesHasta, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, idTipoOperacionMaestro, filtrarPorProducto, estadoActivo);
 		//ejecución del query
@@ -455,6 +453,206 @@ public class RegistroInventarioCombustiblesServiceImpl implements RegistroInvent
 		}else{
 			return null;
 		}	
+	}
+	
+	@Override
+	public Long getCantidadModificacionesCapacidadCompraScop(FiltroConsultaRicDTO filtroConsultaRicDTO) throws Exception {
+		//filtros a utilizar en el query
+		String codigoOsinergminUnidadSupervisada = filtroConsultaRicDTO.getCodigoOsinergminUnidadSupervisada();
+		Long idProducto = filtroConsultaRicDTO.getIdProducto();
+		Long idCompartimiento = filtroConsultaRicDTO.getIdCompartimiento();
+		Date fechaCorteRegistroDiarioInventarioCombustiblesDesde = filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde();
+		Date fechaCorteRegistroDiarioInventarioCombustiblesHasta = filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta();
+		String tipoOperacionModificacionCapacidadCompraScop = filtroConsultaRicDTO.getTipoOperacionModificacionCapacidadCompraScop();
+		Date fechaOperacionModificacionCapacidadCompraScopDesde = filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde();
+		Date fechaOperacionModificacionCapacidadCompraScopHasta = filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta();
+		String estadoCausalBloqueoCapacidadCompraScop = filtroConsultaRicDTO.getEstadoCausalBloqueoCapacidadCompraScop();
+		String estadoOperacionModificacionCapacidadCompraScop = filtroConsultaRicDTO.getEstadoOperacionModificacionCapacidadCompraScop();
+		//obtención del query en SQL nativo
+		String nativeQuery = this.obtenerNativeQueryModificacionesCapacidadCompraScop(codigoOsinergminUnidadSupervisada, idProducto, idCompartimiento, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, tipoOperacionModificacionCapacidadCompraScop, fechaOperacionModificacionCapacidadCompraScopDesde, fechaOperacionModificacionCapacidadCompraScopHasta, estadoCausalBloqueoCapacidadCompraScop, estadoOperacionModificacionCapacidadCompraScop, true);
+		//obtención de parámetros para el query
+		Map<String, Object> parameters = this.obtenerQueryParametersModificacionesCapacidadCompraScop(codigoOsinergminUnidadSupervisada, idProducto, idCompartimiento, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, tipoOperacionModificacionCapacidadCompraScop, fechaOperacionModificacionCapacidadCompraScopDesde, fechaOperacionModificacionCapacidadCompraScopHasta, estadoCausalBloqueoCapacidadCompraScop, estadoOperacionModificacionCapacidadCompraScop);
+		//ejecución del query
+		BigDecimal count = (BigDecimal)(crud.findByNativeQuery(nativeQuery, parameters, null, null).get(0));
+    	return new Long(count.longValue());
+	}
+	
+	@Override
+	public List<ConsultaRicDTO> listarModificacionesCapacidadCompraScop(FiltroConsultaRicDTO filtroConsultaRicDTO) throws Exception {
+		//filtros a utilizar en el query
+		String codigoOsinergminUnidadSupervisada = filtroConsultaRicDTO.getCodigoOsinergminUnidadSupervisada();
+		Long idProducto = filtroConsultaRicDTO.getIdProducto();
+		Long idCompartimiento = filtroConsultaRicDTO.getIdCompartimiento();
+		Date fechaCorteRegistroDiarioInventarioCombustiblesDesde = filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde();
+		Date fechaCorteRegistroDiarioInventarioCombustiblesHasta = filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta();
+		String tipoOperacionModificacionCapacidadCompraScop = filtroConsultaRicDTO.getTipoOperacionModificacionCapacidadCompraScop();
+		Date fechaOperacionModificacionCapacidadCompraScopDesde = filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde();
+		Date fechaOperacionModificacionCapacidadCompraScopHasta = filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta();
+		String estadoCausalBloqueoCapacidadCompraScop = filtroConsultaRicDTO.getEstadoCausalBloqueoCapacidadCompraScop();
+		String estadoOperacionModificacionCapacidadCompraScop = filtroConsultaRicDTO.getEstadoOperacionModificacionCapacidadCompraScop();
+		
+		//obtención del query en SQL nativo
+		String nativeQuery = this.obtenerNativeQueryModificacionesCapacidadCompraScop(codigoOsinergminUnidadSupervisada, idProducto, idCompartimiento, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, tipoOperacionModificacionCapacidadCompraScop, fechaOperacionModificacionCapacidadCompraScopDesde, fechaOperacionModificacionCapacidadCompraScopHasta, estadoCausalBloqueoCapacidadCompraScop, estadoOperacionModificacionCapacidadCompraScop, false);
+		
+		//obtención de parámetros para el query
+		Map<String, Object> parameters = this.obtenerQueryParametersModificacionesCapacidadCompraScop(codigoOsinergminUnidadSupervisada, idProducto, idCompartimiento, fechaCorteRegistroDiarioInventarioCombustiblesDesde, fechaCorteRegistroDiarioInventarioCombustiblesHasta, tipoOperacionModificacionCapacidadCompraScop, fechaOperacionModificacionCapacidadCompraScopDesde, fechaOperacionModificacionCapacidadCompraScopHasta, estadoCausalBloqueoCapacidadCompraScop, estadoOperacionModificacionCapacidadCompraScop);
+		
+		//ejecución del query
+		List<ConsultaRicDTO> listConsultaRicDTO = new ArrayList<ConsultaRicDTO>();
+    	
+		Integer startIndex = null;
+		if(filtroConsultaRicDTO.getRowsPerPage() != null && filtroConsultaRicDTO.getStartPage() != null){
+    		startIndex = new Integer(filtroConsultaRicDTO.getRowsPerPage().intValue() * (filtroConsultaRicDTO.getStartPage().intValue() - 1));
+    	}
+    	
+    	List<Object[]> results = (List<Object[]>)crud.findByNativeQuery(nativeQuery, parameters, 
+        		startIndex, filtroConsultaRicDTO.getRowsPerPage());
+    	
+    	if(results != null && results.size() > 0){
+    		ConsultaRicDTO consultaRicDTO = null;
+    		for(Object[] datos : results){
+    			if(datos != null){
+    				consultaRicDTO = new ConsultaRicDTO();
+    				if(datos[0] != null){
+    					consultaRicDTO.setIdCausalBloqueoCapacidadCompraScop(new Integer(datos[0].toString()));
+    				}
+    				if(datos[1] != null){
+    					consultaRicDTO.setCodigoOsinergminUnidadSupervisada(datos[1].toString());
+    				}
+    				if(datos[2] != null){
+    					consultaRicDTO.setNombreUnidadSupervisada(datos[2].toString());
+    				}
+    				if(datos[3] != null){
+    					consultaRicDTO.setNombreProducto(datos[3].toString());
+    				}
+    				if(datos[4] != null){
+    					consultaRicDTO.setNombreComponenteAlmacenamiento(datos[4].toString());
+    				}
+    				if(datos[5] != null){
+    					consultaRicDTO.setFechaCorteRegistroDiarioInventarioCombustiblesString(datos[5].toString());
+    				}
+    				if(datos[6] != null){
+    					consultaRicDTO.setTipoOperacionModificacionCapacidadCompraScop(datos[6].toString());
+    				}
+    				if(datos[7] != null){
+    					consultaRicDTO.setFechaOperacionModificacionCapacidadCompraScopString(datos[7].toString());
+    				}
+    				if(datos[8] != null){
+    					consultaRicDTO.setCapacidadImplicadaOperacionModificacionCapacidadCompraScopString(datos[8].toString());
+    				}
+    				if(datos[9] != null){
+    					consultaRicDTO.setEstadoCausalBloqueoCapacidadCompraScop(datos[9].toString());
+    				}
+    				if(datos[10] != null){
+    					consultaRicDTO.setEstadoOperacionModificacionCapacidadCompraScop(datos[10].toString());
+    				}
+    				listConsultaRicDTO.add(consultaRicDTO);
+    			}
+    		}
+    	}
+    	return listConsultaRicDTO;	
+	}
+	
+	private String obtenerNativeQueryModificacionesCapacidadCompraScop(String codigoOsinergminUnidadSupervisada, Long idProducto, Long idCompartimiento, Date fechaCorteRegistroDiarioInventarioCombustiblesDesde, Date fechaCorteRegistroDiarioInventarioCombustiblesHasta, String tipoOperacionModificacionCapacidadCompraScop, Date fechaOperacionModificacionCapacidadCompraScopDesde, Date fechaOperacionModificacionCapacidadCompraScopHasta, String estadoCausalBloqueoCapacidadCompraScop, String estadoOperacionModificacionCapacidadCompraScop, boolean mostrarCuenta) throws Exception {
+		StringBuilder strQuery = new StringBuilder();
+		strQuery.append("SELECT ");
+		if(!mostrarCuenta){
+			strQuery.append("BR.ID_CAUSAL_BLQ_CAP_CMP_UO, UO.CODIGO_OSINERGMIN, UO.NOMBRE_UNIDAD, P.NOMBRE_LARGO, 'Tanque Nro. ' || A.NUMERO || ' Compartimiento Nro. ' || C.NUMERO || ' (' || C.CAPACIDAD || ' ' || UM1.ABREVIATURA || ')' COMP_ALM, TO_CHAR(BR.FECHA_CORTE, 'DD/MM/RRRR') FECHA_CORTE, TB.DES_COLUMNA TIPO_OPE, TO_CHAR(OB.FECHA, 'DD/MM/RRRR HH:MI:SS AM') FECHA_OPE, OB.CAPACIDAD_IMPLICADA || ' ' || UM2.ABREVIATURA, EC.DES_COLUMNA EST_CAUSAL, EO.DES_COLUMNA EST_OPE ");
+		}else{
+			strQuery.append("COUNT(1) ");
+		}
+		strQuery.append("FROM PGH_BLOQ_CAP_COMPRA_RIC BR ");
+		strQuery.append("INNER JOIN SCOP_CAUSAL_BLQ_CAP_CMP_UO CB ON CB.ID_CAUSAL_BLQ_CAP_CMP_UO_AGR = BR.ID_CAUSAL_BLQ_CAP_CMP_UO ");
+		strQuery.append("INNER JOIN SCOP_OPE_MODIF_CAP_COMP_UO OB ON OB.ID_OPE_MODIF_CAP_COMP_UO = CB.ID_BLOQ_CAP_COMP_UO ");
+		strQuery.append("INNER JOIN MDI_UNIDAD_SUPERVISADA UO ON UO.ID_UNIDAD_SUPERVISADA = BR.ID_UNIDAD_SUPERVISADA ");
+		strQuery.append("INNER JOIN MDI_PRODUCTO P ON P.ID_PRODUCTO = BR.ID_PRODUCTO ");
+		strQuery.append("INNER JOIN PGH_ALMACENAMIENTO A ON A.ID_ALMACENAMIENTO = BR.ID_ALMACENAMIENTO ");
+		strQuery.append("INNER JOIN PGH_COMPARTIMIENTO C ON C.ID_COMPARTIMIENTO = BR.ID_COMPARTIMIENTO ");
+		strQuery.append("INNER JOIN MDI_UNIDAD_MEDIDA UM1 ON UM1.ID_UNIDAD_MEDIDA = C.ID_UNID_MEDI_COMPARTIMIENTO ");
+		strQuery.append("INNER JOIN MDI_UNIDAD_MEDIDA UM2 ON UM2.ID_UNIDAD_MEDIDA = OB.ID_UM_CAPACIDAD_IMPLICADA ");
+		strQuery.append("INNER JOIN MAESTRO_COLUMNA TB ON (TB.COD_TABLA = :dominioTiposOperacionModificacionCapacidadCompraUo AND TB.COD_COLUMNA = OB.TIPO) ");
+		strQuery.append("LEFT JOIN MAESTRO_COLUMNA EO ON (EO.COD_TABLA = :dominioEstadosOperacioModificacionCapacidadCompraUo AND EO.COD_COLUMNA = OB.ESTADO) ");
+		strQuery.append("LEFT JOIN MAESTRO_COLUMNA EC ON (EC.COD_TABLA = :dominioEstadosCausalBloqueoCapacidadCompraUo AND EC.COD_COLUMNA = CB.ESTADO) ");
+		strQuery.append("WHERE BR.ESTADO = :estadoActivo ");
+		if(codigoOsinergminUnidadSupervisada != null && !codigoOsinergminUnidadSupervisada.equals("")){
+			strQuery.append("AND UO.CODIGO_OSINERGMIN = :codigoOsinergminUnidadSupervisada ");
+		}
+		if(idProducto != null){
+			strQuery.append("AND BR.ID_PRODUCTO = :idProducto ");
+		}
+		if(idCompartimiento != null){
+			strQuery.append("AND BR.ID_COMPARTIMIENTO = :idCompartimiento ");
+		}
+		strQuery.append("AND ( ");
+		strQuery.append("(TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesDesde) = TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesHasta) = TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR')) ");
+		strQuery.append("OR (TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesDesde) = TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesHasta) != TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR') AND TRUNC(BR.FECHA_CORTE) <= TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesHasta)) ");
+		strQuery.append("OR (TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesDesde) != TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesHasta) = TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR') AND TRUNC(BR.FECHA_CORTE) >= TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesDesde)) ");
+		strQuery.append("OR (TRUNC(BR.FECHA_CORTE) BETWEEN TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesDesde) AND TRUNC(:fechaCorteRegistroDiarioInventarioCombustiblesHasta)) ");
+		strQuery.append(") ");
+		if(tipoOperacionModificacionCapacidadCompraScop != null && !tipoOperacionModificacionCapacidadCompraScop.equals("")){
+			strQuery.append("AND OB.TIPO = :tipoOperacionModificacionCapacidadCompraScop ");
+		}
+		strQuery.append("AND ( ");
+		strQuery.append("(TRUNC(:fechaOperacionModificacionCapacidadCompraScopDesde) = TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaOperacionModificacionCapacidadCompraScopHasta) = TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR')) ");
+		strQuery.append("OR (TRUNC(:fechaOperacionModificacionCapacidadCompraScopDesde) = TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaOperacionModificacionCapacidadCompraScopHasta) != TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR') AND TRUNC(OB.FECHA) <= TRUNC(:fechaOperacionModificacionCapacidadCompraScopHasta)) ");
+		strQuery.append("OR (TRUNC(:fechaOperacionModificacionCapacidadCompraScopDesde) != TO_DATE('").append(Constantes.FECHA_MINIMA).append("', 'DD/MM/RRRR') AND TRUNC(:fechaOperacionModificacionCapacidadCompraScopHasta) = TO_DATE('" + Constantes.FECHA_MINIMA + "', 'DD/MM/RRRR') AND TRUNC(OB.FECHA) >= TRUNC(:fechaOperacionModificacionCapacidadCompraScopDesde)) ");
+		strQuery.append("OR (TRUNC(OB.FECHA) BETWEEN TRUNC(:fechaOperacionModificacionCapacidadCompraScopDesde) AND TRUNC(:fechaOperacionModificacionCapacidadCompraScopHasta)) ");
+		strQuery.append(") ");
+		if(estadoCausalBloqueoCapacidadCompraScop != null && !estadoCausalBloqueoCapacidadCompraScop.equals("")){
+			strQuery.append("AND CB.ESTADO = :estadoCausalBloqueoCapacidadCompraScop ");
+		}
+		if(estadoOperacionModificacionCapacidadCompraScop != null && !estadoOperacionModificacionCapacidadCompraScop.equals("")){
+			strQuery.append("AND OB.ESTADO = :estadoOperacionModificacionCapacidadCompraScop ");
+		}
+		strQuery.append("ORDER BY BR.FECHA_CORTE ");
+		
+		return strQuery.toString();
+	}
+	
+	private Map<String, Object> obtenerQueryParametersModificacionesCapacidadCompraScop(String codigoOsinergminUnidadSupervisada, Long idProducto, Long idCompartimiento, Date fechaCorteRegistroDiarioInventarioCombustiblesDesde, Date fechaCorteRegistroDiarioInventarioCombustiblesHasta, String tipoOperacionModificacionCapacidadCompraScop, Date fechaOperacionModificacionCapacidadCompraScopDesde, Date fechaOperacionModificacionCapacidadCompraScopHasta, String estadoCausalBloqueoCapacidadCompraScop, String estadoOperacionModificacionCapacidadCompraScop) throws Exception {
+		QueryParameter parameters = QueryParameter.with("dominioTiposOperacionModificacionCapacidadCompraUo", Constantes.DOMINIO_TIPOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO)
+				.and("dominioEstadosOperacioModificacionCapacidadCompraUo", Constantes.DOMINIO_ESTADOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO)
+				.and("dominioEstadosCausalBloqueoCapacidadCompraUo", Constantes.DOMINIO_ESTADOS_CAUSAL_BLOQUEO_CAPACIDAD_COMPRA_UO)
+				.and("estadoActivo", Constantes.ESTADO_ACTIVO);
+		if(codigoOsinergminUnidadSupervisada != null && !codigoOsinergminUnidadSupervisada.equals("")){
+			parameters = parameters.and("codigoOsinergminUnidadSupervisada", codigoOsinergminUnidadSupervisada);
+		}
+		if(idProducto != null){
+			parameters = parameters.and("idProducto", idProducto);
+		}
+		if(idCompartimiento != null){
+			parameters = parameters.and("idCompartimiento", idCompartimiento);
+		}
+		if(fechaCorteRegistroDiarioInventarioCombustiblesDesde != null){
+			parameters = parameters.and("fechaCorteRegistroDiarioInventarioCombustiblesDesde", fechaCorteRegistroDiarioInventarioCombustiblesDesde);
+		}else{
+			parameters = parameters.and("fechaCorteRegistroDiarioInventarioCombustiblesDesde", DateUtil.getFechaMinima());
+		}
+		if(fechaCorteRegistroDiarioInventarioCombustiblesHasta != null){
+			parameters = parameters.and("fechaCorteRegistroDiarioInventarioCombustiblesHasta", fechaCorteRegistroDiarioInventarioCombustiblesHasta);
+		}else{
+			parameters = parameters.and("fechaCorteRegistroDiarioInventarioCombustiblesHasta", DateUtil.getFechaMinima());
+		}
+		if(tipoOperacionModificacionCapacidadCompraScop != null && !tipoOperacionModificacionCapacidadCompraScop.equals("")){
+			parameters = parameters.and("tipoOperacionModificacionCapacidadCompraScop", tipoOperacionModificacionCapacidadCompraScop);
+		}
+		if(fechaOperacionModificacionCapacidadCompraScopDesde != null){
+			parameters = parameters.and("fechaOperacionModificacionCapacidadCompraScopDesde", fechaOperacionModificacionCapacidadCompraScopDesde);
+		}else{
+			parameters = parameters.and("fechaOperacionModificacionCapacidadCompraScopDesde", DateUtil.getFechaMinima());
+		}
+		if(fechaOperacionModificacionCapacidadCompraScopHasta != null){
+			parameters = parameters.and("fechaOperacionModificacionCapacidadCompraScopHasta", fechaOperacionModificacionCapacidadCompraScopHasta);
+		}else{
+			parameters = parameters.and("fechaOperacionModificacionCapacidadCompraScopHasta", DateUtil.getFechaMinima());
+		}
+		if(estadoCausalBloqueoCapacidadCompraScop != null && !estadoCausalBloqueoCapacidadCompraScop.equals("")){
+			parameters = parameters.and("estadoCausalBloqueoCapacidadCompraScop", estadoCausalBloqueoCapacidadCompraScop);
+		}
+		if(estadoOperacionModificacionCapacidadCompraScop != null && !estadoOperacionModificacionCapacidadCompraScop.equals("")){
+			parameters = parameters.and("estadoOperacionModificacionCapacidadCompraScop", estadoOperacionModificacionCapacidadCompraScop);
+		}
+		return parameters.parameters();
 	}
 	
 	@Override
@@ -1808,6 +2006,375 @@ public class RegistroInventarioCombustiblesServiceImpl implements RegistroInvent
 	    	}else{
 	    		cellRangeAddress1 = new CellRangeAddress(k,k,0,1);
 		    	cellRangeAddress2 = new CellRangeAddress(k,k,2,3);
+		    	sheet.addMergedRegion(cellRangeAddress1);
+		    	sheet.addMergedRegion(cellRangeAddress2);
+		    	RegionUtil.setBorderTop(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderLeft(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderRight(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderBottom(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb);
+		    	RegionUtil.setBorderTop(CellStyle.BORDER_THIN, cellRangeAddress2, sheet, wb); 
+			    RegionUtil.setBorderLeft(CellStyle.BORDER_THIN, cellRangeAddress2, sheet, wb); 
+			    RegionUtil.setBorderRight(CellStyle.BORDER_THIN, cellRangeAddress2, sheet, wb); 
+			    RegionUtil.setBorderBottom(CellStyle.BORDER_THIN, cellRangeAddress2, sheet, wb);
+	    	}
+	    }
+		File tempFile = File.createTempFile(tituloExcel + System.currentTimeMillis(), "." + Constantes.EXTENSION_ARCHIVO_XLSX);
+		FileOutputStream fos = new FileOutputStream(tempFile);
+		wb.write(fos);
+		fos.close();
+        
+		return tempFile;
+	}
+	
+	@Override
+	public File generarListadoModificacionesCapacidadCompraScop(FiltroConsultaRicDTO filtroConsultaRicDTO) throws Exception {
+		SXSSFWorkbook wb = new SXSSFWorkbook();
+		wb.setCompressTempFiles(true);
+
+		Font font = wb.createFont();
+		font.setFontHeightInPoints((short) 10);
+		font.setFontName("Arial");
+        CreationHelper createHelper = wb.getCreationHelper();
+        
+        Font fontBold = wb.createFont();
+		fontBold.setFontHeightInPoints((short) 10);
+		fontBold.setFontName("Arial");
+		fontBold.setBoldweight(Font.BOLDWEIGHT_BOLD);
+
+		CellStyle cellStyle = wb.createCellStyle();
+		cellStyle.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+		cellStyle.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+		cellStyle.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+		cellStyle.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		cellStyle.setFont(font);
+		
+		CellStyle cellStyleCenter = wb.createCellStyle();
+		cellStyleCenter.setFont(font);
+		cellStyleCenter.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+		cellStyleCenter.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+		cellStyleCenter.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+		cellStyleCenter.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		cellStyleCenter.setAlignment(CellStyle.ALIGN_CENTER);
+		
+		CellStyle cellStyleRight = wb.createCellStyle();
+		cellStyleRight.setFont(font);
+		cellStyleRight.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+		cellStyleRight.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+		cellStyleRight.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+		cellStyleRight.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		cellStyleRight.setAlignment(CellStyle.ALIGN_RIGHT);
+		
+		CellStyle cellStyleForegroundColorBoldBorder = wb.createCellStyle();
+		cellStyleForegroundColorBoldBorder.setFont(fontBold);
+		cellStyleForegroundColorBoldBorder.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorder.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorder.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorder.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		cellStyleForegroundColorBoldBorder.setFillForegroundColor(HSSFColor.GREY_25_PERCENT.index);
+		cellStyleForegroundColorBoldBorder.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		cellStyleForegroundColorBoldBorder.setAlignment(CellStyle.ALIGN_LEFT);
+		
+		CellStyle cellStyleForegroundColorBoldBorderCenter = wb.createCellStyle();
+		cellStyleForegroundColorBoldBorderCenter.setFont(fontBold);
+		cellStyleForegroundColorBoldBorderCenter.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorderCenter.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorderCenter.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+		cellStyleForegroundColorBoldBorderCenter.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		cellStyleForegroundColorBoldBorderCenter.setFillForegroundColor(HSSFColor.GREY_25_PERCENT.index);
+		cellStyleForegroundColorBoldBorderCenter.setFillPattern(CellStyle.SOLID_FOREGROUND);
+		cellStyleForegroundColorBoldBorderCenter.setAlignment(CellStyle.ALIGN_CENTER);
+		
+        CellStyle styleCellDateTime = wb.createCellStyle();
+        styleCellDateTime.setFont(font);
+        styleCellDateTime.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTime.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTime.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTime.setBorderRight(HSSFCellStyle.BORDER_THIN);
+        styleCellDateTime.setDataFormat(createHelper.createDataFormat().getFormat("m/d/yy h:mm"));
+        styleCellDateTime.setAlignment(CellStyle.ALIGN_CENTER);
+        
+        CellStyle styleCellDateTimeLeft = wb.createCellStyle();
+        styleCellDateTimeLeft.setFont(font);
+        styleCellDateTimeLeft.setBorderBottom(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTimeLeft.setBorderTop(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTimeLeft.setBorderLeft(HSSFCellStyle.BORDER_THIN); 
+        styleCellDateTimeLeft.setBorderRight(HSSFCellStyle.BORDER_THIN);
+		styleCellDateTimeLeft.setDataFormat(createHelper.createDataFormat().getFormat("m/d/yy h:mm"));
+		styleCellDateTimeLeft.setAlignment(CellStyle.ALIGN_LEFT);
+		
+		String tituloExcel = "Consulta RIC";
+		String hojaNombre = "Hoja";
+		Sheet sheet = null;
+		
+		String[] columnasEncabezado = {
+				"Datos de la generaci\u00f3n del reporte",
+				"Fecha de generaci\u00f3n del reporte",
+				"Usuario generador del reporte",
+				"Filtros para consulta utilizados",
+				"C\u00f3digo Osinergmin del EVP",
+				"Producto",
+				"Componente de almacenamiento",
+				"Fecha de corte (desde-hasta)",
+				"Tipo de operaci\u00f3n",
+				"Fecha de operaci\u00f3n (desde-hasta)",
+				"Estado de causal",
+				"Estado de operaci\u00f3n"
+		};
+		
+		String[] columnas = {
+				"C\u00f3digo de la causal",
+				"EVP",
+				"Producto",
+				"Componente de almacenamiento",
+				"Fecha y hora de corte",
+				"Tipo de operaci\u00f3n",
+				"Fecha y hora de operaci\u00f3n",
+				"Capacidad de compra implicada",
+				"Estado de causal",
+				"Estado de operaci\u00f3n"
+		};
+
+		int totalCount = this.getCantidadModificacionesCapacidadCompraScop(filtroConsultaRicDTO).intValue();
+		int numberOfPages = (totalCount / TAMANIO_PAGINA_QUERY_EXCEL) + (totalCount % TAMANIO_PAGINA_QUERY_EXCEL > 0 ? 1 : 0);
+		int currentPage = 1;
+		int currentRow = 0;
+		int startCol = 0;
+		Row row = null;
+		Cell cell = null;
+		List<ConsultaRicDTO> listConsultaRicDTO = null;
+		
+		sheet = wb.createSheet(hojaNombre.concat(" ").concat(Integer.toString(currentPage)));
+		
+		//Para establecer los nombres y valores de los datos del encabezado
+		String codigoOsinergminEvp = "Todos";
+		String nombreProducto = "Todos";
+		String nombreComponenteAlmacenamiento = "Todos";
+		String fechaCorte = "Todos";
+		String tipoOperacion = "Todos";
+		String fechaOperacion = "Todos";
+		String estadoCausal = "Todos";
+		String estadoOperacion = "Todos";
+		DateFormat dateFormat = DateUtil.getDateFormatter();
+		if(filtroConsultaRicDTO.getIdUnidadSupervisada() != null){
+			MdiUnidadSupervisada mdiUnidadSupervisada = crud.find(filtroConsultaRicDTO.getIdUnidadSupervisada(), MdiUnidadSupervisada.class);
+			codigoOsinergminEvp = mdiUnidadSupervisada.getCodigoOsinergmin();
+		}else if(filtroConsultaRicDTO.getCodigoOsinergminUnidadSupervisada() != null && !filtroConsultaRicDTO.getCodigoOsinergminUnidadSupervisada().equals("")){
+			codigoOsinergminEvp = filtroConsultaRicDTO.getCodigoOsinergminUnidadSupervisada();
+		}
+		if(filtroConsultaRicDTO.getIdProducto() != null){
+			MdiProducto mdiProducto = crud.find(filtroConsultaRicDTO.getIdProducto(), MdiProducto.class);
+			nombreProducto = mdiProducto.getNombreLargo();
+		}
+		if(filtroConsultaRicDTO.getIdCompartimiento() != null){
+			PghCompartimiento pghCompartimiento = crud.find(filtroConsultaRicDTO.getIdCompartimiento(), PghCompartimiento.class);
+			nombreComponenteAlmacenamiento = "Tanque Nro. " + pghCompartimiento.getIdAlmacenamiento().getNumero().toString() + " Compartimiento Nro. " + pghCompartimiento.getNumero().toString() + " (" + pghCompartimiento.getCapacidad().toString() + " " + pghCompartimiento.getIdUnidMediCompartimiento().getAbreviatura() + ")";
+		}
+		if(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde() != null && filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta() != null){
+			fechaCorte =  dateFormat.format(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde()) + " " + "-" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta());
+		}else if(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde() != null){
+			fechaCorte = "Desde" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesDesde());
+		}else if(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta() != null){
+			fechaCorte = "Hasta" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesHasta());
+		}
+		if(!filtroConsultaRicDTO.getTipoOperacionModificacionCapacidadCompraScop().equals("")){
+			MaestroColumnaDTO maestroColumnaDTO = maestroColumnaService.obtenerDatoGenericoScop(Constantes.DOMINIO_TIPOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO, filtroConsultaRicDTO.getTipoOperacionModificacionCapacidadCompraScop());
+			if(maestroColumnaDTO != null){
+				tipoOperacion = maestroColumnaDTO.getDescripcion();
+			}
+		}
+		if(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde() != null && filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta() != null){
+			fechaOperacion =  dateFormat.format(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde()) + " " + "-" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta());
+		}else if(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde() != null){
+			fechaOperacion = "Desde" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopDesde());
+		}else if(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta() != null){
+			fechaOperacion = "Hasta" + " " +  dateFormat.format(filtroConsultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopHasta());
+		}
+		if(!filtroConsultaRicDTO.getEstadoCausalBloqueoCapacidadCompraScop().equals("")){
+			MaestroColumnaDTO maestroColumnaDTO = maestroColumnaService.obtenerDatoGenericoScop(Constantes.DOMINIO_ESTADOS_CAUSAL_BLOQUEO_CAPACIDAD_COMPRA_UO, filtroConsultaRicDTO.getEstadoCausalBloqueoCapacidadCompraScop());
+			if(maestroColumnaDTO != null){
+				estadoCausal = maestroColumnaDTO.getDescripcion();
+			}
+		}
+		if(!filtroConsultaRicDTO.getEstadoOperacionModificacionCapacidadCompraScop().equals("")){
+			MaestroColumnaDTO maestroColumnaDTO = maestroColumnaService.obtenerDatoGenericoScop(Constantes.DOMINIO_ESTADOS_OPERACION_MODIFICACION_CAPACIDAD_COMPRA_UO, filtroConsultaRicDTO.getEstadoOperacionModificacionCapacidadCompraScop());
+			if(maestroColumnaDTO != null){
+				estadoOperacion = maestroColumnaDTO.getDescripcion();
+			}
+		}
+		for(int i = 0; i < columnasEncabezado.length; i++){
+			row = sheet.createRow(currentRow);
+			cell = row.createCell(0);
+			cell.setCellValue(columnasEncabezado[i]);
+			if(i != 0 && i != 3){
+				cell.setCellStyle(cellStyle);
+				cell = row.createCell(3);
+				if(i == 1){
+					cell.setCellValue(GregorianCalendar.getInstance().getTime());
+					cell.setCellStyle(styleCellDateTimeLeft);
+				}else if(i == 2){
+					cell.setCellValue(filtroConsultaRicDTO.getUsuario());
+					cell.setCellStyle(cellStyle);
+				}else if(i == 4){
+					cell.setCellValue(codigoOsinergminEvp);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 5){
+					cell.setCellValue(nombreProducto);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 6){
+					cell.setCellValue(nombreComponenteAlmacenamiento);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 7){
+					cell.setCellValue(fechaCorte);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 8){
+					cell.setCellValue(tipoOperacion);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 9){
+					cell.setCellValue(fechaOperacion);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 10){
+					cell.setCellValue(estadoCausal);
+					cell.setCellStyle(cellStyle);
+				}else if(i == 11){
+					cell.setCellValue(estadoOperacion);
+					cell.setCellStyle(cellStyle);
+				}
+			}else{
+				cell.setCellStyle(cellStyleForegroundColorBoldBorderCenter);
+			}
+			currentRow++;
+		}
+		
+		while(currentPage <= numberOfPages){
+			filtroConsultaRicDTO.setStartPage(currentPage);
+			filtroConsultaRicDTO.setRowsPerPage(TAMANIO_PAGINA_QUERY_EXCEL);
+			listConsultaRicDTO = this.listarModificacionesCapacidadCompraScop(filtroConsultaRicDTO);
+
+			startCol = 0;
+			cell = null;
+			
+			if(currentPage > 1){
+				sheet = wb.createSheet(hojaNombre.concat(" ").concat(Integer.toString(currentPage)));
+			}
+			
+			currentRow++;
+			row = sheet.createRow(currentRow);
+			
+			for(int i = 0; i < columnas.length; i++){
+				cell = row.createCell(startCol + i);
+				cell.setCellValue(columnas[i]);
+				cell.setCellStyle(cellStyleForegroundColorBoldBorderCenter);
+				switch (i) {
+			        case 0:
+			        case 2:
+			        case 5:
+			        	sheet.setColumnWidth(i, 6000);
+			        	break;
+			        case 1:
+			        	sheet.setColumnWidth(i, 12000);
+			        	break;
+			        case 3:
+			        	sheet.setColumnWidth(i, 12000);
+			        	break;
+			        case 4:
+			        	sheet.setColumnWidth(i, 7000);
+			        	break;
+			        case 6:
+			        	sheet.setColumnWidth(i, 7000);
+			        	break;
+			        default:
+			        	sheet.autoSizeColumn(i);
+			        	break;
+				}
+			}
+            
+			for(ConsultaRicDTO consultaRicDTO : listConsultaRicDTO){
+				currentRow++;
+				row = sheet.createRow(currentRow);
+                
+				cell = row.createCell(startCol);
+				cell.setCellValue(consultaRicDTO.getIdCausalBloqueoCapacidadCompraScop().toString());
+				cell.setCellStyle(cellStyleCenter);
+				
+				cell = row.createCell(startCol + 1);
+				cell.setCellValue(consultaRicDTO.getCodigoOsinergminUnidadSupervisada() + " - " + consultaRicDTO.getNombreUnidadSupervisada());
+				cell.setCellStyle(cellStyle);
+				
+				cell = row.createCell(startCol + 2);
+				cell.setCellValue(consultaRicDTO.getNombreProducto());
+				cell.setCellStyle(cellStyle);
+				
+				cell = row.createCell(startCol + 3);
+				cell.setCellValue(consultaRicDTO.getNombreComponenteAlmacenamiento());
+				cell.setCellStyle(cellStyle);
+				
+				cell = row.createCell(startCol + 4);
+				if(consultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesString() != null){
+				    cell.setCellValue(consultaRicDTO.getFechaCorteRegistroDiarioInventarioCombustiblesString());
+				    cell.setCellStyle(styleCellDateTime);
+				}else{
+					cell.setCellValue("");
+					cell.setCellStyle(cellStyle);
+				}
+				
+				cell = row.createCell(startCol + 5);
+				cell.setCellValue(consultaRicDTO.getTipoOperacionModificacionCapacidadCompraScop());
+				cell.setCellStyle(cellStyleCenter);
+				
+				cell = row.createCell(startCol + 6);
+				if(consultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopString() != null){
+				    cell.setCellValue(consultaRicDTO.getFechaOperacionModificacionCapacidadCompraScopString());
+				    cell.setCellStyle(styleCellDateTime);
+				}else{
+					cell.setCellValue("");
+					cell.setCellStyle(cellStyle);
+				}
+				
+				cell = row.createCell(startCol + 7);
+				cell.setCellValue(consultaRicDTO.getCapacidadImplicadaOperacionModificacionCapacidadCompraScopString());
+				cell.setCellStyle(cellStyleRight);
+				
+				cell = row.createCell(startCol + 8);
+				cell.setCellValue(consultaRicDTO.getEstadoCausalBloqueoCapacidadCompraScop());
+				cell.setCellStyle(cellStyleCenter);
+				
+				cell = row.createCell(startCol + 9);
+				cell.setCellValue(consultaRicDTO.getEstadoOperacionModificacionCapacidadCompraScop());
+				cell.setCellStyle(cellStyleCenter);
+			}
+			currentPage++;
+		}
+		if(totalCount == 0){
+			currentRow++;
+			row = sheet.createRow(currentRow);
+            
+			cell = row.createCell(startCol);
+			cell.setCellValue("No se encontraron Aumentos/disminuciones de capacidad de compra en el SCOP");
+			cell.setCellStyle(cellStyle);
+			
+			CellRangeAddress cellRangeAddress1 = new CellRangeAddress(currentRow, currentRow,0,5);
+	    	sheet.addMergedRegion(cellRangeAddress1);
+	    	RegionUtil.setBorderTop(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+		    RegionUtil.setBorderLeft(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+		    RegionUtil.setBorderRight(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+		    RegionUtil.setBorderBottom(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb);
+		    sheet.setColumnWidth(0, 5000);
+			sheet.setColumnWidth(3, 5000);
+		}
+		//para combinar las celdas del encabezado
+	    for(int k = 0; k < columnasEncabezado.length; k++){
+	    	CellRangeAddress cellRangeAddress1 = null;
+	    	CellRangeAddress cellRangeAddress2 = null;
+	    	if(k == 0 || k == 3){
+	    		cellRangeAddress1 = new CellRangeAddress(k,k,0,5);
+	    		sheet.addMergedRegion(cellRangeAddress1);
+	    		RegionUtil.setBorderTop(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderLeft(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderRight(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 
+			    RegionUtil.setBorderBottom(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb);
+	    	}else{
+	    		cellRangeAddress1 = new CellRangeAddress(k,k,0,2);
+		    	cellRangeAddress2 = new CellRangeAddress(k,k,3,5);
 		    	sheet.addMergedRegion(cellRangeAddress1);
 		    	sheet.addMergedRegion(cellRangeAddress2);
 		    	RegionUtil.setBorderTop(CellStyle.BORDER_THIN, cellRangeAddress1, sheet, wb); 

@@ -265,4 +265,50 @@ public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
     	return maestroColumnaDTO;
     }
 	
+	@Override
+	public List<GenericBeanDTO> listarDatosGenericosScopBean(String dominioDatosGenericos) throws Exception{
+    	List<GenericBeanDTO> datosGenericos = new ArrayList<GenericBeanDTO>();
+    	
+    	String nativeQuery = "SELECT COD_COLUMNA, DES_COLUMNA FROM MAESTRO_COLUMNA WHERE COD_TABLA = :dominioDatosGenericos ORDER BY DES_COLUMNA"; 
+    	
+    	List<Object[]> results = (List<Object[]>)crud.findByNativeQuery(nativeQuery, QueryParameter.with("dominioDatosGenericos", dominioDatosGenericos).parameters(), null, null);
+    	
+    	if(results != null && results.size() > 0){
+    		GenericBeanDTO genericBean = null;
+    		for(Object[] datos : results){
+    			genericBean = new GenericBeanDTO();
+    			if(datos[0] != null){
+    				genericBean.setValue(datos[0].toString());
+    			}
+    			if(datos[1] != null){
+    				genericBean.setLabel(datos[1].toString());
+    			}
+    			datosGenericos.add(genericBean);
+    		}
+    	}
+    	
+    	return datosGenericos;
+    }
+	
+	@Override
+    public MaestroColumnaDTO obtenerDatoGenericoScop(String dominioDatosGenericos, String codigoDatoGenerico) throws Exception{
+		MaestroColumnaDTO maestroColumnaDTO = null;
+        if(dominioDatosGenericos != null && !dominioDatosGenericos.equals("") && codigoDatoGenerico != null && !codigoDatoGenerico.equals("")){
+        	String nativeQuery = "SELECT DES_COLUMNA FROM MAESTRO_COLUMNA WHERE COD_TABLA = :dominioDatosGenericos AND COD_COLUMNA = :codigoDatoGenerico"; 
+        	
+        	String dato = (String)crud.findObjectByNativeQuery(nativeQuery, 
+        			QueryParameter.with("dominioDatosGenericos", dominioDatosGenericos)
+        			.and("codigoDatoGenerico", codigoDatoGenerico)
+        			.parameters());
+        	
+        	if(dato != null){
+        		maestroColumnaDTO = new MaestroColumnaDTO();
+        		maestroColumnaDTO.setDominio(dominioDatosGenericos);
+        		maestroColumnaDTO.setCodigo(codigoDatoGenerico);
+            	maestroColumnaDTO.setDescripcion(dato);
+        	}
+        }
+    	return maestroColumnaDTO;
+    }
+	
 }
