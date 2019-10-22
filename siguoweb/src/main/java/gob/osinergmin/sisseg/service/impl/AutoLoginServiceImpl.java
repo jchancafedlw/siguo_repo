@@ -9,18 +9,32 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.persistence.Query;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service("autoLoginService")
 public class AutoLoginServiceImpl implements AutoLoginService{
 	
+	private static Logger LOG = LoggerFactory.getLogger(AutoLoginServiceImpl.class);
+	
 	@Inject
 	private CrudServiceSisseg crudServiceSisseg;
 	
+	@Value("${application_id}")
+    private String applicationId;
+	
+	@Value("${security_enc_key}")
+    private String securityEncKey;
+    
+    
 	@SuppressWarnings("unchecked")
 	@Override
-	public String getKeyAplicationSec(Long idAplicacion){
-		String keyAplicacion = null;
+	public String getKeyAplicationSec(){
+		String keyAplicacion = "";
+		Long idAplicacion = new Long(applicationId.trim());
+		LOG.info("idAplicacionProperties:"+idAplicacion);
     	StringBuilder sqlNativeQuery = new StringBuilder();
     	sqlNativeQuery.append("SELECT GETKEYAPLC_SEC(?) FROM DUAL");
     	Query query = crudServiceSisseg.getEm().createNativeQuery(sqlNativeQuery.toString());
@@ -90,6 +104,18 @@ public class AutoLoginServiceImpl implements AutoLoginService{
     		}
     	}
 		return contador;
+	}
+	
+	@Override
+	public String getSecurityTotalKey(String applicationKey){
+		String key = securityEncKey + applicationKey;
+		return key;
+	}
+	
+	@Override
+	public boolean isEqualsAplicationId(Long idAplicacion){
+		Long idAplicacionProperties = new Long(applicationId.trim());
+		return idAplicacion.equals(idAplicacionProperties);
 	}
 	
 }

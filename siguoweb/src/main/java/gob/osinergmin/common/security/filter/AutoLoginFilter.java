@@ -3,8 +3,6 @@ package gob.osinergmin.common.security.filter;
 import gob.osinergmin.sisseg.service.AutoLoginService;
 
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
 
 import javax.servlet.Filter;
 import javax.servlet.FilterChain;
@@ -17,10 +15,8 @@ import javax.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.web.context.support.SpringBeanAutowiringSupport;
-
+import org.springframework.web.context.WebApplicationContext;
+import org.springframework.web.context.support.WebApplicationContextUtils;
 
 import pe.gob.osinergmin.security.utils.CadenaUtils;
 import pe.gob.osinergmin.security.utils.Crypto;
@@ -30,34 +26,30 @@ import pe.gob.osinergmin.security.utils.SecurityConstants;
 public class AutoLoginFilter implements Filter{
 
 	private static Logger LOG = LoggerFactory.getLogger(AutoLoginFilter.class);
-	@Autowired
-    private AutoLoginService autoLoginService;
-	@Value("${security_enc_key}")
-    private String securityEncKey;
-	@Value("${application_id}")
-    private String applicationId;
-	/*@Autowired
-	private GenericService service = null;*/
+	
+	private static final String AUTOLOGIN_SERVICE_BEAN = "autoLoginService";
+	
+	private WebApplicationContext webApplicationContext;
 	
 	public AutoLoginFilter() {
-
+		
 	}
 
 	@Override
 	public void init(FilterConfig filterConfig) throws ServletException {
-		SpringBeanAutowiringSupport.processInjectionBasedOnServletContext(this,filterConfig.getServletContext());
+		this.webApplicationContext = WebApplicationContextUtils.getWebApplicationContext(filterConfig.getServletContext());
 	}
 
 	@Override
 	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+		HttpServletRequest objRequest = (HttpServletRequest) request;
+		HttpSession session = objRequest.getSession();
 		//----------------------------------------------------
         //----------------------------------------------------
         //FRAGMENTO DE CÓDIGO TEMPORAL!!!
         //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
         //debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
         //usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
-		HttpServletRequest objRequest = (HttpServletRequest) request;
-		HttpSession session = objRequest.getSession();
         /*String j_username = "KSILVAP";
         session.setAttribute("j_username", j_username);
         session.setAttribute("xxp", "IN/MO/EL/CO");
@@ -67,16 +59,15 @@ public class AutoLoginFilter implements Filter{
         chain.doFilter(request, response);*/
         //----------------------------------------------------
         //----------------------------------------------------
-		
-		/*if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {
+		/*
+		AutoLoginService autoLoginService = (AutoLoginService)webApplicationContext.getBean(AUTOLOGIN_SERVICE_BEAN);
+		if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {
 			LOG.info("Es un file comun");
 			chain.doFilter(request, response);
 		} else {
-			HttpServletRequest objRequest = (HttpServletRequest) request;
-			HttpSession session = objRequest.getSession();
 			LOG.info("sessionId:" + session.getId());
 			String sessionId = request.getParameter("session");
-			LOG.info("sessionId:" + sessionId);
+			LOG.info("request sessionId:" + sessionId);
 			String ipClient = request.getRemoteAddr();
 			LOG.info("ipCliente " + ipClient);
 			String permiso = request.getParameter("xxp");
@@ -86,14 +77,14 @@ public class AutoLoginFilter implements Filter{
 			LOG.info("cadenaEnc:" + cadenaEnc);
 			if (sessionId != null && !sessionId.equals("") && cadenaEnc != null && !cadenaEnc.equals("")) {
 				//cadenaEnc = cadenaEnc.replaceAll(" ", "+");
-				//LOG.info("cadenaEnc:" + cadenaEnc);
+				LOG.info("cadenaEnc:" + cadenaEnc);
 				try {
-					String strAplicationId = applicationId.trim();
-					String applicationKey = autoLoginService.getKeyAplicationSec(Long.parseLong(strAplicationId));
+					String applicationKey = autoLoginService.getKeyAplicationSec();
 					applicationKey = (applicationKey != null ? applicationKey : "");
 					LOG.info("applicationKey:"+applicationKey);
-					String key = securityEncKey + applicationKey;
-					String cadenaDes = Crypto.decrypt(key, cadenaEnc);
+					String securityTotalkey = autoLoginService.getSecurityTotalKey(applicationKey);
+					LOG.info("securityTotalkey:"+securityTotalkey);
+					String cadenaDes = Crypto.decrypt(applicationKey, cadenaEnc);
 					LOG.info("cadenaDes:"+cadenaDes);
 					String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
 					LOG.info("fecha:"+fecha);
@@ -109,8 +100,7 @@ public class AutoLoginFilter implements Filter{
 						LOG.info("j_aplc:"+j_aplc);
 						LOG.info("idAplicacion:"+idAplicacion);
 						LOG.info("idPagina:"+idPagina);
-						LOG.info("strAplicationId:"+strAplicationId);
-						if(idAplicacion.equals(Long.parseLong(strAplicationId))){
+						if(autoLoginService.isEqualsAplicationId(idAplicacion)){
 							Long idUsuario = autoLoginService.getIdUsuarioSec(username);
 							LOG.info("idUsuario:"+idUsuario);
 							if(idUsuario != null){
@@ -164,8 +154,8 @@ public class AutoLoginFilter implements Filter{
 				request.getRequestDispatcher(ruta).forward(request, response);
 			}
 			
-		}*/
-		
+		}
+		*/
 	}
 	
 	@Override
