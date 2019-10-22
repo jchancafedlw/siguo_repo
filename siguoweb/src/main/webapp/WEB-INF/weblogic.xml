@@ -22,9 +22,5 @@
         <package-name>schemaorg_apache_xmlbeans.system.sXMLTOOLS.*</package-name> 
     </prefer-application-packages>
   </container-descriptor>
-  <session-descriptor>
-	<cookie-http-only>true</cookie-http-only>
-	<!--<cookie-secure>true</cookie-secure>-->
-  </session-descriptor>
   <context-root>siguoweb</context-root>
 </weblogic-web-app>
