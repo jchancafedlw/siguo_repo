@@ -7,8 +7,8 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Mantenimiento de Macroregiones" scrollPanelTitle="Mantenimiento de Macroregiones">
 	<jsp:attribute name="headArea">	
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/macroregiones/busqueda.js" />' charset="utf-8"></script>
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/macroregiones/creacion.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/macroregiones/busqueda.js" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/macroregiones/creacion.js" charset="utf-8"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">	
 		<div id="notify"></div>	

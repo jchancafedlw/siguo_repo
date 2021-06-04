@@ -6,7 +6,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Crear Unidad de Medida" scrollPanelTitle="Crear Unidad de Medida">
 	<jsp:attribute name="headArea">
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/unidadesMedida/creacion.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/unidadesMedida/creacion.js" charset="utf-8"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
 		<div id="siguo_nombredialog_contenido">

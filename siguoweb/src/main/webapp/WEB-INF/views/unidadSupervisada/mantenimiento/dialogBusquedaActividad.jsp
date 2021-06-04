@@ -4,7 +4,7 @@
     Author     : eortizg
 --%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/dialogBusquedaActividad.js" />" charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/dialogBusquedaActividad.js" charset="utf-8"></script>
 <div id="dialogBuscarActividad" style="display: none;" title="Buscar Actividad" class="dialog">
 	<input id="sbaActividadCodigo" type="hidden" value="-1"></input>
 	<input id="sbaActividadDescripcion" type="hidden"></input>			

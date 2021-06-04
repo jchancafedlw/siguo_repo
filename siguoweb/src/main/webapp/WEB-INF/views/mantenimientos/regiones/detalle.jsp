@@ -6,7 +6,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Ver Región" scrollPanelTitle="Ver Región">
 	<jsp:attribute name="headArea"> 
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/regiones/detalle.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/regiones/detalle.js" charset="utf-8"></script>
 		<style>
 			.oculto{
 				display: none;

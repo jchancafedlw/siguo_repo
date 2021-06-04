@@ -16,7 +16,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/datosGenerales/datosGenerales.js"/>" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/datosGenerales/datosGenerales.js" charset="utf-8"></script>
 		<style>	
 			.contenedorDG {overflow:hidden;margin:0 auto;width:90%;}			
 			.divIzqDG{float:left;width:50%;text-align:left;}

@@ -6,7 +6,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Mantenimiento de Modulos" scrollPanelTitle="Mantenimiento de Modulos">
 	<jsp:attribute name="headArea">	
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/modulos/modulo.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/modulos/modulo.js" charset="utf-8"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
 		<fieldset> <input type="hidden" id="txtTipoBusqueda" 

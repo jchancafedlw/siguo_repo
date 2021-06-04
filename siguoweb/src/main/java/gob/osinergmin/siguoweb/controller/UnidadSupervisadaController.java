@@ -494,12 +494,12 @@ public class UnidadSupervisadaController {
 	//-------------------- FIN LISTADO DE FILTROS DE BUSQUEDA -----------------------
 	
 	/* OSINE_SFS-598 - RSIS 04 - Inicio */
-	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
+	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.POST})
     public @ResponseBody Map<String, Object> buscarUnidadSupervisada(FiltroUnidadSupervisada filtro, int rows, int page, HttpSession session, Model model, HttpServletRequest request) {
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		List<BusquedaUnidadSupervisadaDTO> listaResultadoUnidadSupervisadaDTO = new ArrayList<BusquedaUnidadSupervisadaDTO>();
 		try {
-		    log.info("procesando GET para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
+		    log.info("procesando POST para RequestMapping UnidiadSupervisada/findUnidadSupervisada");
 
 		    List<PlacaViewDTO> listaPlacaDTO = new ArrayList<PlacaViewDTO>();
 		    List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();

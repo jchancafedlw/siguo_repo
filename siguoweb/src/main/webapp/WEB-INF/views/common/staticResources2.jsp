@@ -1,3 +1,4 @@
+<%--
 <jsp:include page ="/WEB-INF/templates/osinergmin/css.jspf"/>
 
 <!--desarrollo-->
@@ -21,7 +22,7 @@
 <!--produccion-->
 <script type="text/javascript" src="<c:url value='/javascript/third-party/jquery.jqGrid.min.js'/>"></script>
 
-<script type="text/javascript" src="<c:url value='/javascript/third-party/grid.inlinedit.js'/>"></script>
+<!--<script type="text/javascript" src="<c:url value='/javascript/third-party/grid.inlinedit.js'/>"></script>-->
 
 <script type="text/javascript" src="<c:url value='/javascript/third-party/jquery.jqGrid.locale-es.js'/>"></script>
 
@@ -56,3 +57,4 @@
         });
     });
 </script>
+--%>

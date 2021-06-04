@@ -8,8 +8,8 @@
 <!DOCTYPE html>
 <html>
 	<head>
-    	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/modulos/moduloDatosFotos.js" />" charset="utf-8"></script>	
-    	<script type="text/javascript" src="<c:url value="/javascript/osinergmin/third-party/jqueryForm/jquery.form.js" />" charset="utf-8"></script>	
+    	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/modulos/moduloDatosFotos.js" charset="utf-8"></script>	
+    	<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/jqueryForm/jquery.form.js" charset="utf-8"></script>	
     	<style>
     	.fileUpload{
 			width: 437px;

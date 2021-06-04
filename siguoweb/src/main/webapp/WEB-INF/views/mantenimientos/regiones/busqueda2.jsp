@@ -11,8 +11,7 @@
 <%-- 		<spring:message code="region.busqueda.label.busqueda" var="busqueda" /> --%>
 <%-- 		<spring:message code="region.busqueda.label.nombre" var="nombre" /> --%>
 		<script type="text/javascript"
-			src='<c:url value="/javascript/app/mantenimientos/regiones/busqueda2.js" />'
-			charset="utf-8"></script>
+			src="/siguoweb/javascript/app/mantenimientos/regiones/busqueda2.js" charset="utf-8"></script>
 <!-- 		<style> -->
 
 			

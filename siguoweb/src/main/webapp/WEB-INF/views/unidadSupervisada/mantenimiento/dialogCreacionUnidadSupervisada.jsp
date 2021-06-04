@@ -4,7 +4,7 @@
     Author     : eortizg
 --%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/dialogCreacionUnidadSupervisada.js" />" charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/dialogCreacionUnidadSupervisada.js" charset="utf-8"></script>
 <div style="display: none;" id="dialogCrearUnidadSupervisada" title="Crear Unidad Operativa" class="dialog">			
 	<fieldset>
 		<legend>Seleccione una actividad : &nbsp;</legend>

@@ -8,7 +8,7 @@
 <t:templateMantenimientos pageTitle="Inicio" scrollPanelTitle="Inicio">
     <jsp:attribute name="headArea">
         <script type="text/javascript"
-        src="<c:url value="/javascript/app/mantenimientos/tablasMaestras/maestroColumna.js" />"></script>
+        src="/siguoweb/javascript/app/mantenimientos/tablasMaestras/maestroColumna.js"></script>
 
     </jsp:attribute>
     <jsp:attribute name="bodyArea">

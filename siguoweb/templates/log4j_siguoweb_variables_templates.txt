@@ -1,0 +1,5 @@
+#Variables para el template log4j_siguoweb.template (su valor cambia segun el ambiente de despliegue)
+logger_root_level=Nivel del log, puede especificarse múltiples niveles separados por comas, por ejemplo "ERROR, file, stdout".
+logDir_path=Ruta completa del directorio contenedor del archivo log, por ejemplo "/tmp/log/".
+logFile_name=Nombre del archivo log sin extensión, por ejemplo "siguoweb.log".
+logFile_maxFileSize=Tamaño máximo del archivo log, por ejemplo "2MB".

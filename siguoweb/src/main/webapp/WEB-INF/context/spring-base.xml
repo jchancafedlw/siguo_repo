@@ -32,29 +32,33 @@
     
     <context:annotation-config/>
     
-<!--     <context:property-placeholder location="classpath:properties/siguoweb.properties" /> -->
+    <!--     <context:property-placeholder location="classpath:properties/siguoweb.properties" /> -->
     
-<!--      <util:properties id="properties" location="classpath:properties/siguoweb.properties" /> -->
+    <!--      <util:properties id="properties" location="classpath:properties/siguoweb.properties" /> -->
      
-<!--     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"> -->
-<!--         <property name="location"> -->
-<!--             <value>classpath:properties/siguoweb.properties</value> -->
-<!--         </property> -->
-<!--     </bean> -->
+    <!--     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer"> -->
+    <!--         <property name="location"> -->
+    <!--             <value>classpath:properties/siguoweb.properties</value> -->
+    <!--         </property> -->
+    <!--     </bean> -->
     
     
     <!-- enable the configuration of transactional behavior based on annotations -->
-   	<tx:annotation-driven transaction-manager="transactionManager" />
+    <tx:annotation-driven transaction-manager="transactionManager" />
    	
-   	<bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor" />
+    <bean class="org.springframework.orm.jpa.support.PersistenceAnnotationBeanPostProcessor" />
    	
-   	<bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
-    	<property name="locations">
+    <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
+        <property name="locations">
             <list>
-				<value>file:/data/properties/siguoweb.properties</value>
-				<value>file:/data/properties/nps_parametros.properties</value>
-				<!-- <value>classpath:siguoweb.properties</value>
-				<value>classpath:nps_parametros.properties</value> -->
+                <!-- LOCAL	 
+                <value>classpath:siguoweb.properties</value>
+                <value>classpath:nps_parametros.properties</value>  
+                -->                              
+                <!-- PRODUCCION	 --> 
+                <value>file:/data/properties/siguoweb.properties</value>
+                <value>file:/data/properties/nps_parametros.properties</value>    
+                             
             </list>
         </property>
          
@@ -67,86 +71,86 @@
         </property>
     </bean>
    	    
-   	<bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
+    <bean id="dataSource" class="org.springframework.jndi.JndiObjectFactoryBean">
         <property name="jndiName" value="jdbc/osinerg_sglss" />
         <!-- <property name="jndiName" value="java:comp/env/jdbc/osinerg_sibad" /> -->
     </bean>
 
-   	<bean id="jpaVendorAdapter"
-		class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-		<property name="showSql" value="${jpaVendorAdapter.showSql}" />
-		<property name="generateDdl" value="${jpaVendorAdapter.generateDdl}" />
-		<property name="databasePlatform" value="${jpaVendorAdapter.databasePlatform}" />
-	</bean>
+    <bean id="jpaVendorAdapter"
+          class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
+        <property name="showSql" value="${jpaVendorAdapter.showSql}" />
+        <property name="generateDdl" value="${jpaVendorAdapter.generateDdl}" />
+        <property name="databasePlatform" value="${jpaVendorAdapter.databasePlatform}" />
+    </bean>
 	
-   	<bean id="persistenceUnitManager"
-		class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager">
-		<!-- Utilizar nombre diferente para evitar que los servidores de aplicaciones 
-			JavaEE carguen automaticamente el persistence unit -->
-		<property name="persistenceXmlLocations">
-			<list>
-				<value>classpath:META-INF/persistence-spring.xml</value>
-			</list>
-		</property>
-		<property name="defaultDataSource" ref="dataSource" />
-	</bean>
+    <bean id="persistenceUnitManager"
+          class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager">
+        <!-- Utilizar nombre diferente para evitar que los servidores de aplicaciones 
+        JavaEE carguen automaticamente el persistence unit -->
+        <property name="persistenceXmlLocations">
+            <list>
+                <value>classpath:META-INF/persistence-spring.xml</value>
+            </list>
+        </property>
+        <property name="defaultDataSource" ref="dataSource" />
+    </bean>
    	
-   	<bean id="entityManagerFactory"
-		class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-		<property name="dataSource" ref="dataSource" />
-		<property name="jpaVendorAdapter" ref="jpaVendorAdapter" />
-		<property name="persistenceUnitManager" ref="persistenceUnitManager" />
-		<property name="persistenceUnitName" value="gob.osinergmin.siguoweb:default" />
-		<property name="jpaProperties">
-			<props>
-				<prop key="hibernate.connection.isolation">1</prop>
-			</props>
-		</property>
-	</bean>
+    <bean id="entityManagerFactory"
+          class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+        <property name="dataSource" ref="dataSource" />
+        <property name="jpaVendorAdapter" ref="jpaVendorAdapter" />
+        <property name="persistenceUnitManager" ref="persistenceUnitManager" />
+        <property name="persistenceUnitName" value="gob.osinergmin.siguoweb:default" />
+        <property name="jpaProperties">
+            <props>
+                <prop key="hibernate.connection.isolation">1</prop>
+            </props>
+        </property>
+    </bean>
    	
-   	<bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
-		<property name="entityManagerFactory" ref="entityManagerFactory" />
-		<property name="dataSource" ref="dataSource" />
-	</bean>
+    <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
+        <property name="entityManagerFactory" ref="entityManagerFactory" />
+        <property name="dataSource" ref="dataSource" />
+    </bean>
 		
-	<!-- configuracion SISSEG -->
+    <!-- configuracion SISSEG -->
 	
     <bean id="dataSourceSISSEG" class="org.springframework.jndi.JndiObjectFactoryBean">
-    	<property name="resourceRef">
-        	<value>false</value>
+        <property name="resourceRef">
+            <value>false</value>
         </property>
         <property name="jndiName" value="jdbc/osinerg_sisseg" />
     </bean>
     
     <bean id="jpaVendorAdapterSISSEG" class="org.springframework.orm.jpa.vendor.HibernateJpaVendorAdapter">
-		<property name="showSql" value="${jpaVendorAdapter.showSql}" />
-		<property name="generateDdl" value="${jpaVendorAdapter.generateDdl}" />
-		<property name="databasePlatform" value="${jpaVendorAdapter.databasePlatform}" />
-	</bean>
+        <property name="showSql" value="${jpaVendorAdapter.showSql}" />
+        <property name="generateDdl" value="${jpaVendorAdapter.generateDdl}" />
+        <property name="databasePlatform" value="${jpaVendorAdapter.databasePlatform}" />
+    </bean>
 	
-	<bean id="persistenceUnitManagerSISSEG" class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager">
-		<!-- Utilizar nombre diferente para evitar que los servidores de aplicaciones  JavaEE carguen automaticamente el persistence unit -->
-		<property name="persistenceXmlLocations">
-			<list>
-				<value>classpath:META-INF/persistence-spring.xml</value>
-			</list>
-		</property>
-		<property name="defaultDataSource" ref="dataSourceSISSEG" />
-	</bean>
+    <bean id="persistenceUnitManagerSISSEG" class="org.springframework.orm.jpa.persistenceunit.DefaultPersistenceUnitManager">
+        <!-- Utilizar nombre diferente para evitar que los servidores de aplicaciones  JavaEE carguen automaticamente el persistence unit -->
+        <property name="persistenceXmlLocations">
+            <list>
+                <value>classpath:META-INF/persistence-spring.xml</value>
+            </list>
+        </property>
+        <property name="defaultDataSource" ref="dataSourceSISSEG" />
+    </bean>
 	
-	<bean id="entityManagerFactorySISSEG" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
-		<property name="dataSource" ref="dataSourceSISSEG" />
-		<property name="jpaVendorAdapter" ref="jpaVendorAdapterSISSEG" />
-		<property name="persistenceUnitManager" ref="persistenceUnitManagerSISSEG" />
-		<property name="persistenceUnitName" value="gob.osinergmin.sisseg:default" />
-		<property name="jpaProperties">
-			<props>
-				<prop key="hibernate.connection.isolation">1</prop>
-			</props>
-		</property>
-	</bean>
+    <bean id="entityManagerFactorySISSEG" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+        <property name="dataSource" ref="dataSourceSISSEG" />
+        <property name="jpaVendorAdapter" ref="jpaVendorAdapterSISSEG" />
+        <property name="persistenceUnitManager" ref="persistenceUnitManagerSISSEG" />
+        <property name="persistenceUnitName" value="gob.osinergmin.sisseg:default" />
+        <property name="jpaProperties">
+            <props>
+                <prop key="hibernate.connection.isolation">1</prop>
+            </props>
+        </property>
+    </bean>
 	
-	<bean id="transactionManagerSISSEG" class="org.springframework.orm.jpa.JpaTransactionManager">
+    <bean id="transactionManagerSISSEG" class="org.springframework.orm.jpa.JpaTransactionManager">
         <property name="entityManagerFactory" ref="entityManagerFactorySISSEG"/>
         <property name="dataSource" ref="dataSourceSISSEG"/>
         <qualifier value="txPvo"/>

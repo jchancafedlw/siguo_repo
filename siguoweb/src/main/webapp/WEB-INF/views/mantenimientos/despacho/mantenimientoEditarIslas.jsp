@@ -17,8 +17,7 @@
 <html>
 <head>
 <script type="text/javascript"
-	src="<c:url value="/javascript/app/mantenimientos/despachos/mantenimientoEditarIslas.js" />"
-	charset="utf-8"></script>
+	src="/siguoweb/javascript/app/mantenimientos/despachos/mantenimientoEditarIslas.js" charset="utf-8"></script>
 <link rel="stylesheet" href="/siguoweb/stylesheets/general.css"
 	type="text/css" />
 <style type="text/css">

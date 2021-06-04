@@ -16,7 +16,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/empresaBandera/empresaBandera.js" />" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/empresaBandera/empresaBandera.js" charset="utf-8"></script>
 		<style>	
 			.contenedorEB {overflow:hidden;margin-left:1%;width:90%;}
 			.display{display:none;}				

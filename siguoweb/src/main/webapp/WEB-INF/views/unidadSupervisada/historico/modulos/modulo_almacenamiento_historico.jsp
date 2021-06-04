@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divAlmacenamientoHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloAlmacenamientoHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloAlmacenamientoHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetAlmacenamientoHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE ALMACENAMIENTO</legend>
 		<!-- Tabla Datos Almacenamiento -->
 		<table id='gridAlmacenamientoHistorico' class='tbHistorico'></table>

@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divPlacaHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloPlacaHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloPlacaHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetPlacaHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE PLACAS</legend>
 		<!-- Tabla Placa -->
 		<table id='gridPlacaHistorico' class='tbHistorico'></table>

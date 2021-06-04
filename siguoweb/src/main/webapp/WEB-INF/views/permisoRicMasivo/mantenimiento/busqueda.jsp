@@ -3,7 +3,7 @@
 <t:templateMantenimientos pageTitle="Inicio"
 	scrollPanelTitle="Mantenimiento de permisos brindados al EVP">
 	<jsp:attribute name="headArea">
-		<script type="text/javascript" src="<c:url value="/javascript/app/permisoRicMasivo/mantenimiento/busqueda.js" />" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/permisoRicMasivo/mantenimiento/busqueda.js" charset="utf-8"></script>
 	   	<style>
 			div.ui-jqgrid.ui-widget.ui-widget-content  {	
 			
@@ -80,7 +80,7 @@
     		</div>
 		</fieldset>	
 				
-		<div style="margin: 10px 17px;">		
+		<div style="margin: 10px 17px;overflow-y: auto;">		
 			<div id="gridContenedorPermisoGridMasivo" style="width:1309px;margin: 0 auto;"></div>
 			<div id="divContextMenuUnidadSupervisada"></div>
 		</div>

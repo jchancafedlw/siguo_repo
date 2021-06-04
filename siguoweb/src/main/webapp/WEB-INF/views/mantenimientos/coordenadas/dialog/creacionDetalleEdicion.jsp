@@ -5,7 +5,7 @@
 --%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/coordenadas/dialog/creacionDetalleEdicion.js" />' charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/coordenadas/dialog/creacionDetalleEdicion.js" charset="utf-8"></script>
 <input id="idDialogCreacionDetalleEdicionCoordenada" type="hidden" value="${idDialog}"></input>
 <input id="listenerJsDialogCreacionDetalleEdicionCoordenada" type="hidden" value="${listenerJS}"></input>
 <input id="tituloDialogCreacionDetalleEdicionCoordenada" type="hidden" value="${tituloDialog}"></input>

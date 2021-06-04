@@ -16,7 +16,7 @@
 <t:templateUnidadSupervisada pageTitle="Unidad Supervisada" scrollPanelTitle="Nueva Unidad Supervisada">
 	<jsp:attribute name="headArea">
 		<link rel="stylesheet" href="/siguoweb/stylesheets/osinergmin/v1/custom/circularTab.css" type="text/css" />
-		<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/modulo.js"/>"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/modulo.js"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
 		<style>				

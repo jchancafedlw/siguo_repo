@@ -7,7 +7,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Empresa Bandera" scrollPanelTitle="Busqueda Empresa Supervisada">
 	<jsp:attribute name="headArea">	
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/empresaSupervisada/dialog/busqueda.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/empresaSupervisada/dialog/busqueda.js" charset="utf-8"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
 		<fieldset>

@@ -18,8 +18,7 @@ completar registrar islas 13/08/2016      Cristian Gonzalez Torres
 <html>
 <head>
 <script type="text/javascript"
-	src="<c:url value="/javascript/app/mantenimientos/despachos/mantenimientoIslas.js" />"
-	charset="utf-8"></script>
+	src="/siguoweb/javascript/app/mantenimientos/despachos/mantenimientoIslas.js"  charset="utf-8"></script>
 <link rel="stylesheet" href="/siguoweb/stylesheets/general.css"
 	type="text/css" />
 <style type="text/css">

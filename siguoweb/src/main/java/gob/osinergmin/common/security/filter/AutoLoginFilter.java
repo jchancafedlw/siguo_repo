@@ -23,149 +23,148 @@ import pe.gob.osinergmin.security.utils.Crypto;
 import pe.gob.osinergmin.security.utils.DateUtils;
 import pe.gob.osinergmin.security.utils.SecurityConstants;
 
-public class AutoLoginFilter implements Filter{
+public class AutoLoginFilter implements Filter {
 
-	private static Logger LOG = LoggerFactory.getLogger(AutoLoginFilter.class);
-	
-	private static final String AUTOLOGIN_SERVICE_BEAN = "autoLoginService";
-	
-	private WebApplicationContext webApplicationContext;
-	
-	public AutoLoginFilter() {
-		
-	}
+    private static Logger logger = LoggerFactory.getLogger(AutoLoginFilter.class);
 
-	@Override
-	public void init(FilterConfig filterConfig) throws ServletException {
-		this.webApplicationContext = WebApplicationContextUtils.getWebApplicationContext(filterConfig.getServletContext());
-	}
+    private static final String AUTOLOGIN_SERVICE_BEAN = "autoLoginService";
 
-	@Override
-	public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
-		HttpServletRequest objRequest = (HttpServletRequest) request;
-		HttpSession session = objRequest.getSession();
-		//----------------------------------------------------
-        //----------------------------------------------------
+    private WebApplicationContext webApplicationContext;
+
+    public AutoLoginFilter() {
+
+    }
+
+    @Override
+    public void init(FilterConfig filterConfig) throws ServletException {
+        this.webApplicationContext = WebApplicationContextUtils.getWebApplicationContext(filterConfig.getServletContext());
+    }
+
+    @Override
+    public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        HttpServletRequest objRequest = (HttpServletRequest) request;
+        HttpSession session = objRequest.getSession();
+        /*//INICIO - SIN SEGURIDAD 
         //FRAGMENTO DE CÓDIGO TEMPORAL!!!
-        //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
-        //debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
-        //usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
-        /*String j_username = "KSILVAP";
+        //El siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
+        //Debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
+        //Usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
+        String j_username = "KSILVAP";
         session.setAttribute("j_username", j_username);
         session.setAttribute("xxp", "IN/MO/EL/CO");
         session.setAttribute("listarParametros", "true");
         session.setAttribute("modificarParametros", "true");
         session.setAttribute("subirArchivos", "true");
-        chain.doFilter(request, response);*/
-        //----------------------------------------------------
-        //----------------------------------------------------
-		/*
-		AutoLoginService autoLoginService = (AutoLoginService)webApplicationContext.getBean(AUTOLOGIN_SERVICE_BEAN);
-		if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {
-			LOG.info("Es un file comun");
-			chain.doFilter(request, response);
-		} else {
-			LOG.info("sessionId:" + session.getId());
-			String sessionId = request.getParameter("session");
-			LOG.info("request sessionId:" + sessionId);
-			String ipClient = request.getRemoteAddr();
-			LOG.info("ipCliente " + ipClient);
-			String permiso = request.getParameter("xxp");
-			LOG.info("permiso:" + permiso);
-			String rutaInvalidAutoLogin = "/error/invalidAutoLogin.html";
-			String cadenaEnc = request.getParameter(SecurityConstants.URL_PARAM_CADENA_ENC);
-			LOG.info("cadenaEnc:" + cadenaEnc);
-			if (sessionId != null && !sessionId.equals("") && cadenaEnc != null && !cadenaEnc.equals("")) {
-				//cadenaEnc = cadenaEnc.replaceAll(" ", "+");
-				LOG.info("cadenaEnc:" + cadenaEnc);
-				try {
-					String applicationKey = autoLoginService.getKeyAplicationSec();
-					applicationKey = (applicationKey != null ? applicationKey : "");
-					LOG.info("applicationKey:"+applicationKey);
-					String securityTotalkey = autoLoginService.getSecurityTotalKey(applicationKey);
-					LOG.info("securityTotalkey:"+securityTotalkey);
-					String cadenaDes = Crypto.decrypt(applicationKey, cadenaEnc);
-					LOG.info("cadenaDes:"+cadenaDes);
-					String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
-					LOG.info("fecha:"+fecha);
-					boolean parametroValidos = DateUtils.validarFecha(fecha);
-					LOG.info("parametroValidos:"+parametroValidos);
-					if(parametroValidos){
-						String username = CadenaUtils.getUsernameFromCadena(cadenaDes);
-						String j_aplc = CadenaUtils.getIdAplicFromCadena(cadenaDes);
-						String j_pag = CadenaUtils.getIdPagFromCadena(cadenaDes);
-						Long idAplicacion = Long.parseLong(j_aplc);
-						Long idPagina = Long.parseLong(j_pag);
-						LOG.info("username:"+username);
-						LOG.info("j_aplc:"+j_aplc);
-						LOG.info("idAplicacion:"+idAplicacion);
-						LOG.info("idPagina:"+idPagina);
-						if(autoLoginService.isEqualsAplicationId(idAplicacion)){
-							Long idUsuario = autoLoginService.getIdUsuarioSec(username);
-							LOG.info("idUsuario:"+idUsuario);
-							if(idUsuario != null){
-								Long counterVerificaAcceso = autoLoginService.verificarAccesosSec(idUsuario, idAplicacion, idPagina);
-								counterVerificaAcceso = new Long(1);
-								LOG.info("counterVerificaAcceso:"+counterVerificaAcceso);
-								if(counterVerificaAcceso.longValue() == 1){
-									String password = CadenaUtils.getPasswordFromCadena(cadenaDes);
-									LOG.info("password:"+password);
-									Long counterVerificarPassword = autoLoginService.verificarPasswordSec(username, password);
-									LOG.info("counterVerificarPassword:"+counterVerificarPassword);
-									counterVerificarPassword = new Long(1);
-									if(counterVerificarPassword.longValue() == 1){
-										LOG.info("do filter counterVerificarPassword:"+counterVerificarPassword);
-										session.setAttribute("j_username", username);
-										session.setAttribute("j_password", password);
-										session.setAttribute("xxp", permiso);
-										session.setAttribute("listarParametros", "true");
-										session.setAttribute("modificarParametros", "true");
-										session.setAttribute("subirArchivos", "true");
-										chain.doFilter(request, response);
-										return;
-									}else{
-										request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-									}
-								}else{
-									request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-								}
-							}else{
-								request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-							}
-						}else{
-							request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-						}
-					}else{
-						request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-					}
-				} catch (Exception e) {
-					LOG.error("",e);
-					request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
-				}
-			}
-			
-			String login = (String) session.getAttribute("j_username");
-			LOG.info("login:"+login);
-			if (login != null && !login.equals("")) {
-				chain.doFilter(request, response);
-			} else {
-				LOG.info("error");
-				String ruta = "/common/expired.jsp";
-				request.getRequestDispatcher(ruta).forward(request, response);
-			}
-			
-		}
-		*/
-	}
-	
-	@Override
-	public void destroy() {
-	}
-	
-	private boolean pasaSinProblemas(String uri) {
-		return uri == null || uri.indexOf("/common/") >= 0 || uri.indexOf("/css/") >= 0 || uri.indexOf("/images/") >= 0
-				|| uri.indexOf("/xls/") >= 0 || uri.indexOf("/stylesheets/") >= 0 || uri.indexOf("/js/") >= 0 || uri.indexOf("/javascript/") >= 0 || uri.indexOf("/image/") >= 0 || uri.indexOf("/ajax/") >= 0;
-	}
-	
+        chain.doFilter(request, response);
+        /* //FIN - SIN SEGURIDAD  */
+
+        //INICIO FILTRO DE SEGURIDAD
+        logger.info("Inicio Filtro de Seguridad");
+        AutoLoginService autoLoginService = (AutoLoginService) webApplicationContext.getBean(AUTOLOGIN_SERVICE_BEAN);
+        if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {
+            logger.info("Supero el filtro de seguridad por ser un file comun");
+            chain.doFilter(request, response);
+        } else {
+            logger.info("sessionId:" + session.getId());
+            String sessionId = request.getParameter("session");
+            logger.info("Request sessionId:" + sessionId);
+            String ipClient = request.getRemoteAddr();
+            logger.info("ipCliente " + ipClient);
+            String permiso = request.getParameter("xxp");
+            logger.info("permiso:" + permiso);
+            String rutaInvalidAutoLogin = "/error/invalidAutoLogin.html";
+            String cadenaEnc = request.getParameter(SecurityConstants.URL_PARAM_CADENA_ENC);
+            logger.info("cadenaEnc:" + cadenaEnc);
+            if (sessionId != null && !sessionId.equals("") && cadenaEnc != null && !cadenaEnc.equals("")) {
+                cadenaEnc = cadenaEnc.replaceAll(" ", "+");
+                logger.info("cadenaEnc:" + cadenaEnc);
+                try {
+                    String applicationKey = autoLoginService.getKeyAplicationSec();
+                    applicationKey = (applicationKey != null ? applicationKey : "");
+                    logger.info("applicationKey:" + applicationKey);
+                    String securityTotalkey = autoLoginService.getSecurityTotalKey(applicationKey);
+                    logger.info("securityTotalkey:" + securityTotalkey);
+                    String cadenaDes = Crypto.decrypt(securityTotalkey, cadenaEnc);
+                    logger.info("cadenaDes:" + cadenaDes);
+                    String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
+                    logger.info("fecha:" + fecha);
+                    boolean parametroValidos = DateUtils.validarFecha(fecha);
+                    logger.info("parametroValidos:" + parametroValidos);
+                    if (parametroValidos) {
+                        String username = CadenaUtils.getUsernameFromCadena(cadenaDes);
+                        String j_aplc = CadenaUtils.getIdAplicFromCadena(cadenaDes);
+                        String j_pag = CadenaUtils.getIdPagFromCadena(cadenaDes);
+                        Long idAplicacion = Long.parseLong(j_aplc);
+                        Long idPagina = Long.parseLong(j_pag);
+                        logger.info("username:" + username);
+                        logger.info("j_aplc:" + j_aplc);
+                        logger.info("idAplicacion:" + idAplicacion);
+                        logger.info("idPagina:" + idPagina);
+                        if (autoLoginService.isEqualsAplicationId(idAplicacion)) {
+                            Long idUsuario = autoLoginService.getIdUsuarioSec(username);
+                            logger.info("idUsuario:" + idUsuario);
+                            if (idUsuario != null) {
+                                Long counterVerificaAcceso = autoLoginService.verificarAccesosSec(idUsuario, idAplicacion, idPagina);
+                                counterVerificaAcceso = new Long(1);
+                                logger.info("counterVerificaAcceso:" + counterVerificaAcceso);
+                                if (counterVerificaAcceso.longValue() == 1) {
+                                    String password = CadenaUtils.getPasswordFromCadena(cadenaDes);
+                                    logger.info("password:" + password);
+                                    Long counterVerificarPassword = autoLoginService.verificarPasswordSec(username, password);
+                                    logger.info("counterVerificarPassword:" + counterVerificarPassword);
+                                    counterVerificarPassword = new Long(1);
+                                    if (counterVerificarPassword.longValue() == 1) {
+                                        logger.info("Supero el filtro de seguridad con éxito");
+                                        session.setAttribute("j_username", username);
+                                        session.setAttribute("j_password", password);
+                                        session.setAttribute("xxp", permiso);
+                                        session.setAttribute("listarParametros", "true");
+                                        session.setAttribute("modificarParametros", "true");
+                                        session.setAttribute("subirArchivos", "true");
+                                        chain.doFilter(request, response);
+                                        return;
+                                    } else {
+                                        request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                                    }
+                                } else {
+                                    request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                                }
+                            } else {
+                                request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                            }
+                        } else {
+                            request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                        }
+                    } else {
+                        request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                    }
+                } catch (Exception e) {
+                    logger.error("Ocurrió un error al autenticar", e);
+                    request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
+                }
+            }
+            String login = (String) session.getAttribute("j_username");
+            logger.info("login:" + login);
+            if (login != null && !login.equals("")) {
+                logger.info("Supero el filtro de seguridad por la sesión con éxito");
+                chain.doFilter(request, response);
+            } else {
+                logger.info("No puede acceder directamente a esta página");
+                String ruta = "/common/expired.jsp";
+                request.getRequestDispatcher(ruta).forward(request, response);
+            }
+        }
+        logger.info("Fin Filtro de Seguridad");
+        /* FIN FILTRO DE SEGURIDAD  */
+    }
+
+    @Override
+    public void destroy() {
+    }
+
+    private boolean pasaSinProblemas(String uri) {
+        return uri == null || uri.indexOf("/common/") >= 0 || uri.indexOf("/css/") >= 0 || uri.indexOf("/images/") >= 0
+                || uri.indexOf("/xls/") >= 0 || uri.indexOf("/stylesheets/") >= 0 || uri.indexOf("/js/") >= 0 || uri.indexOf("/javascript/") >= 0 || uri.indexOf("/image/") >= 0 || uri.indexOf("/ajax/") >= 0;
+    }
 
 }

@@ -4,7 +4,7 @@
     Author     : ttorres
 --%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/empresaSupervisada/sunat/dialogBusquedaSunat.js" />' charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/empresaSupervisada/sunat/dialogBusquedaSunat.js" charset="utf-8"></script>
 <div id="dialogBusquedaSunat" title="Consulta RUC" style="display: none;" class="dialog">			
 	<fieldset> 
 		<legend>Criterios de Búsqueda</legend>

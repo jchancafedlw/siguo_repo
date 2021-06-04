@@ -9,7 +9,7 @@
 <t:templateMantenimientos pageTitle="Inicio"
 	scrollPanelTitle="Mantenimiento de Unidades supervisadas">
 	<jsp:attribute name="headArea">
-		<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/busqueda.js" />" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/busqueda.js" charset="utf-8"></script>
 	   	<style>
 			div.ui-jqgrid.ui-widget.ui-widget-content  {	
 				/* OSINE_SFS-598 - RSIS 04 - Inicio */		    

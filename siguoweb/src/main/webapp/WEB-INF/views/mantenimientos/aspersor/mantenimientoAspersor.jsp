@@ -16,7 +16,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/aspersor/mantenimientoAspersor.js" />" charset="utf-8"></script> 
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/aspersor/mantenimientoAspersor.js" charset="utf-8"></script> 
 		<style>	
 			.contenedorMantAS {overflow:hidden;margin:0 auto;width:100%;}			
 			.divIzqMantAS{float:left;width:50%;text-align:left;}

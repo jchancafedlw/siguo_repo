@@ -3,9 +3,16 @@
 
 <html>
     <head>
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8 ; X-Content-Type-Options=nosniff"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>        
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+        <meta http-equiv="Expires" content="-1"/>
+        <meta http-equiv="Last-Modified" content="-1"/>
+        <meta http-equiv="Cache-Control" content="no-cache, mustrevalidate"/>
+        <meta http-equiv="Pragma" content="no-cache"/>
+        <link rel="icon" href="/siguoweb/images/osinerg.ico"/>
         <title>SIGUO | Formulario de Consultas del RIC</title>
-        <%@ include file="/WEB-INF/views/common/staticResources2.jsp"%>
+        <%@ include file="/WEB-INF/views/common/staticResources.jsp"%>
         
         <style>
         	body { position:inherit; }
@@ -51,7 +58,7 @@
 		<input type="hidden" id="idAlertaNivelExistencia-riesgoAlto" />
 		<input type="hidden" id="idAlertaNivelExistencia-riesgoMedio" />
 		<input type="hidden" id="idAlertaNivelExistencia-riesgoBajo" />
-		<script type="text/javascript" src="<c:url value="/javascript/app/inventarioCombustibles/consultaRic/consultaRic.js"/>"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/inventarioCombustibles/consultaRic/consultaRic.js"></script>
     </head>
     
     <body>
@@ -368,23 +375,23 @@
 			</table>
 			<div class="littleHeight"></div>
 			<div class="littleHeight"></div>
-			<div id="consultaRegistrosDiarios-grid-div" class="allWidthPossible" style="display: none;">
+			<div id="consultaRegistrosDiarios-grid-div" class="allWidthPossible" style="display: none;overflow-y: auto; width: 100%!important;">
 				<table id="consultaRegistrosDiarios-grid"></table>
 				<div id="consultaRegistrosDiarios-pager"></div>
 			</div>
-			<div id="registrosHoraCorteFueraRango-grid-div" class="allWidthPossible" style="display: none;">
+			<div id="registrosHoraCorteFueraRango-grid-div" class="allWidthPossible" style="display: none;overflow-y: auto; width: 100%!important;">
 				<table id="registrosHoraCorteFueraRango-grid"></table>
 				<div id="registrosHoraCorteFueraRango-pager"></div>
 			</div>
-			<div id="rankingModificacionesRic-grid-div" class="allWidthPossible" style="display: none;">
+			<div id="rankingModificacionesRic-grid-div" class="allWidthPossible" style="display: none;overflow-y: auto; width: 100%!important;">
 				<table id="rankingModificacionesRic-grid"></table>
 				<div id="rankingModificacionesRic-pager"></div>
 			</div>
-			<div id="rankingMensajesConfirmacionHoraCorteRic-grid-div" class="allWidthPossible" style="display: none;">
+			<div id="rankingMensajesConfirmacionHoraCorteRic-grid-div" class="allWidthPossible" style="display: none;overflow-y: auto; width: 100%!important;">
 				<table id="rankingMensajesConfirmacionHoraCorteRic-grid"></table>
 				<div id="rankingMensajesConfirmacionHoraCorteRic-pager"></div>
 			</div>
-			<div id="modificacionesCapacidadCompraScop-grid-div" class="allWidthPossible" style="display: none;">
+			<div id="modificacionesCapacidadCompraScop-grid-div" class="allWidthPossible" style="display: none;overflow-y: auto; width: 100%!important;">
 				<table id="modificacionesCapacidadCompraScop-grid"></table>
 				<div id="modificacionesCapacidadCompraScop-pager"></div>
 			</div>

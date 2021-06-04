@@ -11,7 +11,7 @@
 
 	<jsp:attribute name="headArea">
 	  <script type="text/javascript"
-	src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/registro.js" />"></script>
+	src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/registro.js"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
     	<div id="notify"></div>                                   

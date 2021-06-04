@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-    	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/modulos/moduloDatosEmpresa.js" />" charset="utf-8"></script>
+    	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/modulos/moduloDatosEmpresa.js" charset="utf-8"></script>
     	<script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?key=AIzaSyDFfGainApdvh_KW3JqPQhr0HR4g_H3Jn4&sensor=false" ></script>
     </head>
     <body>

@@ -7,7 +7,7 @@
 <%@include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Mantenimiento de Unidades de Medida" scrollPanelTitle="Mantenimiento de Unidades de Medida">
 	<jsp:attribute name="headArea">	
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/empresaSupervisada/busquedaEmpresaSupervisada.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/empresaSupervisada/busquedaEmpresaSupervisada.js" charset="utf-8"></script>
 		<style>
 			legend{
 				padding-left: 5px; padding-right: 5px;

@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divDatosEmpresaHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloDatosEmpresaHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloDatosEmpresaHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetDatosEmpresaHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE DATOS EMPRESA SUPERVISADA</legend>
 		<!-- Tabla Datos Generales Empresa -->
 		<table id='gridDatosEmpresaHistorico' class='tbHistorico'></table>

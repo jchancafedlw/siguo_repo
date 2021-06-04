@@ -6,7 +6,7 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/modulos/ruta.js" />' charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/modulos/ruta.js" charset="utf-8"></script>
 <input id="txtTipoSeleccion" type="hidden" value="${tipoSelect}"   />
 <div id="divTreePopup">
  <div id="tree">

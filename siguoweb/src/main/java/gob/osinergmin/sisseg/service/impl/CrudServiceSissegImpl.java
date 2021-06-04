@@ -18,11 +18,11 @@ import gob.osinergmin.siguoweb.service.impl.CrudServiceImpl;
 import gob.osinergmin.sisseg.service.CrudServiceSisseg;
 
 @Repository("crudServiceSisseg")
-public class CrudServiceSissegImpl implements CrudServiceSisseg{
+public class CrudServiceSissegImpl implements CrudServiceSisseg {
 
     private static final Logger LOG = LoggerFactory.getLogger(CrudServiceImpl.class);
     @PersistenceContext(unitName = "gob.osinergmin.sisseg:default")
-    private EntityManager em;        
+    private EntityManager em;
 
     @Override
     public EntityManager getEm() {
@@ -33,7 +33,7 @@ public class CrudServiceSissegImpl implements CrudServiceSisseg{
         this.em = em;
     }
 
-    @Override   
+    @Override
     public <T> T create(T t) {
         LOG.info("inserting " + t.getClass().getName());
         this.em.persist(t);
@@ -48,32 +48,31 @@ public class CrudServiceSissegImpl implements CrudServiceSisseg{
         return (T) this.em.find(type, id);
     }
 
-
     @Override
     public void delete(Object t) {
         LOG.info("deleting " + t.getClass().getName());
         this.em.remove(t);
     }
-    
+
     @Transactional
-    public void deleteAll( Object t ) {
-	LOG.info("deleting " + t.getClass().getName());
-	this.em.remove(em.merge(t));
+    public void deleteAll(Object t) {
+        LOG.info("deleting " + t.getClass().getName());
+        this.em.remove(em.merge(t));
     }
-    
+
     @Override
-    public <T> T deleteCompuesto(Class<T> type,Object o) {
+    public <T> T deleteCompuesto(Class<T> type, Object o) {
         LOG.info("deleting clave compuesta" + type.getClass().getName());
         Object ref = this.em.find(type, o);
-        this.em.remove(ref);  
-        return null;     
+        this.em.remove(ref);
+        return null;
     }
-   
+
     @Override
     public <T> T update(T t) {
         LOG.info("updating " + t.getClass().getName());
         return (T) this.em.merge(t);
-        
+
     }
 
     @Override
@@ -130,18 +129,18 @@ public class CrudServiceSissegImpl implements CrudServiceSisseg{
         }
         return query.getResultList();
     }
-    
+
     @Override
     public Integer actualizarByNamedQuery(String namedQueryName,
             Map<String, Object> parameters) {
-        Integer registrosActualizados=new Integer(0);
-	Set<Entry<String, Object>> rawParameters = parameters.entrySet();
+        Integer registrosActualizados = new Integer(0);
+        Set<Entry<String, Object>> rawParameters = parameters.entrySet();
         LOG.info("actualizando by named query :" + namedQueryName);
-        Query query = this.em.createNamedQuery(namedQueryName);       
+        Query query = this.em.createNamedQuery(namedQueryName);
         for (Entry<String, Object> entry : rawParameters) {
             query.setParameter(entry.getKey(), entry.getValue());
         }
-        registrosActualizados =query.executeUpdate();
+        registrosActualizados = query.executeUpdate();
         return registrosActualizados;
     }
 

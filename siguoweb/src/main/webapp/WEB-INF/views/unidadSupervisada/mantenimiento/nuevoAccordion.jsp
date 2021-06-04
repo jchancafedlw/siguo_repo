@@ -9,7 +9,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateUnidadSupervisada pageTitle="Inicio" scrollPanelTitle="Nueva Unidad supervisada">
 	<jsp:attribute name="headArea">
- 		<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/registro.js" />"></script>
+ 		<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/registro.js"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
     	<div id="notify"></div>

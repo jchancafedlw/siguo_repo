@@ -6,7 +6,7 @@
 
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/modulos/moduloDatosRho.js" />" charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/modulos/moduloDatosRho.js" charset="utf-8"></script>
 <fieldset>   
 <!-- 			<legend>Registros Registro de Hidrocarburos</legend> 			 -->
 	<table class="tblFormulario">

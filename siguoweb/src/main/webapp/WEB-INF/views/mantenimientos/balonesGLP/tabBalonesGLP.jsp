@@ -9,7 +9,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/balonesGLP/mntBalonesGLP.js" />" charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/balonesGLP/mntBalonesGLP.js" charset="utf-8"></script>
 	   	<style>
 			.contenedorBGLP {overflow:hidden;margin-left:1%;width:55%;}
 			.display{display:none;}				

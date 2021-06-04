@@ -17,9 +17,7 @@ Formato inadecuado 12/08/2016			Cristian Gonzalez   Actualice el estado y el CSS
 <!DOCTYPE html>
 <html>
 <head>
-<script type="text/javascript"
-	src="<c:url value="/javascript/app/mantenimientos/despachos/islas.js" />"
-	charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/despachos/islas.js" charset="utf-8"></script>
 <link rel="stylesheet" href="/siguoweb/stylesheets/general.css"	type="text/css" />
 <style>
 	.display{display:none;}

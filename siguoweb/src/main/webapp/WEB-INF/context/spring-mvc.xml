@@ -25,13 +25,12 @@
        http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-3.0.xsd
        http://www.springframework.org/schema/mvc http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
 
-<!--     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false"> -->
-<!-- 		<property name="locations" value="classpath:properties/siguoweb.properties"/>		 -->
-<!-- 	</bean> -->
+    <!--     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false"> -->
+    <!-- 		<property name="locations" value="classpath:properties/siguoweb.properties"/>		 -->
+    <!-- 	</bean> -->
     
     <!-- Scans the classpath of this application for @Components to deploy as beans -->
-    <context:component-scan base-package="gob.osinergmin.siguoweb.controller" />
-    
+    <context:component-scan base-package="gob.osinergmin.siguoweb.controller" />    
     <context:component-scan base-package="gob.osinergmin.siguoweb.controller_old" />
     <context:component-scan base-package="gob.osinergmin.siguoweb.controller_old.common" />
 
@@ -42,7 +41,6 @@
     <bean id="localeResolver" class="org.springframework.web.servlet.i18n.CookieLocaleResolver" />
 
     <!-- Resolves view names to protected .jsp resources within the /WEB-INF/views directory -->
-
     <!-- Default View Resolver -->
     <bean id="viewResolver" class="org.springframework.web.servlet.view.InternalResourceViewResolver">
         <property name="viewClass" value="org.springframework.web.servlet.view.JstlView"/>
@@ -51,18 +49,23 @@
         <property name="suffix" value=".jsp"/>
         <property name="order" value="1" />
     </bean>
-	<!-- OSINE_SFS-598 - RSIS 18 - Inicio -->
+    
+    <!-- OSINE_SFS-598 - RSIS 18 - Inicio -->
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
-    	<property name="locations">
+        <property name="locations">
             <list>
-				<value>file:/data/properties/siguoweb.properties</value>
-				<value>file:/data/properties/nps_parametros.properties</value>
-				<!-- <value>classpath:siguoweb.properties</value>
-				<value>classpath:nps_parametros.properties</value> -->
+                <!-- LOCAL	 
+                <value>classpath:siguoweb.properties</value>
+                <value>classpath:nps_parametros.properties</value>    
+                -->                          
+                <!-- PRODUCCION --> 	   
+                <value>file:/data/properties/siguoweb.properties</value>
+                <value>file:/data/properties/nps_parametros.properties</value>    
+                                                      
             </list>
         </property>
-   </bean>
-   <!-- OSINE_SFS-598 - RSIS 18 - Fin -->
+    </bean>
+    <!-- OSINE_SFS-598 - RSIS 18 - Fin -->
 
 
     <bean id="messageSource" class="org.springframework.context.support.ResourceBundleMessageSource">
@@ -71,35 +74,34 @@
                 <value>messages</value>
             </list>
         </property>
-    </bean>
-    
-<!--     <bean id="messageSource2" -->
-<!--     	class="org.springframework.context.support.ReloadableResourceBundleMessageSource"> -->
-<!--     	<property name="basename" value="resources/i18n/messages" /> -->
-<!--     	<property name="defaultEncoding" value="UTF-8" /> -->
-<!-- 	</bean> -->
+    </bean>    
+    <!--     <bean id="messageSource2" -->
+    <!--     	class="org.springframework.context.support.ReloadableResourceBundleMessageSource"> -->
+    <!--     	<property name="basename" value="resources/i18n/messages" /> -->
+    <!--     	<property name="defaultEncoding" value="UTF-8" /> -->
+    <!-- 	</bean> -->
 
-	<mvc:interceptors>
-	    <mvc:interceptor>
-	        <mvc:mapping path="/**" />
-	        <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor">
-	            <property name="paramName" value="lang" />
-	        </bean>
-	    </mvc:interceptor>
-	</mvc:interceptors>
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/**" />
+            <bean id="localeChangeInterceptor" class="org.springframework.web.servlet.i18n.LocaleChangeInterceptor">
+                <property name="paramName" value="lang" />
+            </bean>
+        </mvc:interceptor>
+    </mvc:interceptors>
 
-<!-- <bean id="localeResolver" -->
-<!--     class="org.springframework.web.servlet.i18n.CookieLocaleResolver"> -->
-<!--     <property name="cookieName" value="lang" /> -->
-<!--     <property name="defaultLocale" value="en" /> -->
-<!-- </bean> -->
+    <!-- <bean id="localeResolver" -->
+    <!--     class="org.springframework.web.servlet.i18n.CookieLocaleResolver"> -->
+    <!--     <property name="cookieName" value="lang" /> -->
+    <!--     <property name="defaultLocale" value="en" /> -->
+    <!-- </bean> -->
 
     <!--<bean class="org.springframework.web.servlet.view.ResourceBundleViewResolver">
         <property name="basename" value="report-views"/>
         <property name="order" value="0" />
     </bean>-->
     
-	 <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">        
+    <bean id="multipartResolver" class="org.springframework.web.multipart.commons.CommonsMultipartResolver">        
     </bean>	
 
 </beans>

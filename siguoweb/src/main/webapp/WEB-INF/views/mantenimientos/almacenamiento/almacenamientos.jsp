@@ -16,7 +16,7 @@
 <!DOCTYPE html>
 <html>
 	<head>
-    	<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/almacenamiento/almacenamientos.js" />" charset="utf-8"></script>
+    	<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/almacenamiento/almacenamientos.js" charset="utf-8"></script>
     	<link rel="stylesheet" href="/siguoweb/stylesheets/general.css" type="text/css" />
     	<style>	
 			.display{display:none;}				

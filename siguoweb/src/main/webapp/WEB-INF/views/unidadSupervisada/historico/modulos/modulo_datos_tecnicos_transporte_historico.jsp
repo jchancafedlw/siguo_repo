@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divDatosTecnicosTransporteHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloDatosTecnicosTransporteHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloDatosTecnicosTransporteHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetDatosTecnicosTransporteHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE DATOS TECNICOS TRANSPORTE</legend>
 		<!-- Tabla Productos -->
 		<table id='gridInformeTecnicoTransporteHistorico' class='tbHistorico'></table>

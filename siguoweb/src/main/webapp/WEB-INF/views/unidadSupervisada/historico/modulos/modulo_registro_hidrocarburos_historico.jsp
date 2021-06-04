@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divRegistroHidrocaburosHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloRegistroHidrocaburosHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloRegistroHidrocaburosHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetRegistroHidrocaburosHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE REGISTRO DE HIDROCARBUROS</legend>
 		<!-- Tabla Registro Hidrocaburos -->
 		<table id='gridRegistroHidrocaburosHistorico' class='tbHistorico'></table>

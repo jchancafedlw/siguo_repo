@@ -17,7 +17,7 @@
 <!DOCTYPE html>
 <html>
     <head>
-         <script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/despachos/detalleIsla/editarDetalleIsla.js" />"charset="utf-8"></script>
+         <script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/despachos/detalleIsla/editarDetalleIsla.js" charset="utf-8"></script>
          <style type="text/css">
             .cajatipodespacho { width:150px !important;}
         </style>

@@ -7,7 +7,7 @@
 <%@include file="/common/taglibs.jsp"%>
 <html>
 	<head>
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/direcciones/dialog/creacionDetalleEdicion.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/direcciones/dialog/creacionDetalleEdicion.js" charset="utf-8"></script>
 	</head>
 	<body>
 		<input id="idDialogCreacionDetalleEdicionDireccion" type="hidden" value="${idDialog}">

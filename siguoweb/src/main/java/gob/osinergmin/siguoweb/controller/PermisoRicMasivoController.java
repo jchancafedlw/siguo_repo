@@ -146,7 +146,7 @@ public class PermisoRicMasivoController {
         }
 	}
 
-	@RequestMapping(value = "/findPermisoRicMasivo", method = {RequestMethod.GET,RequestMethod.POST})
+	@RequestMapping(value = "/findPermisoRicMasivo", method = {RequestMethod.POST})
     public @ResponseBody Map<String, Object> findPermisoRicMasivo(FiltroPermisoRicMasivo filtro, int rows, int page, HttpSession session, Model model, HttpServletRequest request) {
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try {
@@ -242,7 +242,7 @@ public class PermisoRicMasivoController {
 	    return retorno;
 	}
 	 
-	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
+	@RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.POST})
     public @ResponseBody Map<String, Object> findUnidadSupervisada(FiltroPermisoRicMasivo filtro, int rows, int page, HttpSession session, Model model, HttpServletRequest request) {
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try {

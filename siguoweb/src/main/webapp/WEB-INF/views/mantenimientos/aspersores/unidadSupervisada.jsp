@@ -9,7 +9,7 @@
 		<link rel="stylesheet" href="/siguoweb/stylesheets/osinergmin/v1/custom/circularTab.css" type="text/css" />
 		<link rel="stylesheet" href="/siguoweb/stylesheets/osinergmin/v1/custom/${claseModulosUnidad}.css" type="text/css" />
 <!-- 		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/circularTab.js"></script> -->
-		<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/unidadSupervisada.js"/>"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/unidadSupervisada.js"></script>
 		<script type="text/javascript">
 			var actividadConfiguracion = {idActividad :'${actividadConfiguracion.idActividad}',
 										  tieneDireccion: '${actividadConfiguracion.tieneDireccion}',

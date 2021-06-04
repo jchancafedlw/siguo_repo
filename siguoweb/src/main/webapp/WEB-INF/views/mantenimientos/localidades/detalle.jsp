@@ -6,7 +6,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Ver Localidad" scrollPanelTitle="Ver Localidad">
 	<jsp:attribute name="headArea">
-		<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/localidades/detalle.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/localidades/detalle.js" charset="utf-8"></script>
 	</jsp:attribute>
 	<jsp:attribute name="bodyArea">
 		<fieldset>

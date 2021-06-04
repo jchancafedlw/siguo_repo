@@ -4,7 +4,7 @@
     Author     : eortizg
 --%>
 <%@ include file="/common/taglibs.jsp"%>
-<script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/unidadesMedida/creacion.js" />' charset="utf-8"></script>
+<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/unidadesMedida/creacion.js" charset="utf-8"></script>
 <div id="dialogCrearUnidadMedida" title="Crear Unidad de Medida" style="display: none;" class="dialog">			
 	<fieldset style="width: 600px;">
 		<legend>Unidad de Medida</legend>

@@ -10,7 +10,7 @@
 <html>
     <head>
         <script type="text/javascript"
-	src="<c:url value="/javascript/app/unidadSupervisada/modulos/moduloDatosAlmacenamiento.js" />" charset="utf-8"></script>	          
+	src="/siguoweb/javascript/app/unidadSupervisada/modulos/moduloDatosAlmacenamiento.js" charset="utf-8"></script>	          
     </head>
     <body>
     	<fieldset>   

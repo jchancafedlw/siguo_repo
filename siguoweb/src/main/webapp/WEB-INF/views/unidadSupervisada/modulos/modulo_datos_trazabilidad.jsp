@@ -6,8 +6,7 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ include file="/common/taglibs.jsp"%>
 <script type="text/javascript"
-	src="<c:url value="/javascript/app/unidadSupervisada/modulos/moduloDatosTrazabilidad.js" />"
-	charset="utf-8"></script>
+	src="/siguoweb/javascript/app/unidadSupervisada/modulos/moduloDatosTrazabilidad.js" charset="utf-8"></script>
 <fieldset>
 	<c:forEach items="${listaModulosPorActividad}" var="mxa"
 		varStatus="status">

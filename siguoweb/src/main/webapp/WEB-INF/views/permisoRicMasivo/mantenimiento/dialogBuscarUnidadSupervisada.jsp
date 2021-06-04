@@ -2,7 +2,7 @@
 <%@include file="/common/taglibs.jsp"%>
 <html>
 	<head>
-		<script type="text/javascript" src='<c:url value="/javascript/app/permisoRicMasivo/mantenimiento/dialogBuscarUnidadSupervisada.js" />' charset="utf-8"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/permisoRicMasivo/mantenimiento/dialogBuscarUnidadSupervisada.js" charset="utf-8"></script>
 	</head>
 	<body>
 		<div id="idBusqueda">

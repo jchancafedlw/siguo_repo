@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divFotoHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloFotoHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloFotoHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetFotoHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE FOTOS</legend>
 		<!-- Tabla Foto -->
 		<table id='gridFotoHistorico' class='tbHistorico'></table>

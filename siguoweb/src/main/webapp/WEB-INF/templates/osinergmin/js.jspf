@@ -19,7 +19,7 @@
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/colorbox/jquery.colorbox.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/alphanum/jquery.alphanum.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/download/jquery-download.js"></script>
-<script type="text/javascript" src="http://cdnjs.cloudflare.com/ajax/libs/qtip2/2.2.0/jquery.qtip.min.js"></script>
+<script type="text/javascript" src="/siguoweb/javascript/third-party/jquery.qtip.min.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/validateFramework.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/redirect/redirect.js"></script>
 <script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/maskedinput/maskedinput.js"></script>

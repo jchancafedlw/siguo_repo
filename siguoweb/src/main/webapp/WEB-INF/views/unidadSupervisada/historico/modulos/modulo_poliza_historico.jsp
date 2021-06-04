@@ -8,7 +8,7 @@
 <%@ include file="/common/taglibs.jsp"%>
 <!DOCTYPE html>
 <div id="divPolizaHistorico" >
-	<script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/historico/modulos/moduloPolizaHistorico.js" />" charset="utf-8"></script>
+	<script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/historico/modulos/moduloPolizaHistorico.js" charset="utf-8"></script>
 	<fieldset id='fieldSetPolizaHistorico' class='classExpand'><legend>HISTORIAL DEL COMPONENTE POLIZAS</legend>
 		<!-- Tabla Poliza -->
 		<table id='gridPolizaHistorico' class='tbHistorico'></table>

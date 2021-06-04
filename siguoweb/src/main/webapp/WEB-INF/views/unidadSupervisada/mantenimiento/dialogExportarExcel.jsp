@@ -19,7 +19,7 @@
 <head>
     <%--<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/popper.min.js"></script>--%>
     <%--<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/bootstrap.min.js"></script>--%>
-    <script type="text/javascript" src="<c:url value="/javascript/app/unidadSupervisada/mantenimiento/dialogExportarExcel.js" />" charset="utf-8"></script>
+    <script type="text/javascript" src="/siguoweb/javascript/app/unidadSupervisada/mantenimiento/dialogExportarExcel.js" charset="utf-8"></script>
     <%--<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css"/>--%>
 </head>
 <body>

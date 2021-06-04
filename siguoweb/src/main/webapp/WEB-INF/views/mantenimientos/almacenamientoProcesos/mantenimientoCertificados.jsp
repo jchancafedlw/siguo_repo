@@ -17,8 +17,8 @@
 <!DOCTYPE html>
 <html>
     <head>
-    	<script type="text/javascript" src="<c:url value="/javascript/osinergmin/third-party/jqueryForm/jquery.form.js" />" charset="utf-8"></script>
-        <script type="text/javascript" src='<c:url value="/javascript/app/mantenimientos/almacenamientoProcesos/mantenimientoCertificados.js" />' charset="utf-8"></script>
+    	<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/jqueryForm/jquery.form.js" charset="utf-8"></script>
+        <script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/almacenamientoProcesos/mantenimientoCertificados.js" charset="utf-8"></script>
         <link rel="stylesheet" href="/siguoweb/stylesheets/general.css" type="text/css" />	
     </head>
     <body>

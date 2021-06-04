@@ -10,7 +10,7 @@ Fecha y Hora			:    13/01/2014 – 10:00a.m.
 <%@include file="/common/taglibs.jsp"%>
 <t:templateMantenimientos pageTitle="Empresa Supervisada" scrollPanelTitle="Mantenimiento de Unidades de Medida">
 	<jsp:attribute name="headArea">
-		<script type="text/javascript" src="<c:url value="/javascript/app/mantenimientos/empresaSupervisada/empresaSupervisada.js"/>"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/empresaSupervisada/empresaSupervisada.js"></script>
 		<link rel="stylesheet" href="/siguoweb/stylesheets/osinergmin/v1/custom/circularTab.css" type="text/css" />
 		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/circularTab.js"></script>
 	</jsp:attribute>

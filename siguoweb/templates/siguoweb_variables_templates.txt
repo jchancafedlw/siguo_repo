@@ -1,0 +1,23 @@
+#Variables para el template siguoweb.template (su valor cambia segun el ambiente de despliegue)
+serverPortMDI=URL completa de los servicios web del MDI, por Ejemplo "http://11.160.124.103:7010".
+representante_legal_tipo_contacto_dominio=Etiqueta del tipo de contacto de dominio del represetante legal, por Ejemplo "TIPO_CONTACTO".
+representante_legal_tipo_contacto_dominio_codigo_representante=Etiqueta codigo de representante del tipo de contacto de dominio del represetante legal, por Ejemplo "LEGAL".
+representante_dato_tipo_contacto_dominio_codigo_datocontacto=Etiqueta dato de contacto del tipo de contacto de dominio del represetante legal, por Ejemplo "DAT.CONT".
+coordenada_direccion_tipo_coordenada_dominio=Etiqueta tipo de coordenada de dominio, por Ejemplo "TIPO_COORDENADA".
+coordenada_direccion_tipo_coordenada_dominio_codigo_gps=Etiqueta codigo gps del tipo de coordenada de dominio, por Ejemplo "GPS".
+empresa_supervisada_tipo_documento_dominio=Etiqueta tipo de documento de dominio de la empresa supervisada, por Ejemplo "TIPO_IDENTIFICACION".
+empresa_supervisada_tipo_documento_codigo_dni=Etiqueta codigo dni del tipo de documento de dominio de la empresa supervisada, por Ejemplo "DNI".
+empresa_supervisada_tipo_documento_codigo_ruc=Etiqueta codigo ruc del tipo de documento de dominio de la empresa supervisada, por Ejemplo "RUC".
+empresa_supervisada_tipo_documento_codigo_ce=Etiqueta codigo ce del tipo de documento de dominio de la empresa supervisada, por Ejemplo "CE".
+unidad_supervisada_archivo_tipo_extenciones=Tipos de extenciones permitidas en los archivos de las unidades supervisadas, por Ejemplo ".jpg|.gif|.png".
+sunat_service_http_proxySet=Estado de la configuracion del proxy del Servicio Web de la Sunat, por Ejemplo "true".
+sunat_service_http_proxyHost=Host del Servicio Web de la Sunat, por Ejemplo "11.160.121.110".
+sunat_service_http_proxyPort=Puerto del Servicio Web de la Sunat, por Ejemplo "8080".
+max_result_autocomplete_empresa=Cantidad maxima de resultados autocompletados por empresa, por Ejemplo "30".
+siged_ws_url=URL completa del servicio web del siged, por Ejemplo "http://11.160.121.132:8180/siged-rest-old/remote".
+modulo_almacenamiento_tipo_almacenamiento_codigo=Etiqueta tipo almacenamiento, por Ejemplo "TANQ".
+modulo_almacenamiento_unidad_medida_abreviatura=Etiqueta unidad de medida abreviatura, por Ejemplo "LT.".
+archivo_tipo_extensiones_siguo=Tipo de extención de archivo por Ejemplo ".pdf".
+security_enc_key=KEY de la aplicación en la tabla SEG_M_APLC del SISSEG, por Ejemplo "Yjcg_SYYesu12345".
+application_id=ID de la aplicación en  la tabla SEG_M_APLC del SISSEG, por Ejemplo "917".
+key_api_google_maps=Api Key de google Maps, por Ejemplo "AIzaSyDHw_pyEOkyDQKfW6YYLMgPC7zDiAgT9-o".

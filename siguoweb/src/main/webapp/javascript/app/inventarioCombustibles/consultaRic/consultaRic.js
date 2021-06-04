@@ -331,8 +331,8 @@ $(document).ready(function() {
         datatype: 'json',
         autowidth: false,
         shrinkToFit: false,
-        height: 300,
-        width: 1880,
+        height: "auto",
+        width: "auto",
         colNames: [
 			'Codigo del historial',
             'EVP',
@@ -488,8 +488,8 @@ $(document).ready(function() {
         datatype: 'json',
         autowidth: false,
         shrinkToFit: false,
-        height: 300,
-        width: 1880,
+        height: "auto",
+        width: "auto",
         colNames: [
 			'Codigo del registro',
             'EVP',
@@ -783,8 +783,8 @@ $(document).ready(function() {
     $('#rankingModificacionesRic-ric-grid').jqGrid({
         datatype: 'json',
         autowidth: false,
-        height: 300,
-        width: 1880,        
+        height: "auto",
+        width: "auto",       
         colNames: [
                    'Codigo del historial',
                    '',
