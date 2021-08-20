@@ -20,4 +20,6 @@ modulo_almacenamiento_unidad_medida_abreviatura=Etiqueta unidad de medida abrevi
 archivo_tipo_extensiones_siguo=Tipo de extención de archivo por Ejemplo ".pdf".
 security_enc_key=KEY de la aplicación en la tabla SEG_M_APLC del SISSEG, por Ejemplo "Yjcg_SYYesu12345".
 application_id=ID de la aplicación en  la tabla SEG_M_APLC del SISSEG, por Ejemplo "917".
+application_id=ID de la aplicación en  la tabla SEG_M_APLC del SISSEG, por Ejemplo "917".
+funcion_seguridad=Base de las funciones del modulo de seguridad, por Ejemplo En desarrollo "SISSEG_QTC" / En Certificacion y Produccion "SISSEG".
 key_api_google_maps=Api Key de google Maps, por Ejemplo "AIzaSyDHw_pyEOkyDQKfW6YYLMgPC7zDiAgT9-o".

@@ -3,15 +3,11 @@ package gob.osinergmin.sisseg.service.impl;
 import gob.osinergmin.sisseg.service.AutoLoginService;
 import gob.osinergmin.sisseg.service.CrudServiceSisseg;
 
-import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
-import java.sql.ResultSet;
 import org.hibernate.internal.SessionImpl;
-import java.util.List;
 
 import javax.inject.Inject;
-import javax.persistence.Query;
 import oracle.jdbc.OracleTypes;
 
 import org.slf4j.Logger;
@@ -33,6 +29,9 @@ public class AutoLoginServiceImpl implements AutoLoginService {
 
     @Value("${security.enc.key}")
     private String securityEncKey;
+    
+    @Value("${funcion.seguridad}")
+    private String funcionSeguridad;
 
     @SuppressWarnings("unchecked")
     @Override
@@ -40,7 +39,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
     public String getKeyAplicationSec() {
         String Valor = "";
         Long idAplicacion = new Long(applicationId.trim());
-        String funcionesSeguridad = "SISSEG_QTC";
+        String funcionesSeguridad = funcionSeguridad;
         LOG.info("idAplicacionProperties:" + idAplicacion);
         CallableStatement callableStatement = null;
         Connection con = null;
@@ -63,7 +62,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
     @Transactional
     public Long getIdUsuarioSec(String username) throws Exception {
         Long Valor = null;
-        String funcionesSeguridad = "SISSEG_QTC";
+        String funcionesSeguridad = funcionSeguridad;
         CallableStatement callableStatement = null;
         Connection con = null;
         try {
@@ -85,7 +84,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
     @Transactional
     public Long verificarAccesosSec(Long idUsuario, Long idAplicacion, Long idPagina) throws Exception {
         Long Valor = null;
-        String funcionesSeguridad = "SISSEG_QTC";
+        String funcionesSeguridad = funcionSeguridad;
         CallableStatement callableStatement = null;
         Connection con = null;
         try {
@@ -109,7 +108,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
     @Transactional
     public Long verificarPasswordSec(String username, String password) throws Exception {
         Long Valor = null;
-        String funcionesSeguridad = "SISSEG_QTC";
+        String funcionesSeguridad = funcionSeguridad;
         CallableStatement callableStatement = null;
         Connection con = null;
         try {

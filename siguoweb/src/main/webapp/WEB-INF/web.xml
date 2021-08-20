@@ -25,11 +25,12 @@
     </listener>
     <context-param>
         <param-name>log4jConfigLocation</param-name>
-        <!-- LOCAL	
-        <param-value>/WEB-INF/classes/log4j_siguoweb.properties</param-value>
+        <!-- LOCAL 
+        <param-value>classpath:log4j_siguoweb.properties</param-value>
         -->
-        <!-- PRODUCCION	 --> 
+        <!-- PRODUCCION -->
         <param-value>file:/data/properties/log4j_siguoweb.properties</param-value>
+        
     </context-param>
     <listener>
         <listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
