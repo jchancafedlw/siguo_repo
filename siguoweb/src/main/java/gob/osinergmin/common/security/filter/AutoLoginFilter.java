@@ -58,7 +58,7 @@ public class AutoLoginFilter implements Filter {
         chain.doFilter(request, response);
         /* //FIN - SIN SEGURIDAD  */
 
-        //INICIO FILTRO DE SEGURIDAD
+        //INICIO FILTRO DE SEGURIDAD DESCOMENTAR EN PRODUCCION
         logger.info("Inicio Filtro de Seguridad");
         AutoLoginService autoLoginService = (AutoLoginService) webApplicationContext.getBean(AUTOLOGIN_SERVICE_BEAN);
         if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {

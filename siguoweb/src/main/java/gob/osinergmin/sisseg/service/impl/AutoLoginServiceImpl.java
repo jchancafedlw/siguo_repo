@@ -29,10 +29,12 @@ public class AutoLoginServiceImpl implements AutoLoginService {
 
     @Value("${security.enc.key}")
     private String securityEncKey;
+//  PARA PRUEBAS   
+//  @Value("${funcion.seguridad}")
+//  private String funcionSeguridad;
+//  PARA PRODUCCION      
+    private final String funcionSeguridad="";
     
-    @Value("${funcion.seguridad}")
-    private String funcionSeguridad;
-
     @SuppressWarnings("unchecked")
     @Override
     @Transactional
@@ -45,7 +47,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
         Connection con = null;
         try {
             con = ((SessionImpl) crudServiceSisseg.getEm().getDelegate()).connection();
-            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + ".GETKEYAPLC_SEC(?)}");
+            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + "GETKEYAPLC_SEC(?)}");
             callableStatement.registerOutParameter(1, OracleTypes.CLOB);
             callableStatement.setLong(2, idAplicacion);
             callableStatement.executeUpdate();
@@ -67,7 +69,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
         Connection con = null;
         try {
             con = ((SessionImpl) crudServiceSisseg.getEm().getDelegate()).connection();
-            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + ".GETIDUSUARIO_SEC(?)}");
+            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + "GETIDUSUARIO_SEC(?)}");
             callableStatement.registerOutParameter(1, OracleTypes.INTEGER);
             callableStatement.setString(2, username);
             callableStatement.executeUpdate();
@@ -89,7 +91,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
         Connection con = null;
         try {
             con = ((SessionImpl) crudServiceSisseg.getEm().getDelegate()).connection();
-            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + ".VERIFICARACCESOS_SEC(?,?,?)}");
+            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + "VERIFICARACCESOS_SEC(?,?,?)}");
             callableStatement.registerOutParameter(1, OracleTypes.INTEGER);
             callableStatement.setLong(2, idUsuario);
             callableStatement.setLong(3, idAplicacion);
@@ -113,7 +115,7 @@ public class AutoLoginServiceImpl implements AutoLoginService {
         Connection con = null;
         try {
             con = ((SessionImpl) crudServiceSisseg.getEm().getDelegate()).connection();
-            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + ".VERIFICARCONTRASENA_SEC(?,?)}");
+            callableStatement = con.prepareCall("{? = call " + funcionesSeguridad + "VERIFICARCONTRASENA_SEC(?,?)}");
             callableStatement.registerOutParameter(1, OracleTypes.INTEGER);
             callableStatement.setString(2, username);
             callableStatement.setString(3, password);

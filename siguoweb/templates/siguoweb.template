@@ -58,8 +58,6 @@ archivo.tipo.extensiones.siguo=${archivo_tipo_extensiones_siguo}
 security.enc.key=${security_enc_key}
 #id de la aplicacion en el modulo de seguridad 150  126 SERVIDOR DESARROLLO 920
 application.id=${application_id}
-#base de las funciones del modulo de seguridad. En desarrollo (SISSEG_QTC) / En Certificacion y Produccion(SISSEG)
-funcion.seguridad=${funcion_seguridad}
 
 #key google map
 key.api.google.maps=${key_api_google_maps}
