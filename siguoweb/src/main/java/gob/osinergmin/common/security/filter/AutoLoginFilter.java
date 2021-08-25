@@ -81,15 +81,15 @@ public class AutoLoginFilter implements Filter {
                 try {
                     String applicationKey = autoLoginService.getKeyAplicationSec();
                     applicationKey = (applicationKey != null ? applicationKey : "");
-                    logger.info("applicationKey:" + applicationKey);
+                    //logger.info("applicationKey:" + applicationKey);
                     String securityTotalkey = autoLoginService.getSecurityTotalKey(applicationKey);
-                    logger.info("securityTotalkey:" + securityTotalkey);
+                    //logger.info("securityTotalkey:" + securityTotalkey);
                     String cadenaDes = Crypto.decrypt(securityTotalkey, cadenaEnc);
-                    logger.info("cadenaDes:" + cadenaDes);
+                    //logger.info("cadenaDes:" + cadenaDes);
                     String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
-                    logger.info("fecha:" + fecha);
+                    //logger.info("fecha:" + fecha);
                     boolean parametroValidos = DateUtils.validarFecha(fecha);
-                    logger.info("parametroValidos:" + parametroValidos);
+                    //logger.info("parametroValidos:" + parametroValidos);
                     if (parametroValidos) {
                         String username = CadenaUtils.getUsernameFromCadena(cadenaDes);
                         String j_aplc = CadenaUtils.getIdAplicFromCadena(cadenaDes);
