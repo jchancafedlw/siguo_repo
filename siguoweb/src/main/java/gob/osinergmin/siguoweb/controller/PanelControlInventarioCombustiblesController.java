@@ -85,7 +85,7 @@ public class PanelControlInventarioCombustiblesController {
 	public String busqueda(Model model, HttpServletRequest request, ServletResponse response, HttpSession session) {
 		String retorno = null;
 		try {
-			//----------------------------------------------------
+		//----------------------------------------------------
 	        //----------------------------------------------------
 	        //FRAGMENTO DE CÓDIGO TEMPORAL!!!
 	        //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin

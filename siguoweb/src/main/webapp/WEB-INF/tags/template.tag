@@ -41,13 +41,28 @@
             <div id="logoWrapper">
                 <img id="logo" alt="logo" src="/siguoweb/images/osinergminLogo.png">
             </div>
-            <div id="userWrapper">
+            <div id="userWrapper" style="height: 80px!important;padding-right: 12PX;">
                 <table>
+                    <c:if test="${codigo!=null}">
+                        <tr style="display: none;">
+                            <td class="tar" style="height: 8px!important;">Codigo Unidad: </td> 
+                            <td class="tar" style="height: 8px!important;">${codigo}</td> 
+                        </tr>
+                        <tr>
+                            <td class="tar" style="height: 8px!important;">Usuario : </td> 
+                            <td class="tar" style="height: 8px!important;">${usuario}</td>
+                            <!-- <td class="tar">${usuario} &nbsp;&nbsp;&nbsp;</td> --> 
+                        </tr>
+                        <tr>
+                            <td class="tar" style="height: 8px!important;">Fecha : </td> 
+                            <td class="tar" style="height: 8px!important;">${fecha}</td>
+                            <!-- <td class="tar">${fecha} &nbsp;&nbsp;&nbsp;</td> -->
+                        </tr>
+                    </c:if>
                     <tr>
-                        <td class="tar">${usuario}</td><input type="hidden" id="hddEntidadUsuario" value="${idEntidadUsuario}">
-                    </tr>
-                    <tr>
-                        <td class="tar">${fecha}</td>
+                        <td class="tar" style="height: 8px!important;text-align: center;" colspan="2">
+                          <img src="<c:url value="/images/salir.gif"/>" width="37" height="37" style="cursor:hand;cursor:pointer" onclick="cerrarVentana();" title="SALIR">
+                        </td> 
                     </tr>
                 </table>
             </div>
@@ -56,4 +71,67 @@
             <jsp:invoke fragment="bodyArea"/>
         </div>
     </body>
+    <script type="text/javascript">
+        $(document).ready(function(){ 
+            var closing_window = false;
+            $(window).on('focus', function () {
+                closing_window = false; 
+            });
+            $(window).on('blur', function () {
+                closing_window = true;
+                if (!document.hidden) { 
+                    closing_window = false;
+                }
+                $(window).on('resize', function (e) { 
+                    closing_window = false;
+                });
+                $(window).off('resize');
+            });
+            $('html').on('mouseleave', function () {
+                closing_window = true; 
+            });
+            $('html').on('mouseenter', function () {
+                closing_window = false; 
+            });
+            $(document).on('keydown', function (e) {
+                if (e.keyCode == 91 || e.keyCode == 18) {
+                    closing_window = false;
+                }
+                if (e.keyCode == 116 || (e.ctrlKey && e.keyCode == 82)) {
+                    closing_window = false;
+                }
+            });
+            $(document).on("click", "a", function () {
+                closing_window = false;
+            });
+            $(document).on("click", "button", function () {
+                closing_window = false;
+            });
+            $(document).on("submit", "form", function () {
+                closing_window = false;
+            });
+            $(document).on("click", "input[type=submit]", function () {
+                closing_window = false;
+            });
+            window.onbeforeunload = function() {                
+                if (closing_window) {     
+                    cerrarVentana();
+                }
+            };
+        });
+        
+        function cerrarVentana() {
+            $.ajax({
+                url: baseURL + "Logout?salir=1",
+                type: 'get',
+                async: true,
+                success: function () {
+                    window.close();                    
+                },
+                error: function (jqXHR) {
+                    errorAjax(jqXHR);
+                }
+            });
+        }
+    </script>
 </html>

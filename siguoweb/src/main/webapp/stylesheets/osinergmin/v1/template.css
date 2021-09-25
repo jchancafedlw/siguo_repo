@@ -137,6 +137,7 @@ select
 	position: relative;
 	width: 100% !important;
 	height: 100% !important;
+        min-width: 1400px;
 }
 #logoWrapper{
 	width:30%;

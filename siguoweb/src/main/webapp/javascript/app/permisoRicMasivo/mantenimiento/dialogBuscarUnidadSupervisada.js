@@ -104,7 +104,7 @@ var dialogBuscarUnidadSupervisada = {
 	   var nombreUnidadSupervisada = $("#txtBusquedaRazonSocial").val(); 
 	   var data = {
 			idUnidadSupervisada : idUnidadSupervisada,
-	        metodo : metodo
+	                metodo : metodo
 	        };
 	   $.ajax({
 	        url: baseURL + "pages/permisoRicMasivo/abrirDialogJustificacion",

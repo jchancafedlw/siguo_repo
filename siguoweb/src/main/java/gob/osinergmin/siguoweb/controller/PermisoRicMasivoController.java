@@ -38,6 +38,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringEscapeUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -70,7 +71,7 @@ public class PermisoRicMasivoController {
 	public String busqueda(Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
 		String retorno = null;
 		try {
-			//----------------------------------------------------
+		//----------------------------------------------------
 	        //----------------------------------------------------
 	        //FRAGMENTO DE CÓDIGO TEMPORAL!!!
 	        //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
@@ -190,7 +191,7 @@ public class PermisoRicMasivoController {
 	public String abrirDialogJustificacion (Long idPermisoRicMasivo, String metodo, Long idUnidadSupervisada, HttpSession sesion, Model model ) {
 		model.addAttribute("idPermisoRicMasivo", idPermisoRicMasivo);
 		model.addAttribute("idUnidadSupervisada", idUnidadSupervisada);
-		model.addAttribute("metodo", metodo);
+		model.addAttribute("metodo", StringEscapeUtils.escapeHtml(metodo));
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_DIALOG_JUSTIFICACION_PERMISO_EVP;
 	}
 	 

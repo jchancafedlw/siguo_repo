@@ -114,10 +114,9 @@ public class UnidadSupervisadaController {
 	
 	@RequestMapping(method = RequestMethod.GET)
 	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
-		String retorno = null;
-		
+		String retorno = null;		
 		try {
-			//----------------------------------------------------
+		//----------------------------------------------------
 	        //----------------------------------------------------
 	        //FRAGMENTO DE CÓDIGO TEMPORAL!!!
 	        //el siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin

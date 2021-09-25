@@ -1,5 +1,6 @@
 package gob.osinergmin.common.security.filter;
 
+import gob.osinergmin.common.util.PropertyUtils;
 import gob.osinergmin.sisseg.service.AutoLoginService;
 
 import java.io.IOException;
@@ -42,23 +43,39 @@ public class AutoLoginFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
+        
+        /* INICIO FILTRO DE SALIDA */        
+        String salir = (String) request.getParameter("salir");
+        if (salir != null && salir.equals("1")) {
+            logger.info("Inicio Filtro de Salida");
+            HttpServletRequest req = (HttpServletRequest) request;
+            HttpSession sesion = req.getSession();
+            sesion.invalidate();
+            String ruta = "/error/invalidAutoLogin.html";//session terminada
+            request.getRequestDispatcher(ruta).forward(request, response);
+            logger.info("Fin Filtro de Salida");
+            return;
+        }        
+        /* FIN FILTRO DE SALIDA  */
+        
+        /* INICIO FILTRO DE SEGURIDAD */
         HttpServletRequest objRequest = (HttpServletRequest) request;
         HttpSession session = objRequest.getSession();
-        /*//INICIO - SIN SEGURIDAD 
+        /*//INICIO - SIN SEGURIDAD  [DESCOMENTAR PARA PROBAR LOCALMENTE]
         //FRAGMENTO DE CÓDIGO TEMPORAL!!!
         //El siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
         //Debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
         //Usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
         String j_username = "KSILVAP";
-        session.setAttribute("j_username", j_username);
-        session.setAttribute("xxp", "IN/MO/EL/CO");
+        session.setAttribute(SecurityConstants.PARAM_USERNAME, j_username);
+        session.setAttribute(SecurityConstants.URL_PARAM_PERMISOS, "IN/MO/EL/CO");
         session.setAttribute("listarParametros", "true");
         session.setAttribute("modificarParametros", "true");
         session.setAttribute("subirArchivos", "true");
         chain.doFilter(request, response);
         /* //FIN - SIN SEGURIDAD  */
 
-        //INICIO FILTRO DE SEGURIDAD DESCOMENTAR EN PRODUCCION
+        //INICIO FILTRO DE SEGURIDAD DESCOMENTAR EN PRODUCCION [COMENTAR PARA PROBAR LOCALMENTE]
         logger.info("Inicio Filtro de Seguridad");
         AutoLoginService autoLoginService = (AutoLoginService) webApplicationContext.getBean(AUTOLOGIN_SERVICE_BEAN);
         if (this.pasaSinProblemas(((HttpServletRequest) request).getRequestURI())) {
@@ -66,11 +83,11 @@ public class AutoLoginFilter implements Filter {
             chain.doFilter(request, response);
         } else {
             logger.info("sessionId:" + session.getId());
-            String sessionId = request.getParameter("session");
+            String sessionId = request.getParameter(SecurityConstants.URL_PARAM_SESSION);
             logger.info("Request sessionId:" + sessionId);
             String ipClient = request.getRemoteAddr();
             logger.info("ipCliente " + ipClient);
-            String permiso = request.getParameter("xxp");
+            String permiso = request.getParameter(SecurityConstants.URL_PARAM_PERMISOS);
             logger.info("permiso:" + permiso);
             String rutaInvalidAutoLogin = "/error/invalidAutoLogin.html";
             String cadenaEnc = request.getParameter(SecurityConstants.URL_PARAM_CADENA_ENC);
@@ -88,7 +105,8 @@ public class AutoLoginFilter implements Filter {
                     //logger.info("cadenaDes:" + cadenaDes);
                     String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
                     //logger.info("fecha:" + fecha);
-                    boolean parametroValidos = DateUtils.validarFecha(fecha);
+                    //boolean parametroValidos = DateUtils.validarFecha(fecha);
+                    boolean parametroValidos = PropertyUtils.validarTimeStamp(DateUtils.stringToDate(fecha));
                     //logger.info("parametroValidos:" + parametroValidos);
                     if (parametroValidos) {
                         String username = CadenaUtils.getUsernameFromCadena(cadenaDes);
@@ -115,9 +133,9 @@ public class AutoLoginFilter implements Filter {
                                     counterVerificarPassword = new Long(1);
                                     if (counterVerificarPassword.longValue() == 1) {
                                         logger.info("Supero el filtro de seguridad con éxito");
-                                        session.setAttribute("j_username", username);
-                                        session.setAttribute("j_password", password);
-                                        session.setAttribute("xxp", permiso);
+                                        session.setAttribute(SecurityConstants.PARAM_USERNAME, username);
+                                        session.setAttribute(SecurityConstants.PARAM_PASSWORD, password);
+                                        session.setAttribute(SecurityConstants.URL_PARAM_PERMISOS, permiso);
                                         session.setAttribute("listarParametros", "true");
                                         session.setAttribute("modificarParametros", "true");
                                         session.setAttribute("subirArchivos", "true");
@@ -143,7 +161,7 @@ public class AutoLoginFilter implements Filter {
                     request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
                 }
             }
-            String login = (String) session.getAttribute("j_username");
+            String login = (String) session.getAttribute(SecurityConstants.PARAM_USERNAME);
             logger.info("login:" + login);
             if (login != null && !login.equals("")) {
                 logger.info("Supero el filtro de seguridad por la sesión con éxito");
