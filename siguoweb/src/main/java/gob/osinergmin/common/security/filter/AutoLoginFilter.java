@@ -105,8 +105,8 @@ public class AutoLoginFilter implements Filter {
                     //logger.info("cadenaDes:" + cadenaDes);
                     String fecha = CadenaUtils.getFechaFromCadena(cadenaDes);
                     //logger.info("fecha:" + fecha);
-                    //boolean parametroValidos = DateUtils.validarFecha(fecha);
-                    boolean parametroValidos = PropertyUtils.validarTimeStamp(DateUtils.stringToDate(fecha));
+                    boolean parametroValidos = DateUtils.validarFecha(fecha);
+                    //boolean parametroValidos = PropertyUtils.validarTimeStamp(DateUtils.stringToDate(fecha));
                     //logger.info("parametroValidos:" + parametroValidos);
                     if (parametroValidos) {
                         String username = CadenaUtils.getUsernameFromCadena(cadenaDes);
