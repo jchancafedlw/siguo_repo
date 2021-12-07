@@ -29,7 +29,7 @@
         <param-value>classpath:log4j_siguoweb.properties</param-value>
         -->
         <!-- PRODUCCION -->
-        <param-value>file:/data/properties/log4j_siguoweb.properties</param-value>
+        <param-value>file:/data/siguo/properties/log4j_siguoweb.properties</param-value>
         
     </context-param>
     <listener>

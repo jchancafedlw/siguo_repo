@@ -56,8 +56,8 @@
                 <value>classpath:nps_parametros.properties</value>  
                 -->
                 <!-- PRODUCCION -->
-                <value>file:/data/properties/siguoweb.properties</value>
-                <value>file:/data/properties/nps_parametros.properties</value>    
+                <value>file:/data/siguo/properties/siguoweb.properties</value>
+                <value>file:/data/siguo/properties/nps_parametros.properties</value>    
                 
             </list>
         </property>
