@@ -257,6 +257,19 @@ public class Constantes {
     public static final String DOMINIO_CANT_MAX_CIL_X_MOD_CILGNV = "CANT_MAX_CIL_CILGNV";
     public static final String CODIGO_CANT_MAX_CIL_X_MOD_CILGNV = "CMCCGNV";
     // REQF-005 - BITMINDS - Fin
+    
+    // REQF-001 - TECHERA - Inicio
+//    public static final String DOMINIO_TIPO_MATERIAL_CILGNC = "TIPO_MATERIAL_CILGNC";
+//    public static final String DOMINIO_TIPO_CILINDRO_CILGNC = "TIPO_CILINDRO_CILGNC";
+    
+//    public static final String DOMINIO_TIPO_RES_RPRB_CILGNC = "TIPO_RES_RPRB_CILGNC";
+//    public static final String DOMINIO_TIPO_ESTADO_CILGNC = "TIPO_ESTADO_CILGNC";
+//    public static final String CODIGO_CANT_MAX_CIL_X_MOD_CILGNC = "CMCCGNC";
+//    public static final String CODIGO_TIPO_ESTADO_CILGNC_OPERATIVO = "TECGNC-01";
+//    public static final String ABREVIATURA_UNIDAD_MEDIDA_CILGNC = "gal.";
+    // REQF-001 - TECHERA - Fin
+    
+    
     // REQF-006 - BITMINDS - Inicio
     public static final String DOMINIO_TIPO_ESTADO_CILCL = "TIPO_ESTADO_CILCL";
     public static final String CODIGO_TIPO_ESTADO_CILCL_OPERATIVO = "TECCL-01";

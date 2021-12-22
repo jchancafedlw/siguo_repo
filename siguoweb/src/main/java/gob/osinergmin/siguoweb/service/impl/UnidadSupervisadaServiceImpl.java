@@ -12,29 +12,21 @@ import gob.osinergmin.mdicommon.domain.in.GuardarCoordenadaInRO;
 import gob.osinergmin.mdicommon.domain.in.GuardarDireccionUnidadSupervisadaInRO;
 import gob.osinergmin.mdicommon.domain.in.GuardarUnidadSupervisadaInRO;
 import gob.osinergmin.mdicommon.domain.in.ObtenerDireccionesUnidadSupervisadaInRO;
-import gob.osinergmin.mdicommon.domain.in.ObtenerProductosInRO;
 import gob.osinergmin.mdicommon.domain.in.ObtenerUnidadSupervisadaInRO;
 import gob.osinergmin.mdicommon.domain.out.BuscarDatosUnidadOutRO;
 import gob.osinergmin.mdicommon.domain.out.GuardarCoordenadaOutRO;
 import gob.osinergmin.mdicommon.domain.out.GuardarDireccionUnidadSupervisadaOutRO;
 import gob.osinergmin.mdicommon.domain.out.GuardarUnidadSupervisadaOutRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerDireccionesUnidadSupervisadaOutRO;
-import gob.osinergmin.mdicommon.domain.out.ObtenerProductosOutRO;
 import gob.osinergmin.mdicommon.domain.out.ObtenerUnidadSupervisadaOutRO;
-import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UbigeoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
-import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
 import gob.osinergmin.siguoweb.domain.PghActividadConfiguracion;
-import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
-import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghDetalleUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghDocuUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghPlaca;
 import gob.osinergmin.siguoweb.domain.builder.ActividadConfiguracionBuilder;
-import gob.osinergmin.siguoweb.domain.builder.AlmacenamientoBuilder;
-import gob.osinergmin.siguoweb.domain.builder.CompartimientoBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DocuUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.PlacaBuilder;
@@ -48,37 +40,25 @@ import gob.osinergmin.siguoweb.service.builderWS.BusquedaUnidadSupervisadaWSBuil
 import gob.osinergmin.siguoweb.service.builderWS.CoordenadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.DireccionEmpSupWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.DireccionUnidadSupervisadaWSBuilder;
-import gob.osinergmin.siguoweb.service.builderWS.DocuUnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.EmpresaContactoWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.EmpresaSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.PolizaWSBuilder;
-import gob.osinergmin.siguoweb.service.builderWS.ProductoWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.RegistroHidrocarburoBuilderWS;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
-import gob.osinergmin.siguoweb.util.ConstantesWeb;
-import gob.osinergmin.siguoweb.util.UtilComunes;
-import gob.osinergmin.siguoweb.util.Constantes;
-
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
-
 import javax.inject.Inject;
 import javax.persistence.Query;
 import javax.servlet.http.HttpServletRequest;
-
-import org.eclipse.jetty.util.log.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.CollectionUtils;
 
 @Service
 public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
@@ -90,15 +70,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
     @Inject
     private UnidadSupervisadaEndpoint unidadSupervisadaEndpoint;
-    
-    @Inject 
-    private MaestroColumnaService maestroService;
-    
-    @Inject 
-    private UnidadMedidaService unidadMedidaService;
-    
-    @Inject
-    private ProductoEndpoint productoEndpoint;
+
     
     /* OSINE_SFS-598 - RSIS 06 - Inicio */
     @Inject
@@ -117,7 +89,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	@Inject
     private ExportarRepruebaGnvService repruebaGnvService;
-	
+
 	@Inject
     private ExportarPHEquiposService pruebaHermeticidadEquiposService;
 		
@@ -348,12 +320,14 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	//FABIAN
 	@Override
-	public ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud) {
+	public ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad,
+			int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud) {
 		ExportarExcelDTO exportarExcelDto = null;
         List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad = null;
         List<ExportarPHEquiposDTO> exportarPHequipos = null;
         List<ExportarPHInspectoresDTO> exportarPHInspectores = null; 
         List<ExportarRepruebaGnvDTO> exportarRpbaGnv = null;
+        List<ExportarRepruebaGncDTO> exportarRpbaGnc = null;
         List<ExportarProgramaIMLDTO> exportarProgramaIML = null;
         List<ExportarIMLInspectoresDTO> exportarIMLInsp = null;
         List<ExportarPruebaGlpDTO> exportarGlp = null;
@@ -472,13 +446,14 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        			exportarRpbaGnv = repruebaGnvService.ListarRepruebaGnv(filtroUnidadAux);
 		        		}
 		        	}
+
 		        	if(value.equals("PruebaGLP")) {
 		        		exportarGlp = pruebaGlpService.ListarPruebaGlp(filtroUnidadAux); 
 		        	}	
 		        }
 	        }
 			
-			ExportarExcel exportarExcelAgentePbaHermeticidad= new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarProgramaIML,exportarIMLInsp,exportarGlp);
+			ExportarExcel exportarExcelAgentePbaHermeticidad= new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp);
 			exportarExcelDto = exportarExcelAgentePbaHermeticidad.generateExcel(ListaExportaciones);
 			LOG.info("FIN EXPORTACION O AL MENOS EN PROCESO");
 			

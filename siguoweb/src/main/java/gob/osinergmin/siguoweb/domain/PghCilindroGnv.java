@@ -34,8 +34,8 @@ public class PghCilindroGnv extends Auditoria {
     @Basic(optional = false)
     @NotNull
     @Column(name = "ID_CILINDRO_GNV", nullable = false)
-    @SequenceGenerator(name = "SEQ_GENERATOR", sequenceName = "PGH_CILINDRO_GNV_SEQ", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SEQ_GENERATOR")
+    @SequenceGenerator(name = "PGH_CILINDRO_GNV_SEQ", sequenceName = "PGH_CILINDRO_GNV_SEQ", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PGH_CILINDRO_GNV_SEQ")
     private Long idCilindroGnv;
     @JoinColumn(name = "ID_MODULO", referencedColumnName = "ID_MODULO")
     @ManyToOne(fetch = FetchType.LAZY)

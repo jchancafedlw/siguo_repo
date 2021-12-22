@@ -144,6 +144,18 @@
                     Repruebas de Cilindros de GNV.
                 </label>
             </div>
+                        <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="RepruebaGNC"
+                            name="RepruebaGNC"
+                            class="form-check-input"
+                            value="RepruebaGNC"
+                    >
+                    Repruebas de Cilindros de GNC.
+                </label>
+            </div>
             <div class="form-check">
                 <label class="form-check-label">
                     <input

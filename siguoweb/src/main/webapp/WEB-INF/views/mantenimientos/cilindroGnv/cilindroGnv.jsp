@@ -24,13 +24,15 @@
 		<input type="hidden" id="correlativoCilindroGnvModulo" name="correlativoCilindroGnv" value="">
 		<input type="hidden" id="idCilindroGnvSel" name="idCilindroGnvSel" value="">
    		<div style="width: 690px;margin-left:1%;">
-			<div class="fila  <c:if test="${tipo=='CO'}">display</c:if>" id="botonesDerecha"  style="margin-bottom:10px;text-align:right;">
+   		<c:if test="${tipo=='MO'}">
+			<div class="fila " id="botonesDerecha"  style="margin-bottom:10px;text-align:right;">
 				<input type="button" value="Nuevo Módulo" name="" class="btn_a btn_small" id="btnNuevoModulo" title="Nuevo Módulo">
 				<!-- BITMINDS - FORZAR SALTAR SEGURIDAD - Inicio-->
         		<!--<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>-->
-        		<input type="button" value="Nuevo Cilindro Gnv" name="" class="btn_a btn_medium" id="btnNuevoCilindroGnv" title="Nuevo">
+        		<input type="button" value="Nuevo Cilindro GNV" name="" class="btn_a btn_medium" id="btnNuevoCilindroGnv" title="Nuevo">
         		<!-- BITMINDS - FORZAR SALTAR SEGURIDAD - Fin-->
         	</div>
+        </c:if>
 			<!-- <table id='gridContenedorTanqueGlp' style="width:98%;"></table>-->
 			<table id="gridContainerCilindroGnv"></table>
 			<div id="divContextMenuCilindroGnv"></div>

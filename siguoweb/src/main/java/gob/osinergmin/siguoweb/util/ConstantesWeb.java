@@ -166,6 +166,13 @@ public class ConstantesWeb {
         public static final String PAGE_ABRIR_MODULO_CILINDROGNV = "mantenimientos/cilindroGnv/moduloCilindroGnv";
         public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROGNV = "mantenimientos/cilindroGnv/mantenimientoCilindroGnv";
         // REQF-005 - BITMINDS - Final
+        
+        // REQF-001 - TECHERA - Inicio
+        public static final String PAGE_ABRIR_CILINDROGNC = "mantenimientos/cilindroGnc/cilindroGnc";
+        public static final String PAGE_ABRIR_MODULO_CILINDROGNC = "mantenimientos/cilindroGnc/moduloCilindroGnc";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROGNC = "mantenimientos/cilindroGnc/mantenimientoCilindroGnc";
+        // REQF-001 - TECHERA - FIN
+
         // REQF-006 - BITMINDS - Inicio
         public static final String PAGE_ABRIR_CILINDROCL = "mantenimientos/cilindroCl/cilindroCl";
         public static final String PAGE_ABRIR_MANTENIMIENTO_CILINDROCL = "mantenimientos/cilindroCl/mantenimientoCilindroCl";
@@ -208,6 +215,11 @@ public class ConstantesWeb {
         public static final String MSG_OPERATION_ERROR_CREATE_CILINDROGNV = "Error al insertar, Módulo seleccionado contiene el máximo de cilindros permitido";
         public static final String MSG_OPERATION_ERROR_DELETE_CILINDROGNV = "Error al eliminar, Módulo seleccionado contiene cilindros";
         // REQF-005 - BITMINDS - Fin
+        
+        // REQF-001 - TECHERA - Inicio
+        public static final String MSG_OPERATION_ERROR_CREATE_CILINDROGNC = "Error al insertar, Módulo seleccionado contiene el máximo de cilindros permitido";
+        public static final String MSG_OPERATION_ERROR_DELETE_CILINDROGNC = "Error al eliminar, Módulo seleccionado contiene cilindros";
+        // REQF-001 - TECHERA - FIN
 
         /*INICIO DESPACHO ISLAS*/
         public static final String MSG_OPERATION_RESTRICT_ISLAS_DETALLE="La isla a Eliminar tiene un(os) <strong>Tipo(s) de Despacho</strong> Registrado(s)."+
@@ -234,6 +246,8 @@ public class ConstantesWeb {
         public static final String MSG_VALIDACION_CANTIDAD_MAXIMA_REGISTRAR_RACK="No puede registrar m&aacute;s de 3 Racks de cilindros GLP..";
         
         public static final String MSG_VALIDACION_MODULO_CERO_CILINDRO = "No se puede agregar nuevos modulos de cilindros GNV si existen modulos que tienen cero (0) cilindros de GNV registrados.";
+        
+        public static final String MSG_VALIDACION_MODULO_CERO_CILINDRO_GNC = "No se puede agregar nuevos modulos de cilindros GNC si existen modulos que tienen cero (0) cilindros de GNC registrados.";
         
     }
     /* OSINE_SFS-598 - RSIS 18 - Fin */

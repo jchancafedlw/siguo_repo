@@ -1,0 +1,273 @@
+/**
+* Resumen                        
+* Objeto                 : cilindroGnc.js
+* Descripción            : JavaScript que maneja las acciones en el mantenimiento de almacenamientos cilindroGnc.
+* Fecha de Creación      : 27/10/2021.
+* PR de Creación         : REQF-001 - Techera.
+* Autor                  : Techera.
+* ---------------------------------------------------------------------------------------------------
+* Modificaciones
+* Motivo                Fecha              Nombre              Descripción
+* ---------------------------------------------------------------------------------------------------              
+*
+*/
+
+var cilindroGnc = {
+	grid: function(gridId) {
+        // Remover bootstrap.min.css cargado en los dialogs para evitar conflictos con general.css
+        $("link[href*='bootstrap.min.css']").remove();
+
+        var colNames = [
+			"idCilindroGnc", "idModulo", "Nº de Módulo", "Nº de Cilindro", "Fecha de certificación de fabricación",
+			"Nº Serie", "Capacidad", "Estado"
+		];
+		var colModel = [
+			{ name : "idCilindroGnc", width : 50, sortable : false, hidden: true, align : "center" },
+			{ name : "idModulo.idModulo", width : 50, sortable : false, hidden: true, align : "center" },
+            { name : "moduloFmt", width : 120, sortable : false, hidden: false, align : "center" },
+			{ name : "numero", width : 70, sortable : false, hidden: false, align : "center" },
+			{ name : "fechaCertificacionFabricacion", width : 150, sortable : false, hidden: false, align : "center", formatter:'date', formatoptions:{srcformat:"Y-m-d",newformat:"d/m/Y"} },
+			{ name : "numeroSerie", width : 120, sortable : false, hidden: false, align : "center" },
+			{ name : "capacidadFmt", width : 80, sortable : false, hidden: false, align : "center" },
+			{ name : "idTipoEstado.descripcion", width : 120, sortable : false, hidden: false, align : "center" }
+		];
+		var url = baseURL + "pages/cilindroGnc/buscarCilindroGnc";
+		var postData = {
+			idUnidadSupervisada: $('#IdUnidadSupervisada').val()
+		};
+		var grid = $("<table>", {
+			"id": "grid"+gridId
+		});
+		var pager = $("<div>", {
+			"id": "paginacion"+gridId
+		});
+		$("#gridContainer"+gridId).html("");
+		$("#gridContainer"+gridId).append(grid).append(pager);
+
+		grid.jqGrid({
+			url: url,
+			datatype: "json",
+			postData: postData,
+			hidegrid: false,
+			rowNum: 5,
+			mtype:'GET',
+			pager: "#paginacion"+gridId,
+			emptyrecords: "No se encontraron resultados",
+			recordtext: "{0} - {1}",
+			loadtext: "Cargando",
+			colNames: colNames,
+			colModel: colModel,
+			height: "auto",
+			viewrecords: true,
+			caption: "Listado de Cilindro de Gnc",
+			jsonReader: {
+				root: "filas",
+				page: "pagina",
+				total: "total",
+				records: "registros",
+				repeatitems: false,
+				id: "id" + gridId
+			},
+			onSelectRow: function(rowid, status) {
+				grid.resetSelection();
+			},
+			onRightClickRow: function(rowid, iRow, iCol, e) {
+				$('#linkConsultarCilindroGnc').attr('onClick', 'cilindroGnc.abrirDialogMantenimiento("consultar","'+rowid +'","gridCilindroGnc")');
+				$('#linkEditarCilindroGnc').attr('onClick', 'cilindroGnc.abrirDialogMantenimiento("modificar","'+rowid +'","gridCilindroGnc")');
+				$('#linkEliminarCilindroGnc').attr('onClick', 'cilindroGnc.validarEliminar("' + rowid +'")');
+
+				$('#contextMenuCilindroGnc li a[value="CO-ALMACENAMIENTO"]').html($('#divEnlaceTagConsultarCilindroGnc').html());
+				$('#contextMenuCilindroGnc li a[value="MO-ALMACENAMIENTO"]').html($('#divEnlaceTagEditarCilindroGnc').html());
+				$('#contextMenuCilindroGnc li a[value="EL-ALMACENAMIENTO"]').html($('#divEnlaceTagEliminarCilindroGnc').html());
+			},
+			loadComplete: function(data){
+				$('#contextMenuCilindroGnc').parent().css('opacity',1);
+				$('#contextMenuCilindroGnc').parent().remove();
+				if($('#tipo').val()!='CO'){
+					$('#divContextMenuCilindroGnc').html("<ul id='contextMenuCilindroGnc'>"
+						+"<li> <a id='linkConsultarCilindroGnc' value='CO-ALMACENAMIENTO'></a></li>"
+						+"<li> <a id='linkEditarCilindroGnc' value='MO-ALMACENAMIENTO'></a></li>"
+						+"<li> <a id='linkEliminarCilindroGnc' value='EL-ALMACENAMIENTO'></a></li>"
+						+ "</ul>");
+				}else{
+					$('#divContextMenuCilindroGnc').html("<ul id='contextMenuCilindroGnc'>"
+						+"<li> <a id='linkConsultarCilindroGnc' value='CO-ALMACENAMIENTO'></a></li>"
+						+ "</ul>");
+				}
+				$('#contextMenuCilindroGnc').puicontextmenu({
+					target: $('#gridCilindroGnc')
+				});
+				$('#correlativoCilindroGnc').val(data.registros+1);
+
+				if (data.moduloDisponible !== 1) {
+					$("#btnNuevoCilindroGnc").prop("disabled", true);
+                    $("#btnNuevoCilindroGnc").addClass("btn_disable");
+				} else {
+                    if ($("#btnNuevoCilindroGnc").prop('disabled')) {
+                        $("#btnNuevoCilindroGnc").prop("disabled", false);
+                        $("#btnNuevoCilindroGnc").removeClass("btn_disable");
+                    }
+                }
+			}
+	   });
+	},
+	abrirDialogModulo: function() {
+		var titleDialog = "Módulo de Gnc"
+		var data = {};
+		$.ajax({
+			url:baseURL + "pages/cilindroGnc/abrirModuloCilindroGnc",
+			type:'POST',
+			async:false,
+			data: data,
+			beforeSend:loading.open,
+			success:function(data){
+				loading.close();
+				$("#dialogModuloCilindroGnc").html(data);
+				$('#dialogModuloCilindroGnc').dialog({
+					resizable: false,
+					draggable: true,
+					autoOpen: true,
+					height:"auto",
+					width: "540px",
+					modal: true,
+					dialogClass: 'dialogModal',
+					title: titleDialog,
+                    close: function(event, ui) {
+						// Remover bootstrap.min.css cargado en los dialogs para evitar conflictos con general.css
+						$("link[href*='bootstrap.min.css']").remove();
+                    }
+				});
+			},
+			error:errorAjax
+		});
+	},
+	abrirDialogMantenimiento: function(accion, rowId, gridId) {
+		var tipoAlmacenamiento = "Cilindro de Gnc";
+		var titleDialog;
+		var url = baseURL + "pages/cilindroGnc/abrirMantenimientoCilindroGnc";
+		var row = $("#" + gridId).jqGrid("getRowData", rowId);
+		switch (accion) {
+			case constant.accion.insertar:
+				titleDialog = 'Nuevo ' + tipoAlmacenamiento;
+				break;
+			case constant.accion.consultar:
+				titleDialog = 'Consultar ' + tipoAlmacenamiento;
+				break;
+			case constant.accion.modificar:
+				titleDialog = 'Editar ' + tipoAlmacenamiento;
+				break;
+			default:
+				titleDialog = '';
+				break;
+		}
+		var data = {
+			accion: accion,
+			idCilindroGnc: row.idCilindroGnc,
+			"idUnidadSupervisada.idUnidadSupervisada": $('#IdUnidadSupervisada').val()
+		};
+		$.ajax({
+			url:url,
+			type:'POST',
+			async:false,
+			data: data,
+			beforeSend:loading.open,
+			success:function(data){
+				loading.close();
+				$('#idCilindroGncSel').val(row.idCilindroGnc);
+				$("#dialogMantenimientoCilindroGnc").html(data);
+				$('#dialogMantenimientoCilindroGnc').dialog({
+					resizable: false,
+					draggable: true,
+					autoOpen: true,
+					height:"auto",
+					width: "800px",
+					modal: true,
+					dialogClass: 'dialogModal',
+					title: titleDialog,
+                    close: function(event, ui) {
+                        // Remover bootstrap.min.css cargado en los dialogs para evitar conflictos con general.css
+                        $("link[href*='bootstrap.min.css']").remove();
+                    }
+				});
+				switch (accion) {
+					case constant.accion.insertar:
+						$('#btnEditarMantenimiento').parent().addClass('d-none');
+						$('#idTipoEstado').attr('disabled', true);
+						break;
+					case constant.accion.consultar:
+						$('#formMantenimientoCilindroGnc input, #formMantenimientoCilindroGnc select').attr('disabled', true);
+						$('#btnGuardarMantenimiento, #btnEditarMantenimiento').parent().addClass('d-none');
+						$('#btnCerrarMantenimiento').attr('disabled', false);
+						break;
+					case constant.accion.modificar:
+						$('#idModulo').attr('disabled', true);
+						$('#btnGuardarMantenimiento').parent().addClass('d-none');
+						break;
+					default:
+						break;
+				}
+			},
+			error:errorAjax
+		});
+	},
+	validarEliminar: function (rowid){
+		confirmer.open(constant.preguntaConfirmacion.remove,"cilindroGnc.procesarEliminar('"+rowid+"')");
+	},
+    procesarEliminar: function (rowid){
+        var row = $('#gridCilindroGnc').jqGrid('getRowData', rowid);
+        var data = {
+        	idCilindroGnc: row.idCilindroGnc
+		};
+        $.ajax({
+            url:baseURL + "pages/cilindroGnc/deleteCilindroGnc",
+            type:'post',
+            async:false,
+            dataType:'json',
+            data: data,
+            beforeSend:muestraLoading,
+            success:function(data){
+                ocultaLoading();
+                if(data.resultado=="SUCCESS"){
+                    mensajeGrowl("success", data.mensaje, "");
+                    cilindroGnc.grid("CilindroGnc");
+                }else {
+                    mensajeGrowl("error", data.mensaje, "");
+                }
+            },
+            error:errorAjax
+        });
+    },
+    validarRegistroNuevoModulo: function() {
+    	var data = {
+    		idUnidadSupervisada: $('#IdUnidadSupervisada').val()
+    	};
+    	$.ajax({
+    	    url:baseURL + "pages/cilindroGnc/validarRegistroNuevoModulo",
+    	    type:'post',
+    	    async:false,
+    	    dataType:'json',
+    	    data: data,
+    	    beforeSend:muestraLoading,
+    	    success:function(data){
+    	          ocultaLoading();
+    	          if(data.resultado=="SUCCESS"){
+    	        	  cilindroGnc.abrirDialogModulo();
+    	          }else {
+    	             mensajeGrowl("error", data.mensaje, "");
+    	          }
+    	     },
+    	     error:errorAjax
+    	});
+    }
+}
+
+$(function(){
+	$('#btnNuevoModulo').click(function(){
+		cilindroGnc.abrirDialogModulo();
+		//cilindroGnc.validarRegistroNuevoModulo();
+	});
+	$('#btnNuevoCilindroGnc').click(function(){
+		cilindroGnc.abrirDialogMantenimiento('insertar', '', 'gridCilindroGnc');
+	});
+	cilindroGnc.grid("CilindroGnc");
+});

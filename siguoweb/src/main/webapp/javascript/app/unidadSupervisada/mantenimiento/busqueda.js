@@ -147,6 +147,7 @@ $(function() {
 				//$('#cmbFechaD option[value="0"]').attr("selected", true);
 				$("#cmbFechaD").append( '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 								      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+									  + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
 									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
 				
 				if ($('#cmbEstado').val() != "0"){
@@ -376,6 +377,7 @@ $(function() {
 			                                     + '<option value="">Inspección/Mantenimiento/Limpieza CL</option>'
 	                                             + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 											     + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+												+ '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
 											     + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');	
             $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
 												 
@@ -643,6 +645,7 @@ var busquedaUnidadSupervisada = ( function(){
 		 $("#cmbTipoRevisionSolicitud").append('<option value="IML">Inspección/Mantenimiento/Limpieza CL</option>'
                              		  + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 								      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+								      + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
 									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');		 
 		 $('#cmbEstado option[value="0"]').attr("selected", true);	
 		 $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');							  
@@ -650,6 +653,7 @@ var busquedaUnidadSupervisada = ( function(){
 		 $('#cmbFechaD option[value="0"]').attr("selected", true);
 		 $("#cmbFechaD").append( '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 			      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
+			      + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
 				  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
 
 		 //------------

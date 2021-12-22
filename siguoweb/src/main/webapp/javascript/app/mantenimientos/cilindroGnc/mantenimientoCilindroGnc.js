@@ -1,0 +1,200 @@
+/**
+ * Resumen
+ * Objeto                 : mantenimientoCilindroGnc.js
+ * Descripción            : JavaScript que maneja inserción y modificación de los mantenimientos Cilindro GNC.
+ * Fecha de Creación      : 02/11/2021.
+ * PR de Creación         : REQF-001 - Techera.
+ * Autor                  : Techera.
+ * ---------------------------------------------------------------------------------------------------
+ * Modificaciones
+ * Motivo                Fecha              Nombre              Descripción
+ * ---------------------------------------------------------------------------------------------------
+ *
+ */
+var cantidadAniosSumarFechaProximaReprueba = null;
+
+var mantenimientoCilindroGnc = {
+    tipoMaterial: function(codigo) {
+        var data = {
+            codigoTipoCilindro: codigo
+        };
+        $.ajax({
+            url: baseURL + "pages/cilindroGnc/getTipoMaterialCilindroLst",
+            type: 'POST',
+            async: false,
+            data: data,
+            success:function(data){
+                $("#idTipoMaterial").val(data['tipoMaterialCilindroLst'][0].descripcion);
+            },
+            error:errorAjax
+        })
+    },
+    validaGuardarMantenimiento: function(accion) {
+        var validar = $('#formMantenimientoCilindroGnc').validateAllForm("#validaMsjMantenimientoCilindroGnc");
+        var pregunta = "";
+
+        switch (accion) {
+            case constant.accion.insertar:
+                pregunta = constant.preguntaConfirmacion.save;
+                break;
+            case constant.accion.modificar:
+                pregunta = constant.preguntaConfirmacion.edit;
+                break;
+        }
+        if (validar) {
+            confirmer.open(pregunta,"mantenimientoCilindroGnc.guardarMantenimiento('"+accion+"')");
+        }
+    },
+    guardarMantenimiento: function(accion) {
+        function reverseDate(date) {
+            var dateArr = date.split(/\//);
+            return [ dateArr[1], dateArr[0], dateArr[2] ].join('/');
+        };
+        var data = {
+                accion: accion,
+                idCilindroGnc: $("#idCilindroGncSel").val(),
+                'idModulo.idModulo': $("#idModulo").val(),
+                'idUnidadSupervisada.idUnidadSupervisada': $("#IdUnidadSupervisada").val(),
+                numeroSerie: $("#numeroSerie").val(),
+                'idTipoEstado.idMaestroColumna': $("#idTipoEstado").val(),
+                'idPaisFabricacion.idMaestroColumna': $("#idPaisFabricacion").val(),
+                'idTipoCilindro.idMaestroColumna': $("#idTipoCilindro").val(),
+                'idTipoMaterial.idMaestroColumna': $("#idTipoMaterialSel").val(),
+                capacidad: $("#capacidad").val(),
+                empresaCertificadora: $("#empresaCertificadora").val(),
+                normaDisenio: $("#normaDisenio").val(),
+                empresaCertificadoraReprueba: $("#empresaCertificadoraReprueba").val(),
+                presionReprueba: $("#presionReprueba").val(),
+                'idTipoResultado.idMaestroColumna': $("#idTipoResultado").val(),
+                idUnidadPresionReprueba : $("#idUMPresionReprueba").val()
+            };
+        if ($('#fechaInstalacion').val() !== "") {
+            data.fechaInstalacion = reverseDate($('#fechaInstalacion').val());
+        }
+        if ($("#fechaReprueba").val() !== "") {
+            data.fechaReprueba = reverseDate($("#fechaReprueba").val());
+        }
+        if ($("#fechaCertificacionFabricacion").val() !== "") {
+            data.fechaCertificacionFabricacion = reverseDate($("#fechaCertificacionFabricacion").val());
+        }
+        if ($("#fechaProximaReprueba").val() !== "") {
+            data.fechaProximaReprueba = reverseDate($("#fechaProximaReprueba").val());
+        }
+        $.ajax({
+            url:baseURL + "pages/cilindroGnc/guardarMantenimientoCilindroGnc",
+            type:'post',
+            async:false,
+            dataType:'json',
+            data: data,
+            beforeSend:muestraLoading,
+            success:function(data){
+                ocultaLoading();
+                if(data.resultado=="SUCCESS"){
+                    mensajeGrowl("success", data.mensaje, "");
+                    $("#dialogMantenimientoCilindroGnc").dialog("destroy");
+                    cilindroGnc.grid('CilindroGnc');
+                }else{
+                    mensajeGrowl("error", data.mensaje, "");
+                }
+            },
+            error:errorAjax
+        });
+    },
+    establecerFechaProximaReprueba: function(fechaReprueba, fechaCertificacionFabricacion){
+    	if(fechaReprueba == '' || fechaReprueba == null){
+    		fechaReprueba = $("#fechaReprueba").val();
+    	}
+    	if(fechaCertificacionFabricacion == '' || fechaCertificacionFabricacion == null){
+    		fechaCertificacionFabricacion = $("#fechaCertificacionFabricacion").val();
+    	}
+    	if(cantidadAniosSumarFechaProximaReprueba != null && cantidadAniosSumarFechaProximaReprueba != ''){
+    		var fechaProximaReprueba = null;
+    		if(fechaReprueba != '' && fechaReprueba != null){
+    			fechaProximaReprueba =  fechaReprueba.substring(0, 6) + (new Number(fechaReprueba.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+    		}else if(fechaCertificacionFabricacion != '' && fechaCertificacionFabricacion != null){
+    			fechaProximaReprueba =  fechaCertificacionFabricacion.substring(0, 6) + (new Number(fechaCertificacionFabricacion.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+    		}
+    		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+    	}else{
+    		mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
+    	}
+    }
+}
+$(function(){
+    $('#btnGuardarMantenimiento').click(function(){
+        mantenimientoCilindroGnc.validaGuardarMantenimiento(constant.accion.insertar);
+    });
+    $('#btnEditarMantenimiento').click(function(){
+        mantenimientoCilindroGnc.validaGuardarMantenimiento(constant.accion.modificar);
+    });
+    $('#btnCerrarMantenimiento').click(function(){
+        $('#dialogMantenimientoCilindroGnc').dialog('destroy');
+        // Remover bootstrap.min.css cargado en los dialogs para evitar conflictos con general.css
+        $("link[href*='bootstrap.min.css']").remove();
+    });
+    $('#fechaCertificacionFabricacion').datepicker();
+    $('#fechaInstalacion').datepicker();
+    $('#fechaReprueba').datepicker();
+    $('#fechaProximaReprueba').datepicker();
+    $('#numeroSerie').alphanum(constant.valida.alphanum.alfanumerico);
+    //$('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
+    $('#capacidad').numeric(constant.valida.alphanum.decimalTanques);
+    $('#presionReprueba').numeric(constant.valida.alphanum.decimalTanques);
+
+    $("#idTipoCilindro").change(function () {
+        var codigo = $('option:selected', this).attr('codigo');
+        var data = {
+            codigoTipoCilindro: codigo
+        };
+        mantenimientoCilindroGnc.tipoMaterial(codigo);
+        $.ajax({
+            url: baseURL + "pages/cilindroGnc/getTipoMaterialCilindroLst",
+            type: 'POST',
+            async: false,
+            data: data,
+            success:function(data){
+                $("#idTipoMaterial").val(data['tipoMaterialCilindroLst'][0].descripcion);
+                $("#idTipoMaterialSel").val(data['tipoMaterialCilindroLst'][0].idMaestroColumna);
+            },
+            error:errorAjax
+        })
+    });
+    
+    $("#idModulo").change(function () {
+    	var codigo = '';
+    	var valor = $(this).val();
+    	if(valor != ''){
+    		codigo = $('option:selected', this).attr('idTipoCilindro');
+    		$("#idTipoCilindro").val(codigo);
+    		$( "#idTipoCilindro" ).change();
+    	}else{
+    		$("#idTipoCilindro").val('');
+    		$("#idTipoMaterial").val('');
+    	}
+    });
+    
+    if ($("#idTipoCilindro").val() != "") {
+        var codigo = $('option:selected', $("#idTipoCilindro")).attr('codigo');
+        mantenimientoCilindroGnc.tipoMaterial(codigo);
+    }
+    
+    cantidadAniosSumarFechaProximaReprueba = null;
+	$.ajax({
+	      url: baseURL + "pages/cilindroGnc/obtenerNumeroAniosSumarFechaProximaReprueba",
+	      type: 'POST',
+	      async: false,
+	      success: function (data) {
+	    	  if(data != null && data != ''){
+	    		  cantidadAniosSumarFechaProximaReprueba = data;
+	    	  }else{
+	    		  mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
+	    	  }
+	      },
+	      error:function (data){
+	    	  mensajeGrowl("error", "su sesi&#243;n ha expirado", "");
+	      }
+	}); 
+	
+    twoDigits();
+    confirmer.start();
+});
