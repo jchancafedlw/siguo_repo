@@ -5,11 +5,11 @@ import javax.validation.constraints.NotNull;
 import java.math.BigInteger;
 
 /**
- * @author BitMinds Consultors SAC
+ * @author Mateo Huancho Mariño
  */
 
 @Entity
-@Table(name = "PGH_CILINDRO_GNC_MODULO")
+@Table(name = "SIGUO_TC_MODCILINDRO_GNC")
 
 @NamedQueries({
         @NamedQuery(
@@ -21,14 +21,14 @@ import java.math.BigInteger;
                         "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion")
 })
 
-public class PghCilindroGncModulo extends Auditoria {
+public class PghCilindroGncModulo extends AuditoriaGNC {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
     @NotNull
     @Column(name = "ID_MODULO", nullable = false)
-    @SequenceGenerator(name = "PGH_CILINDRO_GNC_MODULO_SEQ", sequenceName = "PGH_CILINDRO_GNC_MODULO_SEQ", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PGH_CILINDRO_GNC_MODULO_SEQ")
+    @SequenceGenerator(name = "SIGUO_SEQ_MODCILINDRO_GNC", sequenceName = "SIGUO_SEQ_MODCILINDRO_GNC", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SIGUO_SEQ_MODCILINDRO_GNC")
     private Long idModulo;
     @JoinColumn(name = "ID_UNIDAD_SUPERVISADA", referencedColumnName = "ID_UNIDAD_SUPERVISADA")
     @ManyToOne(fetch = FetchType.LAZY)
@@ -36,12 +36,12 @@ public class PghCilindroGncModulo extends Auditoria {
     @JoinColumn(name = "ID_ACTIVIDAD", referencedColumnName = "ID_ACTIVIDAD")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiActividad idActividad;
-    @Column(name = "NUMERO")
+    @Column(name = "NU_MODULO")
     private BigInteger numero;
     @JoinColumn(name = "ID_TIPO_CILINDRO")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idTipoCilindro;
-    @Column(name = "ESTADO")
+    @Column(name = "ES_MODULO")
     private String estado;
 
     public PghCilindroGncModulo() {

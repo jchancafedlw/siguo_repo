@@ -8,11 +8,11 @@ import java.math.BigInteger;
 import java.util.Date;
 
 /**
- * @author BitMinds Consultors SAC
+ * @author Mateo Huancho Mariño
  */
 
 @Entity
-@Table(name = "PGH_CILINDRO_Gnc")
+@Table(name = "SIGUO_TD_CILINDRO_GNC")
 
 @NamedQueries({
         @NamedQuery(
@@ -28,14 +28,14 @@ import java.util.Date;
                         "WHERE p.idModulo.idModulo = :idModulo and p.estado = :estado order by p.fechaCreacion")
 })
 
-public class PghCilindroGnc extends Auditoria {
+public class PghCilindroGnc extends AuditoriaGNC {
     private static final long serialVersionUID = 1L;
     @Id
     @Basic(optional = false)
     @NotNull
     @Column(name = "ID_CILINDRO_GNC", nullable = false)
-    @SequenceGenerator(name = "PGH_CILINDRO_GNC_SEQ", sequenceName = "PGH_CILINDRO_GNC_SEQ", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "PGH_CILINDRO_GNC_SEQ")
+    @SequenceGenerator(name = "SIGUO_SEQ_CILINDRO_GNC", sequenceName = "SIGUO_SEQ_CILINDRO_GNC", allocationSize = 1)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "SIGUO_SEQ_CILINDRO_GNC")
     private Long idCilindroGnc;
     @JoinColumn(name = "ID_MODULO", referencedColumnName = "ID_MODULO")
     @ManyToOne(fetch = FetchType.LAZY)
@@ -43,16 +43,16 @@ public class PghCilindroGnc extends Auditoria {
     @JoinColumn(name = "ID_UNIDAD_SUPERVISADA", referencedColumnName = "ID_UNIDAD_SUPERVISADA")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiUnidadSupervisada idUnidadSupervisada;
-    @Column(name = "NUMERO")
+    @Column(name = "NU_CILINDRO")
     private BigInteger numero;
-    @Column(name = "NUMERO_SERIE")
+    @Column(name = "CM_NUMERO_SERIE")
     private String numeroSerie;
-    @Column(name = "ESTADO")
+    @Column(name = "ES_CILINDRO")
     private String estado;
     @JoinColumn(name = "ID_TIPO_ESTADO")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idTipoEstado;
-    @Column(name = "FECHA_INSTALACION")
+    @Column(name = "FE_INSTALACION")
     @Temporal(TemporalType.DATE)
     private Date fechaInstalacion;
     @JoinColumn(name = "ID_PAIS_FABRICACION")
@@ -64,32 +64,32 @@ public class PghCilindroGnc extends Auditoria {
     @JoinColumn(name = "ID_TIPO_MATERIAL")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idTipoMaterial;
-    @Column(name = "CAPACIDAD")
+    @Column(name = "NU_CAPACIDAD")
     private BigDecimal capacidad;
     @JoinColumn(name = "ID_UM_CAPACIDAD")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiUnidadMedida idUmCapacidad;
-    @Column(name = "EMPRESA_CERTIFICADORA")
+    @Column(name = "NO_EMPRESA_CERTIFICADORA")
     private String empresaCertificadora;
-    @Column(name = "NORMA_DISENIO")
+    @Column(name = "DE_NORMA_DISENIO")
     private String normaDisenio;
-    @Column(name = "EMPRESA_CERTIFICADORA_REPRUEBA")
+    @Column(name = "NO_EMPRESA_CERT_REPRUEBA")
     private String empresaCertificadoraReprueba;
-    @Column(name = "FECHA_REPRUEBA")
+    @Column(name = "FE_REPRUEBA")
     @Temporal(TemporalType.DATE)
     private Date fechaReprueba;
-    @Column(name = "PRESION_REPRUEBA")
+    @Column(name = "NU_PRESION_REPRUEBA")
     private BigDecimal presionReprueba;
     @JoinColumn(name = "ID_TIPO_RESULTADO")
     @ManyToOne(fetch = FetchType.LAZY)
     private MdiMaestroColumna idTipoResultado;
-    @Column(name = "FECHA_PROXIMA_REPRUEBA")
+    @Column(name = "FE_PROXIMA_REPRUEBA")
     @Temporal(TemporalType.DATE)
     private Date fechaProximaReprueba;
-    @Column(name = "FECHA_CERTIF_FABRIC")
+    @Column(name = "FE_CERTIF_FABRIC")
     @Temporal(TemporalType.DATE)
     private Date fechaCertificacionFabricacion;
-    @Column(name = "ID_UNIDAD_PRESION_REPRUEBA")
+    @Column(name = "ID_UNIDAD_NU_PRESION_REPRUEBA")
     private Long idUnidadPresionReprueba;
     
     public PghCilindroGnc() {
