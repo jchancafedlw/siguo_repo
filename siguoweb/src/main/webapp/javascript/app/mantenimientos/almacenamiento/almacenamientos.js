@@ -993,12 +993,12 @@ var mantenimientoProducto ={
 			"id" : "paginacion" + nombreGrid
 		});
 		$("#gridContenedor" + nombreGrid).append(grid).append(pager);
-	
+
 		grid.jqGrid({
 			url : url,
 			datatype: "json",
             postData: {  
-            	idUnidadSupervisada: $('#idUnidadSupervisada').val(),
+            	idUnidadSupervisada: $('#IdUnidadSupervisada').val(),
             	 nombreLargo : $('#idNombreLargoBusqueda').val(),
             	 nombreCorto : $('#idNombreCortoBusqueda').val()
             },
@@ -1053,13 +1053,14 @@ var mantenimientoProducto ={
 			"id" : "paginacion" + nombreGrid
 		});
 		$("#gridContenedor" + nombreGrid).append(grid).append(pager);
-	
+
 		grid.jqGrid({
 			url : url,
 			datatype: "json",
             postData: {
             	 nombreLargo : $('#idNombreLargoBusquedaMC').val(),
-            	 nombreCorto : $('#idNombreCortoBusquedaMC').val()
+            	 nombreCorto : $('#idNombreCortoBusquedaMC').val(),
+	             idUnidadSupervisada : $("#IdUnidadSupervisada").val()            	 
             },
             hidegrid: false,
             rowNum: 5,

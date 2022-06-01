@@ -96,6 +96,8 @@ var cilindroCl = {
 	       });
 		},
 		abrirDialogMantenimiento: function(accion, rowId, gridId){
+			
+		
 			var tipoAlmacenamiento = "Cilindro de CL";
 			var titleDialog;
 			var url = baseURL + "pages/grupoCilindroCl/abrirMantenimientoGrupoCilindroCl";
@@ -126,6 +128,8 @@ var cilindroCl = {
 	            beforeSend:loading.open,
 	            success:function(data){
 	                loading.close();
+	               
+	           
                     $('#idGrupoCilindroClSel').val(row.idGrupoCilindroCl);
 	                $("#dialogMantenimientoCilindroCl").html(data);
 	    			$('#dialogMantenimientoCilindroCl').dialog({

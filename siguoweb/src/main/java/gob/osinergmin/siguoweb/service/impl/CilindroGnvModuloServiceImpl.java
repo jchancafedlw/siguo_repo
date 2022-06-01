@@ -73,6 +73,10 @@ public class CilindroGnvModuloServiceImpl implements CilindroGnvModuloService{
         LOG.info("BMC - CilindroGnvModuloServiceImpl.java - create CilindroGnvModulo - Inicio");
         Map<String, Object> resultado = new HashMap<String, Object>();
         try {
+           	if( cilindroGnvModuloDto.getIdModulo() == null ){
+        		BigInteger numero = obtenerNuevoNumero(cilindroGnvModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+        		cilindroGnvModuloDto.setNumero(numero);
+        	}
             PghCilindroGnvModulo pghCilindroGnvModulo = CilindroGnvModuloBuilder.getPghCilindroGnvModulo(cilindroGnvModuloDto);
             pghCilindroGnvModulo.setDatosAuditoria(usuarioDto);
             crudService.create(pghCilindroGnvModulo);
@@ -112,4 +116,13 @@ public class CilindroGnvModuloServiceImpl implements CilindroGnvModuloService{
         }
         return resultado;
     }
+    
+	@Override
+	public BigInteger obtenerNuevoNumero(Long idUnidadSupervisada) {
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("idUnidadSupervisada", idUnidadSupervisada);
+        parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+
+		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGnvModulo.getNuevoNumero", parameters);
+	}
 }

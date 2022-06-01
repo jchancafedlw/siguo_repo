@@ -91,7 +91,7 @@ public class AlmacenamientoGrupoCilindroClController {
         }
         if(accion.equals(Constantes.ACCION_MODIFICAR)){
         	GrupoCilindroClDTO grupoCilindroClDtoById = grupoCilindroClService.getById(grupoCilindroClDto);
-            model.addAttribute("grupoCilindroClDto", grupoCilindroClDtoById);
+            model.addAttribute("grupoCilindroClDto", grupoCilindroClDtoById);  
         }
         return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_GRUPOCILINDROCL;
     }
@@ -139,7 +139,9 @@ public class AlmacenamientoGrupoCilindroClController {
  
     @RequestMapping(value = "/productoJSON", method = RequestMethod.GET)
     public void listarProductoJSON(HttpServletRequest request, HttpServletResponse response,
-    							@RequestParam(value = "term", required = true)	String	nombreProductoLike
+    							@RequestParam(value = "term", required = true)	String	nombreProductoLike,
+    							@RequestParam(value = "idUnidad", required = true)	Long	idUnidadSupervisada
+    							 
     							){
     	LOG.info("Procesando GET para RequestMapping /productoJSON");
     	List<GenericBeanDTO> result = null;
@@ -148,7 +150,9 @@ public class AlmacenamientoGrupoCilindroClController {
         	ProductoFilter productoFilter = new ProductoFilter();
         	productoFilter.setNombreLargo(nombreProductoLike);
         	LOG.info("Procesando GET para RequestMapping /productoJSON nombreProductoLike:"+nombreProductoLike);
-        	result = getGenericBeanDtoLst(productoService.buscarProducto(productoFilter));
+        	System.out.println("------------------------------------>"+idUnidadSupervisada);
+        	result = getGenericBeanDtoLst(productoService.buscarProductoUnidadSupervisada(idUnidadSupervisada));
+        	
         	ResponseUtil.escribirEnResponse(response, JsonUtil.convertListToJSON(result), true);
         }catch(Exception ex){
         	LOG.error("Ocurrió un error al procesar el RequestMapping /productoJSON", ex);

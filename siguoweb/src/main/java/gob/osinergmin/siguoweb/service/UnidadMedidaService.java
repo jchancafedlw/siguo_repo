@@ -36,6 +36,7 @@ public interface UnidadMedidaService {
 	/* OSINE_SFS-598 - RSIS 24 - Inicio */
 	List<UnidadMedidaDTO> listarUnidadPorIdentificador(String identificador) throws UnidadMedidaException;
 	List<UnidadMedidaDTO> buscarIdUnidadMedidaPorAbreviatura(String abreviatura) throws UnidadMedidaException;
+	List<UnidadMedidaDTO> buscarIdUnidadMedidaPorAbreviaturaCorta(String abreviatura) throws UnidadMedidaException;
 	/* OSINE_SFS-598 - RSIS 24 - Inicio */
 	
 }

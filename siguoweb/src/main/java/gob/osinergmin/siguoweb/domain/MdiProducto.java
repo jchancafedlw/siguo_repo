@@ -76,6 +76,21 @@ import javax.xml.bind.annotation.XmlTransient;
 																			 ") " +
 																			 "ORDER BY t.nombreLargo "
 																			 ),
+    @NamedQuery(name = MdiProducto.GET_ACTIVE_BY_UNIDAD_SUPERVISADA_TANQUE, query = "SELECT t FROM MdiProducto t " +
+			 "WHERE t.nombreCorto LIKE :nombreCorto and t.nombreLargo LIKE :nombreLargo and t.idProducto.idProducto IN " +
+			 "( " +
+			 "	SELECT pc.idProducto " +
+			 "	FROM PghProductoXCompartimiento pc " +
+			 "	WHERE pc.idCompartimiento.idAlmacenamiento.idUnidadSupervisada = :idUnidadSupervisada " +
+			 "	AND pc.idCompartimiento.idAlmacenamiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+			 "	AND pc.idCompartimiento.idAlmacenamiento.idTipoEstado.idMaestroColumna IN (" + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO + ", " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_OPERATIVO_PARCIAL + ") " +
+			 "	AND pc.idCompartimiento.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+			 "	AND pc.idCompartimiento.idTipoEstado.idMaestroColumna = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+			 "	AND pc.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' " +
+			 "	AND pc.idTipoEstado = " + Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO + " " +
+			 ") " +
+			 "ORDER BY t.nombreLargo "
+			 ),    
 	@NamedQuery(name = MdiProducto.GET_ALL_BY_UNIDAD_SUPERVISADA, query = "SELECT t FROM MdiProducto t " +
 																	      "WHERE t.idProducto.idProducto IN " +
 																	      "( " +
@@ -130,6 +145,7 @@ public class MdiProducto extends Auditoria {
     public static final String GET_ALL_BY_UNIDAD_SUPERVISADA = "MdiProducto.getAllByUnidadSupervisada";
     public static final String GET_ACTIVE_BY_NAME_AND_UNIDAD_SUPERVISADA = "MdiProducto.getActiveByNameAndUnidadSupervisada";
     public static final String GET_ALL_BY_NAME_AND_UNIDAD_SUPERVISADA = "MdiProducto.getAllByNameAndUnidadSupervisada";
+    public static final String GET_ACTIVE_BY_UNIDAD_SUPERVISADA_TANQUE = "MdiProducto.getActiveByUnidadSupervisadaTanque";
     
     @Id
     @Basic(optional = false)
@@ -380,6 +396,17 @@ public class MdiProducto extends Auditoria {
         return true;
     }
 
+    public boolean equalsDos(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof MdiProducto)) {
+            return false;
+        }
+        MdiProducto other = (MdiProducto) object;
+        if ((this.idProducto == null && other.idProducto != null) || (this.idProducto != null && !this.idProducto.equals(other.idProducto))) {
+            return false;
+        }
+        return true;
+    }
     @Override
     public String toString() {
         return "gob.osinergmin.siguoweb.domain.MdiProducto[ idProducto=" + idProducto + " ]";

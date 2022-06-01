@@ -1,0 +1,501 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="/common/taglibs.jsp"%>
+<!DOCTYPE html>
+<html>
+    <head>
+   		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/popper.min.js"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/bootstrap.min.js"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/tanqueGnl/mantenimientoTanqueMovilGnl.js" charset="utf-8"></script>
+		<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css"  />
+    </head>
+    <body>
+    	<form 
+    		id="formMantTanqueMovilGnl"
+    		action="/siguoweb/pages/tanqueGnl/guardarMantenimientoTanqueGnl" 
+    		method="post" 
+    		enctype="multipart/form-data" 
+    		encoding="multipart/form-data">
+    		
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-12">
+						<input type="hidden" id="idTanqueGnl" name="idTanqueGnl" value="${tanqueGnlDTO.idTanqueGnl}">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12">
+						<div id="divMensajeValidaFormMantTanqueGnl" class="errorMensaje" style="display: none"></div>
+					</div>
+				</div>
+			  <div class="row">
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="numero">Tanque Nº</label>
+				    <input 
+				    	type="text"  
+				    	id="numero" 
+				    	name="numero"
+  					   	class="form-control"
+  					   	value="${tanqueGnlDTO.numero}"
+				    	disabled>
+				  </div>
+			    </div>
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="numeroSerie">Nº Serie (*)</label>
+				    <input 
+				    	type="text" 
+				    	class="form-control" 
+				    	id="numeroSerie" 
+				    	name="numeroSerie"
+				    	maxlength=50
+				    	validate="[O]" 
+				    	value="${tanqueGnlDTO.numeroSerie}">
+				  </div>
+			    </div>
+			    
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="fechaInstalacionMov">Fecha de Instalaci&oacute;n (*)</label>
+				    <input 
+				    	type="text" 
+				    	id="fechaInstalacionMov" 
+				    	name="fechaInstalacionMov"
+				    	validate="[O]"
+				    	class="form-control"
+				    	value="${tanqueGnlDTO.fechaInstalacion}">
+				  </div>
+			    </div>
+			  </div>
+			  <div class="row">
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n (*)</label>
+    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control" validate="[O]">
+                           <option value="">--Seleccione--</option>
+                           <c:forEach items="${mesFabricacionList}" var="bean">
+                               <option value='${bean.idMaestroColumna}' <c:if test="${tanqueGnlDTO.idMesFabricacion == bean.idMaestroColumna}">selected</c:if>>${bean.descripcion}</option>
+                           </c:forEach>
+                      	</select>
+				  </div>
+			  	</div>
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n: (*)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="anioFabricacion" 
+				    		name="anioFabricacion"
+				    		validate="[O]" 
+				    		maxlength=4
+				    		value="${tanqueGnlDTO.anioFabricacion}">
+				  </div>
+			  	</div>
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="nombreFabricante">Nombre del Fabricante (*)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="nombreFabricante" 
+				    		name="nombreFabricante"
+				    		validate="[O]" 
+				    		maxlength=100
+				    		value="${tanqueGnlDTO.nombreFabricante}">
+				  </div>
+			  	</div>
+			  </div>
+			  <div class="row">
+
+			  	<div class="col-4">
+			  	  <div class="form-group">
+				    	<label for="volumenNominal">Volumen Nominal (m3 de agua) (*)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="volumenNominal" 
+				    		name="volumenNominal"
+				    		validate="[O]" 
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.volumenNominal}">
+				  </div>
+			  	</div>    
+			  </div>
+
+			  <span class="ft">CERTIFICACI&Oacute;N DEL TANQUE</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+
+			  <div class="row">
+
+  			  	<div class="col-4">
+			  	 	<div class="form-group">
+				    	<label for="fechaCertificacionTanqueMov">Fecha de Certificaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="fechaCertificacionTanqueMov" 
+				    		name="fechaCertificacionTanqueMov"
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.fechaCertificacionTanque}">
+				  </div>
+			  	</div>
+
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="organismoCertificacionTanque">Organismo de Certificaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="organismoCertificacionTanque" 
+				    		name="organismoCertificacionTanque"
+				    		maxlength=200
+				    		value="${tanqueGnlDTO.organismoCertificacionTanque}">
+				  	</div>
+			  	</div>
+
+			  </div>
+			  
+			  
+
+			  <span class="ft">RECIPIENTE INTERIOR</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+
+			  <div class="row">
+
+  			  	<div class="col-4">
+			  	 	<div class="form-group">
+				    	<label for="recipienteIntLongitudTotalNominal">Longitud total nominal (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntLongitudTotalNominal" 
+				    		name="recipienteIntLongitudTotalNominal"
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.recipienteIntLongitudTotalNominal}">
+				  </div>
+			  	</div>
+
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntDiametro">Di&aacute;metro recipiente Interior (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntDiametro" 
+				    		name="recipienteIntDiametro"
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.recipienteIntDiametro}">
+				  	</div>
+			  	</div>
+			  	
+			  	<div class="col-4">
+			  	  	<div class="form-group">
+				    	<label for="recipienteIntIdTipoCabezal">Tipo de cabezal</label>
+        		        <select id="recipienteIntIdTipoCabezal" name="recipienteIntIdTipoCabezal" class="form-control">
+                         <option value="">--Seleccione--</option>
+                  	        <c:forEach items="${tipoCabezalList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' data-codigoColumna="${bean.codigo}" <c:if test="${(tanqueGnlDTO.recipienteIntIdTipoCabezal == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                         </c:forEach>
+                    	</select>
+				  </div>
+			  	</div>
+			  	
+			  </div>
+			  
+			  <div class="row">
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntOtroTipoCabezal">Otro Tipo de Cabezal</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntOtroTipoCabezal" 
+				    		name="recipienteIntOtroTipoCabezal"
+				    		maxlength=200
+				    		value="${tanqueGnlDTO.recipienteIntOtroTipoCabezal}">
+				  	</div>
+			  	</div>
+			  
+			  
+			  	<div class="col-4">
+			  	  	<div class="form-group">
+				    	<label for="recipienteIntIdTipoMaterial">Material de construcci&oacute;n</label>
+        		        <select id="recipienteIntIdTipoMaterial" name="recipienteIntIdTipoMaterial" class="form-control">
+                         <option value="">--Seleccione--</option>
+                  	        <c:forEach items="${tipoMaterialList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' <c:if test="${(tanqueGnlDTO.recipienteIntIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                         </c:forEach>
+                    	</select>
+				  </div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntEspesorCuerpo">Espesor de cuerpo (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntEspesorCuerpo" 
+				    		name="recipienteIntEspesorCuerpo"
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.recipienteIntEspesorCuerpo}">
+				  	</div>
+			  	</div>
+
+			  </div>
+			  
+			  <div class="row">
+			  				  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntEspesorCabezal">Espesor de cabezal (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntEspesorCabezal" 
+				    		name="recipienteIntEspesorCabezal"
+				    		maxlength=10
+				    		value="${tanqueGnlDTO.recipienteIntEspesorCabezal}">
+				  	</div>
+			  	</div>  	
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntNormaDisenoFabricacion">Norma de Dise&ntilde;o y Fabricaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntNormaDisenoFabricacion" 
+				    		name="recipienteIntNormaDisenoFabricacion"
+				    		maxlength="100"
+				    		value="${tanqueGnlDTO.recipienteIntNormaDisenoFabricacion}">
+				  	</div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntTemperaturaMinima">Temperatura m&iacute;nima de Dise&ntilde;o (&#176;C)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntTemperaturaMinima" 
+				    		name="recipienteIntTemperaturaMinima"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteIntTemperaturaMinima}">
+				  	</div>
+			  	</div>
+	
+			  </div>
+			  
+			  <div class="row">
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntPresionMaxima">Presi&oacute;n m&aacute;xima de operaci&oacute;n (MAWP)(bar)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntPresionMaxima" 
+				    		name="recipienteIntPresionMaxima"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteIntPresionMaxima}">
+				  	</div>
+			  	</div>
+			  	 
+			  
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntPresionPrueba">Presi&oacute;n de prueba (bar)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntPresionPrueba" 
+				    		name="recipienteIntPresionPrueba"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteIntPresionPrueba}">
+				  	</div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntFechaCertificacionMov">Fecha de Certificaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntFechaCertificacionMov" 
+				    		name="recipienteIntFechaCertificacionMov"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteIntFechaCertificacion}">
+				  	</div>
+			  	</div>
+
+			  </div>
+			  
+			  <div class="row">
+			  	
+			  	<div class="col-4">
+			  	  	<div class="form-group">
+				    	<label for="recipienteIntIdCertificado">Certificado por</label>
+        		        <select id="recipienteIntIdCertificado" name="recipienteIntIdCertificado" class="form-control">
+                         <option value="">--Seleccione--</option>
+                  	        <c:forEach items="${tipoCertificadoList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' data-codigoColumna="${bean.codigo}" <c:if test="${(tanqueGnlDTO.recipienteIntIdCertificado == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                         </c:forEach>
+                    	</select>
+				  	</div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntOtroCertificado">Otros</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntOtroCertificado" 
+				    		name="recipienteIntOtroCertificado"
+				    		maxlength="200"
+				    		value="${tanqueGnlDTO.recipienteIntOtroCertificado}">
+				  	</div>
+			  	</div>
+
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntNumCertificado">N&#176; de Certificado</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntNumCertificado" 
+				    		name="recipienteIntNumCertificado"
+				    		maxlength="100"
+				    		value="${tanqueGnlDTO.recipienteIntNumCertificado}">
+				  	</div>
+			  	</div>
+			  	
+			  </div>
+
+			  <span class="ft">RECIPIENTE EXTERIOR</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+				
+			  <div class="row">
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteExtNormaDisenoFabricacion">Norma de Dise&ntilde;o y Fabricaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteExtNormaDisenoFabricacion" 
+				    		name="recipienteExtNormaDisenoFabricacion"
+				    		maxlength="100"
+				    		value="${tanqueGnlDTO.recipienteExtNormaDisenoFabricacion}">
+				  	</div>
+			  	</div>
+			  	
+			  	<div class="col-4">
+			  	  	<div class="form-group">
+				    	<label for="recipienteExtIdTipoMaterial">Material de construcci&oacute;n</label>
+        		        <select id="recipienteExtIdTipoMaterial" name="recipienteExtIdTipoMaterial" class="form-control">
+                         <option value="">--Seleccione--</option>
+                  	        <c:forEach items="${tipoMaterialList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' <c:if test="${(tanqueGnlDTO.recipienteExtIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                         </c:forEach>
+                    	</select>
+				  	</div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteExtEspesorCuerpo">Espesor de cuerpo (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteExtEspesorCuerpo" 
+				    		name="recipienteExtEspesorCuerpo"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteExtEspesorCuerpo}">
+				  	</div>
+			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteExtEspesorCabezal">Espesor de cabezal (mm)</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteExtEspesorCabezal" 
+				    		name="recipienteExtEspesorCabezal"
+				    		maxlength="10"
+				    		value="${tanqueGnlDTO.recipienteExtEspesorCabezal}">
+				  	</div>
+			  	</div>
+
+		  	  </div>
+		  	  
+			  <span class="ft">EQUIPAMIENTO PARA TANQUE M&Oacute;VIL</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+				
+			  <div class="row fco">
+				<c:forEach var="bean" items="${equipamientoTanqueMovilList}">
+					<c:set var="is_selected_mov" value="0"></c:set>
+					<c:forEach var="e" items="${tanqueGnlDTO.equipamientoTanqueMovil}">
+						<c:if test="${bean.idMaestroColumna eq e}">
+							<c:set var="is_selected_mov" value="1"></c:set>
+						</c:if>
+					</c:forEach>
+				
+					<div class="col-6 fcl">
+						<input id="chk_${bean.idMaestroColumna}" type="checkbox" name="equipamientoTanqueMovil" class="form-check-input equipamientoTanqueMovil" value="${bean.idMaestroColumna}" <c:if test="${is_selected_mov == 1}">checked</c:if>>
+						&nbsp;
+						<label for="chk_${bean.idMaestroColumna}">${bean.descripcion}</label>
+					</div>
+				</c:forEach>
+			  </div>
+
+			  <div class="row form-group">
+				<div class="col-12">
+					<br/>
+					<span class="txt-obligatorio">(*) Campos obligatorios</span>
+				</div>
+			  </div>
+			  
+			  <div class="row form-group">
+			  	<div class="col-12">
+			  		<div class="row justify-content-center">
+					  	<div
+					  		id="btnGuardarTanqueGnlCont" 
+					  		class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnGuardarTanqueGnl"
+					  			class="btn_a btn_small" 
+					  			title="Guardar"
+					  			value="Guardar">			  
+					  	</div>
+					  	<div
+					  		id="btnEditarTanqueGnlCont" 
+					  		class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnEditarTanqueGnl"
+					  			class="btn_a btn_small" 
+					  			title="Editar"
+					  			value="Editar">			  
+					  	</div>
+					  	<div
+					  		id="btnCerrarTanqueGnlCont" 
+					  		class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnCerrarTanqueGnl"
+					  			class="btn_a btn_small" 
+					  			title="Cerrar"
+					  			value="Cerrar">
+					  	</div>
+			  		</div>
+			  	</div> 
+			  </div>			  
+			</div>
+		</form>
+    </body>
+</html>

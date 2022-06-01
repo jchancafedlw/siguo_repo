@@ -187,6 +187,12 @@ public class ConstantesWeb {
         
         public static final String PAGE_PANEL_CONTROL_INVENTARIO_COMBUSTIBLES = "inventarioCombustibles/panelControl/panelControl";
         public static final String PAGE_CONSULTA_RIC = "inventarioCombustibles/consultaRic/consultaRic";
+        
+        public static final String PAGE_ABRIR_TANQUE_ESTACIONARIO_GNL = "mantenimientos/tanqueGnl/tanqueEstacionarioGnl";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_TANQUE_ESTACIONARIO_GNL = "mantenimientos/tanqueGnl/mantenimientoTanqueEstacionarioGnl";
+        
+        public static final String PAGE_ABRIR_TANQUE_MOVIL_GNL = "mantenimientos/tanqueGnl/tanqueMovilGnl";
+        public static final String PAGE_ABRIR_MANTENIMIENTO_TANQUE_MOVIL_GNL = "mantenimientos/tanqueGnl/mantenimientoTanqueMovilGnl";
     }
     /* OSINE_SFS-598 - RSIS 18 - Inicio */
 

@@ -29,7 +29,7 @@
 				<input type="button" value="Nuevo Módulo" name="" class="btn_a btn_small" id="btnNuevoModulo" title="Nuevo Módulo">
 				<!-- BITMINDS - FORZAR SALTAR SEGURIDAD - Inicio-->
         		<!--<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>-->
-        		<input type="button" value="Nuevo Cilindro GNV" name="" class="btn_a btn_medium" id="btnNuevoCilindroGnv" title="Nuevo">
+        		<input type="button" value="Nuevo Cilindro GNV-C" name="" class="btn_a" id="btnNuevoCilindroGnv" title="Nuevo">
         		<!-- BITMINDS - FORZAR SALTAR SEGURIDAD - Fin-->
         	</div>
         </c:if>

@@ -142,7 +142,26 @@ public class UnidadMedidaServiceImpl implements UnidadMedidaService{
 		return lista;
 	}
 	
-
+	@Override
+	public List<UnidadMedidaDTO> buscarIdUnidadMedidaPorAbreviaturaCorta(String abreviatura)
+			throws UnidadMedidaException {
+		LOG.info("Buscar Unidad por abreviatura");
+		List<UnidadMedidaDTO> listaUnidadMedida = new ArrayList<UnidadMedidaDTO>();
+		Query query = null;
+	    try {
+	    	query = crud.getEm().createNamedQuery("MdiUnidadMedida.findByAbreviatura");
+	    	query.setParameter("abreviatura", abreviatura);
+	    	listaUnidadMedida = UnidadMedidaBuilder.toListUnidadMedidaDto(query.getResultList());
+	    	if( listaUnidadMedida == null){
+	    		return listaUnidadMedida;
+	    	}
+		} catch (Exception e) {
+			LOG.error("Error en buscar Unidad por Abreviatura ", e);
+		}		
+		return listaUnidadMedida;
+	}
+	
+	
 	@Override
 	public List<UnidadMedidaDTO> buscarIdUnidadMedidaPorAbreviatura(String abreviatura)
 			throws UnidadMedidaException {

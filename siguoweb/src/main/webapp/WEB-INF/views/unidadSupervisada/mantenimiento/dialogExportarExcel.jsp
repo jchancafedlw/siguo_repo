@@ -141,7 +141,7 @@
                             class="form-check-input"
                             value="RepruebaGNV"
                     >
-                    Repruebas de Cilindros de GNV.
+                    Repruebas de Cilindros de GNV-C.
                 </label>
             </div>
                         <div class="form-check">

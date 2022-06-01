@@ -96,8 +96,8 @@
                     </div>
                     <div>
                         <select class="divcombo" validate="[0]" id="idMecanico" name="idMecanico">
-                            <option value="1">SI</option>
                             <option value="0">NO</option>
+                            <option value="1">SI</option>
                         </select>
                     </div>
                 </div>

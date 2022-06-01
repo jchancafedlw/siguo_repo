@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 //import gob.osinergmin.siguoweb.dto.ModuloActividadDTO;
-import gob.osinergmin.siguoweb.service.ActividadService;
+//import gob.osinergmin.siguoweb.service.ActividadService;
 
 import javax.inject.Inject;
 

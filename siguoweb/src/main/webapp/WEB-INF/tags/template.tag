@@ -39,7 +39,7 @@
         --%>
         <div id="header">
             <div id="logoWrapper">
-                <img id="logo" alt="logo" src="/siguoweb/images/osinergminLogo.png">
+                <img id="logo" alt="logo" src="/siguoweb/images/osinergminLogoNuevo.png">
             </div>
             <div id="userWrapper" style="height: 80px!important;padding-right: 12PX;">
                 <table>

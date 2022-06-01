@@ -1,10 +1,13 @@
 package gob.osinergmin.siguoweb.controller;
 
-import gob.osinergmin.mdicommon.domain.dto.CilindroGncDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGncModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
+import gob.osinergmin.siguoweb.dto.CilindroGncDTO;
+import gob.osinergmin.siguoweb.exception.BusinessException;
+import gob.osinergmin.siguoweb.service.ActividadService;
 import gob.osinergmin.siguoweb.service.CilindroGncModuloService;
 import gob.osinergmin.siguoweb.service.CilindroGncService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
@@ -12,6 +15,7 @@ import gob.osinergmin.siguoweb.service.UnidadMedidaService;
 import gob.osinergmin.siguoweb.service.exception.UnidadMedidaException;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
+import gob.osinergmin.siguoweb.util.UtilComunes;
 
 import java.math.BigInteger;
 import java.net.Inet4Address;
@@ -35,7 +39,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 @Controller
 @RequestMapping("/cilindroGnc")
-public class AlmacenamientoCilindroGncController {
+public class AlmacenamientoCilindroGncController extends GenericController{
 
 	private static final Logger LOG = LoggerFactory.getLogger(AlmacenamientoCilindroGncController.class);
 	@Inject
@@ -44,6 +48,8 @@ public class AlmacenamientoCilindroGncController {
 	private CilindroGncService cilindroGncService;
 	@Inject
 	private MaestroColumnaServiceNeg maestroColumnaServiceNeg;
+	@Inject
+	private ActividadService actividadService;
 
 	@Inject
     private UnidadMedidaService unidadMedidaServiceNeg;
@@ -70,13 +76,6 @@ public class AlmacenamientoCilindroGncController {
 			Long contador = new Long(cilindroGncDtoLst.size());
 			int indiceInicial = (page - 1) * rows;
 			int indiceFinal = indiceInicial + rows;
-
-			Long numeroCilindroGnc = 0L;
-			for(CilindroGncDTO cilindroGncDTO : cilindroGncDtoLst) {
-				numeroCilindroGnc++;
-				cilindroGncDTO.setNumero(BigInteger.valueOf(numeroCilindroGnc.intValue()));
-			}
-
 			Long numeroFilas = (contador / rows);
 			if ((contador % rows) > 0) {
 				numeroFilas = numeroFilas + 1L;
@@ -93,27 +92,38 @@ public class AlmacenamientoCilindroGncController {
 			resultadoMap.put("filas", cilindroGncDtoPaginadoLst);
 			resultadoMap.put("moduloDisponible", moduloDisponible);
 		} catch (Exception e) {
-			e.printStackTrace();
-			LOG.error("Error - buscarCilindroGnc,",e);
+			LOG.error("Error - buscarCilindroGnc", e);
 		}
 		return resultadoMap;
 	}
 
 	@RequestMapping(value = "/abrirModuloCilindroGnc", method = RequestMethod.POST)
-	public String abrirModuloCilindroGnc (String accion, HttpSession sesion, Model model ) {
+	public String abrirModuloCilindroGnc (String idActividad, HttpSession sesion, Model model ) {
 		LOG.info("AlmacenamientoCilindroGncController - abrirModuloCilindroGnc - Inicio");
 		
-		List<MaestroColumnaDTO> tipoCilindroLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNV,Constantes.APPLICACION);
-		if(tipoCilindroLst!=null && tipoCilindroLst.size()>0) {
-			model.addAttribute("tipoCilindroLst", tipoCilindroLst);
-		}
-		return ConstantesWeb.Navegacion.PAGE_ABRIR_MODULO_CILINDROGNC;
+		assertNotBlank(idActividad, "La Actividad es requerida");
 		
+		ActividadViewDTO actividadViewDTO = actividadService.getActividad(Long.valueOf(idActividad));
+		
+		assertNotNull(actividadViewDTO, "La Actividad no es valida");
+		
+		List<MaestroColumnaDTO> tipoCilindroList = null;
+		if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_VEHICULO_TRANS_GNV) ){
+			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
+			tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
+		}else if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_UNIDAD_MOVIL_GNC) ){
+			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
+			tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
+		}else{
+			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
+		}
+		
+		model.addAttribute("tipoCilindroLst", tipoCilindroList);
+		return ConstantesWeb.Navegacion.PAGE_ABRIR_MODULO_CILINDROGNC;
 	}
 
 	@RequestMapping(value = "/buscarCilindroGncModulo", method = RequestMethod.GET)
-	public @ResponseBody Map<String, Object> buscarCilindroGncModulo(
-			Long idUnidadSupervisada, int rows, int page, HttpSession sesion,HttpServletRequest request) {
+	public @ResponseBody Map<String, Object> buscarCilindroGncModulo(Long idUnidadSupervisada, int rows, int page, HttpSession sesion,HttpServletRequest request) {
 		LOG.info("AlmacenamientoCilindroGncController - buscarCilindroGncModulo - Inicio");
 		Map<String, Object> resultadoMap = new HashMap<String, Object>();
 		List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = new ArrayList<CilindroGncModuloDTO>();
@@ -153,38 +163,26 @@ public class AlmacenamientoCilindroGncController {
 	}
 
 	@RequestMapping(value = "/guardarModuloCilindroGnc", method = RequestMethod.POST)
-	public @ResponseBody Map<String, Object> guardarModuloCilindroGnc(
-			String accion, CilindroGncModuloDTO cilindroGncModuloDto, HttpServletRequest request, HttpSession session, Model model){
+	public @ResponseBody Map<String, Object> guardarModuloCilindroGnc(String accion, CilindroGncModuloDTO cilindroGncModuloDto, HttpServletRequest request, HttpSession session, Model model){
 		LOG.info("AlmacenamientoCilindroGncController - guardarModuloCilindroGnc - Inicio");
 		Map<String, Object> resultado = new HashMap<String, Object>();
 		try {
-			UsuarioDTO usuarioDto = new UsuarioDTO();
-			usuarioDto.setCodigo(Constantes.getUsuario(request));
-			usuarioDto.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-			boolean flagExisteModuloVacio = false; 
-			if (cilindroGncModuloDto.getIdUnidadSupervisada() != null) {
-				List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = cilindroGncModuloService.getAll(cilindroGncModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
-				for(CilindroGncModuloDTO cilindroGncModuloDTO : cilindroGncModuloDtoLst){
-					if(cilindroGncModuloDTO.getNumeroCilindros().longValue() == 0){
-						flagExisteModuloVacio = true;
-						break;
-					}
-				}
-			}
-			if (!flagExisteModuloVacio){
-				if (accion.equals(Constantes.ACCION_NUEVO)) {
-					cilindroGncModuloDto.setEstado(Constantes.CONSTANTE_ACTIVO);
-					resultado = cilindroGncModuloService.create(cilindroGncModuloDto,usuarioDto);
-				}
-			}else{
-				resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-				resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_VALIDACION_MODULO_CERO_CILINDRO);
-			}
+			assertNotNull(cilindroGncModuloDto.getIdUnidadSupervisada(), "La Unidad Supervisada es requerida");
 			
-		} catch (UnknownHostException e) {
-			e.printStackTrace();
+			boolean existeModuloVacio = cilindroGncModuloService.existeModuloVacio(cilindroGncModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+			assertFalse(existeModuloVacio, ConstantesWeb.mensajes.MSG_VALIDACION_MODULO_CERO_CILINDRO_GNC);
+			
+			cilindroGncModuloService.create(cilindroGncModuloDto, getUserFromSession(request));
+			
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+		} catch (BusinessException e) {
+				resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, e.getMessage());
+		} catch (Exception e) {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-			LOG.error("Error - guardarModuloCilindroGnc,",e);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+			LOG.error("Error - guardarModuloCilindroGnc", e);
 		}
 		return resultado;
 	}
@@ -194,13 +192,21 @@ public class AlmacenamientoCilindroGncController {
 		LOG.info("AlmacenamientoCilindroGncController - deleteModuloCilindroGnc - Inicio");
 		Map<String,Object> resultado = new HashMap<String,Object>();
 		try {
-			UsuarioDTO usuarioDto = new UsuarioDTO();
-			usuarioDto.setCodigo(Constantes.getUsuario(request));
-			usuarioDto.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-
-			resultado = cilindroGncModuloService.delete(idModulo, usuarioDto);
-		} catch(UnknownHostException ex) {
+			CilindroGncModuloDTO cilindroGncModuloDto = cilindroGncModuloService.getById(idModulo);
+			if (!cilindroGncModuloDto.getNumeroCilindros().equals(BigInteger.ZERO)) {
+                throw new BusinessException(ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE_CILINDROGNC);
+			}
+			
+			cilindroGncModuloService.delete(idModulo, getUserFromSession(request));
+			
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
+		} catch (BusinessException e) {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, e.getMessage());
+		} catch(Exception ex) {
+			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
 			LOG.error("Error - deleteModuloCilindroGnc: " + ex);
 		}
 		return resultado;
@@ -210,39 +216,18 @@ public class AlmacenamientoCilindroGncController {
 	public String abrirMantenimientoCilindroGnc (String accion, CilindroGncDTO cilindroGncDto, HttpSession sesion, Model model ) throws UnidadMedidaException {
 		LOG.info("AlmacenamientoCilindroGncController - abrirMantenimientoCilindroGnc - Inicio");
 
-		List<CilindroGncModuloDTO> cilindroGncModuloLst =
-				cilindroGncModuloService.getAll(cilindroGncDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+		List<CilindroGncModuloDTO> cilindroGncModuloLst = cilindroGncModuloService.getAll(cilindroGncDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
 		if (cilindroGncModuloLst != null && cilindroGncModuloLst.size() > 0)
 			model.addAttribute("cilindroGncModuloLst", cilindroGncModuloLst);
 
-		List<MaestroColumnaDTO> tipoEstadoLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_CILGNV,Constantes.APPLICACION);
-		if(tipoEstadoLst!=null && tipoEstadoLst.size()>0)
-			model.addAttribute("tipoEstadoLst", tipoEstadoLst);
-
-		List<MaestroColumnaDTO> mesLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_MES_FABRICACION,Constantes.APPLICACION);
-		if(mesLst!=null && mesLst.size()>0)
-			model.addAttribute("mesLst", mesLst);
-
-		List<MaestroColumnaDTO> paisLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_PAIS, Constantes.APPLICACION);
-		if (paisLst != null && paisLst.size() > 0)
-			model.addAttribute("paisLst", paisLst);
-
-		List<MaestroColumnaDTO> tipoCilindroLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNV,Constantes.APPLICACION);
-		if(tipoCilindroLst!=null && tipoCilindroLst.size()>0) {
-			model.addAttribute("tipoCilindroLst", tipoCilindroLst);
-		}
-
-		List<MaestroColumnaDTO> tipoResultadoLst =
-				maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_RES_RPRB_CILGNV,Constantes.APPLICACION);
-		if(tipoResultadoLst!=null && tipoResultadoLst.size()>0)
-			model.addAttribute("tipoResultadoLst", tipoResultadoLst);
+		model.addAttribute("tipoEstadoLst", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_CILGNC,Constantes.APPLICACION));
+		model.addAttribute("mesLst", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_MES_FABRICACION,Constantes.APPLICACION));
+		model.addAttribute("paisLst", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_PAIS, Constantes.APPLICACION));
+		model.addAttribute("tipoCilindroLst", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC,Constantes.APPLICACION));
+		model.addAttribute("tipoResultadoLst", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_RES_RPRB_CILGNC,Constantes.APPLICACION));
 		
 		// Combo UM presion reprueba
-        String[] unidades = Constantes.UM_PRESION.split(",");
+        String[] unidades = Constantes.UM_PRESION_CILINDRO.split(",");
         List<UnidadMedidaDTO> listaUMPresionRep = new ArrayList <UnidadMedidaDTO>();
         
         for (int i = 0; i < unidades.length; i++) {
@@ -255,6 +240,8 @@ public class AlmacenamientoCilindroGncController {
         }
         
 		if(accion.equals(Constantes.ACCION_NUEVO)){
+			List<MaestroColumnaDTO> tipoEstadoCilGncOperativoLst = maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_TIPO_ESTADO_CILGNC, Constantes.APPLICACION, Constantes.CODIGO_TIPO_ESTADO_CILGNC_OPERATIVO);
+			cilindroGncDto.setIdTipoEstado(tipoEstadoCilGncOperativoLst == null? null: tipoEstadoCilGncOperativoLst.get(0));
 			model.addAttribute("cilindroGncDto", cilindroGncDto);
 		}
 		if(accion.equals(Constantes.ACCION_CONSULTAR)){
@@ -277,7 +264,7 @@ public class AlmacenamientoCilindroGncController {
 			List<MaestroColumnaDTO> tipoMaterialCilindroLst =
 					maestroColumnaServiceNeg
 							.findByDominioAplicacionCodigo(
-									Constantes.DOMINIO_TIPO_MATERIAL_CILGNV,
+									Constantes.DOMINIO_TIPO_MATERIAL_CILGNC,
 									Constantes.APPLICACION, codigoTipoCilindro);
 			if(tipoMaterialCilindroLst!=null && tipoMaterialCilindroLst.size()>0) {
 				resultado.put("tipoMaterialCilindroLst",tipoMaterialCilindroLst);
@@ -295,18 +282,32 @@ public class AlmacenamientoCilindroGncController {
 		LOG.info("AlmacenamientoCilindroGncController - guardarMantenimientoCilindroGnc - Inicio");
 		Map<String, Object> resultado = new HashMap<String, Object>();
 		try {
-			UsuarioDTO usuarioDto = new UsuarioDTO();
-			usuarioDto.setCodigo(Constantes.getUsuario(request));
-			usuarioDto.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-			//cilindroGncDto.setFechaProximaReprueba(getFechaProximaReprueba(cilindroGncDto));
+			
+            CilindroGncModuloDTO cilindroGncModuloDto = cilindroGncModuloService.getById(cilindroGncDto.getIdModulo().getIdModulo());
+            List<MaestroColumnaDTO> maestroColumnaDTO =  maestroColumnaServiceNeg.findByDominioAplicacionCodigo(Constantes.DOMINIO_CANT_MAX_CIL_X_MOD_CILGNV, Constantes.APPLICACION, Constantes.CODIGO_CANT_MAX_CIL_X_MOD_CILGNV);
+            BigInteger cantMaximoCilindros = new BigInteger(maestroColumnaDTO.get(0).getDescripcion());
+            if (cilindroGncModuloDto.getNumeroCilindros().equals(cantMaximoCilindros)) {
+            	throw new BusinessException(ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE_CILINDROGNC);
+            }
+            
 			if (accion.equals(Constantes.ACCION_NUEVO)) {
-				resultado = cilindroGncService.create(cilindroGncDto, usuarioDto);
+				cilindroGncService.create(cilindroGncDto, getUserFromSession(request));
+				
+	            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+	            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
+			}else if (accion.equals(Constantes.ACCION_MODIFICAR)) {
+				cilindroGncService.update(cilindroGncDto, getUserFromSession(request));
+				
+	            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+	            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
 			}
-			if (accion.equals(Constantes.ACCION_MODIFICAR)) {
-				resultado = cilindroGncService.update(cilindroGncDto, usuarioDto);
-			}
-		} catch (UnknownHostException ex) {
+		} catch (BusinessException e) {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, e.getMessage());
+		} catch (Exception ex) {
+			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
+			
 			LOG.error("Error - guardarMantenimientoCilindroGnc,",ex);
 		}
 		return resultado;
@@ -317,51 +318,44 @@ public class AlmacenamientoCilindroGncController {
 		LOG.info("AlmacenamientoCilindroGncController - deleteCilindroGnc - Inicio");
 		Map<String,Object> resultado = new HashMap<String,Object>();
 		try {
-			UsuarioDTO usuarioDto = new UsuarioDTO();
-			usuarioDto.setCodigo(Constantes.getUsuario(request));
-			usuarioDto.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-
-			resultado = cilindroGncService.delete(idCilindroGnc, usuarioDto);
-		} catch(UnknownHostException ex) {
+			cilindroGncService.delete(idCilindroGnc, getUserFromSession(request));
+			
+            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
+		} catch(Exception ex) {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+			
 			LOG.error("Error - deleteCilindroGnc: " + ex);
 		}
 		return resultado;
 	}
-	
-	@RequestMapping(value = "/validarRegistroNuevoModulo", method = RequestMethod.POST)
-	public @ResponseBody Map<String, Object> validarRegistroNuevoModulo(Long idUnidadSupervisada, HttpServletRequest request, HttpSession session, Model model){
-		LOG.info("AlmacenamientoCilindroGncController - validarRegistroNuevoModulo - Inicio");
-		Map<String,Object> resultado = new HashMap<String,Object>();
+
+	@RequestMapping(value = "/obtenerNumeroAniosSumarFechaProximaReprueba", method = RequestMethod.POST)
+	private @ResponseBody Integer obtenerNumeroAniosSumarFechaProximaReprueba(String idActividad, HttpSession session){
+		LOG.info("AlmacenamientoCilindroGncController - obtenerNumeroAniosSumarFechaProximaReprueba - Inicio");
 		
-		boolean flagExisteModuloVacio = false; 
-		if (idUnidadSupervisada != null) {
-			List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = cilindroGncModuloService.getAll(idUnidadSupervisada);
-			for(CilindroGncModuloDTO cilindroGncModuloDTO : cilindroGncModuloDtoLst){
-				if(cilindroGncModuloDTO.getNumeroCilindros().longValue() == 0){
-					flagExisteModuloVacio = true;
-					break;
-				}
-			}
-		}
-		if (!flagExisteModuloVacio){
-			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+		assertNotBlank(idActividad, "La Actividad es requerida");
+		
+		ActividadViewDTO actividadViewDTO = actividadService.getActividad(Long.valueOf(idActividad));
+	
+		assertNotNull(actividadViewDTO, "La Actividad no es valida");
+		
+		int cantidadAnios = 0;
+		if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_VEHICULO_TRANS_GNV) ){
+			cantidadAnios = 4;
+		}else if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_UNIDAD_MOVIL_GNC) ){
+			cantidadAnios = 4;
 		}else{
-			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-			resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_VALIDACION_MODULO_CERO_CILINDRO);
+			List<MaestroColumnaDTO> listaMaestroColumna = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_CANT_ANIOS_SUM_FEC_PROX_REPRUEBA, Constantes.APPLICACION);
+			if( listaMaestroColumna.size() > 0){
+				cantidadAnios = new Integer(listaMaestroColumna.get(0).getCodigo()).intValue();
 		}
-		return resultado;
 	}
 	
-	@RequestMapping(value = "/obtenerNumeroAniosSumarFechaProximaReprueba", method = RequestMethod.POST)
-	private @ResponseBody Integer obtenerNumeroAniosSumarFechaProximaReprueba(HttpSession session){
-		Integer cantidadAnios = null;
-		List<MaestroColumnaDTO> listaMaestroColumna = null;
-		listaMaestroColumna = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_CANT_ANIOS_SUM_FEC_PROX_REPRUEBA, Constantes.APPLICACION);
-		if(listaMaestroColumna != null && listaMaestroColumna.size() > 0){
-			cantidadAnios = new Integer(listaMaestroColumna.get(0).getCodigo()).intValue();
-		}
+		LOG.info("AlmacenamientoCilindroGncController - obtenerNumeroAniosSumarFechaProximaReprueba - Fin");
+		
 		return cantidadAnios;
 	}
-	
+
 }

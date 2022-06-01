@@ -56,6 +56,7 @@ var mantenimientoCilindroGnv = {
                 idCilindroGnv: $("#idCilindroGnvSel").val(),
                 'idModulo.idModulo': $("#idModulo").val(),
                 'idUnidadSupervisada.idUnidadSupervisada': $("#IdUnidadSupervisada").val(),
+                numero: $("#numeroCilindro").val(),
                 numeroSerie: $("#numeroSerie").val(),
                 'idTipoEstado.idMaestroColumna': $("#idTipoEstado").val(),
                 'idPaisFabricacion.idMaestroColumna': $("#idPaisFabricacion").val(),
@@ -81,6 +82,10 @@ var mantenimientoCilindroGnv = {
         if ($("#fechaProximaReprueba").val() !== "") {
             data.fechaProximaReprueba = reverseDate($("#fechaProximaReprueba").val());
         }
+        if ($("#nombreFabricante").val() !== "") {
+            data.nombreFabricante = $("#nombreFabricante").val();
+        }
+        
         $.ajax({
             url:baseURL + "pages/cilindroGnv/guardarMantenimientoCilindroGnv",
             type:'post',

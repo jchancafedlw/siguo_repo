@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.util;
 
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadMedidaViewDTO;
@@ -8,9 +9,11 @@ import java.math.BigDecimal;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.util.CollectionUtils;
 
 public class UtilComunes {
@@ -85,4 +88,24 @@ public class UtilComunes {
 		return CapacidadFormat.format(capacidad);		
 	}
 
+    public static boolean isEmptyCollection(Collection c){
+    	if( c == null )
+    		return true;
+    	else if( c.isEmpty() )
+    		return true;
+    	return false;
+    }
+
+    public static List<MaestroColumnaDTO> getMaestroColumnasByCodigo (List<MaestroColumnaDTO> columnas, String... codigos){
+    	List<MaestroColumnaDTO> result = new ArrayList<MaestroColumnaDTO>();
+    	for( String codigoColumna: codigos ){
+        	for( MaestroColumnaDTO c: columnas ){
+        		if( c.getCodigo().equals(codigoColumna) ){
+        			result.add(c);
+        			break;
+        		}
+        	}
+    	}
+    	return result;
+    }
 }

@@ -40,4 +40,9 @@ public interface CrudService {
 
 	Integer actualizarByNamedQuery(String namedQueryName,
 			Map<String, Object> parameters);
+	
+	void create(List<?> domains);
+
+	Object findByNamedQuerySingleResult(String namedQueryName, Map<String, Object> parameters);
+	Object findByNamedQuerySingleResult(String namedQueryName);
 }

@@ -27,6 +27,7 @@
 			<div class="container-fluid">
 				<div class="row">
 					<input type="hidden" id="idTipoMaterialSel" name="idTipoMaterialSel" value="${cilindroGncDto.idTipoCilindro.idMaestroColumna}">
+					<input type="hidden" id="numeroCilindro" name="numeroCilindro" value="${cilindroGncDto.numero}"/>
 				</div>
 				<div class="row from-group">
 					<div class="col-12">
@@ -36,7 +37,7 @@
 				<div class="row">
 			    	<div class="col-4">
 				  		<div class="form-group">
-				    		<label for="idModulo">Nº Módulo (*)</label>
+				    		<label for="idModulo">Nº M&oacute;dulo (*)</label>
  	                		<select 
  	                			id="idModulo" 
  	                			name="idModulo" 
@@ -80,7 +81,7 @@
 				<div class="row">
 			    	<div class="col-4">
 				  		<div class="form-group">
-				    		<label for="fechaInstalacion">Fecha de Instalación</label>
+				    		<label for="fechaInstalacion">Fecha de Instalaci&oacute;n</label>
 						    <input 
 						    	type="text"  
 						    	id="fechaInstalacion" 
@@ -102,11 +103,23 @@
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGncDto.fechaCertificacionFabricacion}" />">
 						  </div>
 			    	</div>
+			    	<div class="col-4">
+				  		<div class="form-group">
+				    		<label for="nombreFabricante">Nombre del Fabricante</label>
+						    <input 
+						    	type="text"  
+						    	id="nombreFabricante"
+						    	name="nombreFabricante"
+		  					   	class="form-control"
+								maxlength=150
+		  					   	value="${cilindroGncDto.nombreFabricante}">
+						  </div>
+			    	</div>
 				</div>
 				<div class="row">
 					<div class="col-12">
 						<div class="form-group">
-							<label for="idPaisFabricacion">País de procedencia o fabricación</label>
+							<label for="idPaisFabricacion">Pa&iacute;s de procedencia o fabricaci&oacute;n</label>
 							<select
 									id="idPaisFabricacion"
 									name="idPaisFabricacion"
@@ -169,6 +182,7 @@
 						    	id="empresaCertificadora" 
 						    	name="empresaCertificadora"
 		  					   	class="form-control"
+		  					   	maxlength="150"
 								value="${cilindroGncDto.empresaCertificadora}">
 						  </div>
 			    	</div>
@@ -180,6 +194,7 @@
 						    	id="normaDisenio"
 						    	name="normaDisenio"
 		  					   	class="form-control"
+		  					   	maxlength="150"
 		  					   	value="${cilindroGncDto.normaDisenio}">
 						  </div>
 			    	</div>				
@@ -198,6 +213,7 @@
 						    	id="empresaCertificadoraReprueba"
 						    	name="empresaCertificadoraReprueba"
 		  					   	class="form-control"
+		  					   	maxlength="150"
 		  					   	value="${cilindroGncDto.empresaCertificadoraReprueba}">
 				  		</div>
 					</div>

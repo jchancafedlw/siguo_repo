@@ -59,7 +59,7 @@ var cilindroGnv = {
 			colModel: colModel,
 			height: "auto",
 			viewrecords: true,
-			caption: "Listado de Cilindro de GNV",
+			caption: "Listado de Cilindro de GNV-C",
 			jsonReader: {
 				root: "filas",
 				page: "pagina",
@@ -112,7 +112,7 @@ var cilindroGnv = {
 	   });
 	},
 	abrirDialogModulo: function() {
-		var titleDialog = "Módulo de GNV"
+		var titleDialog = "Módulo de GNV-C"
 		var data = {};
 		$.ajax({
 			url:baseURL + "pages/cilindroGnv/abrirModuloCilindroGnv",
@@ -142,7 +142,7 @@ var cilindroGnv = {
 		});
 	},
 	abrirDialogMantenimiento: function(accion, rowId, gridId) {
-		var tipoAlmacenamiento = "Cilindro de GNV";
+		var tipoAlmacenamiento = "Cilindro de GNV-C";
 		var titleDialog;
 		var url = baseURL + "pages/cilindroGnv/abrirMantenimientoCilindroGnv";
 		var row = $("#" + gridId).jqGrid("getRowData", rowId);

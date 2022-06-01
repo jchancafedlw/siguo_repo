@@ -1,14 +1,15 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.CilindroGncDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGncModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.domain.*;
+import gob.osinergmin.siguoweb.dto.CilindroGncDTO;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,17 +22,16 @@ public class CilindroGncBuilder {
             List<PghCilindroGnc> pghCilindroGncLst, List<PghCilindroGncModulo> pghCilindroGncModuloLst) {
         List<CilindroGncDTO> cilindroGncDtoLst = new ArrayList<CilindroGncDTO>();
         try {
-            int moduloCount = 1;
             for (PghCilindroGncModulo pghCilindroGncModulo : pghCilindroGncModuloLst) {
+            	int numeroModulo = pghCilindroGncModulo.getNumero() == null ? 0: pghCilindroGncModulo.getNumero().intValue();
                 for (PghCilindroGnc pghCilindroGnc : pghCilindroGncLst) {
                     if (pghCilindroGncModulo.getIdModulo() == pghCilindroGnc.getIdModulo().getIdModulo()) {
                         CilindroGncDTO cilindroGncDto = new CilindroGncDTO();
                         cilindroGncDto = getCilindroGncDto(pghCilindroGnc);
-                        cilindroGncDto.setModuloFmt("Módulo " + String.format("%03d", moduloCount));
+                        cilindroGncDto.setModuloFmt("M\u00F3dulo " + String.format("%03d", numeroModulo));
                         cilindroGncDtoLst.add(cilindroGncDto);
                     }
                 }
-                moduloCount++;
             }
         }catch(Exception ex) {
             LOG.error("Error - CilindroGncBuilder - getCilindroGncDtoLst", ex);
@@ -55,6 +55,9 @@ public class CilindroGncBuilder {
                 UnidadSupervisadaDTO unidadSupervisadaDTO = new UnidadSupervisadaDTO();
                 unidadSupervisadaDTO.setIdUnidadSupervisada(pghCilindroGnc.getIdUnidadSupervisada().getIdUnidadSupervisada());
                 cilindroGncDto.setIdUnidadSupervisada(unidadSupervisadaDTO);
+            }
+            if (pghCilindroGnc.getNumero() != null) {
+            	cilindroGncDto.setNumero(pghCilindroGnc.getNumero());
             }
             if (pghCilindroGnc.getNumeroSerie() != null) {
                 cilindroGncDto.setNumeroSerie(pghCilindroGnc.getNumeroSerie());
@@ -130,6 +133,7 @@ public class CilindroGncBuilder {
                 maestroColumnaDto06.setDominio(pghCilindroGnc.getIdPaisFabricacion().getDominio());
                 cilindroGncDto.setIdPaisFabricacion(maestroColumnaDto06);
             }
+            cilindroGncDto.setNombreFabricante(pghCilindroGnc.getNombreFabricante());
             if (pghCilindroGnc.getFechaProximaReprueba() != null) {
                 cilindroGncDto.setFechaProximaReprueba(pghCilindroGnc.getFechaProximaReprueba());
             }
@@ -158,6 +162,7 @@ public class CilindroGncBuilder {
                     new PghCilindroGncModulo(cilindroGncDto.getIdModulo().getIdModulo()));
             pghCilindroGnc.setIdUnidadSupervisada(
                     new MdiUnidadSupervisada(cilindroGncDto.getIdUnidadSupervisada().getIdUnidadSupervisada()));
+            pghCilindroGnc.setNumero(cilindroGncDto.getNumero());
             pghCilindroGnc.setNumeroSerie(cilindroGncDto.getNumeroSerie().toUpperCase());
             pghCilindroGnc.setEstado(cilindroGncDto.getEstado());
             if (cilindroGncDto.getIdTipoEstado().getIdMaestroColumna() != null) {
@@ -169,6 +174,7 @@ public class CilindroGncBuilder {
             if(cilindroGncDto.getFechaCertificacionFabricacion() != null){
             	pghCilindroGnc.setFechaCertificacionFabricacion(cilindroGncDto.getFechaCertificacionFabricacion());
             }
+            pghCilindroGnc.setNombreFabricante(cilindroGncDto.getNombreFabricante());
             if (cilindroGncDto.getIdPaisFabricacion().getIdMaestroColumna() != null) {
                 pghCilindroGnc.setIdPaisFabricacion(
                         new MdiMaestroColumna(cilindroGncDto.getIdPaisFabricacion().getIdMaestroColumna()));
@@ -195,5 +201,16 @@ public class CilindroGncBuilder {
             pghCilindroGnc.setIdUnidadPresionReprueba(cilindroGncDto.getIdUnidadPresionReprueba());
         }
         return pghCilindroGnc;
+    }
+    
+    public static PghCilindroGncTmp getPghCilindroGncTemp(PghCilindroGnc domain) {
+    	PghCilindroGncTmp result = new PghCilindroGncTmp();
+    	BeanUtils.copyProperties(domain, result);
+    	return result;
+    }
+    
+    public static PghCilindroGncTmp refreshPghCilindroGncTemp(PghCilindroGncTmp target, PghCilindroGnc domain) {
+    	BeanUtils.copyProperties(domain, target, new String[]{"usuarioCreacion", "fechaCreacion", "terminalCreacion", "usuarioActualizacion", "fechaActualizacion", "terminalActualizacion"});
+    	return target;
     }
 }

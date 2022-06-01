@@ -42,12 +42,14 @@
 		<div id="menuCircular_steps" class="center stepsClass">		
 			<ul id="menuCircular">
 				<c:forEach items="${listaComponenteSeccion}" var="comp" varStatus="status">
+					<c:if test="${comp.ordenComponente != 9 and comp.ordenComponente != 10 and comp.ordenComponente != 11}">
 					<li id="liItems${comp.idModulo.idModulo}" style="display: block;" class="${status.index eq 0 ? 'active' : ((tipo eq 'IN') ? 'disabled' : '')}">																
 						<a id="modulo_${comp.idModulo.idModulo}" href='#' onClick="componenteSeccion.obtenerSecciones('liItems${comp.idModulo.idModulo}', ${comp.idModulo.idModulo})" style="text-decoration:none;width:100px;">
 							<img src="${comp.idModulo.ruta}" width="60" height="60"/>
 							${comp.idModulo.descripcion} 
 						</a>
 					</li>
+					</c:if>
 					<jsp:include page="${mxa.rutaModulo}"/>
 		  		</c:forEach>
 	  		</ul>

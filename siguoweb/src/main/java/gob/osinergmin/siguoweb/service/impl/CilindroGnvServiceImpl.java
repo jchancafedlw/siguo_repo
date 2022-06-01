@@ -1,7 +1,5 @@
 package gob.osinergmin.siguoweb.service.impl;
 
-
-import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
@@ -11,6 +9,7 @@ import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnv;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnvModulo;
 import gob.osinergmin.siguoweb.domain.builder.CilindroGnvBuilder;
+import gob.osinergmin.siguoweb.dto.CilindroGnvDTO;
 import gob.osinergmin.siguoweb.service.CilindroGnvModuloService;
 import gob.osinergmin.siguoweb.service.CilindroGnvService;
 import gob.osinergmin.siguoweb.service.CrudService;
@@ -98,6 +97,7 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
             PghCilindroGnv pghCilindroGnv = CilindroGnvBuilder.getPghCilindroGnv(cilindroGnvDto);
             pghCilindroGnv.setDatosAuditoria(usuarioDto);
             pghCilindroGnv.setEstado(Constantes.CONSTANTE_ACTIVO);
+            pghCilindroGnv.setNumero(obtenerNuevoNumero(cilindroGnvDto.getIdUnidadSupervisada().getIdUnidadSupervisada()));
 
             List<MaestroColumnaDTO> tipoEstadoCilGnvOperativoLst =
                     maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
@@ -167,4 +167,13 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
         }
         return resultado;
     }
+    
+	@Override
+	public BigInteger obtenerNuevoNumero(Long idUnidadSupervisada) {
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("idUnidadSupervisada", idUnidadSupervisada);
+        parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+
+		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGnv.getNuevoNumero", parameters);
+	}
 }

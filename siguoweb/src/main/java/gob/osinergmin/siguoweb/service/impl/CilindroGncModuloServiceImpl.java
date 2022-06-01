@@ -1,10 +1,10 @@
 package gob.osinergmin.siguoweb.service.impl;
 
-
 import gob.osinergmin.mdicommon.domain.dto.CilindroGncModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnc;
 import gob.osinergmin.siguoweb.domain.PghCilindroGncModulo;
+import gob.osinergmin.siguoweb.domain.PghCilindroGncModuloTemp;
 import gob.osinergmin.siguoweb.domain.builder.CilindroGncModuloBuilder;
 import gob.osinergmin.siguoweb.service.CilindroGncModuloService;
 import gob.osinergmin.siguoweb.service.CrudService;
@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import javax.inject.Inject;
+import javax.persistence.Query;
 
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -32,7 +33,7 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
     private CrudService crudService;
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public List<CilindroGncModuloDTO> getAll(Long idUnidadSupervisada) {
         List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = new ArrayList<CilindroGncModuloDTO>();
         try {
@@ -51,15 +52,15 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
     }
 
     @Override
+    @Transactional(readOnly = true)
     public CilindroGncModuloDTO getById(Long idModulo) {
-        CilindroGncModuloDTO resultado = new CilindroGncModuloDTO();
+        CilindroGncModuloDTO resultado = null;
         try {
             Map<String, Object> parameters = new HashMap<String, Object>();
             parameters.put("idModulo", idModulo);
             parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
-            List<PghCilindroGnc> pghCilindroGncLst = new ArrayList<PghCilindroGnc>();
             PghCilindroGncModulo pghCilindroGncModulo = crudService.find(idModulo, PghCilindroGncModulo.class);
-            pghCilindroGncLst = crudService.findByNamedQuery("PghCilindroGnc.findByIdModulo", parameters);
+            List<PghCilindroGnc> pghCilindroGncLst = crudService.findByNamedQuery("PghCilindroGnc.findByIdModulo", parameters);
             resultado = CilindroGncModuloBuilder.getCilindroGncModuloDto(pghCilindroGncModulo, pghCilindroGncLst);
         } catch (Exception ex) {
             LOG.error("Error - getById CilindroGncModulo: " + ex.getMessage());
@@ -69,47 +70,73 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
 
     @Override
     @Transactional
-    public Map<String, Object> create(CilindroGncModuloDTO cilindroGncModuloDto, UsuarioDTO usuarioDto) {
-        LOG.info("BMC - CilindroGncModuloServiceImpl.java - create CilindroGncModulo - Inicio");
-        Map<String, Object> resultado = new HashMap<String, Object>();
-        try {
+    public void create(CilindroGncModuloDTO cilindroGncModuloDto, UsuarioDTO usuarioDto) {
+        LOG.info("BMC - CilindroGncModuloServiceImpl - create - Inicio");
+        
+    	if( cilindroGncModuloDto.getIdModulo() == null ){
+    		BigInteger numero = obtenerNuevoNumero(cilindroGncModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+    		cilindroGncModuloDto.setNumero(numero);
+    	}
+    	
             PghCilindroGncModulo pghCilindroGncModulo = CilindroGncModuloBuilder.getPghCilindroGncModulo(cilindroGncModuloDto);
+        pghCilindroGncModulo.setEstado(Constantes.CONSTANTE_ACTIVO);
             pghCilindroGncModulo.setDatosAuditoria(usuarioDto);
             crudService.create(pghCilindroGncModulo);
-            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
-        }catch(Exception ex) {
-            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE);
-            LOG.error("Error - create CilindroGncModulo",ex);
-        }
-        return resultado;
+       
+        PghCilindroGncModuloTemp pghCilindroGncModuloTemp = CilindroGncModuloBuilder.getPghCilindroGncModuloTemp(pghCilindroGncModulo);
+        pghCilindroGncModuloTemp.setIdItem((Long) crudService.findByNamedQuerySingleResult("PghCilindroGncModuloTemp.getNuevoItem"));
+        pghCilindroGncModuloTemp.setFlagFinalizado(Constantes.FLAG_REGISTRO_FINALIZADO);
+        pghCilindroGncModuloTemp.setFlagUltimaVersion(Constantes.FLAG_ULTIMA_VERSION);
+        pghCilindroGncModuloTemp.setFlagSincronizado(Constantes.FLAG_SINCRONIZADO_SI); 
+        crudService.create(pghCilindroGncModuloTemp);
+        
+        LOG.info("BMC - CilindroGncModuloServiceImpl - create - Fin");
     }
 
     @Override
     @Transactional
-    public Map<String, Object> delete(Long idModulo, UsuarioDTO usuarioDto) {
-        LOG.info("CilindroGncModuloServiceImpl - delete CilindroGncModulo - Inicio");
-        Map<String, Object> resultado = new HashMap<String, Object>();
-        try {
-            CilindroGncModuloDTO cilindroGncModuloDto = getById(idModulo);
-            if (!cilindroGncModuloDto.getNumeroCilindros().equals(BigInteger.valueOf(0))) {
-                resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-                resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE_CILINDROGNV);
-                return resultado;
+    public void delete(Long idModulo, UsuarioDTO usuarioDto) {
+        LOG.info("CilindroGncModuloServiceImpl - delete - Inicio");
+        
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("idModulo", idModulo);
+        List<PghCilindroGncModuloTemp> temporales = crudService.findByNamedQuery("PghCilindroGncModuloTemp.findByIdModulo", parameters);
+        for( PghCilindroGncModuloTemp temporal: temporales ){
+        	temporal.setDatosAuditoria(usuarioDto);
+        	temporal.setEstado(Constantes.CONSTANTE_INACTIVO);
+        	crudService.update(temporal);
             }
-            PghCilindroGncModulo pghCilindroGncModulo =
-                    crudService.find(idModulo, PghCilindroGncModulo.class);
+
+        PghCilindroGncModulo pghCilindroGncModulo = crudService.find(idModulo, PghCilindroGncModulo.class);
             pghCilindroGncModulo.setDatosAuditoria(usuarioDto);
             pghCilindroGncModulo.setEstado(Constantes.CONSTANTE_INACTIVO);
             crudService.update(pghCilindroGncModulo);
-            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
-            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
-        }catch(Exception ex){
-            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-            resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
-            LOG.error("Error - delete CilindroGncModulo", ex);
+
+        LOG.info("CilindroGncModuloServiceImpl - delete - Inicio");
         }
-        return resultado;
+
+	@Override
+	@Transactional(readOnly = true)
+	public BigInteger obtenerNuevoNumero(Long idUnidadSupervisada) {
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("idUnidadSupervisada", idUnidadSupervisada);
+        parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
+
+		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGncModulo.getNuevoNumero", parameters);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public boolean existeModuloVacio(Long idUnidadSupervisada) {
+		boolean result = false;
+		
+		List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = getAll(idUnidadSupervisada);
+		for(CilindroGncModuloDTO cilindroGncModuloDTO : cilindroGncModuloDtoLst){
+			if(cilindroGncModuloDTO.getNumeroCilindros().longValue() == 0){
+				result = true;
+				break;
+			}
+		}
+		return result;
     }
 }

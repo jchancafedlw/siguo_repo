@@ -637,6 +637,7 @@ var busquedaUnidadSupervisada = ( function(){
 		$("#busquedaSimpleUnidadSuperisada select").each(function( index ) {
 			  $(this).val("");
 			  $(this).trigger("change");
+			  
 		});
 		
 		//------
@@ -672,21 +673,27 @@ var busquedaUnidadSupervisada = ( function(){
 		
 	}	
 	function limpiarAvanzado(){
+		
 		$("#busquedaAvanzadaUnidadSuperisada input[type=text]").each(function( index ) {
 			  $(this).val("");
+			 
 		});
 		$("#busquedaAvanzadaUnidadSuperisada select").each(function( index ) {
 			  $(this).val("-1");
+			  
 		});
 	}	
 	
 	
 	function botonesLimpiar(){
 		$("#btnLimpiar").click(function(){
+			$("#txtIdActivP1").val("");
 			limpiarSimple();
+			 
 		}); 
 		$("#btnBusquedaAvanzadaLimpiar").click(function(){
 			limpiarAvanzado();			
+			 
 		});
 	}	
 	
@@ -950,8 +957,12 @@ var busquedaUnidadSupervisada = ( function(){
 
 	function botonesBuscar(){
 				
+				
 		$("#btnBusquedaNormal").click(function(){
 			
+	
+	 
+							
 			var filtrosMdiws = 0;
             var filtrosSiguo = 0;		
 			var cont_1 = 0;
@@ -1477,6 +1488,8 @@ var busquedaUnidadSupervisada = ( function(){
 	    // REQF-001 - BITMINDS - Fin
 	    var nombreGrid="UnidadesSupervisadas";
 	    var url = baseURL +path+ ruta;
+	     
+	    
 	    $("#gridContenedor"+nombreGrid).html("");
         var grid = $("<table>", {
             "id": "grid"+nombreGrid

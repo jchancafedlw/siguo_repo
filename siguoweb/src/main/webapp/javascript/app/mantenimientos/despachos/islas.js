@@ -1300,7 +1300,8 @@ var mantenimientoProductoDetalleIsla = {
 				datatype: "json",
 	            postData: {  
 	            	 nombreLargo : $('#idNombreLargo').val(),
-	            	 nombreCorto : $('#idNombreCorto').val()
+	            	 nombreCorto : $('#idNombreCorto').val(),
+	            	 idUnidadSupervisada : $("#IdUnidadSupervisada").val()
 	            },
 	            hidegrid: false,
 	            rowNum: 5,

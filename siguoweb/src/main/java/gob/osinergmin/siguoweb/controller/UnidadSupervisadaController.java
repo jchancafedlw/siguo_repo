@@ -37,18 +37,20 @@ import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.dto.filter.ActividadFilter;
 import gob.osinergmin.siguoweb.service.*;
+import gob.osinergmin.siguoweb.service.exception.MaestroColumnaException;
 import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
 import gob.osinergmin.siguoweb.service.exception.PersonalException;
 import gob.osinergmin.siguoweb.service.exception.UnidadOrganicaException;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
+import gob.osinergmin.siguoweb.util.UtilComunes;
 import gob.osinergmin.siguoweb.util_old.Constantes;
 
 import java.io.*;
-
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
+
 import javax.inject.Inject;
 import javax.servlet.ServletResponse;
 import javax.servlet.http.HttpServletRequest;
@@ -56,6 +58,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang.StringUtils;
 import org.apache.cxf.helpers.IOUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -64,6 +67,7 @@ import org.springframework.ui.Model;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.FileCopyUtils;
 import org.springframework.web.bind.annotation.*;
+
 import gob.osinergmin.mdicommon.remote.FichaTecnicaUnidadOperativaEndpoint;
 
 
@@ -111,6 +115,9 @@ public class UnidadSupervisadaController {
 	
 	@Inject
 	private ActividadServiceNeg actividadServiceNeg;
+	
+	@Inject
+	private TanqueGnlService tanqueGnlService;
 	
 	@RequestMapping(method = RequestMethod.GET)
 	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
@@ -519,7 +526,7 @@ public class UnidadSupervisadaController {
 //		    if(EstadoProcesoRH!=null){
 //		    	filtro.setEstadoHidrocarburo(EstadoProcesoRH.getIdMaestroColumna());
 //		    }
-		    
+
 		    String codigosActividad="";
 		    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(new OrgaActiModuSeccFilter());
 			for(OrgaActiModuSeccDTO registroOrga : listaComponentes){
@@ -534,6 +541,9 @@ public class UnidadSupervisadaController {
 			codigosActividad=codigosActividad.substring(0,codigosActividad.length() - 1);
 			filtro.setCodigosActividad(codigosActividad);
 		    
+	        if( filtro.getIdComponenteAlmacenamiento() != null ){
+	        	disclaimerBusquedaUnidadSupervisadaByComponente(filtro);
+	        }
 	
 		    if (!StringUtil.isEmpty(filtro.getNroITF())) {
 				log.info("Busqueda DetalleUnidadSupervisada");
@@ -578,7 +588,8 @@ public class UnidadSupervisadaController {
 				}
 	
 		    } else {
-				log.info("Busqueda buscarUnidadSupervisada");		
+				log.info("Busqueda buscarUnidadSupervisada");
+
 				listaUnidadSupervisada = unidadSupervisadaService.buscarUnidadSupervisada(filtro, auxiliar, request);
 				for (BusquedaUnidadSupervisadaViewDTO unidadSupervisadaDTO : listaUnidadSupervisada) {
 				    cadIdUnidadSupervisada += unidadSupervisadaDTO.getIdUnidadSupervisada() + ",";
@@ -588,9 +599,10 @@ public class UnidadSupervisadaController {
 				    filtro.setCadIdUnidadSupervisada(cadIdUnidadSupervisada.substring(0, cadIdUnidadSupervisada.length() - 1));
 				    listaPlacaDTO = unidadSupervisadaService.buscarPlacaxUnidadSupervisada(filtro);
 				}	
-		    }	
+		    }
+
 		    listaResultadoUnidadSupervisadaDTO = unidadSupervisadaService.obtenerDatosUnidadSupervisada(listaUnidadSupervisada, listaPlacaDTO);
-		    	  
+
 		    setListUnidadSupervisadaViewDTO(session, listaResultadoUnidadSupervisadaDTO);
 		    		  
 		    int total=0;
@@ -612,6 +624,26 @@ public class UnidadSupervisadaController {
 		}
 		return retorno;
     }
+	
+	private void disclaimerBusquedaUnidadSupervisadaByComponente(FiltroUnidadSupervisada filtro) throws MaestroColumnaException{
+	    MaestroColumnaViewDTO tipoAlmacenamiento = maestroColumnaService.buscarCodigo(gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA, filtro.getIdComponenteAlmacenamiento().toString());
+        if( tipoAlmacenamiento == null ){
+        	return;
+        }
+        
+        if( gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_GNL.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion()) ){
+    	    String criteria = "";
+    	    List<Long> unidadesSupervisadas = tanqueGnlService.obtenerUnidadesSupervisadasTanquesGnl();
+    	    for( Long idUnidadSupervisada: unidadesSupervisadas ){
+    	    	criteria += idUnidadSupervisada + ",";
+    	    }
+    	    
+    	    if( !criteria.isEmpty() ){
+    	    	criteria = criteria.substring(0, criteria.length() - 1);
+    	    }
+        	filtro.setCadIdUnidadSupervisada(criteria);
+        }
+	}
 
 //    @RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})
 //    /* OSINE_SFS-598 - RSIS 04 - Inicio */
@@ -1217,7 +1249,7 @@ public class UnidadSupervisadaController {
 				idActividad=actividad.getIdActividad();
 			}						
 			filtro.setFlagComponente(true);
-			
+
 			List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(filtro);
 					
 			model.addAttribute("listaComponenteSeccion", listaComponentes);		

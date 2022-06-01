@@ -1,9 +1,9 @@
 package gob.osinergmin.siguoweb.service.impl;
 
-import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
+/*import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.service.DatosTecnicosLocalService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
-
+*/
 import javax.inject.Inject;
 
 import org.junit.Test;

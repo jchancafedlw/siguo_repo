@@ -52,7 +52,7 @@ var cilindroGnvModulo = {
             colModel: colModel,
             height: "auto",
             viewrecords: true,
-            caption: "Listado de Modulos Cilindro de GNV",
+            caption: "Listado de Modulos Cilindro de GNV-C",
             jsonReader: {
                 root: "filas",
                 page: "pagina",

@@ -113,7 +113,7 @@ var cilindroGnc = {
 	},
 	abrirDialogModulo: function() {
 		var titleDialog = "Módulo de Gnc"
-		var data = {};
+		var data = { idActividad: $("#IdActividad").val() };
 		$.ajax({
 			url:baseURL + "pages/cilindroGnc/abrirModuloCilindroGnc",
 			type:'POST',
@@ -237,34 +237,11 @@ var cilindroGnc = {
             error:errorAjax
         });
     },
-    validarRegistroNuevoModulo: function() {
-    	var data = {
-    		idUnidadSupervisada: $('#IdUnidadSupervisada').val()
-    	};
-    	$.ajax({
-    	    url:baseURL + "pages/cilindroGnc/validarRegistroNuevoModulo",
-    	    type:'post',
-    	    async:false,
-    	    dataType:'json',
-    	    data: data,
-    	    beforeSend:muestraLoading,
-    	    success:function(data){
-    	          ocultaLoading();
-    	          if(data.resultado=="SUCCESS"){
-    	        	  cilindroGnc.abrirDialogModulo();
-    	          }else {
-    	             mensajeGrowl("error", data.mensaje, "");
-    	          }
-    	     },
-    	     error:errorAjax
-    	});
-    }
 }
 
 $(function(){
 	$('#btnNuevoModulo').click(function(){
 		cilindroGnc.abrirDialogModulo();
-		//cilindroGnc.validarRegistroNuevoModulo();
 	});
 	$('#btnNuevoCilindroGnc').click(function(){
 		cilindroGnc.abrirDialogMantenimiento('insertar', '', 'gridCilindroGnc');

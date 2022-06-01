@@ -5,7 +5,7 @@ import javax.validation.constraints.NotNull;
 import java.math.BigInteger;
 
 /**
- * @author Mateo Huancho Mariño
+ * @author Mateo Huancho Marinio
  */
 
 @Entity
@@ -18,7 +18,11 @@ import java.math.BigInteger;
         @NamedQuery(
                 name = "PghCilindroGncModulo.findByIdUnidadSupervisada",
                 query = "SELECT p FROM PghCilindroGncModulo p " +
-                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion")
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion"),
+        @NamedQuery(
+                name = "PghCilindroGncModulo.getNuevoNumero",
+                query = "SELECT nvl(max(p.numero), 0) + 1 FROM PghCilindroGncModulo p " +
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado")
 })
 
 public class PghCilindroGncModulo extends AuditoriaGNC {

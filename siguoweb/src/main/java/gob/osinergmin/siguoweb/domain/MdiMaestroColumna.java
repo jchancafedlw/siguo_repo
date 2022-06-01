@@ -37,6 +37,8 @@ import javax.xml.bind.annotation.XmlRootElement;
     @NamedQuery(name = "MdiMaestroColumna.findByAllDominioAplicacion", query = "SELECT m FROM MdiMaestroColumna m where m.aplicacion=:aplicacion and m.dominio=:dominio "),
     /* OSINE_SFS-598 - RSIS 21 - Fin */
     @NamedQuery(name = "MdiMaestroColumna.findByDominioAplicacion", query = "SELECT m FROM MdiMaestroColumna m where m.aplicacion=:aplicacion and m.dominio=:dominio and m.estado='1' "),
+    @NamedQuery(name = "MdiMaestroColumna.findByDominioAplicacionIdOrder", query = "SELECT m FROM MdiMaestroColumna m where m.aplicacion=:aplicacion and m.dominio=:dominio and m.estado='1' order by m.idMaestroColumna"),
+    @NamedQuery(name = "MdiMaestroColumna.findByDominioAplicacionActivity", query = "SELECT m FROM MdiMaestroColumna m where m.aplicacion=:aplicacion and m.dominio=:dominio and m.estado='1' and codigo='TCCGNV-01' "),
     @NamedQuery(name = "MdiMaestroColumna.findByIdMaestroColumna", query = "SELECT m FROM MdiMaestroColumna m where m.idMaestroColumna=:idMaestroColumna "),
     @NamedQuery(name = "MdiMaestroColumna.findByDominioAplicacionCodigo", query = "SELECT mc FROM MdiMaestroColumna mc " +
             "WHERE mc.dominio = :dominio " +

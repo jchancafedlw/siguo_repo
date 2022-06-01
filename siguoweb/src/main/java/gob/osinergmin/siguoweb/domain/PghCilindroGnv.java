@@ -25,7 +25,11 @@ import java.util.Date;
         @NamedQuery(
                 name = "PghCilindroGnv.findByIdModulo",
                 query = "SELECT p FROM PghCilindroGnv  p " +
-                        "WHERE p.idModulo.idModulo = :idModulo and p.estado = :estado order by p.fechaCreacion")
+                        "WHERE p.idModulo.idModulo = :idModulo and p.estado = :estado order by p.fechaCreacion"),
+        @NamedQuery(
+                name = "PghCilindroGnv.getNuevoNumero",
+                query = "SELECT nvl(max(p.numero), 0) + 1 FROM PghCilindroGnv p " +
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado")
 })
 
 public class PghCilindroGnv extends Auditoria {
@@ -89,6 +93,8 @@ public class PghCilindroGnv extends Auditoria {
     @Column(name = "FECHA_CERTIF_FABRIC")
     @Temporal(TemporalType.DATE)
     private Date fechaCertificacionFabricacion;
+    @Column(name = "NO_FABRICANTE")
+    private String nombreFabricante;
     @Column(name = "ID_UNIDAD_PRESION_REPRUEBA")
     private Long idUnidadPresionReprueba;
     
@@ -273,6 +279,14 @@ public class PghCilindroGnv extends Auditoria {
 
 	public void setIdUnidadPresionReprueba(Long idUnidadPresionReprueba) {
 		this.idUnidadPresionReprueba = idUnidadPresionReprueba;
+	}
+
+	public String getNombreFabricante() {
+		return nombreFabricante;
+	}
+
+	public void setNombreFabricante(String nombreFabricante) {
+		this.nombreFabricante = nombreFabricante;
 	}
 
 	@Override

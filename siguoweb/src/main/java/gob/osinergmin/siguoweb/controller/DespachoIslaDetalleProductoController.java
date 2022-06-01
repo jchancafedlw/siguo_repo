@@ -223,7 +223,7 @@ public class DespachoIslaDetalleProductoController {
     
 	
 	@RequestMapping(value="/buscarProducto", method= RequestMethod.POST)
-	public @ResponseBody Map<String, Object> buscarProducto(int rows, int page, HttpSession session, HttpServletRequest request , Model model, String nombreCorto, String nombreLargo) throws DetalleIslaProductoException{
+	public @ResponseBody Map<String, Object> buscarProducto(int rows, int page, HttpSession session, HttpServletRequest request , Model model, String nombreCorto, String nombreLargo,String idUnidadSupervisada) throws DetalleIslaProductoException{
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		ProductoFilter productoFilter = new ProductoFilter();
 		if(nombreCorto.equals("") || nombreCorto==null ){
@@ -234,16 +234,10 @@ public class DespachoIslaDetalleProductoController {
 		}
 		productoFilter.setNombreCorto(nombreCorto);
 		productoFilter.setNombreLargo(nombreLargo);
+		productoFilter.setDedicado(idUnidadSupervisada);
 		try {
-			List<ProductoDTO> listaProducto = productoService.buscarProducto(productoFilter);
-			if(listaProducto==null){
-				System.out.println("lista nula");
-			}
-			if(listaProducto!=null){
-				if(listaProducto.size()>0){
-					System.out.println("lista size " + listaProducto.size());
-				}
-			}
+			List<ProductoDTO> listaProducto = productoService.buscarProductosByCriteria(productoFilter);
+			
 			int indiceInicial = -1;
 			int indiceFinal = -1;
 			Long contador = (long) 0;
@@ -252,8 +246,8 @@ public class DespachoIslaDetalleProductoController {
 			}
 			Long numeroFilas = (contador / rows);
 			if ((contador % rows) > 0) {numeroFilas = numeroFilas + 1L;}
-			if(numeroFilas<page){page = numeroFilas.intValue();}
-            if(page == 0){rows = 0;}
+			if (numeroFilas<page){page = numeroFilas.intValue();}
+            if (page == 0){rows = 0;}
             indiceInicial = (page - 1) * rows;
             indiceFinal = indiceInicial + rows;
             

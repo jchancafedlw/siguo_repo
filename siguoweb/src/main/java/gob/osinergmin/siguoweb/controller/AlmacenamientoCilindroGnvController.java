@@ -1,10 +1,11 @@
 package gob.osinergmin.siguoweb.controller;
 
-import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
+import gob.osinergmin.siguoweb.dto.CilindroGnvDTO;
 import gob.osinergmin.siguoweb.service.CilindroGnvModuloService;
 import gob.osinergmin.siguoweb.service.CilindroGnvService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
@@ -71,11 +72,11 @@ public class AlmacenamientoCilindroGnvController {
 			int indiceInicial = (page - 1) * rows;
 			int indiceFinal = indiceInicial + rows;
 
-			Long numeroCilindroGnv = 0L;
-			for(CilindroGnvDTO cilindroGnvDTO : cilindroGnvDtoLst) {
-				numeroCilindroGnv++;
-				cilindroGnvDTO.setNumero(BigInteger.valueOf(numeroCilindroGnv.intValue()));
-			}
+//			Long numeroCilindroGnv = 0L;
+//			for(CilindroGnvDTO cilindroGnvDTO : cilindroGnvDtoLst) {
+//				numeroCilindroGnv++;
+//				cilindroGnvDTO.setNumero(BigInteger.valueOf(numeroCilindroGnv.intValue()));
+//			}
 
 			Long numeroFilas = (contador / rows);
 			if ((contador % rows) > 0) {
@@ -103,7 +104,10 @@ public class AlmacenamientoCilindroGnvController {
 	public String abrirModuloCilindroGnv (String accion, HttpSession sesion, Model model ) {
 		LOG.info("AlmacenamientoCilindroGnvController - abrirModuloCilindroGnv - Inicio");
 		
-		List<MaestroColumnaDTO> tipoCilindroLst = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNV,Constantes.APPLICACION);
+		ActividadViewDTO actividadDTO= (ActividadViewDTO)sesion.getAttribute("actividad");
+		String codigoActividad= actividadDTO.getCodigo();
+		
+		List<MaestroColumnaDTO> tipoCilindroLst = maestroColumnaServiceNeg.findByDominioAplicacionForActivity(Constantes.DOMINIO_TIPO_CILINDRO_CILGNV,Constantes.APPLICACION,codigoActividad);
 		if(tipoCilindroLst!=null && tipoCilindroLst.size()>0) {
 			model.addAttribute("tipoCilindroLst", tipoCilindroLst);
 		}
@@ -242,7 +246,7 @@ public class AlmacenamientoCilindroGnvController {
 			model.addAttribute("tipoResultadoLst", tipoResultadoLst);
 		
 		// Combo UM presion reprueba
-        String[] unidades = Constantes.UM_PRESION.split(",");
+        String[] unidades = Constantes.UM_PRESION_CILINDRO.split(",");
         List<UnidadMedidaDTO> listaUMPresionRep = new ArrayList <UnidadMedidaDTO>();
         
         for (int i = 0; i < unidades.length; i++) {
@@ -356,11 +360,19 @@ public class AlmacenamientoCilindroGnvController {
 	@RequestMapping(value = "/obtenerNumeroAniosSumarFechaProximaReprueba", method = RequestMethod.POST)
 	private @ResponseBody Integer obtenerNumeroAniosSumarFechaProximaReprueba(HttpSession session){
 		Integer cantidadAnios = null;
-		List<MaestroColumnaDTO> listaMaestroColumna = null;
+		List<MaestroColumnaDTO> listaMaestroColumna = null;		
+		ActividadViewDTO actividadDTO= (ActividadViewDTO)session.getAttribute("actividad");
+		String codigoActividad= actividadDTO.getCodigo();
+		
 		listaMaestroColumna = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_CANT_ANIOS_SUM_FEC_PROX_REPRUEBA, Constantes.APPLICACION);
 		if(listaMaestroColumna != null && listaMaestroColumna.size() > 0){
 			cantidadAnios = new Integer(listaMaestroColumna.get(0).getCodigo()).intValue();
 		}
+		
+		if(codigoActividad.equals("609") || codigoActividad.equals("652")) {
+			cantidadAnios=2;
+		}
+		
 		return cantidadAnios;
 	}
 	

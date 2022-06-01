@@ -33,7 +33,7 @@ public class SecureControlFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         /* INICIO HEADERS DE SEGURIDAD  */
-        logger.info("Inicio validación de Headers");
+        logger.debug("Inicio validación de Headers");
         HttpServletRequest req = (HttpServletRequest) request;
         HttpServletResponse res = (HttpServletResponse) response;
         Cookie[] allCookies = req.getCookies();
@@ -61,7 +61,7 @@ public class SecureControlFilter implements Filter {
         res.setHeader("X-XSS-Protection", "1; mode=block");
         res.setHeader("X-Content-Type-Options", "nosniff");        
         //res.setHeader("csrf-token", req.getSession().getId());
-        logger.info("Fin validación de Headers");
+        logger.debug("Fin validación de Headers");
         /* FIN HEADERS DE SEGURIDAD  */
         chain.doFilter(req, res);
     }

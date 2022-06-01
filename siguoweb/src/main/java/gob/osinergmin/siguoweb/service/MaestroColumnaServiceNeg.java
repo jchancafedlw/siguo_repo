@@ -22,6 +22,7 @@ import java.util.List;
 public interface MaestroColumnaServiceNeg {
     public List<MaestroColumnaDTO> findByDominioAplicacionCodigo(String dominio,String aplicacion,String codigo);
     public List<MaestroColumnaDTO> findByDominioAplicacion(String dominio,String aplicacion);
+    public List<MaestroColumnaDTO> findByDominioAplicacionForActivity(String dominio,String aplicacion,String codigo);
     /* OSINE_SFS-598 - RSIS 21 - Inicio */
     public List<MaestroColumnaDTO> findByAllDominioAplicacion(String dominio,String aplicacion);
     /* OSINE_SFS-598 - RSIS 21 - Fin */
@@ -35,5 +36,6 @@ public interface MaestroColumnaServiceNeg {
 	public MaestroColumnaDTO obtenerDatoGenerico(String aplicacion, String dominioDatosGenericos, String codigoDatoGenerico) throws Exception;
 	public List<GenericBeanDTO> listarDatosGenericosScopBean(String dominioDatosGenericos) throws Exception;
 	public MaestroColumnaDTO obtenerDatoGenericoScop(String dominioDatosGenericos, String codigoDatoGenerico) throws Exception;
+	List<MaestroColumnaDTO> findByDominioAplicacionIdOrder(String dominio,String aplicacion) throws Exception;
 	
 }

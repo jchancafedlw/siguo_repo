@@ -86,6 +86,27 @@ public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
     	return retorno;
     }
     
+    @Override
+    @Transactional(readOnly=true)
+    public List<MaestroColumnaDTO> findByDominioAplicacionForActivity(String dominio,String aplicacion,String codigo){
+        List<MaestroColumnaDTO>  retorno = null; 	
+    	try{
+    		List<MdiMaestroColumna> listaMaestroColumna = null;
+    		Map<String, Object> parameters = new HashMap<String, Object>();
+            parameters.put("dominio", dominio);
+            parameters.put("aplicacion", aplicacion);
+            if(codigo.equalsIgnoreCase("609") || codigo.equalsIgnoreCase("652")) {
+            	listaMaestroColumna = crudService.findByNamedQuery("MdiMaestroColumna.findByDominioAplicacion", parameters);	
+            }else {
+            	listaMaestroColumna = crudService.findByNamedQuery("MdiMaestroColumna.findByDominioAplicacionActivity", parameters);
+            }
+            retorno = MaestroColumnaBuilder.getMaestroColumnaDTOList(listaMaestroColumna);    		
+    	}catch(Exception ex){    		
+            LOG.info("error findByDominioAplicacion",ex);
+    	}    	    
+    	return retorno;
+    }
+    
     /* OSINE_SFS-598 - RSIS 21 - Inicio */
     @Override
     @Transactional(readOnly=true)
@@ -311,4 +332,20 @@ public class MaestroColumnaServiceNegImpl implements MaestroColumnaServiceNeg {
     	return maestroColumnaDTO;
     }
 	
+    @Override
+    @Transactional(readOnly=true)
+    public List<MaestroColumnaDTO> findByDominioAplicacionIdOrder(String dominio,String aplicacion){
+        List<MaestroColumnaDTO>  retorno = null; 	
+    	try{
+    		List<MdiMaestroColumna> listaMaestroColumna = null;
+    		Map<String, Object> parameters = new HashMap<String, Object>();
+            parameters.put("dominio", dominio);
+            parameters.put("aplicacion", aplicacion);
+            listaMaestroColumna = crudService.findByNamedQuery("MdiMaestroColumna.findByDominioAplicacionIdOrder", parameters);
+            retorno = MaestroColumnaBuilder.getMaestroColumnaDTOList(listaMaestroColumna);    		
+    	}catch(Exception ex){    		
+            LOG.info("error findByDominioAplicacion",ex);
+    	}    	    
+    	return retorno;
+    }
 }

@@ -27,6 +27,7 @@
 			<div class="container-fluid">
 				<div class="row">
 					<input type="hidden" id="idTipoMaterialSel" name="idTipoMaterialSel" value="${cilindroGnvDto.idTipoCilindro.idMaestroColumna}">
+					<input type="hidden" id="numeroCilindro" name="numeroCilindro" value="${cilindroGnvDto.numero}"/>
 				</div>
 				<div class="row from-group">
 					<div class="col-12">
@@ -100,6 +101,18 @@
 		  					   	class="form-control"
 								maxlength=4
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaCertificacionFabricacion}" />">
+						  </div>
+			    	</div>
+			    	<div class="col-4">
+				  		<div class="form-group">
+				    		<label for="nombreFabricante">Nombre del Fabricante</label>
+						    <input 
+						    	type="text"  
+						    	id="nombreFabricante"
+						    	name="nombreFabricante"
+		  					   	class="form-control"
+								maxlength=150
+		  					   	value="${cilindroGnvDto.nombreFabricante}">
 						  </div>
 			    	</div>
 				</div>

@@ -10,9 +10,11 @@ import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnc;
 import gob.osinergmin.siguoweb.domain.PghCilindroGncModulo;
+import gob.osinergmin.siguoweb.domain.PghCilindroGncModuloTemp;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -22,25 +24,25 @@ import java.util.List;
 public class CilindroGncModuloBuilder {
     private static final Logger LOG = LoggerFactory.getLogger(CilindroGncModuloBuilder.class);
 
-    public static List<CilindroGncModuloDTO> getCilindroGncModuloDtoLst(
-            List<PghCilindroGncModulo> pghCilindroGncModuloLst, List<PghCilindroGnc> pghCilindroGncLst) {
+    public static List<CilindroGncModuloDTO> getCilindroGncModuloDtoLst(List<PghCilindroGncModulo> pghCilindroGncModuloLst, List<PghCilindroGnc> pghCilindroGncLst) {
         List<CilindroGncModuloDTO> cilindroGncModuloDtoLst = new ArrayList<CilindroGncModuloDTO>();
-        int moduloCount = 1;
         try {
             for (PghCilindroGncModulo pghCilindroGncModulo : pghCilindroGncModuloLst) {
 
+            	int numeroModulo = pghCilindroGncModulo.getNumero() == null ? 0: pghCilindroGncModulo.getNumero().intValue();
+            	
                 CilindroGncModuloDTO cilindroGncModuloDto = new CilindroGncModuloDTO();
                 cilindroGncModuloDto = getCilindroGncModuloDto(pghCilindroGncModulo, null);
-
-                cilindroGncModuloDto.setNumeroFmt("Módulo " + String.format("%03d", moduloCount));
-                moduloCount++;
+                cilindroGncModuloDto.setNumeroFmt("M\u00F3dulo " + String.format("%03d", numeroModulo));
 
                 BigInteger numeroCilindros = BigInteger.valueOf(0);
                 BigDecimal capacidadTotal = BigDecimal.valueOf(0);
                 for (PghCilindroGnc pghCilindroGnc : pghCilindroGncLst) {
                     if (pghCilindroGnc.getIdModulo().getIdModulo() == pghCilindroGncModulo.getIdModulo()) {
                         numeroCilindros = numeroCilindros.add(BigInteger.valueOf(1));
-                        capacidadTotal = capacidadTotal.add(pghCilindroGnc.getCapacidad());
+                        if( pghCilindroGnc.getCapacidad() != null ){
+                            capacidadTotal = capacidadTotal.add(pghCilindroGnc.getCapacidad());	
+                        }
                     }
                 }
                 cilindroGncModuloDto.setNumeroCilindros(numeroCilindros);
@@ -76,7 +78,7 @@ public class CilindroGncModuloBuilder {
             maestroColumnaDto.setDescripcion(pghCilindroGncModulo.getIdTipoCilindro().getDescripcion());
             maestroColumnaDto.setDominio(pghCilindroGncModulo.getIdTipoCilindro().getDominio());
             cilindroGncModuloDto.setIdTipoCilindro(maestroColumnaDto);
-
+            cilindroGncModuloDto.setNumero(pghCilindroGncModulo.getNumero());
             cilindroGncModuloDto.setEstado(pghCilindroGncModulo.getEstado());
 
             if (pghCilindroGncLst != null) {
@@ -84,7 +86,9 @@ public class CilindroGncModuloBuilder {
                 BigDecimal capacidadTotal = BigDecimal.valueOf(0);
                 for (PghCilindroGnc pghCilindroGnc : pghCilindroGncLst) {
                     numeroCilindros = numeroCilindros.add(BigInteger.valueOf(1));
+                    if( pghCilindroGnc.getCapacidad() != null ){
                     capacidadTotal = capacidadTotal.add(pghCilindroGnc.getCapacidad());
+                }
                 }
                 cilindroGncModuloDto.setNumeroCilindros(numeroCilindros);
                 cilindroGncModuloDto.setCapacidadTotal(capacidadTotal);
@@ -108,5 +112,22 @@ public class CilindroGncModuloBuilder {
             pghCilindroGncModulo.setEstado(cilindroGncModuloDTO.getEstado());
         }
         return pghCilindroGncModulo;
+    }
+    
+    public static PghCilindroGncModuloTemp getPghCilindroGncModuloTemp(PghCilindroGncModulo domain) {
+    	PghCilindroGncModuloTemp result = new PghCilindroGncModuloTemp();
+    	result.setIdModulo(domain.getIdModulo());
+    	result.setIdUnidadSupervisada(domain.getIdUnidadSupervisada().getIdUnidadSupervisada());
+    	result.setIdActividad(domain.getIdActividad().getIdActividad());
+    	result.setNumero(domain.getNumero());
+    	result.setIdTipocilindro(domain.getIdTipoCilindro().getIdMaestroColumna());
+    	result.setEstado(domain.getEstado());
+    	result.setUsuarioCreacion(domain.getUsuarioCreacion());
+    	result.setFechaCreacion(domain.getFechaCreacion());
+    	result.setTerminalCreacion(domain.getTerminalCreacion());
+    	result.setUsuarioActualizacion(domain.getUsuarioActualizacion());
+    	result.setFechaActualizacion(domain.getFechaActualizacion());
+    	result.setTerminalActualizacion(domain.getTerminalActualizacion());
+        return result;
     }
 }

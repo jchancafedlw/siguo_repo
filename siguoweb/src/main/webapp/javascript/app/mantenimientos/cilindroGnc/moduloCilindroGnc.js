@@ -101,7 +101,8 @@ var cilindroGncModulo = {
                     accion: accion,
                     "idUnidadSupervisada.idUnidadSupervisada": $("#IdUnidadSupervisada").val(),
                     "idActividad.idActividad": $("#IdActividad").val(),
-                    "idTipoCilindro.idMaestroColumna": $("#idTipoCilindroModulo").val()
+                    "idTipoCilindro.idMaestroColumna": $("#idTipoCilindroModulo").val(),
+                    numero: $('#numeroModulo').val()
             };
         	
         	$.ajax({

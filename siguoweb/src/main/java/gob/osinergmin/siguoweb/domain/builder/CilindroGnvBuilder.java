@@ -1,11 +1,11 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.CilindroGnvDTO;
 import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.domain.*;
+import gob.osinergmin.siguoweb.dto.CilindroGnvDTO;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,17 +21,16 @@ public class CilindroGnvBuilder {
             List<PghCilindroGnv> pghCilindroGnvLst, List<PghCilindroGnvModulo> pghCilindroGnvModuloLst) {
         List<CilindroGnvDTO> cilindroGnvDtoLst = new ArrayList<CilindroGnvDTO>();
         try {
-            int moduloCount = 1;
             for (PghCilindroGnvModulo pghCilindroGnvModulo : pghCilindroGnvModuloLst) {
+            	int numeroModulo = pghCilindroGnvModulo.getNumero() == null ? 0: pghCilindroGnvModulo.getNumero().intValue();
                 for (PghCilindroGnv pghCilindroGnv : pghCilindroGnvLst) {
                     if (pghCilindroGnvModulo.getIdModulo() == pghCilindroGnv.getIdModulo().getIdModulo()) {
                         CilindroGnvDTO cilindroGnvDto = new CilindroGnvDTO();
                         cilindroGnvDto = getCilindroGnvDto(pghCilindroGnv);
-                        cilindroGnvDto.setModuloFmt("Módulo " + String.format("%03d", moduloCount));
+                        cilindroGnvDto.setModuloFmt("M\u00F3dulo " + String.format("%03d", numeroModulo));
                         cilindroGnvDtoLst.add(cilindroGnvDto);
                     }
                 }
-                moduloCount++;
             }
         }catch(Exception ex) {
             LOG.error("Error - CilindroGnvBuilder - getCilindroGnvDtoLst", ex);
@@ -55,6 +54,9 @@ public class CilindroGnvBuilder {
                 UnidadSupervisadaDTO unidadSupervisadaDTO = new UnidadSupervisadaDTO();
                 unidadSupervisadaDTO.setIdUnidadSupervisada(pghCilindroGnv.getIdUnidadSupervisada().getIdUnidadSupervisada());
                 cilindroGnvDto.setIdUnidadSupervisada(unidadSupervisadaDTO);
+            }
+            if (pghCilindroGnv.getNumero() != null) {
+                cilindroGnvDto.setNumero(pghCilindroGnv.getNumero());
             }
             if (pghCilindroGnv.getNumeroSerie() != null) {
                 cilindroGnvDto.setNumeroSerie(pghCilindroGnv.getNumeroSerie());
@@ -140,6 +142,7 @@ public class CilindroGnvBuilder {
             if(pghCilindroGnv.getFechaCertificacionFabricacion() != null){
             	cilindroGnvDto.setFechaCertificacionFabricacion(pghCilindroGnv.getFechaCertificacionFabricacion());
             }
+            cilindroGnvDto.setNombreFabricante(pghCilindroGnv.getNombreFabricante());
             if(pghCilindroGnv.getIdUnidadPresionReprueba() != null){
             	cilindroGnvDto.setIdUnidadPresionReprueba(pghCilindroGnv.getIdUnidadPresionReprueba());
             }
@@ -158,6 +161,7 @@ public class CilindroGnvBuilder {
                     new PghCilindroGnvModulo(cilindroGnvDto.getIdModulo().getIdModulo()));
             pghCilindroGnv.setIdUnidadSupervisada(
                     new MdiUnidadSupervisada(cilindroGnvDto.getIdUnidadSupervisada().getIdUnidadSupervisada()));
+            pghCilindroGnv.setNumero(cilindroGnvDto.getNumero());
             pghCilindroGnv.setNumeroSerie(cilindroGnvDto.getNumeroSerie().toUpperCase());
             pghCilindroGnv.setEstado(cilindroGnvDto.getEstado());
             if (cilindroGnvDto.getIdTipoEstado().getIdMaestroColumna() != null) {
@@ -169,6 +173,9 @@ public class CilindroGnvBuilder {
             if(cilindroGnvDto.getFechaCertificacionFabricacion() != null){
             	pghCilindroGnv.setFechaCertificacionFabricacion(cilindroGnvDto.getFechaCertificacionFabricacion());
             }
+            
+            pghCilindroGnv.setNombreFabricante(cilindroGnvDto.getNombreFabricante());
+            
             if (cilindroGnvDto.getIdPaisFabricacion().getIdMaestroColumna() != null) {
                 pghCilindroGnv.setIdPaisFabricacion(
                         new MdiMaestroColumna(cilindroGnvDto.getIdPaisFabricacion().getIdMaestroColumna()));

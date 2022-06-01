@@ -873,3 +873,29 @@ background-image: url('../images/list-remove.png');
     	transform: rotate(360deg);
   }
 }
+
+
+.ft{
+   display: block;
+   font-weight: 800;
+   font-size: 13px;
+   margin-top: 20px;
+}
+.fs{
+    margin-top: 5px;
+}
+ 
+.fcl label{
+    max-width: 90% !important;
+    font-weight: normal !important;
+}
+.fco{
+	border: 2px solid #002c53;
+    padding: 8px;
+    border-radius: 4px;
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+}
+.dialogComunConf button{
+    margin-right: 5px;
+}

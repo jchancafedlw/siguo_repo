@@ -24,6 +24,7 @@ import javax.servlet.http.HttpServletRequest;
 public class Constantes {
 	
 	public static final String CONSTANTE_ESTADO_ACTIVO = "1";
+	public static final String CONSTANTE_ESTADO_INACTIVO = "0";
 	
 	/* OSINE_SFS-598 - RSIS 02 - Inicio */
 	public static String fecha;
@@ -258,6 +259,13 @@ public class Constantes {
     public static final String CODIGO_CANT_MAX_CIL_X_MOD_CILGNV = "CMCCGNV";
     // REQF-005 - BITMINDS - Fin
     
+    public static final String DOMINIO_TIPO_ESTADO_CILGNC = "TIPO_ESTADO_CILGNC";
+    public static final String CODIGO_TIPO_ESTADO_CILGNC_OPERATIVO = "TECGNC-01";
+    public static final String DOMINIO_TIPO_RES_RPRB_CILGNC = "TIPO_RES_RPRB_CILGNC";
+    public static final String DOMINIO_TIPO_CILINDRO_CILGNC = "TIPO_CILINDRO_CILGNC";
+    public static final String DOMINIO_TIPO_MATERIAL_CILGNC = "TIPO_MATERIAL_CILGNC";
+    
+    
     // REQF-001 - TECHERA - Inicio
 //    public static final String DOMINIO_TIPO_MATERIAL_CILGNC = "TIPO_MATERIAL_CILGNC";
 //    public static final String DOMINIO_TIPO_CILINDRO_CILGNC = "TIPO_CILINDRO_CILGNC";
@@ -362,6 +370,7 @@ public class Constantes {
 	public static final Long VALOR_CANT_MAXIMA_REG_RACK_TEMP = new Long(3);
 	public static final String CODIGO_TINS01 = "TINS01";
 	public static final String UM_PRESION="PSI";
+	public static final String UM_PRESION_CILINDRO="PSI,MPA,BAR";
 	public static final Integer CANTIDAD_ANIOS_SUMAR = new Integer(5);
 	public static final String DOMINIO_RAN_CAP_TOT_TANQ_GLP = "RAN_CAP_TOT_TANQ_GLP";
 	public static final String DOMINIO_ORG_INS_ACR_INACAL = "ORG_INS_ACR_INACAL";
@@ -660,4 +669,29 @@ public class Constantes {
   	public static final String CODIGO_ESTADO_CAUSAL_BLOQUEO_CAPACIDAD_COMPRA_UO_ACTIVA = "A";
   	public static final String CODIGO_ESTADO_CAUSAL_BLOQUEO_CAPACIDAD_COMPRA_UO_SUBSANADA = "S";
   	
+  	
+  	public static final String DOMINIO_TIPO_TANQUE_ESTACIONARIO_GNL = "TIPO_TANQUE_EST_GNL";
+  	public static final String DOMINIO_TIPO_INST_TANQUE_GNL = "TIPO_INST_TANQUE_GNL";
+  	public static final String DOMINIO_TIPO_CAB_TANQUE_GNL = "TIPO_CAB_TANQUE_GNL";
+  	public static final String DOMINIO_TIPO_MAT_TANQUE_GNL = "TIPO_MAT_TANQUE_GNL";
+  	public static final String DOMINIO_TIPO_CERT_TANQUE_GNL = "TIPO_CERT_TANQUE_GNL";
+  	public static final String DOMINIO_EQUIP_TANQUE_EST_GNL = "EQUIP_TANQUE_EST_GNL";
+  	public static final String DOMINIO_EQUIP_TANQUE_MOV_GNL = "EQUIP_TANQUE_MOV_GNL";
+  	
+  	public static final String DOMINIO_EQUIP_TANQUE_EST_GNL_B = "EQUIP_TANQUE_EST_GNL";
+  	public static final String DOMINIO_EQUIP_TANQUE_MOV_GNL_B = "EQUIP_TANQUE_MOV_GNL";
+  	
+  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_GNL = "TANQUES DE GNL";
+  	
+  	public static final String TIPO_TANQUE_ESTACIONARIO_GNL = "EST";
+  	public static final String TIPO_TANQUE_MOVIL_GNL = "MOV";
+  	
+  	
+  	public static final String CODIGO_ACTIVIDAD_VEHICULO_TRANS_GNV = "609";
+  	public static final String CODIGO_ACTIVIDAD_UNIDAD_MOVIL_GNC = "652";
+  	
+  	public static final String TIPO_CILINDRO_GNC_TIPO_1 = "TCCGNC-01";
+  	public static final Integer FLAG_REGISTRO_FINALIZADO = 1;
+  	public static final String FLAG_ULTIMA_VERSION = "1";
+  	public static final String FLAG_SINCRONIZADO_SI = "1";
 }

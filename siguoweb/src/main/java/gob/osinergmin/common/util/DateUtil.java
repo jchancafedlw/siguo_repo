@@ -9,6 +9,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.GregorianCalendar;
 
+import org.apache.commons.lang.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -485,4 +486,20 @@ public final class DateUtil {
     public static int numberOfDaysDate ( Calendar c ) {
 	return c.getActualMaximum(5);
     }
+    
+	public static Date stringToDate(String fecha) {
+		try {
+			if( StringUtils.isBlank(fecha) ){
+				return null;
+			}
+
+			GregorianCalendar gc = new GregorianCalendar();
+			SimpleDateFormat df = new SimpleDateFormat(DD_MM_YYYY);
+			gc.setTime(df.parse(fecha));
+			return gc.getTime();
+		} catch (ParseException ex) {
+			return null;
+		}
+
+	}
 }

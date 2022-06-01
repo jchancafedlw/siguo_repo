@@ -34,5 +34,9 @@ public interface ProductoService {
    /* OSINE_SFS-598 - RSIS 17 - Fin */
 	
 	public List<GenericBeanDTO> listarProductosBean(String estadoProducto) throws Exception;
+	
+	
+	public List<ProductoDTO> buscarProductoUnidadSupervisada(Long idUnidadSupervisada);
+	public List<ProductoDTO> buscarProductosByCriteria(ProductoFilter criteria);
 
 }

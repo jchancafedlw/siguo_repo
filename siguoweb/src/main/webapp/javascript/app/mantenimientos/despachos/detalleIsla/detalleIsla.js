@@ -16,4 +16,29 @@ $(function() {
 		mantenimientoDetalleIsla.validarGuardarDetalleIsla("agregardetalleisla");//
     });
 	mantenimientoDetalleIsla.cargarDetalleIsla("DetalleIslas","nuevo");
+
+	var elementoElectrico = document.querySelector('#idElectrico');
+	var elementoMecanico = document.querySelector('#idMecanico');
+
+	elementoElectrico.addEventListener('change', (event) => {
+	    var valorActual=event.target.value;
+	    if(valorActual=="0"){
+		 document.getElementById("idMecanico").value = "1";
+		}else{
+			 document.getElementById("idMecanico").value = "0";
+		}
+	   
+	});
+	
+		elementoMecanico.addEventListener('change', (event) => {
+	    var valorActual=event.target.value;
+	    if(valorActual=="0"){
+		 document.getElementById("idElectrico").value = "1";
+		}else{
+			 document.getElementById("idElectrico").value = "0";
+		}
+	   
+	});
+	
+	
 });

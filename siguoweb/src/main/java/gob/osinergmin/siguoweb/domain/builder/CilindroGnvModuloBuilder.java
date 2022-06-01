@@ -25,15 +25,12 @@ public class CilindroGnvModuloBuilder {
     public static List<CilindroGnvModuloDTO> getCilindroGnvModuloDtoLst(
             List<PghCilindroGnvModulo> pghCilindroGnvModuloLst, List<PghCilindroGnv> pghCilindroGnvLst) {
         List<CilindroGnvModuloDTO> cilindroGnvModuloDtoLst = new ArrayList<CilindroGnvModuloDTO>();
-        int moduloCount = 1;
         try {
             for (PghCilindroGnvModulo pghCilindroGnvModulo : pghCilindroGnvModuloLst) {
 
                 CilindroGnvModuloDTO cilindroGnvModuloDto = new CilindroGnvModuloDTO();
                 cilindroGnvModuloDto = getCilindroGnvModuloDto(pghCilindroGnvModulo, null);
-
-                cilindroGnvModuloDto.setNumeroFmt("Módulo " + String.format("%03d", moduloCount));
-                moduloCount++;
+                cilindroGnvModuloDto.setNumeroFmt("M\u00F3dulo " + String.format("%03d", cilindroGnvModuloDto.getNumero()));
 
                 BigInteger numeroCilindros = BigInteger.valueOf(0);
                 BigDecimal capacidadTotal = BigDecimal.valueOf(0);
@@ -70,13 +67,24 @@ public class CilindroGnvModuloBuilder {
             actividadDto.setIdActividad(pghCilindroGnvModulo.getIdActividad().getIdActividad());
             cilindroGnvModuloDto.setIdActividad(actividadDto);
 
+            int valorUno=1;
+            
             MaestroColumnaDTO maestroColumnaDto = new MaestroColumnaDTO();
+            if(pghCilindroGnvModulo.getIdTipoCilindro()==null) {
+            	maestroColumnaDto.setIdMaestroColumna(Long.valueOf(valorUno));
+                maestroColumnaDto.setCodigo("");
+                maestroColumnaDto.setDescripcion("");
+                maestroColumnaDto.setDominio("");            	
+            }else {
             maestroColumnaDto.setIdMaestroColumna(pghCilindroGnvModulo.getIdTipoCilindro().getIdMaestroColumna());
             maestroColumnaDto.setCodigo(pghCilindroGnvModulo.getIdTipoCilindro().getCodigo());
             maestroColumnaDto.setDescripcion(pghCilindroGnvModulo.getIdTipoCilindro().getDescripcion());
             maestroColumnaDto.setDominio(pghCilindroGnvModulo.getIdTipoCilindro().getDominio());
+            }
+
             cilindroGnvModuloDto.setIdTipoCilindro(maestroColumnaDto);
 
+            cilindroGnvModuloDto.setNumero(pghCilindroGnvModulo.getNumero());
             cilindroGnvModuloDto.setEstado(pghCilindroGnvModulo.getEstado());
 
             if (pghCilindroGnvLst != null) {

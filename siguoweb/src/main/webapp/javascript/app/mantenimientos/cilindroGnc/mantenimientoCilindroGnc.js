@@ -55,6 +55,7 @@ var mantenimientoCilindroGnc = {
                 idCilindroGnc: $("#idCilindroGncSel").val(),
                 'idModulo.idModulo': $("#idModulo").val(),
                 'idUnidadSupervisada.idUnidadSupervisada': $("#IdUnidadSupervisada").val(),
+                numero: $("#numeroCilindro").val(),
                 numeroSerie: $("#numeroSerie").val(),
                 'idTipoEstado.idMaestroColumna': $("#idTipoEstado").val(),
                 'idPaisFabricacion.idMaestroColumna': $("#idPaisFabricacion").val(),
@@ -80,6 +81,10 @@ var mantenimientoCilindroGnc = {
         if ($("#fechaProximaReprueba").val() !== "") {
             data.fechaProximaReprueba = reverseDate($("#fechaProximaReprueba").val());
         }
+        if ($("#nombreFabricante").val() !== "") {
+            data.nombreFabricante = $("#nombreFabricante").val();
+        }
+        
         $.ajax({
             url:baseURL + "pages/cilindroGnc/guardarMantenimientoCilindroGnc",
             type:'post',
@@ -182,6 +187,7 @@ $(function(){
 	$.ajax({
 	      url: baseURL + "pages/cilindroGnc/obtenerNumeroAniosSumarFechaProximaReprueba",
 	      type: 'POST',
+	      data: {idActividad: $("#IdActividad").val()},
 	      async: false,
 	      success: function (data) {
 	    	  if(data != null && data != ''){

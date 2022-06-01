@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.domain;
 
 import javax.persistence.*;
 import javax.validation.constraints.NotNull;
+
 import java.math.BigInteger;
 
 /**
@@ -18,7 +19,11 @@ import java.math.BigInteger;
         @NamedQuery(
                 name = "PghCilindroGnvModulo.findByIdUnidadSupervisada",
                 query = "SELECT p FROM PghCilindroGnvModulo p " +
-                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion")
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado order by p.fechaCreacion"),
+        @NamedQuery(
+                name = "PghCilindroGnvModulo.getNuevoNumero",
+                query = "SELECT nvl(max(p.numero), 0) + 1 FROM PghCilindroGnvModulo p " +
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado")
 })
 
 public class PghCilindroGnvModulo extends Auditoria {

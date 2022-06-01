@@ -627,16 +627,16 @@ public class AlmacenamientoTanquesController {
 	}
     
     @RequestMapping(value="/buscarProductoBusqueda", method= RequestMethod.POST)
-	public @ResponseBody Map<String, Object> buscarProductoBusqueda(int rows, int page, HttpSession session, HttpServletRequest request , Model model, String nombreCorto, String nombreLargo) throws DetalleIslaProductoException{
+	public @ResponseBody Map<String, Object> buscarProductoBusqueda(int rows, int page, HttpSession session, HttpServletRequest request , Model model, String nombreCorto, String nombreLargo,String idUnidadSupervisada) throws DetalleIslaProductoException{
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		ProductoFilter productoFilter = new ProductoFilter();
 		
 		productoFilter.setNombreCorto(nombreCorto.toUpperCase());
 		productoFilter.setNombreLargo(nombreLargo.toUpperCase());
+		productoFilter.setDedicado(idUnidadSupervisada);
 		
 		try {
-			System.out.println();
-			List<ProductoDTO> listaProducto = productoService.buscarProductoCompartimiento(productoFilter);
+			List<ProductoDTO> listaProducto = productoService.buscarProductosByCriteria(productoFilter);
 			int indiceInicial = -1;
 			int indiceFinal = -1;
 			Long contador = (long) 0;

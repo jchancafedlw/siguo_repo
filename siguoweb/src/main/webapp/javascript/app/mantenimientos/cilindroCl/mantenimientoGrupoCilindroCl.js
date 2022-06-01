@@ -73,7 +73,7 @@ $(function(){
 		source: function(request, response){
 			$('#hidIdProducto').val('');
 			$.ajax({
-				url: baseURL + 'pages/grupoCilindroCl/productoJSON?term=' + encodeURIComponent(request.term),
+				url: baseURL + 'pages/grupoCilindroCl/productoJSON?term=' + encodeURIComponent(request.term)+'&idUnidad='+encodeURIComponent($("#IdUnidadSupervisada").val()),
 				dataType: "json",
 				success: function(data){
 					$('#txtNombreProducto').removeClass('ui-autocomplete-loading');

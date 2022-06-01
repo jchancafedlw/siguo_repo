@@ -6,9 +6,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
+
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -148,4 +150,29 @@ public class CrudServiceImpl implements CrudService {
         registrosActualizados =query.executeUpdate();
         return registrosActualizados;
     }
+
+	@Override
+	public void create(List<?> domains) {
+		for( Object domain: domains ){
+			create(domain);
+		}
+	}
+
+	@Override
+	public Object findByNamedQuerySingleResult(String namedQueryName, Map<String, Object> parameters) {
+        LOG.info("finding by named query single result:" + namedQueryName);
+        Query query = this.em.createNamedQuery(namedQueryName);
+        if( parameters != null ){
+            Set<Entry<String, Object>> rawParameters = parameters.entrySet();
+            for (Entry<String, Object> entry : rawParameters) {
+                query.setParameter(entry.getKey(), entry.getValue());
+            }
+        }
+        return query.getSingleResult();
+	}
+	
+	@Override
+	public Object findByNamedQuerySingleResult(String namedQueryName) {
+        return findByNamedQuerySingleResult(namedQueryName, null);
+	}
 }

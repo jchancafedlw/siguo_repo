@@ -245,7 +245,7 @@
 								<option value="0">--Seleccione--</option>
 								<option value="IML">Inspección/Mantenimiento/Limpieza CL</option>
 								<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>
-								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>
+								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV-C</option>
 								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
 								<!-- <c:forEach items="${compAlmaLst}" var="calma">
 									<option value='${calma.codigo}'>${calma.descripcion}</option>
@@ -273,7 +273,7 @@
 	    					<select id="cmbFechaD" style="width: 100%;" class="requerido_2">
 								<option value="0">--Seleccione--</option>
 								<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>
-								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>
+								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV-C</option>
 								<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>
 								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
 								<!-- <c:forEach items="${compAlmaLst}" var="calma">

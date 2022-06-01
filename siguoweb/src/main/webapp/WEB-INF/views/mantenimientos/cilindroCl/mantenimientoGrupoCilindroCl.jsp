@@ -25,6 +25,7 @@
 					<input type="hidden" id="idProductoSel" name="idProductoSel" value="${grupoCilindroClDto.idProducto.idProducto}">
 					<input type="hidden" id="txtNombreProductoSel" name="txtNombreProductoSel" value="${grupoCilindroClDto.idProducto.nombreLargo}">
 					<input type="hidden" id="idGrupoCilindroClSel" name="idGrupoCilindroClSel" value="${grupoCilindroClDto.idGrupoCilindroCl}">
+			 		 
 				</div>
 				<div class="row from-group">
 					<div class="col-12">
@@ -42,7 +43,9 @@
 		  					   	class="form-control"
 								validate="[O]"
 								maxlength="2"
-		  					   	value="${grupoCilindroClDto.capacidad}">
+		  					   	value="${empty grupoCilindroClDto.capacidad? 55:grupoCilindroClDto.capacidad }">
+		  					   	
+		  					   	 
 						</div>					
 					</div>
 					<div class="col-8">
@@ -108,5 +111,6 @@
 				</div>
 			</div>
 		</form>
+		 
 	</body>
 </html>
