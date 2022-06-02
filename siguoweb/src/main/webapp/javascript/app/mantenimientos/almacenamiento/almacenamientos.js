@@ -490,12 +490,11 @@ var mantenimientoAlmacenamiento ={
 var mantenimientoCompartimiento ={
 		procesarGridCompartimiento: function(nombreGrid, idAlmacenamiento,accion){
 	    var nombres = ['idCompartimiento','idAlmacenamiento','Compartimiento N°'
-	                    ,'Exclusivo','Sistema de Recuperaci&oacute;n de vapor','Capacidad','capacidad','estado','idUnidMediCompartimiento.idUnidadMedida', 'Fecha de pr&oacute;xima hermeticidad'];
+	                    ,'Sistema de Recuperaci&oacute;n de vapor','Capacidad','capacidad','estado','idUnidMediCompartimiento.idUnidadMedida', 'Fecha de pr&oacute;xima hermeticidad'];
 	    var columnas = [
 	        { name : "idCompartimiento", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idAlmacenamiento", width : 55, sortable : false, hidden: true, align : "center" },
 		    { name : "numero", width : 120, sortable : false, hidden: false, align : "center" },
-	        { name : "exclusivo", width : 100, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionExclusivo"},
 	        { name : "sistemaRecVapores", width : 200, sortable : false, hidden: false, align : "center",formatter: "descripcionConfirmacionSistema"},
 	        { name : "idUnidMediCompartimiento.nombreCorto", width : 120, sortable : false, hidden: false, align : "center",formatter: "descripcionCapacidadCompartimiento"},
 	        { name : "capacidad", width : 130, sortable : false, hidden: true, align : "center"},

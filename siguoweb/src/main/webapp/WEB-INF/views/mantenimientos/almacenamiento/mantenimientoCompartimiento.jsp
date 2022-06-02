@@ -65,16 +65,6 @@
                 </div> 
 			
                 <div class="filaForm">                    
-                    <div style="width:140px;"><label>Exclusivo:</label></div>
-                    <div>
-                        <select id="idExclusivo" name="idExclusivo" class="slct-medium">
-                            <option value="">--Seleccione--</option>
-                            <option value='1' <c:if test="${compartimiento.exclusivo=='SI'}">selected</c:if>>SI</option>
-                            <option value='0' <c:if test="${compartimiento.exclusivo=='NO'}">selected</c:if>>NO</option>
-                        </select>
-                    </div> 
-                    
-	                <div class="lbl-ap-espacio"></div>
 	                
                     <div style="width:140px;"><label>Sistema Recuperaci&oacute;n de vapor:</label></div>
                     <div>
