@@ -32,6 +32,7 @@ public class TanqueGnlDTO extends GenericDTO implements Serializable{
 	private String recipienteIntTipoCabezal;
 	private Long recipienteIntIdTipoMaterial;
 	private String recipienteIntTipoMaterial;
+	private String recipienteIntTipoAcero;
 	private BigDecimal recipienteIntEspesorCuerpo;
 	private BigDecimal recipienteIntEspesorCabezal;
 	private String recipienteIntNormaDisenoFabricacion;
@@ -42,15 +43,15 @@ public class TanqueGnlDTO extends GenericDTO implements Serializable{
 	private Long recipienteIntIdCertificado;
 	private String recipienteIntCertificado;
 	private String recipienteIntOtroCertificado;
-//	private String recipienteIntNombreInspector;
 	private String recipienteIntNumCertificado;
 	
 	private String recipienteExtNormaDisenoFabricacion;
 	private Long recipienteExtIdTipoMaterial;
 	private String recipienteExtTipoMaterial;
+	private String recipienteExtTipoAcero;
 	private BigDecimal recipienteExtEspesorCuerpo;
 	private BigDecimal recipienteExtEspesorCabezal;
-//	private String recipienteExtCertificacion;
+	private String nroExpedienteIngreso;
 	private String estadoRegistro;
 	
 	private List<String> equipamientoTanqueEstacionario = new ArrayList<String>();
@@ -320,6 +321,24 @@ public class TanqueGnlDTO extends GenericDTO implements Serializable{
 	}
 	public void setRecipienteIntOtroTipoCabezal(String recipienteIntOtroTipoCabezal) {
 		this.recipienteIntOtroTipoCabezal = recipienteIntOtroTipoCabezal;
+	}
+	public String getNroExpedienteIngreso() {
+		return nroExpedienteIngreso;
+	}
+	public void setNroExpedienteIngreso(String nroExpedienteIngreso) {
+		this.nroExpedienteIngreso = nroExpedienteIngreso;
+	}
+	public String getRecipienteIntTipoAcero() {
+		return recipienteIntTipoAcero;
+	}
+	public void setRecipienteIntTipoAcero(String recipienteIntTipoAcero) {
+		this.recipienteIntTipoAcero = recipienteIntTipoAcero;
+	}
+	public String getRecipienteExtTipoAcero() {
+		return recipienteExtTipoAcero;
+	}
+	public void setRecipienteExtTipoAcero(String recipienteExtTipoAcero) {
+		this.recipienteExtTipoAcero = recipienteExtTipoAcero;
 	}
 
 }

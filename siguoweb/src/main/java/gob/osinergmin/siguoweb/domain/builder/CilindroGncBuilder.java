@@ -147,6 +147,10 @@ public class CilindroGncBuilder {
             if(pghCilindroGnc.getIdUnidadPresionReprueba() != null){
             	cilindroGncDto.setIdUnidadPresionReprueba(pghCilindroGnc.getIdUnidadPresionReprueba());
             }
+            
+            cilindroGncDto.setPresionTrabajo(pghCilindroGnc.getPresionTrabajo());
+            cilindroGncDto.setIdUnidadPresionTrabajo(pghCilindroGnc.getIdUnidadPresionTrabajo());
+            cilindroGncDto.setNroExpedienteIngreso(pghCilindroGnc.getNroExpedienteIngreso());
         }
         return cilindroGncDto;
     }
@@ -199,6 +203,10 @@ public class CilindroGncBuilder {
             }
             pghCilindroGnc.setFechaProximaReprueba(cilindroGncDto.getFechaProximaReprueba());
             pghCilindroGnc.setIdUnidadPresionReprueba(cilindroGncDto.getIdUnidadPresionReprueba());
+            
+            pghCilindroGnc.setPresionTrabajo(cilindroGncDto.getPresionTrabajo());
+            pghCilindroGnc.setIdUnidadPresionTrabajo(cilindroGncDto.getIdUnidadPresionTrabajo());
+            pghCilindroGnc.setNroExpedienteIngreso(cilindroGncDto.getNroExpedienteIngreso());
         }
         return pghCilindroGnc;
     }

@@ -512,5 +512,20 @@ public class FiltroTipoSolicitudBuilder {
         return registroDTO;
     }
     
-
+    public static List<FiltroInspMantLimpDTO> distinct(List<FiltroInspMantLimpDTO> dataList) {
+    	List<FiltroInspMantLimpDTO> result = new ArrayList<FiltroInspMantLimpDTO>();
+    	for( FiltroInspMantLimpDTO d: dataList ){
+    		boolean exists = false;
+    		for( FiltroInspMantLimpDTO r: result ){
+    			if( d.getString().equals(r.getString()) ){
+    				exists = true; 
+    				break;
+    			}
+    		}
+    		if( !exists ){
+    			result.add(d);
+    		}
+    	}
+    	return result;
+    }
 }

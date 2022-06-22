@@ -238,7 +238,7 @@
 					</tr>
 					<tr>
 						<td>
-							<label>Tipo de Revisión / Solicitud:</label>
+							<label>Tipo de Revisi&oacute;n / Solicitud:</label>
 						</td>
 						<td>
 	    					<select id="cmbTipoRevisionSolicitud" style="width: 100%;" class="requerido_2">
@@ -247,6 +247,7 @@
 								<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>
 								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV-C</option>
 								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
+								<option value="INSPECCIONES_TANQUE_GNL">Inspecciones de Tanques de GNL</option>
 								<!-- <c:forEach items="${compAlmaLst}" var="calma">
 									<option value='${calma.codigo}'>${calma.descripcion}</option>
 								</c:forEach> -->

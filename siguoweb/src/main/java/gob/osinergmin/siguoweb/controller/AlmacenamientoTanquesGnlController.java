@@ -84,7 +84,8 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 	        model.addAttribute("tipoTanqueList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_ESTACIONARIO_GNL, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoInstalacionList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_INST_TANQUE_GNL, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoCabezalList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CAB_TANQUE_GNL, Constantes.APLICACION_SIGUO));
-	        model.addAttribute("tipoMaterialList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_GNL, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("tipoMaterialRecInteriorList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_EST_GNL_REC_INTERIOR, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("tipoMaterialRecExteriorList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_EST_GNL_REC_EXTERIOR, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoCertificadoList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CERT_TANQUE_GNL, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("equipamientoTanqueEstacionarioList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_EQUIP_TANQUE_EST_GNL, Constantes.APLICACION_SIGUO));
 
@@ -108,8 +109,9 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 		try {
 	        model.addAttribute("mesFabricacionList", maestroColumnaServiceNeg.findByDominioAplicacionIdOrder(Constantes.DOMINIO_MES_FABRICACION, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoInstalacionList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_INST_TANQUE_GNL, Constantes.APLICACION_SIGUO));
-	        model.addAttribute("tipoCabezalList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CAB_TANQUE_GNL, Constantes.APLICACION_SIGUO));
-	        model.addAttribute("tipoMaterialList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_GNL, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("tipoCabezalList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CAB_TANQUE_GNL, Constantes.APLICACION_SIGUO));   
+	        model.addAttribute("tipoMaterialRecInteriorList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_MOV_GNL_REC_INTERIOR, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("tipoMaterialRecExteriorList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MAT_TANQUE_MOV_GNL_REC_EXTERIOR, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoCertificadoList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CERT_TANQUE_GNL, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("equipamientoTanqueMovilList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_EQUIP_TANQUE_MOV_GNL, Constantes.APLICACION_SIGUO));
 

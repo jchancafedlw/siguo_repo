@@ -217,6 +217,30 @@
 		  					   	value="${cilindroGncDto.empresaCertificadoraReprueba}">
 				  		</div>
 					</div>
+					
+  				    <div class="col-2" style="padding-right: 0px;">
+				  		<div class="form-group">
+				    		<label for="presionTrabajo">Presi&oacute;n de trabajo</label>
+						    <input 
+						    	type="text"  
+						    	id="presionTrabajo"
+						    	name="presionTrabajo"
+		  					   	class="form-control two-digits"
+		  					   	value="${cilindroGncDto.presionTrabajo}">
+						</div>
+			    	</div>
+			    	
+			    	<div class="col-2" style="padding-left: 10px;">
+			    		<div class="form-group">
+			    			<label for="idUMPresionTrabajo">&nbsp;</label>
+			    			<select id="idUMPresionTrabajo" name="idUMPresionTrabajo" class="form-control">
+								<option value="">Seleccione</option>
+								<c:forEach items="${listadoUMPresionReprueba}" var="ml">
+								<option value='${ml.idUnidadMedida}' <c:if test="${(cilindroGncDto.idUnidadPresionTrabajo == ml.idUnidadMedida)}">selected</c:if>>${ml.nombreCorto}</option>
+								</c:forEach>
+							</select>
+			    		</div>
+			    	</div>
 				</div>
 				<div class="row">
 			    	<div class="col-4">
@@ -231,9 +255,9 @@
 								value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGncDto.fechaReprueba}"/>" />
 						  </div>
 			    	</div>
-  				    <div class="col-4">
+  				    <div class="col-2" style="padding-right: 0px;">
 				  		<div class="form-group">
-				    		<label for="presionReprueba">Presión de reprueba</label>
+				    		<label for="presionReprueba">Presi&oacute;n de reprueba</label>
 						    <input 
 						    	type="text"  
 						    	id="presionReprueba"
@@ -242,7 +266,7 @@
 		  					   	value="${cilindroGncDto.presionReprueba}">
 						</div>
 			    	</div>
-			    	<div class="col-4">
+			    	<div class="col-2" style="padding-left: 10px;">
 			    		<div class="form-group">
 			    			<label for="idUMPresionReprueba">Unidad de medida</label>
 			    			<select id="idUMPresionReprueba" name="idUMPresionReprueba" class="form-control">
@@ -253,8 +277,7 @@
 							</select>
 			    		</div>
 			    	</div>
-				</div>
-				<div class="row">
+			    	
 					<div class="col-4">
 				  		<div class="form-group">
 				    		<label for="idTipoResultado">Resultado de reprueba</label>
@@ -269,6 +292,8 @@
 				    		</select>
 						  </div>
 			    	</div>
+				</div>
+				<div class="row">
 			    	
   				    <div class="col-4">
 				  		<div class="form-group">
@@ -279,6 +304,19 @@
 						    	name="fechaProximaReprueba"
 		  					   	class="form-control"
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGncDto.fechaProximaReprueba}"/>">
+						  </div>
+			    	</div>
+			    	
+  				    <div class="col-4">
+				  		<div class="form-group">
+				    		<label for="nroExpedienteIngreso">N	&#176; de expediente de ingreso</label>
+						    <input 
+						    	type="text"  
+						    	id="nroExpedienteIngreso"
+						    	name="nroExpedienteIngreso"
+		  					   	class="form-control"
+		  					   	maxlength="30"
+		  					   	value="${cilindroGncDto.nroExpedienteIngreso}">
 						  </div>
 			    	</div>
 				</div>

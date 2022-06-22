@@ -96,6 +96,9 @@ public class PghTanqueGnl extends GenericoDomain implements Serializable {
     @Column(name = "REC_INT_ID_MATERIAL")
 	private Long recipienteIntIdTipoMaterial;
 	
+    @Column(name = "REC_INT_TIPO_ACERO")
+    private String recipienteIntTipoAcero;
+	
     @Column(name = "REC_INT_ESPESOR_CUERPO")
 	private BigDecimal recipienteIntEspesorCuerpo;
 	
@@ -138,6 +141,9 @@ public class PghTanqueGnl extends GenericoDomain implements Serializable {
     
     @Column(name = "REC_EXT_ID_MATERIAL")
 	private Long recipienteExtIdTipoMaterial;
+
+    @Column(name = "REC_EXT_TIPO_ACERO")
+    private String recipienteExtTipoAcero;
     
     @Column(name = "REC_EXT_ESPESOR_CUERPO")
 	private BigDecimal recipienteExtEspesorCuerpo;
@@ -145,9 +151,9 @@ public class PghTanqueGnl extends GenericoDomain implements Serializable {
     @Column(name = "REC_EXT_ESPESOR_CABEZAL")
 	private BigDecimal recipienteExtEspesorCabezal;
     
-//    @Column(name = "REC_EXT_CERTIFICACION")
-//	private String recipienteExtCertificacion;
-    
+    @Column(name = "EXPEDIENTE_INGRESO")
+    private String nroExpedienteIngreso;
+
     @Column(name = "ES_REGISTRO")
     private String estadoRegistro;
 
@@ -433,6 +439,30 @@ public class PghTanqueGnl extends GenericoDomain implements Serializable {
 
 	public void setRecipienteIntOtroTipoCabezal(String recipienteIntOtroTipoCabezal) {
 		this.recipienteIntOtroTipoCabezal = recipienteIntOtroTipoCabezal;
+	}
+
+	public String getRecipienteIntTipoAcero() {
+		return recipienteIntTipoAcero;
+	}
+
+	public void setRecipienteIntTipoAcero(String recipienteIntTipoAcero) {
+		this.recipienteIntTipoAcero = recipienteIntTipoAcero;
+	}
+
+	public String getRecipienteExtTipoAcero() {
+		return recipienteExtTipoAcero;
+	}
+
+	public void setRecipienteExtTipoAcero(String recipienteExtTipoAcero) {
+		this.recipienteExtTipoAcero = recipienteExtTipoAcero;
+	}
+
+	public String getNroExpedienteIngreso() {
+		return nroExpedienteIngreso;
+	}
+
+	public void setNroExpedienteIngreso(String nroExpedienteIngreso) {
+		this.nroExpedienteIngreso = nroExpedienteIngreso;
 	}
 
 	@Override

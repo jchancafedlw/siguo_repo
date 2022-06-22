@@ -378,7 +378,8 @@ $(function() {
 	                                             + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 											     + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
 												+ '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
-											     + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');	
+											     + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>'
+											     + '<option value="INSPECCIONES_TANQUE_GNL">Inspecciones de Tanques de GNL</option>');
             $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
 												 
 			//$('#cmbEstadoRevSol option[value="0"]').attr("selected", true);
@@ -647,7 +648,8 @@ var busquedaUnidadSupervisada = ( function(){
                              		  + '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 								      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
 								      + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
-									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');		 
+									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>'
+									  + '<option value="INSPECCIONES_TANQUE_GNL">Inspecciones de Tanques de GNL</option>' );
 		 $('#cmbEstado option[value="0"]').attr("selected", true);	
 		 $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');							  
 		 $('#cmbEstadoRevSol option[value="0"]').attr("selected", true);	 
@@ -655,7 +657,8 @@ var busquedaUnidadSupervisada = ( function(){
 		 $("#cmbFechaD").append( '<option value="PRUEBA DE HERMETICIDAD">Pruebas de Hermeticidad STE</option>'
 			      + '<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV</option>'
 			      + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
-				  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
+				  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>'
+				  + '<option value="INSPECCIONES_TANQUE_GNL">Inspecciones de Tanques de GNL</option>');
 
 		 //------------
 		

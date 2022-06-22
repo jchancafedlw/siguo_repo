@@ -37,8 +37,10 @@ public class CilindroGnvModuloBuilder {
                 for (PghCilindroGnv pghCilindroGnv : pghCilindroGnvLst) {
                     if (pghCilindroGnv.getIdModulo().getIdModulo() == pghCilindroGnvModulo.getIdModulo()) {
                         numeroCilindros = numeroCilindros.add(BigInteger.valueOf(1));
+                        if( pghCilindroGnv.getCapacidad() != null ){
                         capacidadTotal = capacidadTotal.add(pghCilindroGnv.getCapacidad());
                     }
+                }
                 }
                 cilindroGnvModuloDto.setNumeroCilindros(numeroCilindros);
                 cilindroGnvModuloDto.setCapacidadTotal(capacidadTotal);
@@ -92,7 +94,10 @@ public class CilindroGnvModuloBuilder {
                 BigDecimal capacidadTotal = BigDecimal.valueOf(0);
                 for (PghCilindroGnv pghCilindroGnv : pghCilindroGnvLst) {
                     numeroCilindros = numeroCilindros.add(BigInteger.valueOf(1));
+                    if( pghCilindroGnv.getCapacidad() != null ){
                     capacidadTotal = capacidadTotal.add(pghCilindroGnv.getCapacidad());
+                }
+
                 }
                 cilindroGnvModuloDto.setNumeroCilindros(numeroCilindros);
                 cilindroGnvModuloDto.setCapacidadTotal(capacidadTotal);

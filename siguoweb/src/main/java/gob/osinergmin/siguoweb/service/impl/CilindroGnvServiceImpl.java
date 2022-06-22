@@ -44,7 +44,7 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
     private UnidadMedidaService unidadMedidaServiceNeg;
 
     @Override
-    @Transactional
+    @Transactional (readOnly = true)
     public List<CilindroGnvDTO> getAll(Long idUnidadSupervisada) {
         List<CilindroGnvDTO> cilindroGnvDtoLst = new ArrayList<CilindroGnvDTO>();
         try {
@@ -63,7 +63,7 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
     }
 
     @Override
-    @Transactional
+    @Transactional (readOnly = true)
     public CilindroGnvDTO getById(CilindroGnvDTO cilindroGnvDto) {
         CilindroGnvDTO resultado = new CilindroGnvDTO();
         try {
@@ -124,7 +124,7 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
     }
 
     @Override
-    @Transactional
+    @Transactional (readOnly = false)
     public Map<String, Object> update(CilindroGnvDTO cilindroGnvDto, UsuarioDTO usuarioDto) {
         LOG.info("CilindroGnvServiceImpl - update CilindroGnv - Inicio");
         Map<String, Object> resultado = new HashMap<String, Object>();
@@ -137,7 +137,7 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
                     unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(
                             Constantes.ABREVIATURA_UNIDAD_MEDIDA_CILGNV);
             pghCilindroGnv.setIdUmCapacidad(new MdiUnidadMedida(unidadMedidaCilGnv.get(0).getIdUnidadMedida()));
-            crudService.update(pghCilindroGnv);
+            crudService.merge(pghCilindroGnv);
             resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
             resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_UPDATE);
         }catch(Exception ex) {
@@ -175,5 +175,13 @@ public class CilindroGnvServiceImpl implements CilindroGnvService {
         parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
 
 		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGnv.getNuevoNumero", parameters);
+	}
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<Long> obtenerUnidadesSupervisadasCilindrosGnv() {
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("estadoRegistro", Constantes.ESTADO_ACTIVO);
+		return crudService.findByNamedQuery("PghCilindroGnv.findUnidadesSupervisadas", parameters);
 	}
 }

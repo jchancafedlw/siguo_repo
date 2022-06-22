@@ -68,7 +68,10 @@ var mantenimientoCilindroGnv = {
                 empresaCertificadoraReprueba: $("#empresaCertificadoraReprueba").val(),
                 presionReprueba: $("#presionReprueba").val(),
                 'idTipoResultado.idMaestroColumna': $("#idTipoResultado").val(),
-                idUnidadPresionReprueba : $("#idUMPresionReprueba").val()
+                idUnidadPresionReprueba : $("#idUMPresionReprueba").val(),
+                presionTrabajo: $("#presionTrabajo").val(),
+                idUnidadPresionTrabajo : $("#idUMPresionTrabajo").val(),
+                nroExpedienteIngreso : $("#nroExpedienteIngreso").val(),
             };
         if ($('#fechaInstalacion').val() !== "") {
             data.fechaInstalacion = reverseDate($('#fechaInstalacion').val());
@@ -146,6 +149,7 @@ $(function(){
     //$('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
     $('#capacidad').numeric(constant.valida.alphanum.decimalTanques);
     $('#presionReprueba').numeric(constant.valida.alphanum.decimalTanques);
+    $('#presionTrabajo').numeric(constant.valida.alphanum.decimalTanques);
 
     $("#idTipoCilindro").change(function () {
         var codigo = $('option:selected', this).attr('codigo');
@@ -176,6 +180,15 @@ $(function(){
     	}else{
     		$("#idTipoCilindro").val('');
     		$("#idTipoMaterial").val('');
+    	}
+    });
+    
+    
+    $("#presionTrabajo").change(function () {
+    	var presionTrabajo = $("#presionTrabajo").val();
+    	if( presionTrabajo != '' ){
+    		var presionReprueba = parseFloat(presionTrabajo) * 1.5;
+    		$('#presionReprueba').val(presionReprueba);
     	}
     });
     

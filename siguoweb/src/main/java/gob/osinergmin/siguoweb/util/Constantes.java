@@ -673,7 +673,13 @@ public class Constantes {
   	public static final String DOMINIO_TIPO_TANQUE_ESTACIONARIO_GNL = "TIPO_TANQUE_EST_GNL";
   	public static final String DOMINIO_TIPO_INST_TANQUE_GNL = "TIPO_INST_TANQUE_GNL";
   	public static final String DOMINIO_TIPO_CAB_TANQUE_GNL = "TIPO_CAB_TANQUE_GNL";
-  	public static final String DOMINIO_TIPO_MAT_TANQUE_GNL = "TIPO_MAT_TANQUE_GNL";
+  	public static final String DOMINIO_TIPO_MAT_TANQUE_EST_GNL_REC_INTERIOR = "TIPO_MAT_TAN_ERI_GNL";
+  	public static final String DOMINIO_TIPO_MAT_TANQUE_EST_GNL_REC_EXTERIOR = "TIPO_MAT_TAN_ERE_GNL";
+  	
+  	public static final String DOMINIO_TIPO_MAT_TANQUE_MOV_GNL_REC_INTERIOR = "TIPO_MAT_TAN_MRI_GNL";
+  	public static final String DOMINIO_TIPO_MAT_TANQUE_MOV_GNL_REC_EXTERIOR = "TIPO_MAT_TAN_MRE_GNL";
+  	
+//  	public static final String DOMINIO_TIPO_MAT_TANQUE_GNL = "TIPO_MAT_TANQUE_GNL";
   	public static final String DOMINIO_TIPO_CERT_TANQUE_GNL = "TIPO_CERT_TANQUE_GNL";
   	public static final String DOMINIO_EQUIP_TANQUE_EST_GNL = "EQUIP_TANQUE_EST_GNL";
   	public static final String DOMINIO_EQUIP_TANQUE_MOV_GNL = "EQUIP_TANQUE_MOV_GNL";
@@ -681,7 +687,10 @@ public class Constantes {
   	public static final String DOMINIO_EQUIP_TANQUE_EST_GNL_B = "EQUIP_TANQUE_EST_GNL";
   	public static final String DOMINIO_EQUIP_TANQUE_MOV_GNL_B = "EQUIP_TANQUE_MOV_GNL";
   	
-  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_GNL = "TANQUES DE GNL";
+  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_EST_GNL = "TANQUES ESTACIONARIOS DE GNL";
+  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_MOV_GNL = "TANQUES MOVILES DE GNL";
+  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_CILINDRO_GNV_C = "CILINDROS GNV-C";
+  	public static final String DOMINIO_UNID_OPER_COMP_ALMA_CILINDRO_GNC = "CILINDROS GNC";
   	
   	public static final String TIPO_TANQUE_ESTACIONARIO_GNL = "EST";
   	public static final String TIPO_TANQUE_MOVIL_GNL = "MOV";

@@ -96,11 +96,11 @@ var exportarExcel = {
 
 $(function(){
 
-    $("#datosGenerales,#componentesAlmacenamiento,#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP").change(function () {
+    $("#datosGenerales,#componentesAlmacenamiento,#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP,#InspeccionTanqueGnl").change(function () {
         if ($('#datosGenerales').is(":checked") || $('#componentesAlmacenamiento').is(":checked") || 
             $('#InspMantLimp').is(":checked") || $('#PruebaHermeticidad').is(":checked") || 
             $('#RepruebaGNV').is(":checked")  || $('#PruebaGLP').is(":checked")||
-			$('#RepruebaGNC').is(":checked")) {
+			$('#RepruebaGNC').is(":checked")  || $('#InspeccionTanqueGnl').is(":checked") ) {
 
             $("#btnExportarExcel").prop("disabled", false);
             $("#btnExportarExcel").removeClass("btn_disable");
@@ -111,14 +111,17 @@ $(function(){
         }
     });
 
-    $('body').on('click', '#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP',function(){
+    $('body').on('click', '#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP,#InspeccionTanqueGnl',function(){
         
         var cadena= $(this).attr("value");
         if(this.checked == true){       
             $("#datosGenerales").prop("disabled", true);
             $("#componentesAlmacenamiento").prop("disabled", true);     
+
+            if( !listaPruebas.includes(cadena) ){
             listaPruebas.push(cadena);
-                        
+            }
+
         }else if(this.checked == false){
             if(validaCheckBox() == true){
                 $("#datosGenerales").prop("disabled", false);
@@ -139,14 +142,15 @@ $(function(){
             $("#RepruebaGNV").prop("disabled", true);
 			$("#RepruebaGNC").prop("disabled", true);
 			$('#PruebaGLP').prop("disabled", true);
-                        
+			$("#InspeccionTanqueGnl").prop("disabled", true);   
         }else if(this.checked == false){
             if(validaCheckBox2() == true){
                 $("#InspMantLimp").prop("disabled", false);
                 $("#PruebaHermeticidad").prop("disabled", false);   
                 $("#RepruebaGNV").prop("disabled", false); 
-				$("#RepruebaGNC").prop("disabled", false);   
+				$("#RepruebaGNC").prop("disabled", false);
                 $('#PruebaGLP').prop("disabled", false);
+				$("#InspeccionTanqueGnl").prop("disabled", false);
             } 
         }
     });
@@ -154,6 +158,7 @@ $(function(){
     $("#btnExportarExcel").click(function(){
         exportarExcel.tipo();
         console.log(listaPruebas);
+        listaPruebas = [];
     });
     $("#btnCancelarExportarExcel").click(function(){
         $("#dialogExportarExcel").dialog('close');
@@ -166,6 +171,7 @@ function validaCheckBox(){
     var RepruebaGNV = $('#RepruebaGNV').is(":checked") ? 1 : 0;
 	var RepruebaGNC = $('#RepruebaGNC').is(":checked") ? 1 : 0;
     var PruebaGLP = $('#PruebaGLP').is(":checked") ? 1 : 0;
+	var InspeccionTanqueGnl = $('#InspeccionTanqueGnl').is(":checked") ? 1 : 0;
 
     if(InspMantLimp === 1)
         return false;
@@ -176,6 +182,8 @@ function validaCheckBox(){
     if(RepruebaGNC === 1)
         return false;
     if(PruebaGLP === 1)
+        return false;
+    if(InspeccionTanqueGnl === 1)
         return false;
     return true;
 }

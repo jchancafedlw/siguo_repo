@@ -9,12 +9,10 @@ import org.slf4j.LoggerFactory;
 import gob.osinergmin.siguoweb.domain.ExportarRepruebaGNC;
 import gob.osinergmin.siguoweb.dto.ExportarRepruebaGncDTO;
 
-
-
 public class ExportarRepruebaGncBuilder {
+	
 	private static final Logger LOG = LoggerFactory.getLogger(ExportarRepruebaGncBuilder.class);
 
-	// Tipo de solicitud: REPRUEBA GNC
 	public static List<ExportarRepruebaGncDTO> toExportarRepruebaGncDto(List<ExportarRepruebaGNC> lista) {
 		  
 			ExportarRepruebaGncDTO registroDTO;
@@ -22,17 +20,15 @@ public class ExportarRepruebaGncBuilder {
 	        List<ExportarRepruebaGncDTO> retorno = new ArrayList<ExportarRepruebaGncDTO>();
 	        if (lista != null) {
 	            for (ExportarRepruebaGNC maestro : lista) {
-	                registroDTO = ExportarRepruebaGnc(maestro);
+	                registroDTO = toDto(maestro);
 	                retorno.add(registroDTO);
-	                LOG.info("" + registroDTO);
 	            }
 	        }
 	        
 	        return retorno;
     } 
 	
-	public static ExportarRepruebaGncDTO ExportarRepruebaGnc(ExportarRepruebaGNC registro) {
-		    
+	public static ExportarRepruebaGncDTO toDto(ExportarRepruebaGNC registro) {   
 			ExportarRepruebaGncDTO registroDTO = new ExportarRepruebaGncDTO();
 		    
 			registroDTO.setIdSolicitudPruebaReprueba(registro.getIdSolicitudPruebaReprueba());

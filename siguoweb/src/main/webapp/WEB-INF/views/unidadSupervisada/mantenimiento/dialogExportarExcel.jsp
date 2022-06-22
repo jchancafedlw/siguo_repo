@@ -160,6 +160,18 @@
                 <label class="form-check-label">
                     <input
                             type="checkbox"
+                            id="InspeccionTanqueGnl"
+                            name="InspeccionTanqueGnl"
+                            class="form-check-input"
+                            value="InspeccionTanqueGnl"
+                    >
+                    Inspecciones y/o Pruebas de Tanques de GNL
+                </label>
+            </div>
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
                             id="PruebaGLP"
                             name="PruebaGLP"
                             class="form-check-input"

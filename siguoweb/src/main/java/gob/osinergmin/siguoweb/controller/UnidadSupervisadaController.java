@@ -119,6 +119,12 @@ public class UnidadSupervisadaController {
 	@Inject
 	private TanqueGnlService tanqueGnlService;
 	
+	@Inject
+	private CilindroGnvService cilindroGnvService;
+	
+	@Inject
+	private CilindroGncService cilindroGncService;
+	
 	@RequestMapping(method = RequestMethod.GET)
 	public String busqueda(Integer tipoBusqueda, Model model,HttpServletRequest request,ServletResponse response,HttpSession session) {
 		String retorno = null;		
@@ -393,7 +399,7 @@ public class UnidadSupervisadaController {
         try{
 	
             List<FiltroInspMantLimpDTO> listadoPaginado = filtroTipoSolicitudService.ListarXTipoSolicitud(filtro);
-            
+
             Long contador = (long) listadoPaginado.size();
             int indiceInicial = (page - 1) * rows;
             int indiceFinal = indiceInicial + rows;
@@ -630,10 +636,19 @@ public class UnidadSupervisadaController {
         if( tipoAlmacenamiento == null ){
         	return;
         }
+
+        List<Long> unidadesSupervisadas = new ArrayList<Long>();
+        if( gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_EST_GNL.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion()) || 
+    		gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_MOV_GNL.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion())){
+    	    unidadesSupervisadas = tanqueGnlService.obtenerUnidadesSupervisadasTanquesGnl();
+        }else if( gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_CILINDRO_GNV_C.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion()) ){
+    	    unidadesSupervisadas = cilindroGnvService.obtenerUnidadesSupervisadasCilindrosGnv();
+        }else if( gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_CILINDRO_GNC.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion()) ){
+    	    unidadesSupervisadas = cilindroGncService.obtenerUnidadesSupervisadasCilindrosGnc();
+        }
         
-        if( gob.osinergmin.siguoweb.util.Constantes.DOMINIO_UNID_OPER_COMP_ALMA_TANQUE_GNL.equalsIgnoreCase(tipoAlmacenamiento.getDescripcion()) ){
+        if( !unidadesSupervisadas.isEmpty() ){
     	    String criteria = "";
-    	    List<Long> unidadesSupervisadas = tanqueGnlService.obtenerUnidadesSupervisadasTanquesGnl();
     	    for( Long idUnidadSupervisada: unidadesSupervisadas ){
     	    	criteria += idUnidadSupervisada + ",";
     	    }
@@ -643,6 +658,7 @@ public class UnidadSupervisadaController {
     	    }
         	filtro.setCadIdUnidadSupervisada(criteria);
         }
+        
 	}
 
 //    @RequestMapping(value = "/findUnidadSupervisada", method = {RequestMethod.GET,RequestMethod.POST})

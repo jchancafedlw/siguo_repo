@@ -1,9 +1,7 @@
 package gob.osinergmin.siguoweb.service.impl;
 
 
-import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
-import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghCilindroGnc;
 import gob.osinergmin.siguoweb.domain.PghCilindroGncModulo;
 import gob.osinergmin.siguoweb.domain.PghCilindroGncModuloTemp;
@@ -13,10 +11,7 @@ import gob.osinergmin.siguoweb.dto.CilindroGncDTO;
 import gob.osinergmin.siguoweb.service.CilindroGncModuloService;
 import gob.osinergmin.siguoweb.service.CilindroGncService;
 import gob.osinergmin.siguoweb.service.CrudService;
-import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
-import gob.osinergmin.siguoweb.service.UnidadMedidaService;
 import gob.osinergmin.siguoweb.util.Constantes;
-import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -28,7 +23,6 @@ import javax.inject.Inject;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -161,4 +155,12 @@ public class CilindroGncServiceImpl implements CilindroGncService {
 
 		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGnc.getNuevoNumero", parameters);
     }
+
+	@Override
+	@Transactional(readOnly = true)
+	public List<Long> obtenerUnidadesSupervisadasCilindrosGnc() {
+		Map<String, Object> parameters = new HashMap<String, Object>();
+		parameters.put("estadoRegistro", Constantes.ESTADO_ACTIVO);
+		return crudService.findByNamedQuery("PghCilindroGnc.findUnidadesSupervisadas", parameters);
+	}
 }

@@ -2,6 +2,7 @@ package gob.osinergmin.common.util;
 
 import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
 import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
+import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHInspectoresDTO;
 import gob.osinergmin.siguoweb.dto.ExportarProgramaIMLDTO;
@@ -9,12 +10,14 @@ import gob.osinergmin.siguoweb.dto.ExportarPruebaGlpDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPruebaHermeticidadDTO;
 import gob.osinergmin.siguoweb.dto.ExportarRepruebaGncDTO;
 import gob.osinergmin.siguoweb.dto.ExportarRepruebaGnvDTO;
+
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.*;
 import org.jfree.util.Log;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import java.io.*;
 import java.math.BigInteger;
 import java.text.DateFormat;
@@ -40,6 +43,7 @@ public class ExportarExcel {
     private static final String INSP_MANT_LIMPIEZA_SHEET = "INSP - MANNTO - LIMPIEZA";
     private static final String INSP_MANT_LIMPIEZA_INSPECTOR_SHEET = "I - M - L - INSPECTORES";
     private static final String PRUEBA_TANQUE_GLP_SHEET = "PRUEBA TANQUE GLP";
+    private static final String INSPECCIONES_TANQUES_GNL_SHEET = "INSPEC. TANQUES GNL";
     
 
     private static final String HEADING_CODIGO_OSINERGMIN = "C\u00d3DIGO OSINERGMIN";
@@ -133,8 +137,16 @@ public class ExportarExcel {
     private static final String HEADING_TIPO_ACCION = "TIPO DE ACCI\u00d3N";
     private static final String HEADING_NRO_ACCION = "N\u00daMERO DE ACCI\u00d3N";
     private static final String HEADING_REALIZADO_POR = "REALIZADO POR";
-    private static final String HEADING_FECHA_EMISION_CERTIFICADO = "FECHA EMISION DE CERTIFICADO";
+    private static final String HEADING_FECHA_EMISION_CERTIFICADO = "FECHA EMISI\u00d3N DE CERTIFICADO";
     private static final String HEADING_ESTADO_SOLICITUD = "ESTADO SOLICITUD";
+
+    private static final String HEADING_TANQUE_GNL = "TANQUE DE GNL";
+    private static final String HEADING_TIPO_INSPECCION = "TIPO DE INSPECCI\u00d3N";
+    private static final String HEADING_REALIZADO_A = "REALIZADO A";
+    private static final String HEADING_FECHA_INSPECCION = "FECHA DE INSPECCI\u00d3N";
+    private static final String HEADING_FECHA_MAX_PROX_CONTROL = "FECHA M\u00c1XIMA DEL PROX. CONTROL";
+    private static final String HEADING_OBSERVACIONES = "OBSERVACIONES";
+    private static final String HEADING_INSPECCION_REALIZADA_POR = "INSPECCI\u00d3N REALIZADA POR";
     
     private static final String TITLE_ROW_LISTADO_AGENTE = "LISTADO DE AGENTES Y/O INSTALACIONES";
     private static final String TITLE_ROW_FECHA_REPORTE = "Fecha de reporte:";
@@ -507,7 +519,7 @@ public class ExportarExcel {
             HEADING_NRO_MODULO,
             HEADING_NRO_SERIE,
             HEADING_FECHA_REPRUEBA,
-            HEADING_CENTRO_REVISION_CILINDROS,
+//            HEADING_CENTRO_REVISION_CILINDROS,
             HEADING_RESULTADO,
             HEADING_NUMERO_CERTIFICADO,
             HEADING_FECHA_EMISION_CERTIFICADO,
@@ -538,6 +550,26 @@ public class ExportarExcel {
             HEADING_DIRECCION_OPERATIVA
     };
     
+    private static final String[] inspeccionTanqueGnlHeader = {
+        HEADING_CODIGO_OSINERGMIN,
+        HEADING_REGISTRO_HIDRO,
+        HEADING_RAZON_SOCIAL,
+        HEADING_AGENTE_ACTIVIDAD,
+        HEADING_DEPARTAMENTO,
+        HEADING_PROVINCIA,
+        HEADING_DISTRITO,
+        HEADING_TANQUE_GNL,
+        HEADING_TIPO_INSPECCION,
+        HEADING_REALIZADO_A,
+        HEADING_FECHA_INSPECCION,
+        HEADING_FECHA_MAX_PROX_CONTROL,
+        HEADING_RESULTADO,
+        HEADING_OBSERVACIONES,
+        HEADING_INSPECCION_REALIZADA_POR,
+        HEADING_NOMBRE_INSPECTOR,
+        HEADING_ESTADO
+};
+    
     private List<ExportarExcelDTO> exportarExcelAgenteDtoLst;
     private List<List<ExportarExcelDTO>> exportarExcelCompAlmacenamiento;
     private List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad;
@@ -548,6 +580,7 @@ public class ExportarExcel {
     private List<ExportarProgramaIMLDTO> exportarProgramaIML;
     private List<ExportarIMLInspectoresDTO> exportarIMLInsp;
     private List<ExportarPruebaGlpDTO> exportarPruebaGlp;
+    private List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl;
    
     private XSSFWorkbook wb;
     private Map<String, XSSFCellStyle> styles;
@@ -557,7 +590,8 @@ public class ExportarExcel {
     					 List<ExportarPHInspectoresDTO> exportarPHInspectores,List<ExportarRepruebaGnvDTO> exportarRepruebaGnv,
     					 List<ExportarRepruebaGncDTO> exportarRepruebaGnc,
     					 List<ExportarProgramaIMLDTO> exportarProgramaIML,List<ExportarIMLInspectoresDTO> exportarIMLInsp,
-    					 List<ExportarPruebaGlpDTO> exportarPruebaGlp) {
+    					 List<ExportarPruebaGlpDTO> exportarPruebaGlp,
+    					 List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl) {
     	
     	if (exportarPruebaHermeticidad != null) {
         	Log.info("datos exportarPruebaHerm : " + exportarPruebaHermeticidad.size());
@@ -582,6 +616,11 @@ public class ExportarExcel {
         	Log.info("datos exportarPruebaGlp : " + exportarPruebaGlp.size());
             this.exportarPruebaGlp = exportarPruebaGlp;
         }
+        if (exportarInspeccionTanqueGnl != null) {
+        	Log.info("datos exportarInspeccionTanqueGnl : " + exportarInspeccionTanqueGnl.size());
+            this.exportarInspeccionTanqueGnl = exportarInspeccionTanqueGnl;
+        }
+        
         this.wb = new XSSFWorkbook();
         this.styles = createStyles(wb);
     }
@@ -617,7 +656,10 @@ public class ExportarExcel {
 	        	}	
 	        	if (value.equals("PruebaGLP")){
 	        		resulPruebaGlp = generatePruebaGlpSheets();   		
-	        	}	
+	        	}
+	        	if (value.equals("InspeccionTanqueGnl")){
+	        		generateInspeccionTanqueGnlSheets();   		
+	        	}
 	        }
 	        exportarExcelDTO = outputExcel();
 	        exportarExcelDTO.setExportarExcelResult(1);
@@ -2151,9 +2193,7 @@ public class ExportarExcel {
     	
     	try {
 
-    		//RPBA CILINDRO GNV SHEET
             XSSFSheet RpbaCilindroGncSheet = wb.createSheet(REPRUEBAS_CILINDRO_GNC_SHEET);
-            // Header row
             XSSFRow RpbaCilindroGncHeaderRow = RpbaCilindroGncSheet.createRow(0);
             RpbaCilindroGncHeaderRow.setHeightInPoints(20);
             XSSFCell RpbaCilindroGncHeaderCell;
@@ -2171,6 +2211,14 @@ public class ExportarExcel {
                     case 2:
                     	RpbaCilindroGncSheet.setColumnWidth(i, 9000);
                         break;
+                    case 3:
+                    	RpbaCilindroGncSheet.setColumnWidth(i, 15000);
+                        break;
+                    case 7:
+                    	RpbaCilindroGncSheet.setColumnWidth(i, 9000);
+                        break;
+                    default:
+                    	break;
                 }
             }
             // Values row
@@ -2191,113 +2239,113 @@ public class ExportarExcel {
                 
              // Codigo osinergmin
                 if (obj.getCodigoOsinergmin() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getCodigoOsinergmin());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
              // Registro hidrocarburo
                 if (obj.getRegistroHidrocarburo() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getRegistroHidrocarburo());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
                 // RazonSocial
                 if (obj.getRazonSocial() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getRazonSocial());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
                 // Actividad y/o agente
                 if (obj.getAgenteInstalacion() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getAgenteInstalacion());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //DEPARTAMENTO
                 if (obj.getDepartamento() != null) {
-                	row.getCell(counter).setCellStyle(styles.get("cell"));
+                	row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getDepartamento());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 } 
                 // Provincia
                 if (obj.getProvincia() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getProvincia());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
                 // Distrito
                 if (obj.getDistrito() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getDistrito());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
                 //nro de reprueba
                 if (obj.getNroSolicitudUS() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getNroSolicitudUS());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //nro de modulo
                 if (obj.getNroModulo() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getNroModulo());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //nro de Serie
                 if (obj.getNroSerie() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getNroSerie());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //Fecha  Reprueba
                 if (obj.getFechaReprueba() != null) {
                 	String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaReprueba());
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(date);
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //CENTRO DE REVISION PERIODICA DE CILINDROS
-                if (obj.getNroSerie() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
-                    row.getCell(counter).setCellValue("");
-                    counter++;
-                } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
-                    counter++;
-                }
+//                if (obj.getNroSerie() != null) {
+//                    row.getCell(counter).setCellStyle(styles.get("cell"));
+//                    row.getCell(counter).setCellValue("");
+//                    counter++;
+//                } else {
+//                    row.getCell(counter).setCellStyle(styles.get("cell"));
+//                    counter++;
+//                }
               //RESULTADO
                 if (obj.getResultado() != null) {
                 	String resultado = "";
@@ -2309,49 +2357,49 @@ public class ExportarExcel {
                 		resultado = "CONDENADO";
                 	}else 
                 		resultado = obj.getResultado();
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(resultado);
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
               //CODIGO DE CERTIFICACION
                 if (obj.getNroCertificado() != null) {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     row.getCell(counter).setCellValue(obj.getNroCertificado());
                     counter++;
                 } else {
-                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellStyle(styles.get("cell_va"));
                     counter++;
                 }
                 //FECHA EMISION CERTIFICADO
                   if (obj.getFechaEmisionCertificado() != null) {
                 	  String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaEmisionCertificado());
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       row.getCell(counter).setCellValue(date);
                       counter++;
                   } else {
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       counter++;
                   }
                 //INSPECTOR
                   if (obj.getInspector() != null) {
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       row.getCell(counter).setCellValue(obj.getInspector());
                       counter++;
                   } else {
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       counter++;
                   }
                 //FECHA DE PROXIMA REPRUEBA
                   if (obj.getFechaProximaReprueba() != null) {
                 	  String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaProximaReprueba());
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       row.getCell(counter).setCellValue(date);
                       counter++;
                   } else {
-                      row.getCell(counter).setCellStyle(styles.get("cell"));
+                      row.getCell(counter).setCellStyle(styles.get("cell_va"));
                       counter++;
                   }            	
             	tanqueClFillValuesRow++;
@@ -4758,6 +4806,213 @@ public class ExportarExcel {
             cilindroGncFillValuesRow++;
         }
     }
+    
+    private boolean generateInspeccionTanqueGnlSheets(){
+        XSSFSheet sheet = wb.createSheet(INSPECCIONES_TANQUES_GNL_SHEET);
+        XSSFRow headerRow = sheet.createRow(0);
+        headerRow.setHeightInPoints(20);
+
+        for (int i = 0; i < inspeccionTanqueGnlHeader.length; i++) {
+        	XSSFCell headerCell = headerRow.createCell(i);
+        	headerCell.setCellValue(inspeccionTanqueGnlHeader[i]);
+        	headerCell.setCellStyle(styles.get("header"));
+        	sheet.autoSizeColumn(i);
+            int getColumnWidth = sheet.getColumnWidth(i);
+            if (getColumnWidth < 6000) {
+            	sheet.setColumnWidth(i, 6000);
+            }
+            switch (i) {
+                case 2:
+                	sheet.setColumnWidth(i, 9000);
+                    break;
+                case 3:
+                	sheet.setColumnWidth(i, 15000);
+                    break;
+                case 8:
+                	sheet.setColumnWidth(i, 9000);
+                    break;
+                case 9:
+                	sheet.setColumnWidth(i, 20000);
+                    break;
+                default:
+                	break;
+            }
+        }
+        // Values row
+        int tanqueClValuesRow = 1;
+        for (int i = 0; i < exportarInspeccionTanqueGnl.size(); i++) {
+            XSSFRow row = sheet.createRow(tanqueClValuesRow);
+            for (int i2 = 0; i2 < inspeccionTanqueGnlHeader.length; i2++) {
+                row.createCell(i2);
+            }
+            tanqueClValuesRow++;
+        }
+        // Fill values row
+        int tanqueClFillValuesRow = 1;
+        for(ExportarInspeccionTanqueGnlDTO obj : exportarInspeccionTanqueGnl){
+        	
+        	XSSFRow row = sheet.getRow(tanqueClFillValuesRow);
+            int counter = 0;
+            
+            // Codigo osinergmin
+            if (obj.getCodigoOsinergmin() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getCodigoOsinergmin());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            // Registro hidrocarburo
+            if (obj.getRegistroHidrocarburo() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getRegistroHidrocarburo());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            // RazonSocial
+            if (obj.getRazonSocial() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getRazonSocial());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            // Actividad y/o agente
+            if (obj.getAgenteInstalacion() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getAgenteInstalacion());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Departamento
+            if (obj.getDepartamento() != null) {
+            	row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getDepartamento());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            } 
+            // Provincia
+            if (obj.getProvincia() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getProvincia());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            // Distrito
+            if (obj.getDistrito() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getDistrito());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Numero de serie de tanque
+            if (obj.getNumeroTanque() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getNumeroSerieTanque());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Tipo de inspeccion
+            if (obj.getTipoInspeccion() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getTipoInspeccion());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Realizado a
+            if (obj.getRealizadoA() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getRealizadoA());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Fecha Inspeccion
+            if (obj.getFechaInspeccion() != null) {
+            	String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaInspeccion());
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(date);
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Fecha maxima de proximi control
+            if (obj.getFechaMaximoProximoControl() != null) {
+            	String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaMaximoProximoControl());
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(date);
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Resultado
+            if (obj.getResultadoInspeccion() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getResultadoInspeccion());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Observaciones
+            if (obj.getObservacion() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getObservacion());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Realizada por
+            if (obj.getRealizadaPor() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getRealizadaPor());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Nombre del inspector
+            if (obj.getNombreInspector() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getNombreInspector());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+            //Nombre del inspector
+            if (obj.getEstadoInspeccionDescripcion() != null) {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                row.getCell(counter).setCellValue(obj.getEstadoInspeccionDescripcion());
+                counter++;
+            } else {
+                row.getCell(counter).setCellStyle(styles.get("cell_va"));
+                counter++;
+            }
+        	tanqueClFillValuesRow++;
+        }
+		return true;
+    }
 
     private static Map<String, XSSFCellStyle> createStyles(XSSFWorkbook wb) {
         Map<String, XSSFCellStyle> styles = new HashMap<String, XSSFCellStyle>();
@@ -4807,6 +5062,21 @@ public class ExportarExcel {
         style.setBorderBottom(BorderStyle.THIN);
         style.setBottomBorderColor(IndexedColors.BLACK.getIndex());
         styles.put("cell", style);
+        
+
+        style = wb.createCellStyle();
+        style.setAlignment(HorizontalAlignment.CENTER);
+        style.setVerticalAlignment(VerticalAlignment.CENTER);
+        style.setWrapText(true);
+        style.setBorderRight(BorderStyle.THIN);
+        style.setRightBorderColor(IndexedColors.BLACK.getIndex());
+        style.setBorderLeft(BorderStyle.THIN);
+        style.setLeftBorderColor(IndexedColors.BLACK.getIndex());
+        style.setBorderTop(BorderStyle.THIN);
+        style.setTopBorderColor(IndexedColors.BLACK.getIndex());
+        style.setBorderBottom(BorderStyle.THIN);
+        style.setBottomBorderColor(IndexedColors.BLACK.getIndex());
+        styles.put("cell_va", style);
 
         return  styles;
     }

@@ -98,4 +98,17 @@ public class FiltroInspMantLimpDTO {
 		this.tipoPrueba = tipoPrueba;
 	}
        
+	public String getString() {
+		return "[idUnidadSupervisada="
+				+ idUnidadSupervisada + ", codigoOsinergmin="
+				+ codigoOsinergmin + ", nroRegistroHidrocarburo="
+				+ nroRegistroHidrocarburo + ", actividad=" + actividad
+				+ ", actividadPadre=" + actividadPadre + ", direccion="
+				+ direccion + ", ruc=" + ruc + ", nombreUnidad=" + nombreUnidad
+				+ ", estado=" + estado + ", distrito=" + distrito
+				+ ", provincia=" + provincia + ", departamento=" + departamento
+				+ ", tipoPrueba=" + tipoPrueba + "]";
+	}
+     
+	
 }

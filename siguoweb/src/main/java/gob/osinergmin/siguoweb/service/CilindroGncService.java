@@ -13,4 +13,5 @@ public interface CilindroGncService {
     void update(CilindroGncDTO cilindroGncDto, UsuarioDTO usuarioDto);
     void delete(Long idCilindroGnc, UsuarioDTO usuarioDto);
     BigInteger obtenerNuevoNumeroCilindro(Long idUnidadSupervisada);
+    List<Long> obtenerUnidadesSupervisadasCilindrosGnc();
 }

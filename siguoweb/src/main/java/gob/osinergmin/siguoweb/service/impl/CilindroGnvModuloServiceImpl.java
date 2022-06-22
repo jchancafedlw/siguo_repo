@@ -32,7 +32,7 @@ public class CilindroGnvModuloServiceImpl implements CilindroGnvModuloService{
     private CrudService crudService;
 
     @Override
-    @Transactional
+    @Transactional (readOnly = true)
     public List<CilindroGnvModuloDTO> getAll(Long idUnidadSupervisada) {
         List<CilindroGnvModuloDTO> cilindroGnvModuloDtoLst = new ArrayList<CilindroGnvModuloDTO>();
         try {
@@ -51,6 +51,7 @@ public class CilindroGnvModuloServiceImpl implements CilindroGnvModuloService{
     }
 
     @Override
+    @Transactional (readOnly = true)
     public CilindroGnvModuloDTO getById(Long idModulo) {
         CilindroGnvModuloDTO resultado = new CilindroGnvModuloDTO();
         try {
@@ -62,7 +63,7 @@ public class CilindroGnvModuloServiceImpl implements CilindroGnvModuloService{
             pghCilindroGnvLst = crudService.findByNamedQuery("PghCilindroGnv.findByIdModulo", parameters);
             resultado = CilindroGnvModuloBuilder.getCilindroGnvModuloDto(pghCilindroGnvModulo, pghCilindroGnvLst);
         } catch (Exception ex) {
-            LOG.error("Error - getById CilindroGnvModulo: " + ex.getMessage());
+            LOG.error("Error - getById CilindroGnvModulo: ", ex);
         }
         return resultado;
     }

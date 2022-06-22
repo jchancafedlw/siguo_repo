@@ -78,8 +78,7 @@ public class CrudServiceImpl implements CrudService {
     @Override
     public <T> T update(T t) {
         LOG.info("updating " + t.getClass().getName());
-        return (T) this.em.merge(t);
-        
+        return (T) this.em.merge(t);  
     }
 
     @Override
@@ -174,5 +173,13 @@ public class CrudServiceImpl implements CrudService {
 	@Override
 	public Object findByNamedQuerySingleResult(String namedQueryName) {
         return findByNamedQuerySingleResult(namedQueryName, null);
+	}
+
+	@Override
+	public <T> void merge(T t) {
+        LOG.info("merging " + t.getClass().getName());
+        
+        this.em.merge(t);
+        this.em.flush();
 	}
 }

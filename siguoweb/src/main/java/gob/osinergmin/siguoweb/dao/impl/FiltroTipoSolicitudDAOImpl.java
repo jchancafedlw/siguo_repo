@@ -1,7 +1,16 @@
 package gob.osinergmin.siguoweb.dao.impl;
 
+import gob.osinergmin.siguoweb.dao.ExportarInspeccionTanqueGnlDAO;
+import gob.osinergmin.siguoweb.dao.FiltroTipoSolicitudDAO;
+import gob.osinergmin.siguoweb.domain.builder.ExportarInspeccionTanqueGnlBuilder;
+import gob.osinergmin.siguoweb.domain.builder.FiltroTipoSolicitudBuilder;
+import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
+import gob.osinergmin.siguoweb.dto.FiltroInspMantLimpDTO;
+import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
+
 import java.util.List;
 
+import javax.inject.Inject;
 import javax.persistence.Query;
 
 import org.slf4j.Logger;
@@ -9,16 +18,14 @@ import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import gob.osinergmin.siguoweb.dao.FiltroTipoSolicitudDAO;
-import gob.osinergmin.siguoweb.domain.builder.FiltroTipoSolicitudBuilder;
-import gob.osinergmin.siguoweb.dto.FiltroInspMantLimpDTO;
-import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
-
 @Repository("FiltroTipoSolicitudDAO")
 @Transactional
 public class FiltroTipoSolicitudDAOImpl extends BaseDAOImpl implements FiltroTipoSolicitudDAO{
     private static final Logger LOG = LoggerFactory.getLogger(FiltroTipoSolicitudDAOImpl.class);
-
+    
+    @Inject 
+    private ExportarInspeccionTanqueGnlDAO exportarInspeccionTanqueGnlDAO;
+	
 	@Override
 	public List<FiltroInspMantLimpDTO> FindXTipoSolicitud(FiltroUnidadSupervisada filtro) {
 		
@@ -29,9 +36,11 @@ public class FiltroTipoSolicitudDAOImpl extends BaseDAOImpl implements FiltroTip
 	     LOG.info(query.toString());
 	     
 	     if(filtro.getTipoRevisionSolicitud().equals("IML")){  
-	       
 	    	 listado = FiltroTipoSolicitudBuilder.toFiltroXTipoSolInspMantLimpDto(query.getResultList());
-	     
+	     }else if(filtro.getTipoRevisionSolicitud().equals("INSPECCIONES_TANQUE_GNL")){  
+			 List<ExportarInspeccionTanqueGnlDTO> data = exportarInspeccionTanqueGnlDAO.listarInspecciones(filtro);
+			 List<FiltroInspMantLimpDTO> dataList = ExportarInspeccionTanqueGnlBuilder.convert(data);
+			 listado = FiltroTipoSolicitudBuilder.distinct(dataList);
 	     }else{ 
 	    	 
 	    	 listado = FiltroTipoSolicitudBuilder.toFiltroXTipoSolPhGnvGlpDto(query.getResultList());
@@ -50,9 +59,11 @@ public class FiltroTipoSolicitudDAOImpl extends BaseDAOImpl implements FiltroTip
 	     LOG.info(query.toString());
 	     
 	     if(filtro.getTipoRevisionSolicitud().equals("IML")){   
-	    	 
 	    	 listado = FiltroTipoSolicitudBuilder.toFiltroXEstadoTipoSolInspMantLimpDto(query.getResultList());
-	     
+	     }else if(filtro.getTipoRevisionSolicitud().equals("INSPECCIONES_TANQUE_GNL")){  
+			 List<ExportarInspeccionTanqueGnlDTO> data = exportarInspeccionTanqueGnlDAO.listarInspecciones(filtro);
+			 List<FiltroInspMantLimpDTO> dataList = ExportarInspeccionTanqueGnlBuilder.convert(data);
+			 listado = FiltroTipoSolicitudBuilder.distinct(dataList);
 	     } else {
 	    	 
 	    	 listado = FiltroTipoSolicitudBuilder.toFiltroXEstadoTipoSolDto(query.getResultList());		     

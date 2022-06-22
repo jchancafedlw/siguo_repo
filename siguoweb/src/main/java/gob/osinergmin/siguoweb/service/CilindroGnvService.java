@@ -14,4 +14,5 @@ public interface CilindroGnvService {
     Map<String, Object> update(CilindroGnvDTO cilindroGnvDto, UsuarioDTO usuarioDto);
     Map<String, Object> delete(Long idCilindroGnv, UsuarioDTO usuarioDto);
     BigInteger obtenerNuevoNumero(Long idUnidadSupervisada);
+    List<Long> obtenerUnidadesSupervisadasCilindrosGnv();
 }

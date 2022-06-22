@@ -29,7 +29,10 @@ import java.util.Date;
         @NamedQuery(
                 name = "PghCilindroGnv.getNuevoNumero",
                 query = "SELECT nvl(max(p.numero), 0) + 1 FROM PghCilindroGnv p " +
-                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado")
+                        "WHERE p.idUnidadSupervisada.idUnidadSupervisada = :idUnidadSupervisada and p.estado=:estado"),
+        @NamedQuery(
+        		name = "PghCilindroGnv.findUnidadesSupervisadas", 
+        		query = "select distinct idUnidadSupervisada.idUnidadSupervisada from PghCilindroGnv a where a.estado = :estadoRegistro"),
 })
 
 public class PghCilindroGnv extends Auditoria {
@@ -97,6 +100,15 @@ public class PghCilindroGnv extends Auditoria {
     private String nombreFabricante;
     @Column(name = "ID_UNIDAD_PRESION_REPRUEBA")
     private Long idUnidadPresionReprueba;
+    
+    @Column(name = "PRESION_TRABAJO")
+	private BigDecimal presionTrabajo;
+    
+    @Column(name = "ID_UM_PRESION_TRABAJO")
+	private Long idUnidadPresionTrabajo;
+    
+    @Column(name = "EXPEDIENTE_INGRESO")
+	private String nroExpedienteIngreso;
     
     public PghCilindroGnv() {
     }
@@ -287,6 +299,30 @@ public class PghCilindroGnv extends Auditoria {
 
 	public void setNombreFabricante(String nombreFabricante) {
 		this.nombreFabricante = nombreFabricante;
+	}
+
+	public BigDecimal getPresionTrabajo() {
+		return presionTrabajo;
+	}
+
+	public void setPresionTrabajo(BigDecimal presionTrabajo) {
+		this.presionTrabajo = presionTrabajo;
+	}
+
+	public Long getIdUnidadPresionTrabajo() {
+		return idUnidadPresionTrabajo;
+	}
+
+	public void setIdUnidadPresionTrabajo(Long idUnidadPresionTrabajo) {
+		this.idUnidadPresionTrabajo = idUnidadPresionTrabajo;
+	}
+
+	public String getNroExpedienteIngreso() {
+		return nroExpedienteIngreso;
+	}
+
+	public void setNroExpedienteIngreso(String nroExpedienteIngreso) {
+		this.nroExpedienteIngreso = nroExpedienteIngreso;
 	}
 
 	@Override

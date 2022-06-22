@@ -249,12 +249,29 @@
 				    	<label for="recipienteIntIdTipoMaterial">Material de construcci&oacute;n</label>
         		        <select id="recipienteIntIdTipoMaterial" name="recipienteIntIdTipoMaterial" class="form-control">
                          <option value="">--Seleccione--</option>
-                  	        <c:forEach items="${tipoMaterialList}" var="bean">
-                             <option value='${bean.idMaestroColumna}' <c:if test="${(tanqueGnlDTO.recipienteIntIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                  	        <c:forEach items="${tipoMaterialRecInteriorList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' data-codigocolumna='${bean.codigo}' <c:if test="${(tanqueGnlDTO.recipienteIntIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
                          </c:forEach>
                     	</select>
 				  </div>
 			  	</div>
+			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteIntTipoAcero">Tipo de Acero</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteIntTipoAcero" 
+				    		name="recipienteIntTipoAcero"
+				    		maxlength=100
+				    		value="${tanqueGnlDTO.recipienteIntTipoAcero}">
+				  	</div>
+			  	</div>
+
+			  </div>
+			  
+			  <div class="row">
 			  	
   			  	<div class="col-4">
 		  	 		<div class="form-group">
@@ -268,10 +285,6 @@
 				    		value="${tanqueGnlDTO.recipienteIntEspesorCuerpo}">
 				  	</div>
 			  	</div>
-
-			  </div>
-			  
-			  <div class="row">
 			  				  	
   			  	<div class="col-4">
 		  	 		<div class="form-group">
@@ -298,6 +311,10 @@
 				    		value="${tanqueGnlDTO.recipienteIntNormaDisenoFabricacion}">
 				  	</div>
 			  	</div>
+
+			  </div>
+			  
+			  <div class="row">
 			  	
   			  	<div class="col-4">
 		  	 		<div class="form-group">
@@ -312,10 +329,6 @@
 				  	</div>
 			  	</div>
 	
-			  </div>
-			  
-			  <div class="row">
-			  	
   			  	<div class="col-4">
 		  	 		<div class="form-group">
 				    	<label for="recipienteIntPresionMaxima">Presi&oacute;n m&aacute;xima de operaci&oacute;n (MAWP)(bar)</label>
@@ -342,6 +355,10 @@
 				    		value="${tanqueGnlDTO.recipienteIntPresionPrueba}">
 				  	</div>
 			  	</div>
+
+			  </div>
+			  
+			  <div class="row">
 			  	
   			  	<div class="col-4">
 		  	 		<div class="form-group">
@@ -355,10 +372,6 @@
 				    		value="${tanqueGnlDTO.recipienteIntFechaCertificacion}">
 				  	</div>
 			  	</div>
-
-			  </div>
-			  
-			  <div class="row">
 			  	
 			  	<div class="col-4">
 			  	  	<div class="form-group">
@@ -422,13 +435,26 @@
 				    	<label for="recipienteExtIdTipoMaterial">Material de construcci&oacute;n</label>
         		        <select id="recipienteExtIdTipoMaterial" name="recipienteExtIdTipoMaterial" class="form-control">
                          <option value="">--Seleccione--</option>
-                  	        <c:forEach items="${tipoMaterialList}" var="bean">
-                             <option value='${bean.idMaestroColumna}' <c:if test="${(tanqueGnlDTO.recipienteExtIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                  	        <c:forEach items="${tipoMaterialRecExteriorList}" var="bean">
+                             <option value='${bean.idMaestroColumna}' data-codigocolumna='${bean.codigo}' <c:if test="${(tanqueGnlDTO.recipienteExtIdTipoMaterial == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
                          </c:forEach>
                     	</select>
 				  	</div>
 			  	</div>
 			  	
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="recipienteExtTipoAcero">Tipo de Acero</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="recipienteExtTipoAcero" 
+				    		name="recipienteExtTipoAcero"
+				    		maxlength=100
+				    		value="${tanqueGnlDTO.recipienteExtTipoAcero}">
+				  	</div>
+			  	</div>
+
   			  	<div class="col-4">
 		  	 		<div class="form-group">
 				    	<label for="recipienteExtEspesorCuerpo">Espesor de cuerpo (mm)</label>
@@ -476,6 +502,25 @@
 					</div>
 				</c:forEach>
 			  </div>
+			  
+
+			  <span class="ft">INFORMACI&Oacute;N ADICIONAL</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+				
+			  <div class="row">
+  			  	<div class="col-4">
+		  	 		<div class="form-group">
+				    	<label for="nroExpedienteIngreso">N	&#176; de expediente de ingreso</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="nroExpedienteIngreso" 
+				    		name="nroExpedienteIngreso"
+				    		maxlength="30"
+				    		value="${tanqueGnlDTO.nroExpedienteIngreso}">
+				  	</div>
+			  	</div>
+		  	  </div>
 
 			  <div class="row form-group">
 				<div class="col-12">

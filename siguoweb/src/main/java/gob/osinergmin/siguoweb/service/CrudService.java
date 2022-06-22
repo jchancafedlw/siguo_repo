@@ -45,4 +45,5 @@ public interface CrudService {
 
 	Object findByNamedQuerySingleResult(String namedQueryName, Map<String, Object> parameters);
 	Object findByNamedQuerySingleResult(String namedQueryName);
+	<T> void merge(T t);
 }

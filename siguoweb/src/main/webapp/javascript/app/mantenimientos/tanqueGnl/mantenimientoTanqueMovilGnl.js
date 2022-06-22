@@ -1,6 +1,8 @@
 var TIPO_TANQUE_MOVIL = 'MOV';
 var TIPO_CABEZAL_OTROS = 'TCTGNL-03';
 var TIPO_CERTIFICADO_OTROS = 'TCTGNL-04';
+var TIPO_MATERIAL_ACERO_RECIPIENTE_INT_TANQUE_MOV = 'TMTMRIGNL-01';
+var TIPO_MATERIAL_ACERO_RECIPIENTE_EXT_TANQUE_MOV = 'TMTMREGNL-01';
 
 var mantTanqueMovilGnl = {
 		
@@ -44,9 +46,13 @@ var mantTanqueMovilGnl = {
 	    
 	    $form.find("#recipienteIntIdTipoCabezal").change(mantTanqueMovilGnl.onChange_tipoCabezal);
 	    $form.find("#recipienteIntIdCertificado").change(mantTanqueMovilGnl.onChange_certificado);
+	    $form.find("#recipienteIntIdTipoMaterial").change(mantTanqueMovilGnl.onChange_tipoMaterialRecipienteInt);
+	    $form.find("#recipienteExtIdTipoMaterial").change(mantTanqueMovilGnl.onChange_tipoMaterialRecipienteExt);
 	    
 	    mantTanqueMovilGnl.onChange_tipoCabezal();
 	    mantTanqueMovilGnl.onChange_certificado();
+	    mantTanqueMovilGnl.onChange_tipoMaterialRecipienteInt();
+	    mantTanqueMovilGnl.onChange_tipoMaterialRecipienteExt();
 	},
 		
 	guardarTanque: function(accion){
@@ -77,6 +83,7 @@ var mantTanqueMovilGnl = {
 			recipienteIntIdTipoCabezal: $form.find("#recipienteIntIdTipoCabezal").val(),
 			recipienteIntOtroTipoCabezal: $form.find("#recipienteIntOtroTipoCabezal").val(),
 			recipienteIntIdTipoMaterial: $form.find("#recipienteIntIdTipoMaterial").val(),
+			recipienteIntTipoAcero: $form.find("#recipienteIntTipoAcero").val(),
 			recipienteIntEspesorCuerpo: $form.find("#recipienteIntEspesorCuerpo").val(),
 			recipienteIntEspesorCabezal: $form.find("#recipienteIntEspesorCabezal").val(),
 			recipienteIntNormaDisenoFabricacion: $form.find("#recipienteIntNormaDisenoFabricacion").val(),
@@ -90,8 +97,11 @@ var mantTanqueMovilGnl = {
 			
 			recipienteExtNormaDisenoFabricacion: $form.find("#recipienteExtNormaDisenoFabricacion").val(),
 			recipienteExtIdTipoMaterial: $form.find("#recipienteExtIdTipoMaterial").val(),
+			recipienteExtTipoAcero: $form.find("#recipienteExtTipoAcero").val(),
 			recipienteExtEspesorCuerpo: $form.find("#recipienteExtEspesorCuerpo").val(),
 			recipienteExtEspesorCabezal: $form.find("#recipienteExtEspesorCabezal").val(),
+			
+			nroExpedienteIngreso: $form.find("#nroExpedienteIngreso").val(),
 			
 			equipamientoTanqueMovil: equipamientoTanqueMovil,
 		};
@@ -194,7 +204,31 @@ var mantTanqueMovilGnl = {
 		}
 		$form.find('#recipienteIntOtroCertificado').prop( "disabled", disabled );
 	},
-
+	
+	onChange_tipoMaterialRecipienteInt: function(){
+		$form = $('#formMantTanqueMovilGnl');
+		var material_seleccionado = $form.find('#recipienteIntIdTipoMaterial').val();
+		console.log('material_seleccionado: ' + material_seleccionado);
+		var material_acero = $form.find('#recipienteIntIdTipoMaterial option[data-codigocolumna=' + TIPO_MATERIAL_ACERO_RECIPIENTE_INT_TANQUE_MOV + ']').val();
+		console.log('material_seleccionado: ' + material_acero);
+		var disabled = (parseInt(material_seleccionado) != parseInt(material_acero));
+		console.log('disabled: ' + disabled);
+		if( disabled ){
+			$form.find('#recipienteIntTipoAcero').val('');
+		}
+		$form.find('#recipienteIntTipoAcero').prop( "disabled", disabled );
+	},
+	
+	onChange_tipoMaterialRecipienteExt: function(){
+		$form = $('#formMantTanqueMovilGnl');
+		var material_seleccionado = $form.find('#recipienteExtIdTipoMaterial').val();
+		var material_acero = $form.find('#recipienteExtIdTipoMaterial option[data-codigocolumna=' + TIPO_MATERIAL_ACERO_RECIPIENTE_EXT_TANQUE_MOV + ']').val();
+		var disabled = (parseInt(material_seleccionado) != parseInt(material_acero));
+		if( disabled ){
+			$form.find('#recipienteExtTipoAcero').val('');
+		}
+		$form.find('#recipienteExtTipoAcero').prop( "disabled", disabled );
+	}
 };
 
 

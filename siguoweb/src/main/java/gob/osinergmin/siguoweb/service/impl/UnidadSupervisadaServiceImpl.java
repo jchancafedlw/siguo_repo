@@ -3,9 +3,13 @@ package gob.osinergmin.siguoweb.service.impl;
 import gob.osinergmin.common.util.ExportarExcel;
 import gob.osinergmin.common.util.StringUtil;
 import gob.osinergmin.mdicommon.domain.base.BaseConstantesOutBean;
-import gob.osinergmin.mdicommon.domain.dto.*;
 import gob.osinergmin.mdicommon.domain.dto.ActividadDTO;
+import gob.osinergmin.mdicommon.domain.dto.CoordenadaDTO;
+import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
+import gob.osinergmin.mdicommon.domain.dto.UbigeoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.in.BuscarDatosUnidadInRO;
 import gob.osinergmin.mdicommon.domain.in.GuardarCoordenadaInRO;
@@ -30,11 +34,47 @@ import gob.osinergmin.siguoweb.domain.builder.ActividadConfiguracionBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DocuUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.PlacaBuilder;
-import gob.osinergmin.siguoweb.dto.*;
+import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
+import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
+import gob.osinergmin.siguoweb.dto.CoordenadaViewDTO;
+import gob.osinergmin.siguoweb.dto.DetalleUnidadSupervisadaDTO;
+import gob.osinergmin.siguoweb.dto.DireccionEmpSupViewDTO;
+import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
+import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
+import gob.osinergmin.siguoweb.dto.EmpresaContactoViewDTO;
+import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
+import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
+import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
+import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
+import gob.osinergmin.siguoweb.dto.ExportarPHInspectoresDTO;
+import gob.osinergmin.siguoweb.dto.ExportarProgramaIMLDTO;
+import gob.osinergmin.siguoweb.dto.ExportarPruebaGlpDTO;
+import gob.osinergmin.siguoweb.dto.ExportarPruebaHermeticidadDTO;
+import gob.osinergmin.siguoweb.dto.ExportarRepruebaGncDTO;
+import gob.osinergmin.siguoweb.dto.ExportarRepruebaGnvDTO;
+import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
+import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
+import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
+import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
+import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
-import gob.osinergmin.siguoweb.service.*;
+import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
+import gob.osinergmin.siguoweb.service.ActividadService;
+import gob.osinergmin.siguoweb.service.CrudService;
+import gob.osinergmin.siguoweb.service.ExportarIMLInspectoresService;
+import gob.osinergmin.siguoweb.service.ExportarInspeccionTanqueGnlService;
+import gob.osinergmin.siguoweb.service.ExportarPHEquiposService;
+import gob.osinergmin.siguoweb.service.ExportarPHInspectoresService;
+import gob.osinergmin.siguoweb.service.ExportarProgramaIMLService;
+import gob.osinergmin.siguoweb.service.ExportarPruebaGlpService;
+import gob.osinergmin.siguoweb.service.ExportarPruebaHermeticidadService;
+import gob.osinergmin.siguoweb.service.ExportarRepruebaGncService;
+import gob.osinergmin.siguoweb.service.ExportarRepruebaGnvService;
+import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
+import gob.osinergmin.siguoweb.service.UbigeoService;
+import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
 import gob.osinergmin.siguoweb.service.builderWS.ActividadWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.BusquedaUnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.CoordenadaWSBuilder;
@@ -47,14 +87,17 @@ import gob.osinergmin.siguoweb.service.builderWS.RegistroHidrocarburoBuilderWS;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
+
 import javax.inject.Inject;
 import javax.persistence.Query;
 import javax.servlet.http.HttpServletRequest;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -89,7 +132,13 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	@Inject
     private ExportarRepruebaGnvService repruebaGnvService;
-
+	
+	@Inject
+    private ExportarRepruebaGncService repruebaGncService;
+	
+	@Inject
+    private ExportarInspeccionTanqueGnlService inspeccionTanqueGnlService;
+	
 	@Inject
     private ExportarPHEquiposService pruebaHermeticidadEquiposService;
 		
@@ -331,6 +380,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
         List<ExportarProgramaIMLDTO> exportarProgramaIML = null;
         List<ExportarIMLInspectoresDTO> exportarIMLInsp = null;
         List<ExportarPruebaGlpDTO> exportarGlp = null;
+        List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl = null;
         
 		try {
 			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
@@ -446,14 +496,28 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        			exportarRpbaGnv = repruebaGnvService.ListarRepruebaGnv(filtroUnidadAux);
 		        		}
 		        	}
+		        	
+		        	if (value.equals("RepruebaGNC")){ 
+		        		if(tipoRevisionSolicitud.equals("3") || tipoRevisionSolicitud.equals("0")) {
+		        			exportarRpbaGnc = repruebaGncService.listarRepruebasGnc(filtroUnidad);
+		        		}else if(tipoRevisionSolicitud.equals("6")){
+		        			exportarRpbaGnc = null;
+		        		}else {
+		        			exportarRpbaGnc = repruebaGncService.listarRepruebasGnc(filtroUnidadAux);
+		        		}
+		        	}
 
 		        	if(value.equals("PruebaGLP")) {
 		        		exportarGlp = pruebaGlpService.ListarPruebaGlp(filtroUnidadAux); 
 		        	}	
+		        	
+		        	if (value.equals("InspeccionTanqueGnl")){
+		        		exportarInspeccionTanqueGnl = inspeccionTanqueGnlService.listarInspecciones(filtroUnidad);
+		        	}
 		        }
 	        }
 			
-			ExportarExcel exportarExcelAgentePbaHermeticidad= new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp);
+			ExportarExcel exportarExcelAgentePbaHermeticidad = new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp, exportarInspeccionTanqueGnl);
 			exportarExcelDto = exportarExcelAgentePbaHermeticidad.generateExcel(ListaExportaciones);
 			LOG.info("FIN EXPORTACION O AL MENOS EN PROCESO");
 			

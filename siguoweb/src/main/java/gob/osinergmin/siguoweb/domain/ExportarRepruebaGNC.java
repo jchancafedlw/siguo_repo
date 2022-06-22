@@ -22,7 +22,7 @@ import java.util.Date;
 																		 + "e.nroSerie LIKE :nroSerie and "
 																		 + "e.ruc LIKE :ruc and e.departamento LIKE :departamento and " 
 																		 + "e.provincia LIKE :provincia and e.distrito LIKE :distrito and " 
-																		 + "e.razonSocial LIKE :razonSocial and e.tipoPrueba LIKE :tipoPrueba and "
+																		 + "e.razonSocial LIKE :razonSocial and "
 																		 + "e.estado LIKE :estado and TO_DATE(e.fechaProximaReprueba,'DD/MM/YY') < :fechaProximaReprueba")
 })
 
