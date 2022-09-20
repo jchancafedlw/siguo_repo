@@ -171,6 +171,7 @@
 						    	id="capacidad"
 						    	name="capacidad"
 		  					   	class="form-control two-digits"
+		  					   	validate="[O]"
 		  					   	value="${cilindroGnvDto.capacidad}">
 						  </div>
 			    	</div>
