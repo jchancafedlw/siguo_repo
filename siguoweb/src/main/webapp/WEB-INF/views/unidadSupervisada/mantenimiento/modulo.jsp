@@ -54,7 +54,7 @@
 		  		</c:forEach>
 	  		</ul>
   		</div>
-  		<div id="divSecciones" class="container pui-panel ui-widget-content">
+  		<div id="divSecciones" class="container2 pui-panel ui-widget-content">
   			<div class="pui-panel-titlebar ui-corner-all">
 				<!-- REQF-001 - BITMINDS -->
 				<!-- INICIO -->

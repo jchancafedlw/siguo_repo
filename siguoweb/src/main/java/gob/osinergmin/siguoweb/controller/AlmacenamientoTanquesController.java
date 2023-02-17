@@ -116,7 +116,7 @@ public class AlmacenamientoTanquesController {
         model.addAttribute(Constantes.SESION_TIPO_ACCION, sesion.getAttribute(Constantes.SESION_TIPO_ACCION));
 
         // Combo Mes de Fabricacion
-        List<MaestroColumnaDTO> listaMes = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_MES_FABRICACION,Constantes.APPLICACION);
+        List<MaestroColumnaDTO> listaMes = maestroColumnaServiceNeg.findByDominioAplicacionIdOrder(Constantes.DOMINIO_MES_FABRICACION,Constantes.APPLICACION);
         if(listaMes!=null && listaMes.size()>0)
         	model.addAttribute("listadoMesesFabricacion", listaMes);
         

@@ -65,7 +65,7 @@
                 </div> 
 			
                 <div class="filaForm">                    
-	                
+                    
                     <div style="width:140px;"><label>Sistema Recuperaci&oacute;n de vapor:</label></div>
                     <div>
                         <select id="idSistemaRecVapores" name="idSistemaRecVapores" class="slct-medium">

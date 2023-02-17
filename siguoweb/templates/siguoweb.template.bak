@@ -1,0 +1,63 @@
+#bd-siguoweb
+dataSource.driverClassName=oracle.jdbc.driver.OracleDriver
+dataSource.acquireIncrement=3
+dataSource.initialPoolSize=3
+dataSource.maxPoolSize=15
+dataSource.minPoolSize=3
+dataSource.maxIdleTime=0
+dataSource.idleConnectionTestPeriod=0
+jpaVendorAdapter.showSql=true
+jpaVendorAdapter.generateDdl=false
+jpaVendorAdapter.databasePlatform=org.hibernate.dialect.Oracle9iDialect
+
+#mdi
+serverPortMDI=${serverPortMDI}
+
+#representante
+representante.legal.tipo.contacto.dominio=${representante_legal_tipo_contacto_dominio}
+representante.legal.tipo.contacto.dominio.codigo.representante=${representante_legal_tipo_contacto_dominio_codigo_representante}
+representante.dato.tipo.contacto.dominio.codigo.datocontacto=${representante_dato_tipo_contacto_dominio_codigo_datocontacto}
+
+#coordenada
+coordenada.direccion.tipo.coordenada.dominio=${coordenada_direccion_tipo_coordenada_dominio}
+coordenada.direccion.tipo.coordenada.dominio.codigo.gps=${coordenada_direccion_tipo_coordenada_dominio_codigo_gps}
+
+#empresa
+empresa.supervisada.tipo.documento.dominio=${empresa_supervisada_tipo_documento_dominio}
+empresa.supervisada.tipo.documento.codigo.dni=${empresa_supervisada_tipo_documento_codigo_dni}
+empresa.supervisada.tipo.documento.codigo.ruc=${empresa_supervisada_tipo_documento_codigo_ruc}
+empresa.supervisada.tipo.documento.codigo.ce=${empresa_supervisada_tipo_documento_codigo_ce}
+
+#unidad
+unidad.supervisada.archivo.tipo.extenciones=${unidad_supervisada_archivo_tipo_extenciones}
+
+#configuracion de sunat
+sunat.service.http.proxySet=${sunat_service_http_proxySet}
+sunat.service.http.proxyHost=${sunat_service_http_proxyHost}
+sunat.service.http.proxyPort=${sunat_service_http_proxyPort}
+
+#contantes operacion
+max.result.autocomplete.empresa=${max_result_autocomplete_empresa}
+
+#busqueda de documentos por expediente
+ruta.siged.busqueda.documento.por.expediente=${siged_ws_url}/expediente/documentos
+ruta.siged.busqueda.expediente.por.numero=${siged_ws_url}/expediente/find/
+
+#decarga de archivo de siged
+ruta.descarga.archivo=${siged_ws_url}/archivo/descarga/
+
+#modulo almacenamiento
+modulo.almacenamiento.tipo.almacenamiento.codigo=${modulo_almacenamiento_tipo_almacenamiento_codigo}
+modulo.almacenamiento.unidad.medida.abreviatura=${modulo_almacenamiento_unidad_medida_abreviatura}
+
+#OSINE_SFS-598 - Inicio
+archivo.tipo.extensiones.siguo=${archivo_tipo_extensiones_siguo}
+
+
+#key del modulo de seguridad
+security.enc.key=${security_enc_key}
+#id de la aplicacion en el modulo de seguridad 150  126 SERVIDOR DESARROLLO 920
+application.id=${application_id}
+
+#key google map
+key.api.google.maps=${key_api_google_maps}

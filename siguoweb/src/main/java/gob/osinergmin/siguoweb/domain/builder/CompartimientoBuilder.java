@@ -8,8 +8,10 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
+import gob.osinergmin.siguoweb.domain.PghCompartimientoTemp;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghProductoXCompartimientoTemp;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
 
 import java.text.SimpleDateFormat;
@@ -18,6 +20,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.util.CollectionUtils;
 
 /**
@@ -229,4 +232,26 @@ public class CompartimientoBuilder {
 		}
 		return pgComp;
 	}
+	
+    public static PghCompartimientoTemp getPghCompartimientoTemp(PghCompartimiento domain) {
+    	PghCompartimientoTemp result = new PghCompartimientoTemp();
+    	BeanUtils.copyProperties(domain, result);
+    	return result;
+    }
+    
+    public static PghCompartimientoTemp refreshPghCompartimientoTemp(PghCompartimientoTemp target, PghCompartimiento domain) {
+    	BeanUtils.copyProperties(domain, target, new String[]{"usuarioCreacion", "fechaCreacion", "terminalCreacion", "usuarioActualizacion", "fechaActualizacion", "terminalActualizacion"});
+    	return target;
+    }
+    
+    public static PghProductoXCompartimientoTemp getPghProductoXCompartimientoTemp(PghProductoXCompartimiento domain) {
+    	PghProductoXCompartimientoTemp result = new PghProductoXCompartimientoTemp();
+    	BeanUtils.copyProperties(domain, result);
+    	return result;
+    }
+    
+    public static PghProductoXCompartimientoTemp refreshPghProductoXCompartimientoTemp(PghProductoXCompartimientoTemp target, PghProductoXCompartimiento domain) {
+    	BeanUtils.copyProperties(domain, target, new String[]{"usuarioCreacion", "fechaCreacion", "terminalCreacion", "usuarioActualizacion", "fechaActualizacion", "terminalActualizacion"});
+    	return target;
+    }
 }

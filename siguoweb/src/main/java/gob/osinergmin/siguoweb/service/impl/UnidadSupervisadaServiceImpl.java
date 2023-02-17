@@ -26,6 +26,7 @@ import gob.osinergmin.mdicommon.domain.out.ObtenerUnidadSupervisadaOutRO;
 import gob.osinergmin.mdicommon.domain.ui.UbigeoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
+import gob.osinergmin.siguoweb.dao.UnidadSupervisadaDAO;
 import gob.osinergmin.siguoweb.domain.PghActividadConfiguracion;
 import gob.osinergmin.siguoweb.domain.PghDetalleUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghDocuUnidadSupervisada;
@@ -153,6 +154,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	@Inject
     private ExportarPruebaGlpService pruebaGlpService;
+	
+	@Inject
+	private UnidadSupervisadaDAO unidadSupervisadaDAO;
 	
     @Override
     public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request) {
@@ -1073,4 +1077,20 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		}
 		return actividadConfiguracion;
 	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public List<gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO> ListarUnidadSupervisada(gob.osinergmin.siguoweb.dto.filter.UnidadSupervisadaFilter filtro) {
+		LOG.info("UnidadSupervisadaServiceImpl - ListarUnidadSupervisada - Inicio");
+		 List<gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO> retorno=null;
+	        try{
+	            retorno = unidadSupervisadaDAO.find(filtro);
+	            LOG.info("cuenta -size: "+retorno.size());
+
+	            LOG.info("UnidadSupervisadaServiceImpl - ListarUnidadSupervisada - Fin");
+	        }catch(Exception ex){
+	        	LOG.error("UnidadSupervisadaServiceImpl - ListarUnidadSupervisada - Ocurrio un error ",ex);
+	        }
+	        return retorno;
+	}	
 }

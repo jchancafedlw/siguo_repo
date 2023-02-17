@@ -36,6 +36,6 @@ public interface MaestroColumnaServiceNeg {
 	public MaestroColumnaDTO obtenerDatoGenerico(String aplicacion, String dominioDatosGenericos, String codigoDatoGenerico) throws Exception;
 	public List<GenericBeanDTO> listarDatosGenericosScopBean(String dominioDatosGenericos) throws Exception;
 	public MaestroColumnaDTO obtenerDatoGenericoScop(String dominioDatosGenericos, String codigoDatoGenerico) throws Exception;
-	List<MaestroColumnaDTO> findByDominioAplicacionIdOrder(String dominio,String aplicacion) throws Exception;
+	List<MaestroColumnaDTO> findByDominioAplicacionIdOrder(String dominio,String aplicacion);
 	
 }

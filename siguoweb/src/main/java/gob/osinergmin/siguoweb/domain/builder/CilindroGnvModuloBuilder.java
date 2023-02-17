@@ -78,10 +78,10 @@ public class CilindroGnvModuloBuilder {
                 maestroColumnaDto.setDescripcion("");
                 maestroColumnaDto.setDominio("");            	
             }else {
-            maestroColumnaDto.setIdMaestroColumna(pghCilindroGnvModulo.getIdTipoCilindro().getIdMaestroColumna());
-            maestroColumnaDto.setCodigo(pghCilindroGnvModulo.getIdTipoCilindro().getCodigo());
-            maestroColumnaDto.setDescripcion(pghCilindroGnvModulo.getIdTipoCilindro().getDescripcion());
-            maestroColumnaDto.setDominio(pghCilindroGnvModulo.getIdTipoCilindro().getDominio());
+                maestroColumnaDto.setIdMaestroColumna(pghCilindroGnvModulo.getIdTipoCilindro().getIdMaestroColumna());
+                maestroColumnaDto.setCodigo(pghCilindroGnvModulo.getIdTipoCilindro().getCodigo());
+                maestroColumnaDto.setDescripcion(pghCilindroGnvModulo.getIdTipoCilindro().getDescripcion());
+                maestroColumnaDto.setDominio(pghCilindroGnvModulo.getIdTipoCilindro().getDominio());
             }
 
             cilindroGnvModuloDto.setIdTipoCilindro(maestroColumnaDto);

@@ -1,0 +1,467 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="/common/taglibs.jsp"%>
+<!DOCTYPE html>
+<html>
+    <head>
+   		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/popper.min.js"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/osinergmin/third-party/bootstrap/bootstrap.min.js"></script>
+		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/tanqueGlpConsumidorDir/mantenimientoTanqueGlpConsumidorDir.js" charset="utf-8"></script>
+		<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css" />
+
+		<style type="text/css">
+			.numeroSerieTanque{
+			    text-transform: initial !important;
+			}
+			.equipamientoPadre{
+				color: red !important;
+			}
+			#gridConsultaAccesoriosTanqueGlpConsumidorDir .ui-state-hover .equipamientoPadre{
+				color: white !important;
+			} 
+		</style>
+    </head>
+    <body>
+    	<form 
+    		id="formMantTanqueGlpConsumidorDir"
+    		action="/siguoweb/pages/tanqueGlpConsumidorDir/guardarMantenimientoTanqueGlpConsumidorDir" 
+    		method="post" 
+    		enctype="multipart/form-data" 
+    		encoding="multipart/form-data">
+    		
+			<div class="container-fluid">
+				<div class="row">
+					<div class="col-12">
+						<input type="hidden" id="idTanqueGlpConsumidorDir" name="idTanqueGlpConsumidorDir" value="${tanqueDTO.idTanqueGlpConsumidorDir}">
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-12">
+						<div id="divMensajeValidaFormMantTanqueGlpConsumidorDir" class="errorMensaje" style="display: none"></div>
+					</div>
+				</div>
+				
+			  <div class="row">
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="numero">Tanque N&#186;</label>
+				    <input 
+				    	type="text"
+				    	id="numero" 
+				    	name="numero"
+  					   	class="form-control"
+  					   	validate="[O]"
+  					   	value="${tanqueDTO.numero}"
+				    	disabled>
+				  </div>
+			    </div>
+			    
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="numeroSerie">N&#186; Serie (*)</label>
+				    <input 
+				    	type="text" 
+				    	class="form-control numeroSerieTanque" 
+				    	id="numeroSerie" 
+				    	name="numeroSerie"
+				    	maxlength=30
+				    	validate="[O]"
+				    	value="${tanqueDTO.numeroSerie}">
+				  </div>
+			    </div>
+			    
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="idEstadoTanque">Estado (*)</label>
+	                <select id="idEstadoTanque" name="idEstadoTanque" class="form-control" validate="[O]">
+                       <option value="">--Seleccione--</option>
+               	        <c:forEach items="${estadoTanqueList}" var="bean">
+                           <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idEstadoTanque == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                       </c:forEach>
+                  	</select>
+				  </div>
+			    </div>	  
+			  </div>  
+			  
+			  <div class="row">
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n</label>
+    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control">
+                           <option value="">--Seleccione--</option>
+                           <c:forEach items="${mesFabricacionList}" var="bean">
+                               <option value='${bean.idMaestroColumna}' <c:if test="${tanqueDTO.idMesFabricacion == bean.idMaestroColumna}">selected</c:if>>${bean.descripcion}</option>
+                           </c:forEach>
+                      	</select>
+				  </div>
+			  	</div>
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="anioFabricacion" 
+				    		name="anioFabricacion"
+				    		maxlength=4
+				    		value="${tanqueDTO.anioFabricacion}">
+				  </div>
+			  	</div>
+			  	<div class="col-4">
+ 					<div class="form-group">
+				    	<label for="nombreFabricante">Nombre del Fabricante</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="nombreFabricante" 
+				    		name="nombreFabricante"
+				    		maxlength=100
+				    		value="${tanqueDTO.nombreFabricante}">
+				  </div>
+			  	</div>
+			  </div>
+
+			  
+			  <div class="row"> 
+			      
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="fechaInstalacion">Fecha de instalaci&oacute;n</label>
+				    <input 
+				    	type="text" 
+				    	id="fechaInstalacion" 
+				    	name="fechaInstalacion"
+				    	class="form-control"
+				    	maxlength="10"
+				    	value="${tanqueDTO.fechaInstalacion}">
+				  </div>
+			    </div>
+			    
+			  	<div class="col-4">
+		  	 	  <div class="form-group">
+		    		<label for="idFormaMontaje">Forma de Montaje</label>
+	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control">
+                        <option value="">--Seleccione--</option>
+                	        <c:forEach items="${formaMontajeList}" var="bean">
+                            <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idFormaMontaje == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                        </c:forEach>
+                   	</select>
+				  </div>
+			  	</div>
+
+			  </div>
+		  
+			  <span class="ft">FABRICACI&Oacute;N</span>
+			  <hr class="col-xs-12 fs" style="padding: 0px !important;">
+  
+			  <div class="row"> 
+			      
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="codigoFabricacion">C&oacute;digo de Fabricaci&oacute;n</label>
+				    <input 
+				    	type="text" 
+				    	id="codigoFabricacion" 
+				    	name="codigoFabricacion"
+				    	class="form-control"
+				    	maxlength="50"
+				    	value="${tanqueDTO.codigoFabricacion}">
+				  </div>
+			    </div>
+			      
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="capacidadTanque">Capacidad del Tanque (GL)</label>
+				    <input 
+				    	type="text" 
+				    	id="capacidadTanque" 
+				    	name="capacidadTanque"
+				    	class="form-control"
+				    	maxlength="10"
+				    	value="${tanqueDTO.capacidadTanque}">
+				  </div>
+			    </div>
+			    
+			  	<div class="col-4">
+		  	 	  <div class="form-group">
+		    		<label for="idTipoTanque">Tipo de Tanque</label>
+	                <select id="idTipoTanque" name="idTipoTanque" class="form-control">
+                        <option value="">--Seleccione--</option>
+                	        <c:forEach items="${tipoTanqueList}" var="bean">
+                            <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idTipoTanque == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                        </c:forEach>
+                   	</select>
+				  </div>
+			  	</div>
+				  	
+			  </div>
+			  
+			  <div class="row">
+				  	<div class="col-4">
+				  	 	<div class="form-group">
+					    	<label for="idTipoCabezal">Tipo de Cabezal</label>
+	   		                <select id="idTipoCabezal" name="idTipoCabezal" class="form-control">
+	                         <option value="">--Seleccione--</option>
+	                  	        <c:forEach items="${tipoCabezalList}" var="bean">
+	                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idTipoCabezal == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+	                         </c:forEach>
+	                    	</select>
+					  </div>
+				  	</div>
+			  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="materialCuerpo">Material del Cabezal</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="materialCabezal" 
+					    		name="materialCabezal"
+					    		maxlength=100
+					    		value="${tanqueDTO.materialCabezal}">
+					  </div>
+				  	</div>
+			  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="espesorNominalCabezal">Espesor del cabezal (mm)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="espesorNominalCabezal" 
+					    		name="espesorNominalCabezal"
+					    		maxlength=10
+					    		value="${tanqueDTO.espesorNominalCabezal}">
+					  </div>
+				  	</div>
+				  	 	
+			  	</div>
+			  	
+			  	<div class="row">
+				  	<div class="col-4">
+				  	 	<div class="form-group">
+					    	<label for="longitudTotalCuerpo">Longitud total</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="longitudTotalCuerpo" 
+					    		name="longitudTotalCuerpo"
+					    		maxlength=10
+					    		value="${tanqueDTO.longitudTotalCuerpo}">
+					  </div>
+				  	</div>
+				  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for=materialCuerpo>Material del Cuerpo</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="materialCuerpo" 
+					    		name="materialCuerpo"
+					    		maxlength=100
+					    		value="${tanqueDTO.materialCuerpo}">
+					  </div>
+				  	</div>
+		  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="espesorCuerpo">Espesor del cuerpo</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="espesorCuerpo" 
+					    		name="espesorCuerpo"
+					    		maxlength=10
+					    		value="${tanqueDTO.espesorCuerpo}">
+					  </div>
+				  	</div>
+		  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="presionDisenoCuerpo">Presi&oacute;n de Dise&ntilde;o (PSI)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="presionDisenoCuerpo" 
+					    		name="presionDisenoCuerpo"
+					    		maxlength=10
+					    		value="${tanqueDTO.presionDisenoCuerpo}">
+					  </div>
+				  	</div>
+				  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="presionPruebaHidrostatica">Presi&oacute;n de Prueba Hidrost&aacute;tica (PSI)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="presionPruebaHidrostatica" 
+					    		name="presionPruebaHidrostatica"
+					    		maxlength=10
+					    		value="${tanqueDTO.presionPruebaHidrostatica}">
+					  </div>
+				  	</div>
+		  	
+			  	</div>
+		  
+			  	<span class="ft">CERTIFICADO DE CONFORMIDAD</span>
+			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
+  
+			  	<div class="row">
+			  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="certificadoConformidad">N&uacute;mero de Certificado</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="certificadoConformidad" 
+					    		name="certificadoConformidad"
+					    		maxlength=30
+					    		value="${tanqueDTO.certificadoConformidad}">
+					  </div>
+				  	</div>
+			  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="empresaCertificacion">Empresa de certificaci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="empresaCertificacion" 
+					    		name="empresaCertificacion"
+					    		maxlength=100
+					    		value="${tanqueDTO.empresaCertificacion}">
+					  </div>
+				  	</div>
+				  	
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fechaCertificacion" 
+					    		name="fechaCertificacion"
+					    		maxlength=10
+					    		value="${tanqueDTO.fechaCertificacion}">
+					  </div>
+				  	</div>
+				  	
+			  	</div>
+			  	
+			  	<span class="ft">REPORTE DE DATOS U-1 &oacute; U-1A</span>
+			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
+  
+			 	<div class="row">
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="certificadorAutorizacionReporteDatos">N&#186; del Cert. de Autorizaci&oacute;n del Fabricante</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="certificadorAutorizacionReporteDatos" 
+					    		name="certificadorAutorizacionReporteDatos"
+					    		maxlength=100
+					    		value="${tanqueDTO.certificadorAutorizacionReporteDatos}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="nombreFabricanteReporteDatos">Fabricante</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="nombreFabricanteReporteDatos" 
+					    		name="nombreFabricanteReporteDatos"
+					    		maxlength=100
+					    		value="${tanqueDTO.nombreFabricanteReporteDatos}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="agenciaAutorizadaNbReporteDatos">Agencia autorizada de la National Board</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="agenciaAutorizadaNbReporteDatos" 
+					    		name="agenciaAutorizadaNbReporteDatos"
+					    		maxlength=100
+					    		value="${tanqueDTO.agenciaAutorizadaNbReporteDatos}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="inspectorAuotorizadoReporteDatos">Inspector autorizado</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="inspectorAuotorizadoReporteDatos" 
+					    		name="inspectorAuotorizadoReporteDatos"
+					    		maxlength=100
+					    		value="${tanqueDTO.inspectorAuotorizadoReporteDatos}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fechaInspeccionReporteDatos">Fecha de Inspecci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fechaInspeccionReporteDatos" 
+					    		name="fechaInspeccionReporteDatos"
+					    		maxlength=10
+					    		value="${tanqueDTO.fechaInspeccionReporteDatos}">
+					  </div>
+				  	</div>
+			  </div>
+
+			  <div class="row form-group">
+				<div class="col-12">
+					<br/>
+					<span class="txt-obligatorio">(*) Campos obligatorios</span>
+				</div>
+			  </div>
+			  
+			  <c:if test="${accion eq 'consultar'}">
+				  <table id='gridContenedorConsultaAccesoriosTanqueGlpConsumidorDir' style="width:100%;"></table>
+				  <br/>
+			  	  <script type="text/javascript">
+			  		mantTanqueGlpConsumidorDir.gridConsultaAccesoriosTanqueGlpConsumidorDir();
+			  	  </script>
+		  	  </c:if>
+			  
+			  <div class="row form-group">
+			  	<div class="col-12">
+			  		<div class="row justify-content-center">
+					  	<div id="btnGuardarTanqueGlpConsumidorDirCont" class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnGuardarTanqueGlpConsumidorDir"
+					  			class="btn_a btn_small" 
+					  			title="Guardar"
+					  			value="Guardar">			  
+					  	</div>
+					  	<div id="btnEditarTanqueGlpConsumidorDirCont" class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnEditarTanqueGlpConsumidorDir"
+					  			class="btn_a btn_small" 
+					  			title="Editar"
+					  			value="Editar">			  
+					  	</div>
+					  	<div id="btnCerrarTanqueGlpConsumidorDirCont" class="col-2">
+					  		<input 
+					  			type="button" 
+					  			id="btnCerrarTanqueGlpConsumidorDir"
+					  			class="btn_a btn_small" 
+					  			title="Cerrar"
+					  			value="Cerrar">
+					  	</div>
+			  		</div>
+			  	</div> 
+			  </div>			  
+			</div>
+		</form>
+    </body>
+</html>

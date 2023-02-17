@@ -319,8 +319,8 @@ public class AlmacenamientoCilindroGncController extends GenericController{
 		Map<String,Object> resultado = new HashMap<String,Object>();
 		try {
 			cilindroGncService.delete(idCilindroGnc, getUserFromSession(request));
-			
-            resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+		
+			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
             resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
 		} catch(Exception ex) {
 			resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
@@ -338,9 +338,9 @@ public class AlmacenamientoCilindroGncController extends GenericController{
 		assertNotBlank(idActividad, "La Actividad es requerida");
 		
 		ActividadViewDTO actividadViewDTO = actividadService.getActividad(Long.valueOf(idActividad));
-	
-		assertNotNull(actividadViewDTO, "La Actividad no es valida");
 		
+		assertNotNull(actividadViewDTO, "La Actividad no es valida");
+	
 		int cantidadAnios = 0;
 		if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_VEHICULO_TRANS_GNV) ){
 			cantidadAnios = 4;
@@ -349,10 +349,10 @@ public class AlmacenamientoCilindroGncController extends GenericController{
 		}else{
 			List<MaestroColumnaDTO> listaMaestroColumna = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_CANT_ANIOS_SUM_FEC_PROX_REPRUEBA, Constantes.APPLICACION);
 			if( listaMaestroColumna.size() > 0){
-				cantidadAnios = new Integer(listaMaestroColumna.get(0).getCodigo()).intValue();
+			cantidadAnios = new Integer(listaMaestroColumna.get(0).getCodigo()).intValue();
 		}
-	}
-	
+		}
+		
 		LOG.info("AlmacenamientoCilindroGncController - obtenerNumeroAniosSumarFechaProximaReprueba - Fin");
 		
 		return cantidadAnios;

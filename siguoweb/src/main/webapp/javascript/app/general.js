@@ -1796,4 +1796,30 @@ function fecha(data){
   	        return retorno;
   	    }
   	};    
-    
+      
+  
+  
+  
+
+  var siguo_util = {
+
+      validateFileType: function(filename, allowedExtensionsRegx) {
+          var extension = filename.substr(filename.lastIndexOf("."));
+          return allowedExtensionsRegx.test(extension);
+      },
+      
+      validateFileTypeImage: function(filename) {
+      	var allowedExtensionsRegx = /(\.jpg|\.jpeg|\.png|\.gif)$/i;
+      	return siguo_util.validateFileType(filename, allowedExtensionsRegx);
+      },
+      
+      validateFileTypePdf: function(filename) {
+      	var allowedExtensionsRegx = /(\.pdf)$/i;
+      	return siguo_util.validateFileType(filename, allowedExtensionsRegx);
+      },
+      
+      validateFileTypeZip: function(filename) {
+      	var allowedExtensionsRegx = /(\.zip|\.rar)$/i;
+      	return siguo_util.validateFileType(filename, allowedExtensionsRegx);
+      },
+  }

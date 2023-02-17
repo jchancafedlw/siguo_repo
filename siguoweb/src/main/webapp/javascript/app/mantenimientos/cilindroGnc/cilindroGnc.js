@@ -28,7 +28,7 @@ var cilindroGnc = {
 			{ name : "numero", width : 70, sortable : false, hidden: false, align : "center" },
 			{ name : "fechaCertificacionFabricacion", width : 150, sortable : false, hidden: false, align : "center", formatter:'date', formatoptions:{srcformat:"Y-m-d",newformat:"d/m/Y"} },
 			{ name : "numeroSerie", width : 120, sortable : false, hidden: false, align : "center" },
-			{ name : "capacidad", width : 80, sortable : false, hidden: false, align : "center" },
+			{ name : "capacidadFmt", width : 80, sortable : false, hidden: false, align : "center" },
 			{ name : "idTipoEstado.descripcion", width : 120, sortable : false, hidden: false, align : "center" }
 		];
 		var url = baseURL + "pages/cilindroGnc/buscarCilindroGnc";

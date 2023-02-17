@@ -9,8 +9,8 @@ public interface TanqueGnlService {
 	
 	List<TanqueGnlDTO> listarTanquesGnl(TanqueGnlDTO criteria);
 	void guardarTanqueGnl(TanqueGnlDTO tanqueGnlDTO);
-	void deleteTanqueGnl(Long id, UsuarioDTO usuarioDto);
-	TanqueGnlDTO getTanqueGnlById(TanqueGnlDTO dto);
-	Integer getNuevoNumeroTanqueGnl(Long idUnidadSupervisada, String tipoTanque);
+	void eliminarTanqueGnl(Long id, UsuarioDTO usuarioDto);
+	TanqueGnlDTO obtenerTanqueGnlById(TanqueGnlDTO dto);
+	Integer obtenerNuevoNumeroTanqueGnl(Long idUnidadSupervisada, String tipoTanque);
 	List<Long> obtenerUnidadesSupervisadasTanquesGnl();
 }

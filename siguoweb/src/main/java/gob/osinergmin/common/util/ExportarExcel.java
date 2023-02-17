@@ -4854,7 +4854,7 @@ public class ExportarExcel {
         	XSSFRow row = sheet.getRow(tanqueClFillValuesRow);
             int counter = 0;
             
-            // Codigo osinergmin
+         // Codigo osinergmin
             if (obj.getCodigoOsinergmin() != null) {
                 row.getCell(counter).setCellStyle(styles.get("cell_va"));
                 row.getCell(counter).setCellValue(obj.getCodigoOsinergmin());
@@ -4863,7 +4863,7 @@ public class ExportarExcel {
                 row.getCell(counter).setCellStyle(styles.get("cell_va"));
                 counter++;
             }
-            // Registro hidrocarburo
+         // Registro hidrocarburo
             if (obj.getRegistroHidrocarburo() != null) {
                 row.getCell(counter).setCellStyle(styles.get("cell_va"));
                 row.getCell(counter).setCellValue(obj.getRegistroHidrocarburo());

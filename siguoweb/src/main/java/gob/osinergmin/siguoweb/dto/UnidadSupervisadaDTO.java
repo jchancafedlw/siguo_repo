@@ -38,6 +38,15 @@ public class UnidadSupervisadaDTO {
     private List<RociadorDTO> listaRociador;
     
     
+    private String codigoOsinergminUnidadSupervisada;
+    private String nombreUnidadSupervisada;
+    private String rucUnidadSupervisada;
+    
+    private Long idTipoAgente;
+    private String codigoTipoAgente;
+    private String nombreTipoAgente;
+    private String estadoUnidadSupervisada;
+    
     public List<RociadorDTO> getListaRociador() {
 		return listaRociador;
 	}
@@ -253,6 +262,62 @@ public class UnidadSupervisadaDTO {
     public void setUsuarioCreacion(String usuarioCreacion) {
         this.usuarioCreacion = usuarioCreacion;
     }
+
+	public String getCodigoOsinergminUnidadSupervisada() {
+		return codigoOsinergminUnidadSupervisada;
+	}
+
+	public void setCodigoOsinergminUnidadSupervisada(String codigoOsinergminUnidadSupervisada) {
+		this.codigoOsinergminUnidadSupervisada = codigoOsinergminUnidadSupervisada;
+	}
+
+	public String getNombreUnidadSupervisada() {
+		return nombreUnidadSupervisada;
+	}
+
+	public void setNombreUnidadSupervisada(String nombreUnidadSupervisada) {
+		this.nombreUnidadSupervisada = nombreUnidadSupervisada;
+	}
+
+	public String getRucUnidadSupervisada() {
+		return rucUnidadSupervisada;
+	}
+
+	public void setRucUnidadSupervisada(String rucUnidadSupervisada) {
+		this.rucUnidadSupervisada = rucUnidadSupervisada;
+	}
+
+	public Long getIdTipoAgente() {
+		return idTipoAgente;
+	}
+
+	public void setIdTipoAgente(Long idTipoAgente) {
+		this.idTipoAgente = idTipoAgente;
+	}
+
+	public String getCodigoTipoAgente() {
+		return codigoTipoAgente;
+	}
+
+	public void setCodigoTipoAgente(String codigoTipoAgente) {
+		this.codigoTipoAgente = codigoTipoAgente;
+	}
+
+	public String getNombreTipoAgente() {
+		return nombreTipoAgente;
+	}
+
+	public void setNombreTipoAgente(String nombreTipoAgente) {
+		this.nombreTipoAgente = nombreTipoAgente;
+	}
+
+	public String getEstadoUnidadSupervisada() {
+		return estadoUnidadSupervisada;
+	}
+
+	public void setEstadoUnidadSupervisada(String estadoUnidadSupervisada) {
+		this.estadoUnidadSupervisada = estadoUnidadSupervisada;
+	}
     
     
 }

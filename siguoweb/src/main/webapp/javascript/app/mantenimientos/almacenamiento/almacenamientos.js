@@ -22,7 +22,7 @@ var mantenimientoAlmacenamiento ={
 	                    // REQF-002 - BITMINDS - Inicio
 	                    'fechaInstalacion','nombreFabricante','idTipoTanque','ejeMayor','idUnidadEjeMayor','ejeMenor','idUnidadEjeMenor', 
 	                    'profundidad','idUnidadProfundidad','lado','idUnidadLado','alto','idUnidadAlto','ancho','idUnidadAncho','idMaterial','espesor',
-	                    'idUnidadEspesor','idPared','proteccionPintura','proteccionCatodica','proteccionRevestimiento','idTipoEstado','Estado'];
+	                    'idUnidadEspesor','idPared','proteccionPintura','proteccionCatodica','proteccionRevestimiento','idTipoEstado','Estado','tuberiaEnterrado'];
 	    				// REQF-002 - BITMINDS - Fin
 	    var columnas = [
 	        { name : "idAlmacenamiento", width : 50, sortable : false, hidden: true, align : "center" },
@@ -66,7 +66,8 @@ var mantenimientoAlmacenamiento ={
 	        { name : "proteccionCatodica", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "proteccionRevestimiento", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "idTipoEstado.idMaestroColumna", width : 135, sortable : false, hidden: true, align : "center" },
-	        { name : "idTipoEstado.descripcion", width : 135, sortable : false, hidden: false, align : "center" }
+	        { name : "idTipoEstado.descripcion", width : 135, sortable : false, hidden: false, align : "center" },
+	        { name : "tuberiaEnterrada", width : 135, sortable : false, hidden: true, align : "center" },
 	        // REQF-002 - BITMINDS - Fin
 	  	];
 	    
@@ -182,6 +183,7 @@ var mantenimientoAlmacenamiento ={
 			var fechaInstalacionParse = $.datepicker.parseDate("yy-mm-dd", row.fechaInstalacion);
 			var fechaInstalacionFormatted = $.datepicker.formatDate("dd/mm/yy", fechaInstalacionParse);
 		}
+		
 		// BITMINDS - Fin
         $.ajax({
             url:baseURL + "pages/almacenamiento/abrirMantenimientoAlmacenamiento",
@@ -225,6 +227,7 @@ var mantenimientoAlmacenamiento ={
     	        proteccionPintura					: row.proteccionPintura,
     	        proteccionCatodica					: row.proteccionCatodica,
     	        proteccionRevestimiento				: row.proteccionRevestimiento,
+    	        tuberiaEnterrada				: row.tuberiaEnterrada,
                 'idTipoEstado.idMaestroColumna'		: row['idTipoEstado.idMaestroColumna']
             	// REQF-002 - BITMINDS - Fin
             },

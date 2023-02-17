@@ -163,9 +163,9 @@ public class CrudServiceImpl implements CrudService {
         Query query = this.em.createNamedQuery(namedQueryName);
         if( parameters != null ){
             Set<Entry<String, Object>> rawParameters = parameters.entrySet();
-            for (Entry<String, Object> entry : rawParameters) {
-                query.setParameter(entry.getKey(), entry.getValue());
-            }
+        for (Entry<String, Object> entry : rawParameters) {
+            query.setParameter(entry.getKey(), entry.getValue());
+        }
         }
         return query.getSingleResult();
 	}

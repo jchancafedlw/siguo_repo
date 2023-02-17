@@ -73,10 +73,10 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
     public void create(CilindroGncModuloDTO cilindroGncModuloDto, UsuarioDTO usuarioDto) {
         LOG.info("BMC - CilindroGncModuloServiceImpl - create - Inicio");
         
-    	if( cilindroGncModuloDto.getIdModulo() == null ){
-    		BigInteger numero = obtenerNuevoNumero(cilindroGncModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
-    		cilindroGncModuloDto.setNumero(numero);
-    	}
+        	if( cilindroGncModuloDto.getIdModulo() == null ){
+        		BigInteger numero = obtenerNuevoNumero(cilindroGncModuloDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+        		cilindroGncModuloDto.setNumero(numero);
+        	}
     	
             PghCilindroGncModulo pghCilindroGncModulo = CilindroGncModuloBuilder.getPghCilindroGncModulo(cilindroGncModuloDto);
         pghCilindroGncModulo.setEstado(Constantes.CONSTANTE_ACTIVO);
@@ -113,7 +113,7 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
             crudService.update(pghCilindroGncModulo);
 
         LOG.info("CilindroGncModuloServiceImpl - delete - Inicio");
-        }
+    }
 
 	@Override
 	@Transactional(readOnly = true)
@@ -138,5 +138,5 @@ public class CilindroGncModuloServiceImpl implements CilindroGncModuloService{
 			}
 		}
 		return result;
-    }
+	}
 }

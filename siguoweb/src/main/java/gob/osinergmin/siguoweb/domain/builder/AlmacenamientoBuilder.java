@@ -4,6 +4,9 @@ import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
+import gob.osinergmin.siguoweb.domain.PghAlmacenamientoTemp;
+import gob.osinergmin.siguoweb.domain.PghCilindroGnc;
+import gob.osinergmin.siguoweb.domain.PghCilindroGncTmp;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
@@ -15,6 +18,7 @@ import java.util.List;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.util.CollectionUtils;
 
 /**
@@ -109,6 +113,7 @@ public class AlmacenamientoBuilder {
 			almacenamiento.setProteccionPintura(almacenamientoPgh.getProteccionPintura());
 			almacenamiento.setProteccionCatodica(almacenamientoPgh.getProteccionCatodica());
 			almacenamiento.setProteccionRevestimiento(almacenamientoPgh.getProteccionRevestimiento());
+			almacenamiento.setTuberiaEnterrada(almacenamientoPgh.getTuberiaEnterrada());
 			if (almacenamiento.getIdMesFabricacion() != null && almacenamiento.getAnioFabricacion() != null) {
                 almacenamiento.setMesAnioFabricacion(almacenamiento.getIdMesFabricacion().getCodigo() + " - " + almacenamiento.getAnioFabricacion());
             }
@@ -239,6 +244,11 @@ public class AlmacenamientoBuilder {
 			if (almacenamientoDTO.getProteccionRevestimiento() != null) {
 				almacenamiento.setProteccionRevestimiento(almacenamientoDTO.getProteccionRevestimiento());
 			}
+			
+			if (almacenamientoDTO.getTuberiaEnterrada() != null) {
+				almacenamiento.setTuberiaEnterrada(almacenamientoDTO.getTuberiaEnterrada());
+			}
+			
 			// REQF-002 - BITMINDS - Fin
 		}
 		return almacenamiento;
@@ -359,4 +369,15 @@ public class AlmacenamientoBuilder {
 		}
 		return pghAlm;
 	}
+	
+    public static PghAlmacenamientoTemp getPghAlmacenamientoTemp(PghAlmacenamiento domain) {
+    	PghAlmacenamientoTemp result = new PghAlmacenamientoTemp();
+    	BeanUtils.copyProperties(domain, result);
+    	return result;
+    }
+    
+    public static PghAlmacenamientoTemp refreshPghAlmacenamientoTemp(PghAlmacenamientoTemp target, PghAlmacenamiento domain) {
+    	BeanUtils.copyProperties(domain, target, new String[]{"usuarioCreacion", "fechaCreacion", "terminalCreacion", "usuarioActualizacion", "fechaActualizacion", "terminalActualizacion"});
+    	return target;
+    }
 }

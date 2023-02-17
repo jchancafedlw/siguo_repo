@@ -39,7 +39,7 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 	public String abrirTanqueEstacionarioGnl(Long idUnidadSupervisada,Model model, HttpSession sesion) {
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_TANQUE_ESTACIONARIO_GNL;
 	}
-    
+	
 	@RequestMapping(value = "/abrirTanqueMovilGnl", method = RequestMethod.GET)
 	public String abrirTanqueMovilGnl(Long idUnidadSupervisada,Model model, HttpSession sesion) {
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_TANQUE_MOVIL_GNL;
@@ -91,19 +91,19 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 
 	        if(accion.equals(Constantes.ACCION_NUEVO)){
 	        	TanqueGnlDTO tanqueGnlDTO = new TanqueGnlDTO();
-	        	tanqueGnlDTO.setNumero(tanqueGnlService.getNuevoNumeroTanqueGnl(criteria.getIdUnidadSupervisada(), Constantes.TIPO_TANQUE_ESTACIONARIO_GNL));
+	        	tanqueGnlDTO.setNumero(tanqueGnlService.obtenerNuevoNumeroTanqueGnl(criteria.getIdUnidadSupervisada(), Constantes.TIPO_TANQUE_ESTACIONARIO_GNL));
 	        	model.addAttribute("tanqueGnlDTO", tanqueGnlDTO);
 			}else if(accion.equals(Constantes.ACCION_CONSULTAR)){
-	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.getTanqueGnlById(criteria));
+	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.obtenerTanqueGnlById(criteria));
 	        }else if(accion.equals(Constantes.ACCION_MODIFICAR)){
-	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.getTanqueGnlById(criteria));
+	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.obtenerTanqueGnlById(criteria));
 	        }
 		} catch (Exception e) {
 			log.error("Error: abrirMantenimientoTanqueGnl",e);
 	    }
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_TANQUE_ESTACIONARIO_GNL;
 	}
-    
+	
 	@RequestMapping(value = "/abrirMantenimientoTanqueMovilGnl", method = RequestMethod.POST)
 	public String abrirMantenimientoTanqueMovilGnl (String accion, TanqueGnlDTO criteria, HttpSession sesion, Model model ) {
 		try {
@@ -117,12 +117,12 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 
 	        if(accion.equals(Constantes.ACCION_NUEVO)){
 	        	TanqueGnlDTO tanqueGnlDTO = new TanqueGnlDTO();
-	        	tanqueGnlDTO.setNumero(tanqueGnlService.getNuevoNumeroTanqueGnl(criteria.getIdUnidadSupervisada(), Constantes.TIPO_TANQUE_MOVIL_GNL));
+	        	tanqueGnlDTO.setNumero(tanqueGnlService.obtenerNuevoNumeroTanqueGnl(criteria.getIdUnidadSupervisada(), Constantes.TIPO_TANQUE_MOVIL_GNL));
 	        	model.addAttribute("tanqueGnlDTO", tanqueGnlDTO);
 			}else if(accion.equals(Constantes.ACCION_CONSULTAR)){
-	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.getTanqueGnlById(criteria));
+	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.obtenerTanqueGnlById(criteria));
 	        }else if(accion.equals(Constantes.ACCION_MODIFICAR)){
-	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.getTanqueGnlById(criteria));
+	        	model.addAttribute("tanqueGnlDTO", tanqueGnlService.obtenerTanqueGnlById(criteria));
 	        }
 		} catch (Exception e) {
 			log.error("Error: abrirMantenimientoTanqueGnl",e);
@@ -156,7 +156,7 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
     	Map<String,Object> resultado = new HashMap<String,Object>();
     	try{
         	UsuarioDTO usuarioDto = getUserFromSession(request);
-        	tanqueGnlService.deleteTanqueGnl(idTanqueGnl, usuarioDto);
+        	tanqueGnlService.eliminarTanqueGnl(idTanqueGnl, usuarioDto);
         	
     		resultado.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
     		resultado.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);

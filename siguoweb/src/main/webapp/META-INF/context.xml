@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Context antiJARLocking="true" path="/siguoweb">
     <CookieProcessor sameSiteCookies="Lax" />
+    <ResourceLink global="jdbc/osinerg_sisseg" name="jdbc/osinerg_sisseg" type="oracle.jdbc.OracleDriver"/>
+    <ResourceLink global="jdbc/osinerg_sglss" name="jdbc/osinerg_sglss" type="oracle.jdbc.OracleDriver"/>
 </Context>

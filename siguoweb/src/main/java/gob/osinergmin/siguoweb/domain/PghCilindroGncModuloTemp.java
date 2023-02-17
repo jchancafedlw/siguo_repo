@@ -22,7 +22,7 @@ public class PghCilindroGncModuloTemp extends AuditoriaGNC {
     @NotNull
     @Column(name = "ID_ITEM", nullable = false)
     private Long idItem;
-    
+   
     @Column(name = "ID_MODULO")
     private Long idModulo;
 

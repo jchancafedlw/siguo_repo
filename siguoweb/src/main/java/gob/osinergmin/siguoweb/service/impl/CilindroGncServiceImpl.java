@@ -154,7 +154,7 @@ public class CilindroGncServiceImpl implements CilindroGncService {
         parameters.put("estado", Constantes.CONSTANTE_ACTIVO);
 
 		return (BigInteger) crudService.findByNamedQuerySingleResult("PghCilindroGnc.getNuevoNumero", parameters);
-    }
+	}
 
 	@Override
 	@Transactional(readOnly = true)

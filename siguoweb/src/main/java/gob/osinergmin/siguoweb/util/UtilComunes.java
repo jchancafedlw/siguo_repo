@@ -108,4 +108,31 @@ public class UtilComunes {
     	}
     	return result;
     }
+    
+    public static boolean isAnyOf(String value, String... params){
+    	for( String s: params ){
+    		if( value.equals(s) ){
+    			return true;
+    		}
+    	}
+    	return false;
+    }
+    
+    public static boolean isAnyNull(Object... params){
+    	for( Object s: params ){
+    		if( s == null ){
+    			return true;
+    		}
+    	}
+    	return false;
+    }
+    
+    public static boolean isAllNotNull(Object... params){
+    	for( Object s: params ){
+    		if( s == null ){
+    			return false;
+    		}
+    	}
+    	return true;
+    }
 }

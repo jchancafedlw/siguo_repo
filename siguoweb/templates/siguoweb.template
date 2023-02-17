@@ -61,3 +61,5 @@ application.id=${application_id}
 
 #key google map
 key.api.google.maps=${key_api_google_maps}
+
+ruta.archivos.temporales=${ruta_archivos_temporales}

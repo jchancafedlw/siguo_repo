@@ -59,7 +59,7 @@ public class TanqueGnlServiceImpl implements TanqueGnlService{
 		PghTanqueGnl domain = TanqueGnlBuilder.getDominioTanqueGnl(dto);
 		boolean update = domain.getIdTanqueGnl() != null;
 		if( !update ){
-			Integer numero = getNuevoNumeroTanqueGnl(dto.getIdUnidadSupervisada(), dto.getTipoTanque());
+			Integer numero = obtenerNuevoNumeroTanqueGnl(dto.getIdUnidadSupervisada(), dto.getTipoTanque());
 			domain.setNumero(numero);
 			
 			crudService.create(domain);
@@ -84,7 +84,7 @@ public class TanqueGnlServiceImpl implements TanqueGnlService{
 
 	@Override
 	@Transactional(readOnly = false)
-	public void deleteTanqueGnl(Long id, UsuarioDTO usuarioDto) {
+	public void eliminarTanqueGnl(Long id, UsuarioDTO usuarioDto) {
 		PghTanqueGnl domain = crudService.find(id, PghTanqueGnl.class);
 		domain.setUsuarioActualizacion(usuarioDto.getCodigo());
 		domain.setIpActualizacion(usuarioDto.getTerminal());
@@ -95,7 +95,7 @@ public class TanqueGnlServiceImpl implements TanqueGnlService{
 	
 	@Override
 	@Transactional(readOnly = true)
-	public TanqueGnlDTO getTanqueGnlById(TanqueGnlDTO dto) {
+	public TanqueGnlDTO obtenerTanqueGnlById(TanqueGnlDTO dto) {
 		Map<String, Object> parametros = new HashMap<String, Object>();
 		parametros.put("idTanqueGnl", dto.getIdTanqueGnl());
 		
@@ -120,7 +120,7 @@ public class TanqueGnlServiceImpl implements TanqueGnlService{
 	
 	@Override
 	@Transactional(readOnly = true)
-	public Integer getNuevoNumeroTanqueGnl(Long idUnidadSupervisada, String tipoTanque) {
+	public Integer obtenerNuevoNumeroTanqueGnl(Long idUnidadSupervisada, String tipoTanque) {
 		Map<String, Object> parameters = new HashMap<String, Object>();
 		parameters.put("idUnidadSupervisada", idUnidadSupervisada);
 		parameters.put("tipoTanque", tipoTanque);

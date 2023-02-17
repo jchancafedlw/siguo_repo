@@ -39,6 +39,7 @@ $(function() {
 		var eliDim = $('#eliDim');
 		var rectDim = $('#rectDim');
 		var cuadDim = $('#cuadDim');
+		var cuadDimProfundidad = $('#cuadDimProfundidad');
 		var hidden = 'hidden';
 
 		switch(idMaestroColumna) {
@@ -177,7 +178,7 @@ function guardarAlmacenamiento(accion) {
 			idUnidadProfundidad = $('#idUMRectProfundidadAlmacenamiento').val();
 			break;
 		case idTipoTanque.cuadrado:
-			profundidad = $('#idCuadProfundidadAlmacenamiento').val();
+			//profundidad = $('#idCuadProfundidadAlmacenamiento').val();
 			idUnidadProfundidad = $('#idUMCuadProfundidadAlmacenamiento').val();
 			break;
 	}
@@ -192,6 +193,7 @@ function guardarAlmacenamiento(accion) {
         	idUnidadMedidaLongitud: $('#idUMLongitudAlmacenamiento').val(),
         	diametro: $('#idDiametroAlmacenamiento').val(),
         	idUnidadMedidaDiametro: $('#idUMDiametroAlmacenamiento').val(),
+        	tuberiaEnterrada: $('#tuberiaEnterrada').val(),
         	idUbicacionTanque: $('#idUMUbicacionAlmacenamiento').val(),
         	idUnidadSupervisada: $('#IdUnidadSupervisada').val(),
         	// REQF-002 - BITMINDS - Inicio

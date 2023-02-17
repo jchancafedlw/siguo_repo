@@ -1,0 +1,83 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ include file="/common/taglibs.jsp"%>
+<!DOCTYPE html>
+<html>
+    <body>
+		<div id="formMantAccesorioTanqueGlpConsumidorDir">
+			<div class="container-fluid">
+			  
+				<br/>
+				<div class="row">
+					<div class="col-12">
+						<input type="hidden" id="accion" name="accion" value="${accion}">
+						<input type="hidden" id="accesorioIdTanqueEquipamiento" name="accesorioIdTanqueEquipamiento" value="${configEquipamiento.equipamientoValue.idTanqueEquipamiento}">
+						<input type="hidden" id="tipoEquipamiento" name="tipoEquipamiento" value="${configEquipamiento.tipoEquipamiento}">
+						<input type="hidden" id="codigoEquipamiento" name="codigoEquipamiento" value="${configEquipamiento.codigoTipoEquipamiento}">
+					</div>
+				</div>
+	
+			  	<div class="row">
+				    <div class="col-4">
+					  <div class="form-group">
+				  		<label for="accesorioIdTanqueEquipamiento">
+				  		<c:if test="${configEquipamiento.flagCombinaciones}">
+				  			Servicio
+				  		</c:if>
+				  		<c:if test="${not configEquipamiento.flagCombinaciones}">
+				  			Accesorio
+				  		</c:if>	
+				  		</label>
+					    <select id="idTipoEquipamiento" name="idTipoEquipamiento" class="form-control" disabled="disabled">
+                	       <c:forEach items="${tipoEquipamientoList}" var="bean">
+	                           <option value='${bean.idMaestroColumna}' data-codigoColumna="${bean.codigo}" <c:if test="${configEquipamiento.idTipoEquipamiento eq bean.idMaestroColumna}">selected</c:if>>${bean.descripcion}</option>
+	                       </c:forEach> 
+	                  	</select>
+					  </div>
+				    </div>
+
+			  	</div>
+
+		      	<div id="formMantSubaccesoriosTanqueGlpConsumidorDir" style="min-height: 170px">
+		      	
+		      	</div>
+		      	
+	      		<script>
+		      		mantAccesorioTanqueGlpConsumidorDir.load_subaccesorios(<c:out value="${configEquipamiento.idTipoEquipamiento}"></c:out>, '<c:out value="${configEquipamiento.equipamientoValue.combinacionValvula}"></c:out>');
+	      		</script>
+
+			</div>
+			
+			<br/>
+
+		  	<div class="row" style="margin-left: 0px; margin-right: 0px; margin-top: 30px; margin-bottom: 15px; text-align: center;">
+			  	<div class="col-12">
+			  		<c:if test="${accion == 'insertar' || accion == 'modificar'}">
+			  		<input 
+			  			type="button" 
+			  			id="btnGuardarAccesorioTanqueGlpConsumidorDir"
+			  			class="btn_a btn_small" 
+			  			title="Guardar"
+			  			value="Guardar">
+			  		&nbsp;&nbsp;
+			  		</c:if>
+			  		<c:if test="${accion == 'eliminar'}">
+			  		<input 
+			  			type="button" 
+			  			id="btnEliminarAccesorioTanqueGlpConsumidorDir"
+			  			class="btn_a btn_small btn-danger" 
+			  			title="Eliminar"
+			  			value="Eliminar">
+			  		&nbsp;&nbsp;
+			  		</c:if>
+			  		<input 
+			  			type="button" 
+			  			id="btnCerrarDialogAccesorioTanqueGlpConsumidorDir"
+			  			class="btn_a btn_small" 
+			  			title="Cerrar"
+			  			value="Cerrar">		
+			  	</div> 
+		  	</div>
+		</div>
+
+    </body>
+</html>

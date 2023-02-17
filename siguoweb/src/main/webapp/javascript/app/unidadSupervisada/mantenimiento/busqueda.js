@@ -695,7 +695,7 @@ var busquedaUnidadSupervisada = ( function(){
 			 
 		}); 
 		$("#btnBusquedaAvanzadaLimpiar").click(function(){
-			limpiarAvanzado();			
+			limpiarAvanzado();		
 			 
 		});
 	}	
@@ -735,7 +735,7 @@ var busquedaUnidadSupervisada = ( function(){
 		
 		$("#btnBusquedaAvanzadaFind").click(function(){
 			actualizarGridUnidadesSupervisadasAvanzada();
-			
+			 
 		});
 	}	
 	
@@ -959,7 +959,7 @@ var busquedaUnidadSupervisada = ( function(){
     // REQF-007 - BITMINDS - Fin
 
 	function botonesBuscar(){
-				
+		 
 				
 		$("#btnBusquedaNormal").click(function(){
 			

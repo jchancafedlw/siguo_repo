@@ -117,7 +117,7 @@ public class PghAlmacenamiento extends Auditoria {
     @Column(name = "ID_MATERIAL")
     private Long idMaterial;
     @Column(name = "ESPESOR")
-    private BigDecimal espesor;
+    private String espesor;
     @Column(name = "ID_UNIDAD_ESPESOR")
     private Long idUnidadEspesor;
     @Column(name = "ID_PARED")
@@ -146,6 +146,9 @@ public class PghAlmacenamiento extends Auditoria {
     private Long idUnidadMedidaDiametro;
     @Column(name = "ID_UBICACION_TANQUE")
     private Long idUbicacionTanque;
+    
+    @Column(name = "TUBERIA_ENTERRADA")
+    private String tuberiaEnterrada;
 	
 	//@OneToMany(mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idAlmacenamiento", fetch = FetchType.LAZY)
@@ -330,11 +333,11 @@ public class PghAlmacenamiento extends Auditoria {
 		this.idMaterial = idMaterial;
 	}
 
-	public BigDecimal getEspesor() {
+	public String getEspesor() {
 		return espesor;
 	}
 
-	public void setEspesor(BigDecimal espesor) {
+	public void setEspesor(String espesor) {
 		this.espesor = espesor;
 	}
 
@@ -480,6 +483,14 @@ public class PghAlmacenamiento extends Auditoria {
 
 	public void setIdTipoEstado(MdiMaestroColumna idTipoEstado) {
 		this.idTipoEstado = idTipoEstado;
+	}
+	
+	public String getTuberiaEnterrada() {
+		return tuberiaEnterrada;
+	}
+
+	public void setTuberiaEnterrada(String tuberiaEnterrada) {
+		this.tuberiaEnterrada = tuberiaEnterrada;
 	}
 
 	// REQF-002 - BITMINDS - Fin

@@ -1,6 +1,8 @@
 package gob.osinergmin.siguoweb.service;
 import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
+import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
+import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.CoordenadaViewDTO;
@@ -54,4 +56,6 @@ public interface UnidadSupervisadaService {
 	
 	//FABIAN
 	ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud);
+	
+	List<gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO> ListarUnidadSupervisada(gob.osinergmin.siguoweb.dto.filter.UnidadSupervisadaFilter filtro);
 }

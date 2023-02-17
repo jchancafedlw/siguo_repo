@@ -20,6 +20,13 @@ import javax.validation.constraints.NotNull;
 @NamedQueries({
         @NamedQuery(name = "PghTanqueEquipamiento.findAll", query = "SELECT p FROM PghTanqueEquipamiento p"),
         @NamedQuery(name = "PghTanqueEquipamiento.findByTanqueGnl", query = "SELECT p FROM PghTanqueEquipamiento p WHERE idTanqueGnl = :idTanqueGnl and tipoEquipamiento = :tipoEquipamiento order by idEquipamiento"),
+        @NamedQuery(name = "PghTanqueEquipamiento.findByTanqueGlpPlantaEnv", query = "SELECT p FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpPlantaEnvasadora = :idTanqueGlpPlantaEnvasadora and p.estadoRegistro = :estadoRegistro order by idEquipamiento, numeroEquipamiento asc"),
+        @NamedQuery(name = "PghTanqueEquipamiento.findByTanqueGlpUnidadTran", query = "SELECT p FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpUnidadTransporte = :idTanqueGlpUnidadTransporte and p.estadoRegistro = :estadoRegistro order by idEquipamiento, numeroEquipamiento asc"),
+        @NamedQuery(name = "PghTanqueEquipamiento.findByTanqueGlpConsumidorDir", query = "SELECT p FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpConsumidorDirecto = :idTanqueGlpConsumidorDirecto and p.estadoRegistro = :estadoRegistro order by idEquipamiento, numeroEquipamiento asc"), 
+        @NamedQuery(name = "PghTanqueEquipamiento.findByTanqueGlpPlantaEnvAndEquipamiento", query = "SELECT p FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpPlantaEnvasadora = :idTanqueGlpPlantaEnvasadora and p.estadoRegistro = :estadoRegistro and p.idEquipamiento = :idEquipamiento and p.estadoRegistro = :estadoRegistro order by numeroEquipamiento"),   
+        @NamedQuery(name = "PghTanqueEquipamiento.getNumeroByTanqueGlpPlantaEnv", query = "SELECT coalesce(max(p.numeroEquipamiento), 0) FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpPlantaEnvasadora = :idTanqueGlpPlantaEnvasadora and p.idEquipamiento = :idEquipamiento and p.estadoRegistro = :estadoRegistro order by idEquipamiento"),
+        @NamedQuery(name = "PghTanqueEquipamiento.getNumeroByTanqueGlpUnidadTran", query = "SELECT coalesce(max(p.numeroEquipamiento), 0) FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpUnidadTransporte = :idTanqueGlpUnidadTransporte and p.idEquipamiento = :idEquipamiento and p.estadoRegistro = :estadoRegistro order by idEquipamiento"),    
+        @NamedQuery(name = "PghTanqueEquipamiento.getNumeroByTanqueGlpConsumidorDir", query = "SELECT coalesce(max(p.numeroEquipamiento), 0) FROM PghTanqueEquipamiento p WHERE p.idTanqueGlpConsumidorDirecto = :idTanqueGlpConsumidorDirecto and p.idEquipamiento = :idEquipamiento and p.estadoRegistro = :estadoRegistro order by idEquipamiento"),     
         @NamedQuery(name = "PghTanqueEquipamiento.deleteByTanqueGnl", query = "delete from PghTanqueEquipamiento a where a.idTanqueGnl = :idTanqueGnl")
 })
 
@@ -38,11 +45,29 @@ public class PghTanqueEquipamiento extends GenericoDomain implements Serializabl
     @Column(name = "ID_TANQUE_GNL")
     private Long idTanqueGnl;
     
+    @Column(name = "ID_TANQUE_GLP_PE")
+    private Long idTanqueGlpPlantaEnvasadora;
+      
+    @Column(name = "ID_TANQUE_GLP_UT")
+    private Long idTanqueGlpUnidadTransporte;
+         
+    @Column(name = "ID_TANQUE_GLP_CD")
+    private Long idTanqueGlpConsumidorDirecto;
+        
     @Column(name = "ID_EQUIPAMIENTO")
     private Long idEquipamiento;
+
+    @Column(name = "NU_EQUIPAMIENTO")
+    private Integer numeroEquipamiento;
     
     @Column(name = "TI_EQUIPAMIENTO")
     private String tipoEquipamiento;
+
+    @Column(name = "COMBINACION_VALVULA")
+    private String combinacionValvula;
+
+    @Column(name = "ES_REGISTRO")
+    private String estadoRegistro;
     
 	public Long getIdTanqueEquipamiento() {
 		return idTanqueEquipamiento;
@@ -76,6 +101,54 @@ public class PghTanqueEquipamiento extends GenericoDomain implements Serializabl
 		this.tipoEquipamiento = tipoEquipamiento;
 	}
 
+    public Long getIdTanqueGlpPlantaEnvasadora() {
+		return idTanqueGlpPlantaEnvasadora;
+	}
+
+	public void setIdTanqueGlpPlantaEnvasadora(Long idTanqueGlpPlantaEnvasadora) {
+		this.idTanqueGlpPlantaEnvasadora = idTanqueGlpPlantaEnvasadora;
+	}
+
+	public Long getIdTanqueGlpUnidadTransporte() {
+		return idTanqueGlpUnidadTransporte;
+	}
+
+	public void setIdTanqueGlpUnidadTransporte(Long idTanqueGlpUnidadTransporte) {
+		this.idTanqueGlpUnidadTransporte = idTanqueGlpUnidadTransporte;
+	}
+
+	public Long getIdTanqueGlpConsumidorDirecto() {
+		return idTanqueGlpConsumidorDirecto;
+	}
+
+	public void setIdTanqueGlpConsumidorDirecto(Long idTanqueGlpConsumidorDirecto) {
+		this.idTanqueGlpConsumidorDirecto = idTanqueGlpConsumidorDirecto;
+	}
+
+	public Integer getNumeroEquipamiento() {
+		return numeroEquipamiento;
+	}
+
+	public void setNumeroEquipamiento(Integer numeroEquipamiento) {
+		this.numeroEquipamiento = numeroEquipamiento;
+	}
+
+	public String getEstadoRegistro() {
+		return estadoRegistro;
+	}
+
+	public void setEstadoRegistro(String estadoRegistro) {
+		this.estadoRegistro = estadoRegistro;
+	}
+
+	public String getCombinacionValvula() {
+		return combinacionValvula;
+	}
+
+	public void setCombinacionValvula(String combinacionValvula) {
+		this.combinacionValvula = combinacionValvula;
+	}
+
 	@Override
     public int hashCode() {
         int hash = 0;
@@ -96,6 +169,5 @@ public class PghTanqueEquipamiento extends GenericoDomain implements Serializabl
         }
         return true;
     }
-
 
 }

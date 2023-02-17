@@ -13,15 +13,16 @@
 
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.siguoweb.domain.MdiDocumentoAdjunto;
-import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
-import gob.osinergmin.siguoweb.domain.PghCertificadoTanque;
 import gob.osinergmin.mdicommon.domain.dto.DocumentoAdjuntoDTO;
-import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.siguoweb.domain.MdiDocumentoAdjunto;
+import gob.osinergmin.siguoweb.domain.PghCertificadoTanque;
+import gob.osinergmin.siguoweb.domain.PghDocumentoAdjunto;
 
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.springframework.beans.BeanUtils;
 
 public class DocumentoAdjuntoBuilder {
     
@@ -79,5 +80,17 @@ public class DocumentoAdjuntoBuilder {
                 
         return  registroDTO;
     }
+    
+	public static PghDocumentoAdjunto getDominio(gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO dto){
+		PghDocumentoAdjunto domain = new PghDocumentoAdjunto();
+		BeanUtils.copyProperties(dto, domain);
+		return domain;
+	}
+	
+	public static gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO getDto(PghDocumentoAdjunto domain){
+		gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO dto = new gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO();
+		BeanUtils.copyProperties(domain, dto);
+		return dto;
+	}
 
 }

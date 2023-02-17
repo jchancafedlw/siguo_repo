@@ -19,7 +19,8 @@ var constant = {
 		accion:{
 			'insertar':'insertar',
 			'modificar':'modificar',
-			'consultar':'consultar'
+			'consultar':'consultar',
+			'eliminar':'eliminar',
 		},
 		nombreGridAlmacenamientoProcesos:{
 			'conformidad': 'CertificadoConformidad',
@@ -198,8 +199,12 @@ var constant = {
 	                allowMinus          : true,
 	                allowThouSep        : true,
 	                allowDecSep         : true
-	            }
+	            },
 	            //Ajuste - mdiosesf - Fin
+	            numeroSerieTanque : {
+	    			allowThouSep       : false,
+	    			allow	   		   :'/,-.*'
+	    		},
 	        }
 	    }
 };
@@ -1731,4 +1736,86 @@ function validaLongitudInput(input) {
 function limpiarMensajesValidacion(objeto){
 	$(objeto).hide();
 	$("input, select, textarea").removeClass("error");
+}
+
+/*
+ * Metodo que devuelve el numero de mes en base al ID del Maestro Columna
+ */
+function getNumeroMes(idMes){
+	var numeroMes = '';
+	switch (idMes){
+		case '1195':
+			numeroMes = '01'; break;
+		case '1196':
+			numeroMes = '02'; break;
+		case '1197':
+			numeroMes = '03'; break;
+		case '1198':
+			numeroMes = '04'; break;
+		case '1199':
+			numeroMes = '05'; break;
+		case '1200':
+			numeroMes = '06'; break;
+		case '1201':
+			numeroMes = '07'; break;
+		case '1202':
+			numeroMes = '08'; break;
+		case '1203':
+			numeroMes = '09'; break;
+		case '1204':
+			numeroMes = '10'; break;
+		case '1205':
+			numeroMes = '11'; break;
+		case '1206':
+			numeroMes = '12'; break;
+	}
+	
+	return numeroMes;
+}
+
+/*
+ * devuelve 0 si son iguales, 1 si fecIni es mayor, 2 si fecFin es mayor y -1 si hubo un error en la función
+ * para convertir las cadenas a Date
+ */
+function compareDates(fecIni, fecFin){
+
+	var anioFecIni = null;
+	var mesFecIni = null;
+	var diaFecIni = null;
+	var anioFecFin = null;
+	var mesFecFin = null;
+	var diaFecFin = null;
+	var arrayFechaIni = fecIni.split('/');
+	if(arrayFechaIni && arrayFechaIni.length == 3){
+		diaFecIni = new Number(arrayFechaIni[0]);
+		mesFecIni = new Number(arrayFechaIni[1]);
+		anioFecIni = new Number(arrayFechaIni[2]);
+	}else{
+		return -1;
+	}
+
+	var arrayFechaFin = fecFin.split('/');
+	if(arrayFechaFin && arrayFechaFin.length == 3){
+		diaFecFin = new Number(arrayFechaFin[0]);
+		mesFecFin = new Number(arrayFechaFin[1]);
+		anioFecFin = new Number(arrayFechaFin[2]);
+	}else{
+		return -1;
+	}
+
+	var fechaIni = new Date(anioFecIni, mesFecIni - 1, diaFecIni);
+	var fechaFin = new Date(anioFecFin, mesFecFin - 1, diaFecFin);
+
+	//para comparar los objetos date
+	if(fechaIni && fechaFin){
+		if(fechaIni == fechaFin){
+			return 0;
+		}else if(fechaIni > fechaFin){
+			return 1;
+		}else{
+			return 2;
+		}
+	}else{
+		return -1;
+	}
 }

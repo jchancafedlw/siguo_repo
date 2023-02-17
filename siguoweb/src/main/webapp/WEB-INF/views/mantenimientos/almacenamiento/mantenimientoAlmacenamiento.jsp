@@ -186,16 +186,6 @@
 	                                </c:forEach>
 	                        	</select>
 				        	</div>
-				        	<div class="d-block">
-				        		<label>Profundidad:</label>
-				        		<input type="text" id="idCuadProfundidadAlmacenamiento" name="idCuadProfundidadAlmacenamiento" class="ipt-tnq-small two-digits ipt-fixed-width-3" value="${almacenamiento.profundidad}" />
-	    		                <select id="idUMCuadProfundidadAlmacenamiento" name="idUMCuadProfundidadAlmacenamiento" class="slct-tiny ipt-fixed-width-2">
-		                            <option value="">--Seleccione--</option>
-		                            <c:forEach items="${listadoUMDiametro}" var="md">
-		                                <option value='${md.idUnidadMedida}' <c:if test="${(almacenamiento.idUnidadProfundidad == md.idUnidadMedida)}">selected</c:if>>${md.nombreCorto}</option>
-		                            </c:forEach>
-	                        	</select>
-				        	</div>
 			        	</div>
 			        	<div id="rectDim" class="d-block 
 					            <c:choose>
@@ -252,7 +242,7 @@
 	                	</div>
         				<div class="d-block">
 			        		<label>Espesor: </label>
-			        		<input type="text" id="idEspesorAlmacenamiento" name="idEspesorAlmacenamiento" class="ipt-tnq-small two-digits ipt-fixed-width-3" value="${almacenamiento.espesor}" />
+			        		<input type="text" id="idEspesorAlmacenamiento" name="idEspesorAlmacenamiento" class="ipt-tnq-small ipt-fixed-width-3" value="${almacenamiento.espesor}" />
     		                <select id="idUMEspesorAlmacenamiento" name="idUMEspesorAlmacenamiento" class="slct-medium ipt-fixed-width-2 margin-right">
 	                            <option value="">--Seleccione--</option>
 	                           	<c:forEach items="${umTipoMaterialLST}" var="umtm">
@@ -273,15 +263,24 @@
 					</div>
                		<div class="filaForm" style="margin-bottom:10px;">
                			<div class="d-block margin-right">
-	               			<div class="d-block">
-	               				<label>Tipo de Instalaci&oacute;n: (*)</label>
-	             				<select id="idUMUbicacionAlmacenamiento" name="idUMUbicacionAlmacenamiento" class="slct-medium" validate="[O]">
-		                            <option value="">--Seleccione--</option>
-		                            <c:forEach items="${listadoUbicacion}" var="ua">
-		                                <option value='${ua.idMaestroColumna}' <c:if test="${(almacenamiento.idUbicacionTanque==ua.idMaestroColumna) || (ua.descripcion== ubicacionInicial)}">selected</c:if>>${ua.descripcion}</option>
-		                            </c:forEach>
-	                        	</select>
-	               			</div>
+		               		<div class="d-block">
+				               				<label>Tipo de Instalaci&oacute;n: (*)</label>
+				             				<select id="idUMUbicacionAlmacenamiento" name="idUMUbicacionAlmacenamiento" class="slct-medium" validate="[O]">
+					                            <option value="">--Seleccione--</option>
+					                            <c:forEach items="${listadoUbicacion}" var="ua">
+					                                <option value='${ua.idMaestroColumna}' <c:if test="${(almacenamiento.idUbicacionTanque==ua.idMaestroColumna) || (ua.descripcion== ubicacionInicial)}">selected</c:if>>${ua.descripcion}</option>
+					                            </c:forEach>
+				                        	</select>
+			               	</div>
+			               	<div class="d-block">
+						                   <label class="lbl-tit">Tubería Enterrada: </label>
+						                    <br>
+										   <select id=tuberiaEnterrada name="tuberiaEnterrada" class="slct-medium margin-right" validate="[O]">
+						                           <option value="">--SELECCIONE--</option>
+								                   <option value="1" <c:if test="${almacenamiento.tuberiaEnterrada eq 1}">selected</c:if>>SI</option>
+								                   <option value="2" <c:if test="${almacenamiento.tuberiaEnterrada eq 2}">selected</c:if>>NO</option>
+						                  </select>   
+					        </div>
 	               			<div class="d-block">
 	               				<label >Capacidad Total:</label>
 	               				<input type="text" id="idCapacidadTotalAlmacenamiento" name="idCapacidadTotalAlmacenamiento" class="ipt-tnq-small two-digits" value="${almacenamiento.capacidad}" disabled/>
