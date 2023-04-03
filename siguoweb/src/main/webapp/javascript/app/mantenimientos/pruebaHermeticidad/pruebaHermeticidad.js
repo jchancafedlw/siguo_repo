@@ -61,7 +61,6 @@ function initInicioBandejaResultadoPruebaHermeticidad() {
 	$('body').on('click', '.ConsultarPH', function() {
 		$('#dialogResultadoSolicitudPruebaHermeticidad').modal('show');
 		
-		
 		var estado = "CONSULTA";
 
 		var cadena = $(this).attr("id");
@@ -76,6 +75,7 @@ function initInicioBandejaResultadoPruebaHermeticidad() {
 		var fInicio = arrayCadena[5];
 		var resultadoPrueba = arrayCadena[6];
 		var idUnidSupervTanque = arrayCadena[7];
+		var empresaAcreditada = arrayCadena[8];
 
 		if (idResultadoPruebaReprueba == '' || idResultadoPruebaReprueba == 'null') {
 			idResultadoPruebaReprueba = '';
@@ -108,9 +108,13 @@ function initInicioBandejaResultadoPruebaHermeticidad() {
 		if (idUnidSupervTanque == '' || idUnidSupervTanque == 'null') {
 			idUnidSupervTanque = '';
 		} else { idUnidSupervTanque = arrayCadena[7]; }
+		
+		if (empresaAcreditada == '' || empresaAcreditada == 'null') {
+			empresaAcreditada = '';
+		} else { empresaAcreditada = arrayCadena[8]; }
 
 		abrirFrmResultadoPruebaHermeticidadAux();
-		TraerDatosConsultaResPH(idResultadoPruebaReprueba, idEmpresaAcreditada, idCompartimiento, numeroCompartimiento, numeroTanque, fInicio, resultadoPrueba, idUnidSupervTanque, estado);
+		TraerDatosConsultaResPH(idResultadoPruebaReprueba, idEmpresaAcreditada, idCompartimiento, numeroCompartimiento, numeroTanque, fInicio, resultadoPrueba, idUnidSupervTanque, estado,empresaAcreditada);
 
 	});
 	//--- HASTA ACA --------------------------------------------------------------------------------------------------------------
@@ -818,7 +822,7 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 			var est = rowdata.estado;
 
 			if (est == "I" || est == "F") {
-				return "<a class='ConsultarPH' id='" + rowdata.idResultadoPruebaReprueba + "%" + rowdata.idEmpresaAcreditada + "%" + rowdata.idCompartimiento + "%" + rowdata.numeroCompartimiento + "%" + rowdata.numeroTanque + "%" + fInicio + "%" + rowdata.resultadoPrueba + "%" + rowdata.idUnidSupervTanque + "' style='cursor: pointer;text-decoration:none;' ><u> Consultar </u></a>";
+				return "<a class='ConsultarPH' id='" + rowdata.idResultadoPruebaReprueba + "%" + rowdata.idEmpresaAcreditada + "%" + rowdata.idCompartimiento + "%" + rowdata.numeroCompartimiento + "%" + rowdata.numeroTanque + "%" + fInicio + "%" + rowdata.resultadoPrueba + "%" + rowdata.idUnidSupervTanque +"%" + rowdata.empresaAcreditada + "' style='cursor: pointer;text-decoration:none;' ><u> Consultar </u></a>";
 			}
 		}
 	});

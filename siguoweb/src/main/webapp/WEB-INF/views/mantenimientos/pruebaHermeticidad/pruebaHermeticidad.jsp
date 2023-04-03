@@ -42,6 +42,11 @@
 			.container {
 			width: 1170px !important;
 			}
+			
+			.modal-lg{
+			 
+   			 max-width: 95% !important;
+			}
 					</style>
 	</head>
 	<body>
@@ -68,7 +73,7 @@
 							<h3 class="modal-title"><span id="titulo_modal_1" style="font-size: 16px;font-weight: bold;" > PRUEBAS DE HERMETICIDAD - CONSULTAR RESULTADOS </span></h3>
 							<button type="button" class="close" data-dismiss="modal"  style="font-size: 30px" >&times;</button>
 						  </div>
-						  <div id="dialogFrmPH"></div>
+						  <div id="dialogFrmPH" ></div>
 						</div>
 					  </div>
 					</div>

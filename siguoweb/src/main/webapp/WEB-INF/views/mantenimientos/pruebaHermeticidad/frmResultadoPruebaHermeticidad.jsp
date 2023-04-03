@@ -192,8 +192,9 @@
                         <fieldset>
                             <!-- <form id="frmReprueba" class="tac"> -->
                                 <div class="form" style="width:auto; position: relative;float:left; margin: 0px 0px 0px 0px;padding:0px 15px 0px 6px;">
-                                    <span id="titulo_1" class="ui-panel-title">DATOS GENERALES</span>
-                                    
+                                    <span id="titulo_1" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;font-weight: bold;">Datos Generales</span>
+                                    <br><br>
+                                    <label id="titulo_empresa" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;"></label>
                                     <div class="filaForm" style="margin-top: 10px;">
                                         <div class="lble" style="width:90px;"><label for="txtFechaInicioRPH">Fecha Inicio (*):</label></div>
                                         <input id="txtFechaInicioRPH" class="ipt-medium" name="orden" type="text" maxlength="0" style="text-transform:uppercase; width:110px; background-color: #fff;"/>
@@ -225,7 +226,8 @@
                                         </div>
                                         <input type="button" id="btnAgregarInspector" title="Agregar" class="btnSimple" value="Agregar" style="width:100px;">
                                     </div>
-                                    
+                                    <br>
+                                    <span id="titulo_inspector" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;font-weight: bold;">Personal que realizó la Prueba de Hermeticidad:</span>
                                     <div class="gridMargin">
 			                            <div id="gridContenedorInspectorXResultado"></div>
 			                        </div>	
@@ -281,50 +283,57 @@
 									<!-- <form id="panel_01"> -->
 									  <div class="container">
 				            		    <!-- <div class="pui-panel ui-widget-content"> -->
-				            		    <span id="titulo_compartimiento" class="ui-panel-title" style="margin-left:10px;display:none">Compartimientos</span>
+				            		    <br>
+				            		    <span id="titulo_compartimiento" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;font-weight: bold;position: relative;left: 10px;">Resultado de Prueba de Hermeticidad:</span>
+				            		    
 				            		    <div class="gridMargin" style="margin-left:10px;">
 				                            <div id="gridContenedorCompartimientoXResultado"></div>
 				                        </div>	
-				             			<div class="form" style="width:auto;">
-						             	  <fieldset class='tac' style="height: 173px;">
-						             	  	<legend style="text-align:left;font-size:14px;">Documentos</legend>
-						             	  	
-						             	  	<div class="form" style="width:200px; position: relative;float:left; margin: 0px 0px 0px 10px;padding:0px 10px 0px 0px">
-			                                     
-			                                     <div class="filaForm">
-			                                        <div class="lble" style="width:200px;margin: 7px 0px 7px 0px;"><label for="txtNumeroCertificado">N&deg; Certificado:</label></div>
-			                                        <span id="txtNumeroCertificado"></span>
-			                                    </div>
-			                                    
-			                                    
-			                                    <div class="filaForm">
-			                                        <div class="lble" style="width:200px;margin: 0px 0px 7px 0px;"><label for="txtNumeroInforme">N&deg; Informe:</label></div>
-			                                        <span id="txtNumeroInforme"></span>
-			                                    </div>
-			                                </div>
-			                                
-			                                <div class="form" style="width:auto; float:left; margin: 0px 0px 0px 10px;padding:0px 0px 0px 20px;border-left: 6px solid #ccc!important;">
-			                                    
-				                                    <div class="gridMargin">
-							                            <div id="gridContenedorDocumentosRPH"></div>
-							                       	</div>
-			                                    
-			                                </div>
-			                                
-						                   </fieldset>
-						                  </div>
-									  
-										<div class="form" style="width:auto;margin:4px 12px;">
-			                                <span id="titulo_3" class="ui-panel-title">Observaciones (Max. 4000 caracteres)</span>
+				                        <div class="form" style="width:auto;margin:4px 12px;">
+			                                <span id="titulo_3" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;font-weight: bold;">Observaciones</span>
 			
 			                                <div class="filaForm">
-			                                    <textarea id="txtObservacion" name="txtObservacion" maxlength="4000" rows="12" style="width: 400px;" cols="150"></textarea>                                        
+			                                    <textarea id="txtObservacion" name="txtObservacion" maxlength="4000" rows="12" style="width: 1060px;" cols="150"></textarea>                                        
 			                                </div>
-			                            </div>
-		                             
+			                           </div>
+			                           <br>
+					             			<div class="form" style="width:auto;">
+							             	  <fieldset class='tac' style="height: 173px;">
+							             	  	<legend style="text-align:left;font-size:14px;color:#24249d;">Documentos</legend>
+							             	  		<div class="filaForm" style="margin-top: 10px;position: relative;float:left; margin: 0px 0px 0px 10px;padding:0px 10px 0px 0px;text-align: left;">
+									             	  		<div class="lble" style="width:200px;margin: 7px 0px 7px 0px;"><label for="txtNumeroCertificado">N&deg; Certificado:</label></div>
+									             	  		<span id="txtNumeroCertificado" style="position: relative;right: 109px;"></span>
+									             	  		
+									             	  		<div class="lble" style="width:200px;margin: 0px 0px 7px 0px;"><label for="txtNumeroInforme">N&deg; Informe:</label></div>
+ 				                                            <span id="txtNumeroInforme" style="position: relative;right: 121px;"></span>
+							             	  		</div>
+<!-- 							             	  	<div class="form" style="width:200px; position: relative;float:left; margin: 0px 0px 0px 10px;padding:0px 10px 0px 0px"> -->
+				                                     
+<!-- 				                                     <div class="filaForm"> -->
+<!-- 				                                        <div class="lble" style="width:200px;margin: 7px 0px 7px 0px;"><label for="txtNumeroCertificado">N&deg; Certificado:</label></div> -->
+<!-- 				                                        <span id="txtNumeroCertificado"></span> -->
+<!-- 				                                    </div> -->
+				                                    
+				                                    
+<!-- 				                                    <div class="filaForm"> -->
+<!-- 				                                        <div class="lble" style="width:200px;margin: 0px 0px 7px 0px;"><label for="txtNumeroInforme">N&deg; Informe:</label></div> -->
+<!-- 				                                        <span id="txtNumeroInforme"></span> -->
+<!-- 				                                    </div> -->
+<!-- 				                                </div> -->
+				                                
+				                                <div class="form" style="width:auto; float:left;">
+				                                    
+					                                    <div class="gridMargin">
+								                            <div id="gridContenedorDocumentosRPH" style="padding-left: 9px;"></div>
+								                       	</div>
+				                                    
+				                                </div>
+				                                
+							                   </fieldset>
+							               </div>
 		                            </div>    
 		                            <div class="form" style="width:auto; float:left; margin-left: 10px;">
-											<span id="titulo_4" class="ui-panel-title">Equipos Utilizados</span>
+											<span id="titulo_4" class="ui-panel-title" style="text-align:left;font-size:14px;color:#24249d;font-weight: bold;position: relative;left: 10px;">Equipos Utilizados</span>
 											
 										<div class="gridMargin" style="margin-left:10px;">
 				                            <div id="gridContenedorEquiposRPH"></div>

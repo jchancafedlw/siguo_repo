@@ -3492,7 +3492,7 @@ function listarDocumentosLocal(flg_load) {
         {name: "idResultadoPruebaDocumento", sortable: false, hidden: true, align: "center"},
         {name: "idDocumentoAdjunto", sortable: false, hidden: true, align: "center"},
         {name: "idResultadoPruebaReprueba", sortable: false, hidden: true, align: "center"},
-        {name: "nombreDocumento", width: 200, sortable: false, hidden: false, align: "left"},
+        {name: "nombreDocumento", width: 985, sortable: false, hidden: false, align: "left"},
         {name: "archivoAdjunto", sortable: false, hidden: true, align: "center"},
         {name: "archivo",width: 80, sortable: false, hidden: false,align: "center", formatter:"ArchivoRPH"}
     ]; 
@@ -3556,12 +3556,13 @@ function listarDocumentosLocal(flg_load) {
 
 //-------------------------------------------- OPCION CONSULTAR -----------------------------------------------------
 
-function TraerDatosConsultaResPH(idResultadoPruebaReprueba,idEmpresaAcreditada,idCompartimiento,numeroCompartimiento,numeroTanque,fInicio,resultadoPrueba,idUnidSupervTanque,estado){
+function TraerDatosConsultaResPH(idResultadoPruebaReprueba,idEmpresaAcreditada,idCompartimiento,numeroCompartimiento,numeroTanque,fInicio,resultadoPrueba,idUnidSupervTanque,estado,empresaAcreditada){
 	avisoEst = estado
 	$('#AvisoEvento').val("CONSULTA");
 	$('#idUnidadSupervisada').val(idUnidSupervTanque);
 	$('#idResultadoPR').val(idResultadoPruebaReprueba);
 	$('#EmpAcredRPH').val(idEmpresaAcreditada);
+	$('#titulo_empresa').text('Empresa que realizó la Prueba de Hermeticidad:    '+empresaAcreditada);
 	$('#Compart').val(idCompartimiento);
 	$('#txtFechaInicioRPH').val(fInicio);
 	llenarDatosFrmResultado();
