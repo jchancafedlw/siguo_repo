@@ -26,6 +26,7 @@ var componenteSeccion = (function(){
 			
 			$(".dialogModal").remove();			
 			
+			
 			/*sino encuentra ocurrencia para disabled*/
 			if($('#liTabs'+idSeccion).attr("class").indexOf('disabled')==-1){
 				$('#tab'+idSeccion).load(ruta+cadena);
@@ -56,6 +57,7 @@ var componenteSeccion = (function(){
             	idModulo:idModulo
             },
             success:function(data){  
+	
             	$('#idPrimerSeccion').val(data.idPrimerSeccion);
             	if(data.listaSeccion!=null){
             		var html="<ul>";
@@ -64,6 +66,7 @@ var componenteSeccion = (function(){
             		var j=0;
             		var arr = [];
             		$.each(data.listaSeccion, function (i, item) {
+						console.log("ruta",item.ruta);
             			if($('#tipo').val()=='IN'){
             				if(i==0){
             					html+="<li id='liTabs"+item.idSeccion+"'><a href='#tab"+item.idSeccion+"' onClick='componenteSeccion.loadHtmlSeccion(\""+item.idSeccion+"\",\""+item.ruta+"\")' >"+item.descripcion+"</a></li>";
