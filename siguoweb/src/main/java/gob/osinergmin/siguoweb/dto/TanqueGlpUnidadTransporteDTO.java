@@ -39,6 +39,10 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
     private String inspectorAuotorizadoReporteDatos;
     private String fechaInspeccionReporteDatos;
     private String estadoRegistro;
+    private BigDecimal diametroExterior;//AFC
+    private Long idFormaMontaje;//afc
+    private String formaMontaje;//afc
+    
     
 	public Long getIdTanqueGlpUnidadTran() {
 		return idTanqueGlpUnidadTran;
@@ -236,4 +240,27 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
 	public void setEstadoTanque(String estadoTanque) {
 		this.estadoTanque = estadoTanque;
 	}
+	//AFC
+	public BigDecimal getDiametroExterior() {
+		return diametroExterior;
+	}
+	public void setDiametroExterior(BigDecimal diametroExterior) {
+		this.diametroExterior = diametroExterior;
+	}
+	public Long getIdFormaMontaje() {
+		return idFormaMontaje;
+	}
+	public void setIdFormaMontaje(Long idFormaMontaje) {
+		this.idFormaMontaje = idFormaMontaje;
+	}
+	public String getFormaMontaje() {
+		return formaMontaje;
+	}
+	public void setFormaMontaje(String formaMontaje) {
+		this.formaMontaje = formaMontaje;
+	}
+	
+	
+	//AFC
+	
 }

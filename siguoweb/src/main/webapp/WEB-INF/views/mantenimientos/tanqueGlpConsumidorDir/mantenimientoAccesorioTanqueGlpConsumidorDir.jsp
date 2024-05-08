@@ -38,9 +38,9 @@
 			    		</c:if>
 				  		<td align="center">MARCA</td>
 				  		<td align="center">MODELO</td>
-				  		<c:if test="${configEquipamiento.numeroSerieRequerido}">
+				  		<!--<c:if test="${configEquipamiento.numeroSerieRequerido}">
 				  		<td align="center">N&#186; SERIE</td>
-				  		</c:if>
+				  		</c:if>-->
 				  		<c:if test="${configEquipamiento.mesAnioRequerido}">
 				  		<td align="center" colspan="2">MES - AÑO DE FABRICACI&Oacute;N</td>
 				  		</c:if>
@@ -80,7 +80,7 @@
 					    	value="${accesorioConfig.accesorioValue.modelo}"/>
 			  		</td>
 			  		
-			  		<c:if test="${configEquipamiento.numeroSerieRequerido}">
+			  		<!--<c:if test="${configEquipamiento.numeroSerieRequerido}">
 			  		<td width="180px">
 			  			<c:if test="${accesorioConfig.numeroSerieRequerido}">
 					    <input 
@@ -91,7 +91,7 @@
 					    	value="${accesorioConfig.accesorioValue.numeroSerie}"/>
 				    	</c:if>
 			  		</td>
-			  		</c:if>
+			  		</c:if>-->
 			  		
 			  		<c:if test="${configEquipamiento.mesAnioRequerido}">
 			  		<td width="180px">

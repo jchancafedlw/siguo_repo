@@ -115,7 +115,8 @@
 				    		id="nombreFabricante" 
 				    		name="nombreFabricante"
 				    		maxlength=100
-				    		value="${tanqueDTO.nombreFabricante}">
+				    		value="${tanqueDTO.nombreFabricante}"
+				    		onkeydown="eliminarEspacioInicial(event)">
 				  </div>
 			  	</div>
 			  </div>
@@ -174,7 +175,7 @@
 				    <input 
 				    	type="text" 
 				    	id="capacidadTanque" 
-				    	name="capacidadTanque"
+				    	name="capacidadTanque integer_positivo"
 				    	class="form-control"
 				    	maxlength="10"
 				    	value="${tanqueDTO.capacidadTanque}">
@@ -239,7 +240,7 @@
 			  	<div class="row">
 				  	<div class="col-4">
 				  	 	<div class="form-group">
-					    	<label for="longitudTotalCuerpo">Longitud total</label>
+					    	<label for="longitudTotalCuerpo">Longitud total del cuerpo (m)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -251,8 +252,21 @@
 				  	</div>
 				  	
 				  	<div class="col-4">
+				  	 	<div class="form-group">
+					    	<label for="diametroExterior">Di&aacute;metro exterior (m)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control decimal_positivo_2" 
+					    		id="diametroExterior" 
+					    		name="diametroExterior"
+					    		maxlength=10
+					    		value="${tanqueDTO.diametroExterior}">
+					  </div>
+				  	</div>
+				  	
+				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for=materialCuerpo>Material del Cuerpo</label>
+					    	<label for=materialCuerpo>Material del Cuerpo (m)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -278,10 +292,10 @@
 		  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="presionDisenoCuerpo">Presi&oacute;n de Dise&ntilde;o (PSI)</label>
+					    	<label for="presionDisenoCuerpo">MAWP (M&aacute;xima Presi&oacute;n de Trabajo Admisible)</label>
 					    	<input 
 					    		type="text" 
-					    		class="form-control" 
+					    		class="form-control integer_positivo" 
 					    		id="presionDisenoCuerpo" 
 					    		name="presionDisenoCuerpo"
 					    		maxlength=10
@@ -294,7 +308,7 @@
 					    	<label for="presionPruebaHidrostatica">Presi&oacute;n de Prueba Hidrost&aacute;tica (PSI)</label>
 					    	<input 
 					    		type="text" 
-					    		class="form-control" 
+					    		class="form-control integer_positivo" 
 					    		id="presionPruebaHidrostatica" 
 					    		name="presionPruebaHidrostatica"
 					    		maxlength=10
@@ -375,7 +389,8 @@
 					    		id="nombreFabricanteReporteDatos" 
 					    		name="nombreFabricanteReporteDatos"
 					    		maxlength=100
-					    		value="${tanqueDTO.nombreFabricanteReporteDatos}">
+					    		value="${tanqueDTO.nombreFabricanteReporteDatos}"
+					    		onkeydown="eliminarEspacioInicial(event)">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
@@ -464,4 +479,32 @@
 			</div>
 		</form>
     </body>
+    <script type="text/javascript">
+	$(function(){   
+	     $(".integer_positivo").numeric({ decimal: false, negative : false }); 
+	     $(".decimal_positivo_1").numeric({decimalPlaces: 1, negative : false }); 
+	     $(".decimal_positivo_2").numeric({decimalPlaces: 2, negative : false });
+	     $(".decimal_positivo").numeric({ negative : false }); 
+	     
+	});  
+	
+	  function eliminarEspacioInicial(event) {
+	        var input = event.target;
+	        if (event.keyCode === 32 && input.selectionStart === 0) {
+	            event.preventDefault();
+	        }
+	    }
+	  
+	  var input = document.getElementById('presionPruebaHidrostatica');
+
+      input.addEventListener('keydown', function(event) {
+   
+          var key = event.key;
+
+          if (key === '.') {
+              event.preventDefault();
+          }
+      });
+</script>
 </html>
+

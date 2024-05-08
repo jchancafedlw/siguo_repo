@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.domain;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 import javax.persistence.Basic;
@@ -82,7 +83,27 @@ public class PghResultadoPruebaReprueba  extends Auditoria{
 	
 	@Column(name = "FLAG_PERSONA")
 	private String flagPersona;
+	
+	//AFC
+	@Column(name = "VELOCIDAD_CORROSION")
+    private BigDecimal velocidadCorrosion;
+	
+	@Column(name = "VIDA_REMANENTE")
+    private BigDecimal vidaRemanente;
+	
+	@Column(name = "FECHA_INSP_INTERNA")
+    private Date fechaInterna;
+	
+	@Column(name = "FECHA_PROXIMA_INSP_NTERNA")
+    private Date fechaSigInterna;
+	
+	@Column(name = "ESTADO")
+    private Integer estado;
 
+	@Column(name = "REALIZADO_POR")
+	private String realizadoPor;
+	//AFC
+	
 	public PghResultadoPruebaReprueba() {
 		
 	}
@@ -260,6 +281,58 @@ public class PghResultadoPruebaReprueba  extends Auditoria{
 	public void setFlagPersona(String flagPersona) {
 		this.flagPersona = flagPersona;
 	}
+	
+	//AFC
+	
+	public BigDecimal getVelocidadCorrosion() {
+		return velocidadCorrosion;
+	}
+
+	public void setVelocidadCorrosion(BigDecimal velocidadCorrosion) {
+		this.velocidadCorrosion = velocidadCorrosion;
+	}
+
+	public BigDecimal getVidaRemanente() {
+		return vidaRemanente;
+	}
+
+	public void setVidaRemanente(BigDecimal vidaRemanente) {
+		this.vidaRemanente = vidaRemanente;
+	}
+
+	public Date getFechaInterna() {
+		return fechaInterna;
+	}
+
+	public void setFechaInterna(Date fechaInterna) {
+		this.fechaInterna = fechaInterna;
+	}
+
+	public Date getFechaSigInterna() {
+		return fechaSigInterna;
+	}
+
+	public void setFechaSigInterna(Date fechaSigInterna) {
+		this.fechaSigInterna = fechaSigInterna;
+	}
+
+	public Integer getEstado() {
+		return estado;
+	}
+
+	public void setEstado(Integer estado) {
+		this.estado = estado;
+	}
+	
+	 public String getRealizadoPor() {
+		return realizadoPor;
+	}
+
+	public void setRealizadoPor(String realizadoPor) {
+		this.realizadoPor = realizadoPor;
+	}
+	
+	//AFC
 	
 	@Override
     public int hashCode() {

@@ -92,6 +92,22 @@ import gob.osinergmin.siguoweb.util.Constantes;
     		    																													" upper(e.flagInspeccion) like :flagInspeccion and" +
     																																" upper(e.estado) like :estado"),
     //LISTAR SOLO SOLICITUDES CON RESULTADO EN GLP
+    //afc
+    @NamedQuery( name = "PghSolicitudPruebaRepruebaV.findByAllTanqueGLPByEstate", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP " + 
+																															    	            " AND ((:flagInspeccion is null or upper(e.nroSolicitudUnidadSupervisa) like :flagInspeccion) or " +                                                                                                                              
+																															    	            " (:flagInspeccion is null or (case when e.flagInspeccion = 'INSDIN' then 'INSPECCIÓN DURANTE LA INSTALACIÓN' " + 
+																															    	            " when e.flagInspeccion = 'INSPER' then 'INSPECCIÓN PERIÓDICA' " + 
+																															    	            " when e.flagInspeccion = 'PRUPER' then 'PRUEBA PERIÓDICA' " + 
+																															    	            " when e.flagInspeccion = 'INSREP' then 'REPARACIÓN' " + 
+																															    	            " when e.flagInspeccion = 'INSMOD' then 'MODIFICACIÓN' " + 
+																															    	            " when e.flagInspeccion = 'INSREU' then 'REUBICACIÓN' end) like :flagInspeccion) or " + 
+																															    	            " (:flagInspeccion is null or upper(e.numeroSerieGLP) like :flagInspeccion)) and " + 
+																															    	            " (:estado is null or upper(e.estado) like :estado)"),
+    
+    @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByIDSolicitudOPruebaGLP", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idSolicitudPruebaReprueba = :idSolicitudPruebaReprueba"), 
+
+    //afc
+    
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySoloResultadoGLP", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and upper(e.resultadoPrueba) like :resultadoPrueba"),
     
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByPruebaFilter2", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and upper(e.numeroSerieGLP) like :numeroSerieGLP and upper(e.estado) like :estado"),  
@@ -100,6 +116,8 @@ import gob.osinergmin.siguoweb.util.Constantes;
 
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByEmpAcreditada", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and upper(e.empresaAcreditada) like :empresaAcreditada and upper(e.estado) like :estado"),
 
+    
+    
     //LISTAR REPRUEBAS GNC
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findRepruebaGncByCriteria", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e " +
     																					" WHERE e.tipoPrueba = '" + Constantes.EMPRESA_TIPO_PRUEBA_REPRUEBA_CILINDRO_GNC + "'" +
@@ -241,6 +259,10 @@ public class PghSolicitudPruebaRepruebaV{
     
     @Column(name = "ID_CILINDRO_GNC")
     private Long idCilindroGNC;
+    
+    //AFC
+    @Column(name = "REALIZADO_POR")
+    private String realizadoPor;
     
     public PghSolicitudPruebaRepruebaV() {
     }
@@ -542,6 +564,16 @@ public class PghSolicitudPruebaRepruebaV{
 		this.idCilindroGNC = idCilindroGNC;
 	}
 
+	//AFC
+
+	public String getRealizadoPor() {
+		return realizadoPor;
+	}
+
+	public void setRealizadoPor(String realizadoPor) {
+		this.realizadoPor = realizadoPor;
+	}	
+		
 	@Override
     public int hashCode() {
         int hash = 0;

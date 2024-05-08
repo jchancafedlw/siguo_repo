@@ -103,7 +103,7 @@
 				    	type="text" 
 				    	id="capacidadTotal" 
 				    	name="capacidadTotal"
-				    	maxlength=10
+				    	maxlength=5
 				    	class="form-control"
 				    	validate="[O]"
 				    	value="${tanqueDTO.capacidadTotal}">
@@ -125,15 +125,37 @@
 			  	</div>
 			  	<div class="col-4">
  					<div class="form-group">
-				    	<label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n</label>
+				    	<!-- <label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="anioFabricacion" 
 				    		name="anioFabricacion"
 				    		maxlength=4
-				    		value="${tanqueDTO.anioFabricacion}">
-				  </div>
+				    		value="${tanqueDTO.anioFabricacion}"> -->
+				    	<label class="lbl-tit">A&#241;o de Fabricaci&oacute;n:</label> <br>
+						<select class="form-control" id="anioFabricacion" name="anioFabricacion">
+						  <option value="">Seleccionar Año</option>
+						</select>
+						
+						<script>
+						  var currentYear = new Date().getFullYear();
+						  var select = document.getElementById("anioFabricacion");
+						  var tanqueDTOAnioFabricacion = parseInt("${tanqueDTO.anioFabricacion}");
+						  
+						  for (var i = currentYear; i >= 1950; i--) {
+						    var option = document.createElement("option");
+						    option.text = i;
+						    option.value = i;
+						    
+						    if (i === tanqueDTOAnioFabricacion) {
+						      option.selected = true;
+						    }
+						    
+						    select.appendChild(option);
+						  }
+						</script>
+				  </div>				
 			  	</div>
 			  	<div class="col-4">
  					<div class="form-group">
@@ -144,7 +166,8 @@
 				    		id="nombreFabricante" 
 				    		name="nombreFabricante"
 				    		maxlength=100
-				    		value="${tanqueDTO.nombreFabricante}">
+				    		value="${tanqueDTO.nombreFabricante}"
+				    		onkeydown="eliminarEspacioInicial(event)">
 				  </div>
 			  	</div>
 			  </div>
@@ -164,15 +187,28 @@
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="areaSuperficieExternaTanque">&Aacute;rea de la superficie ext. del tanque (m) (*)</label>
+					    	<label for="areaSuperficieExternaTanque">&Aacute;rea de la superficie ext. del tanque (*)</label>
+					    <div class="row">
+					    	<div class="col-md-5">
 					    	<input 
 					    		type="text" 
-					    		class="form-control" 
+						    		class="form-control decimal_positivo_2" 
 					    		id="areaSuperficieExternaTanque" 
 					    		name="areaSuperficieExternaTanque"
 					    		maxlength=10
 					    		validate="[O]"
 					    		value="${tanqueDTO.areaSuperficieExternaTanque}">
+					  </div>
+					    	<div class="col-md-7">
+						    	<select id="idUMAreaSuperficieExterna" name="idUMAreaSuperficieExterna" class="form-control" validate="[O]">
+		                         <option value="">--Seleccione--</option>
+		                  	        <c:forEach items="${unidadSuperficieList}" var="bean">
+		                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idUMAreaSuperficieExterna == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+		                         </c:forEach>
+	                    	</select>
+					    	</div>
+					    </div>
+					    	
 					  </div>
 				  	</div>
 				  	
@@ -187,13 +223,14 @@
 	                    	</select>
 					  </div>
 				  	</div>
+				  	
 			  	</div>
 			  	
 			  	<div class="row">
 			  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="longitudTotal">Longitud total (metros) (*)</label>
+					    	<label for="longitudTotal">Longitud total del cuerpo (m)(*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -206,8 +243,10 @@
 				  	</div>
 			  	
 				  	<div class="col-4">
-				  	  <div class="form-group">
-					    	<label for="diametroExterior">Di&aacute;metro exterior (metros) (*)</label>
+				  	<label for="diametroExterior">Di&aacute;metro Cabezal (mm) (*)</label> <br>
+				  	  <div class="form-group">					  
+					  	<div class="row">
+					    	<div class="col-md-5">
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -217,8 +256,48 @@
 					    		validate="[O]"
 					    		value="${tanqueDTO.diametroExterior}">
 					  </div>
+					    	<div class="col-md-7">
+						    	<select id=tipoDiametroExterior name="tipoDiametroExterior" class="form-control" validate="[O]">
+		                         <option value="">--Seleccione--</option>
+		                  	        <c:forEach items="${tipoDiametroList}" var="bean">
+		                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idTtipoDiametroExterior == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+		                         </c:forEach>
+	                    	</select>
+					    	</div>
+					   	</div>	
+				  	</div>
 				  	</div>
 			  	
+				  	<div class="col-4">
+				  	<label for="diametroExterior">Di&aacute;metro Cuerpo (mm) (*)</label> <br>
+				  	  <div class="form-group">					  
+					  	<div class="row">
+					    	<div class="col-md-5">
+					    		<input 
+						    		type="text" 
+						    		class="form-control" 
+						    		id="diametroCuerpo" 
+						    		name="diametroCuerpo"
+						    		maxlength=10
+						    		validate="[O]"
+						    		value="${tanqueDTO.diametroCuerpo}">
+					    	</div>
+					    	<div class="col-md-7">
+						    	<select id=idDiametroCuerpoTipo name="idDiametroCuerpoTipo" class="form-control" validate="[O]">
+		                         <option value="">--Seleccione--</option>
+		                  	        <c:forEach items="${tipoDiametroList}" var="bean">
+		                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idTipoDiametroCuerpo == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+		                         </c:forEach>
+	                    	</select>
+					    	</div>
+					   	</div>	
+				  	</div>
+				  </div>
+			  	</div>
+			  	
+			 	<div class="row">
+			 	
+			 				  		
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="materialCuerpo">Material del Cuerpo (*)</label>
@@ -232,9 +311,7 @@
 					    		value="${tanqueDTO.materialCuerpo}">
 					  </div>
 				  	</div>
-			  	</div>
 			  	
-			 	<div class="row">
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="materialCabezal">Material de Cabezales (*)</label>
@@ -262,6 +339,11 @@
 					    		value="${tanqueDTO.espesorNominalCuerpo}">
 					  </div>
 				  	</div>
+
+			  	</div>
+
+			 	<div class="row">
+			 	
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
@@ -276,9 +358,7 @@
 					    		value="${tanqueDTO.espesorNominalCabezal}">
 					  </div>
 				  	</div>
-			  	</div>
-
-			 	<div class="row">
+				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="idFormaMontaje">Forma de Montaje (*)</label>
@@ -326,13 +406,12 @@
 	                    	</select>
 					  </div>
 				  	</div>
-				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="presionDiseno">Presi&oacute;n de Dise&ntilde;o (PSI)</label>
 					    	<input 
 					    		type="text" 
-					    		class="form-control" 
+						    		class="form-control integer_positivo" 
 					    		id="presionDiseno" 
 					    		name="presionDiseno"
 					    		maxlength=10
@@ -342,6 +421,7 @@
 			  	</div>
 			  	
 			 	<div class="row">
+
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n</label>
@@ -376,12 +456,15 @@
 					    		id="nombreInspector" 
 					    		name="nombreInspector"
 					    		maxlength=100
-					    		value="${tanqueDTO.nombreInspector}">
+					    		value="${tanqueDTO.nombreInspector}"
+					    		onkeydown="eliminarEspacioInicial(event)">
 					  </div>
 				  	</div>
+					
 		  	  </div>
 			  	
 		 	  <div class="row">
+
 			  	<div class="col-4">
 			  	  <div class="form-group">
 				    	<label for="nombreOrganismoAcreditadoInacal">Nombre de Organismo Acreditado por <br/>INACAL</label>
@@ -391,7 +474,8 @@
 				    		id="nombreOrganismoAcreditadoInacal" 
 				    		name="nombreOrganismoAcreditadoInacal"
 				    		maxlength=100
-				    		value="${tanqueDTO.nombreOrganismoAcreditadoInacal}">
+				    		value="${tanqueDTO.nombreOrganismoAcreditadoInacal}"
+							onkeydown="eliminarEspacioInicial(event)">
 				  </div>
 			  	</div>
 			  	
@@ -458,3 +542,64 @@
 		</form>
     </body>
 </html>
+
+<script>
+		function habilitarInputs() {
+		    var slctCertificado = document.getElementById("idCertificadoPor");
+		    var nombre_inspector = document.getElementById("nombreInspector");
+		    var nombre_organismo = document.getElementById("nombreOrganismoAcreditadoInacal");
+		    
+		    // Obtener el valor seleccionado del select
+		    var selectedValue = slctCertificado.value;
+		
+		    // Habilitar o deshabilitar los inputs basados en la selección
+		    if (selectedValue !== "3143") {
+		    	nombre_inspector.disabled = true;
+		        nombre_organismo.disabled = false;
+		        nombre_inspector.value = "";
+		    } else {
+		    	nombre_inspector.disabled = false;
+		        nombre_organismo.disabled = true;
+		        nombre_organismo.value = "";
+		    }
+		}
+		
+		 function eliminarEspacioInicial(event) {
+		        var input = event.target;
+		        if (event.keyCode === 32 && input.selectionStart === 0) {
+		            event.preventDefault();
+		        }
+		    }
+		 
+		$(function(){   
+		    $(".integer_positivo").numeric({ decimal: false, negative : false }); 
+		     $(".decimal_positivo_1").numeric({decimalPlaces: 1, negative : false }); 
+		     $(".decimal_positivo_2").numeric({decimalPlaces: 2, negative : false });
+		     $(".decimal_positivo").numeric({ negative : false }); 
+		     
+		});  
+		
+		$(document).ready(function(){
+		    $("#nombreInspector").on("input", function() {
+		        var inputVal = $(this).val();
+		        var regex = /^[a-zA-Z\s]*$/; // Expresión regular que solo permite letras y espacios
+		        
+		        if (!regex.test(inputVal)) {
+		            $(this).val(inputVal.replace(/[^a-zA-Z\s]/g, '')); // Elimina cualquier carácter que no sea una letra o espacio
+		        }
+		    });
+		});
+		
+		 var input = document.getElementById('presionDiseno');
+
+	      input.addEventListener('keydown', function(event) {
+	   
+	          var key = event.key;
+
+	          if (key === '.') {
+	              event.preventDefault();
+	          }
+	      });
+	      
+		document.getElementById("idCertificadoPor").addEventListener("change", habilitarInputs);
+</script>

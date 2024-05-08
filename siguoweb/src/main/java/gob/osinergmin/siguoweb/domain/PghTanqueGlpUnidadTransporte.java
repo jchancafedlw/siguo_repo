@@ -129,6 +129,15 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
     @Column(name = "ES_REGISTRO")
     private String estadoRegistro;
    
+    //afc
+    @Column(name = "DIAMETRO_EXTERIOR")
+    private BigDecimal diametroExterior;
+    
+    @Column(name = "ID_FORMA_MONTAJE")
+    private Long idFormaMontaje;
+    
+    //afc
+    
 	public Long getIdTanqueGlpUnidadTran() {
 		return idTanqueGlpUnidadTran;
 	}
@@ -365,6 +374,25 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
 		this.estadoRegistro = estadoRegistro;
 	}
 
+	//AFC	
+	public BigDecimal getDiametroExterior() {
+		return diametroExterior;
+	}
+
+	public void setDiametroExterior(BigDecimal diametroExterior) {
+		this.diametroExterior = diametroExterior;
+	}
+	
+	
+	public Long getIdFormaMontaje() {
+		return idFormaMontaje;
+	}
+
+	public void setIdFormaMontaje(Long idFormaMontaje) {
+		this.idFormaMontaje = idFormaMontaje;
+	}
+
+	//AFC
 	@Override
     public int hashCode() {
         int hash = 0;

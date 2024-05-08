@@ -173,6 +173,9 @@ public class PghAlmacenamientoTemp extends Auditoria {
     @Column(name = "FL_SINCRONIZADO")
     private String flagSincronizado;  
        
+    @Column(name = "TUBERIA_ENTERRADA")
+    private String tuberiaEnterrada;
+    
     public PghAlmacenamientoTemp() {
 	}
     
@@ -540,6 +543,14 @@ public class PghAlmacenamientoTemp extends Auditoria {
 
 	public void setFlagSincronizado(String flagSincronizado) {
 		this.flagSincronizado = flagSincronizado;
+	}
+	
+	public String getTuberiaEnterrada() {
+		return tuberiaEnterrada;
+	}
+
+	public void setTuberiaEnterrada(String tuberiaEnterrada) {
+		this.tuberiaEnterrada = tuberiaEnterrada;
 	}
 
 	@Override

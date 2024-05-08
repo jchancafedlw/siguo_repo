@@ -107,7 +107,7 @@ public class PghTanqueGlpPlantaEnvasadora extends GenericoDomain implements Seri
     private Long idRadiagrafiadoCircunferencial;
     
     @Column(name = "PRESION_DISENO")
-    private Integer presionDiseno;
+    private BigDecimal presionDiseno;
     
     @Column(name = "FE_CERTIFICACION")
     @Temporal(TemporalType.DATE)
@@ -127,6 +127,20 @@ public class PghTanqueGlpPlantaEnvasadora extends GenericoDomain implements Seri
     
     @Column(name = "ES_REGISTRO")
     private String estadoRegistro;
+    
+    //AFC
+    @Column(name = "UM_AREA_SUPERFICIE_EXT_TANQUE")
+    private Long idUMAreaSuperficieExterna;
+    
+    @Column(name = "TIPO_DIAMETRO_EXTERIOR")
+    private Long idTtipoDiametroExterior;
+    
+    @Column(name = "DIAMETRO_CUERPO")
+    private BigDecimal diametroCuerpo;
+    
+    @Column(name = "TIPO_DIAMETRO_CUERPO")
+    private Long idTipoDiametroCuerpo;
+    //AFC
 
 	public Long getIdTanqueGlpPlantaEnv() {
 		return idTanqueGlpPlantaEnv;
@@ -322,11 +336,11 @@ public class PghTanqueGlpPlantaEnvasadora extends GenericoDomain implements Seri
 		this.idRadiagrafiadoCircunferencial = idRadiagrafiadoCircunferencial;
 	}
 
-	public Integer getPresionDiseno() {
+	public BigDecimal getPresionDiseno() {
 		return presionDiseno;
 	}
 
-	public void setPresionDiseno(Integer presionDiseno) {
+	public void setPresionDiseno(BigDecimal presionDiseno) {
 		this.presionDiseno = presionDiseno;
 	}
 
@@ -370,7 +384,43 @@ public class PghTanqueGlpPlantaEnvasadora extends GenericoDomain implements Seri
 	public void setCertificadoConformidad(String certificadoConformidad) {
 		this.certificadoConformidad = certificadoConformidad;
 	}
+	
+	//AFC
 
+	public Long getIdUMAreaSuperficieExterna() {
+		return idUMAreaSuperficieExterna;
+	}
+
+	public void setIdUMAreaSuperficieExterna(Long idUMAreaSuperficieExterna) {
+		this.idUMAreaSuperficieExterna = idUMAreaSuperficieExterna;
+	}
+
+	public Long getIdTtipoDiametroExterior() {
+		return idTtipoDiametroExterior;
+	}
+
+	public void setIdTtipoDiametroExterior(Long idTtipoDiametroExterior) {
+		this.idTtipoDiametroExterior = idTtipoDiametroExterior;
+	}
+
+	public BigDecimal getDiametroCuerpo() {
+		return diametroCuerpo;
+	}
+
+	public void setDiametroCuerpo(BigDecimal diametroCuerpo) {
+		this.diametroCuerpo = diametroCuerpo;
+	}
+
+	public Long getIdTipoDiametroCuerpo() {
+		return idTipoDiametroCuerpo;
+	}
+
+	public void setIdTipoDiametroCuerpo(Long idTipoDiametroCuerpo) {
+		this.idTipoDiametroCuerpo = idTipoDiametroCuerpo;
+	}
+	
+	//AFC
+	
 	@Override
     public int hashCode() {
         int hash = 0;

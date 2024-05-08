@@ -7,7 +7,6 @@ import gob.osinergmin.siguoweb.domain.PghResultadoPruebaReprueba;
 import gob.osinergmin.siguoweb.dto.ResultadoPruebaRepruebaDTO;
 
 
-
 public class ResultadoPruebaRepruebaBuilder {
 	
 	public static List<ResultadoPruebaRepruebaDTO> toListResultadoPruebaRepruebaDto(List<PghResultadoPruebaReprueba> lista) {
@@ -47,8 +46,21 @@ public class ResultadoPruebaRepruebaBuilder {
 	    registroDTO.setFechaInforme(registro.getFechaInforme());
 	    registroDTO.setTipoPersonal(registro.getTipoPersonal());
 	    registroDTO.setFlagPersona(registro.getFlagPersona());
-		
+	    registroDTO.setVelocidadCorrosion(registro.getVelocidadCorrosion());
+	    registroDTO.setVidaRemanente(registro.getVidaRemanente());
+	    registroDTO.setFechaInterna(registro.getFechaInterna());
+	    registroDTO.setFechaSigInterna(registro.getFechaSigInterna());
+	    registroDTO.setEstado(registro.getEstado());
 		return registroDTO;
 	}
     
+    	public static ResultadoPruebaRepruebaDTO toPghResultadoPruebaRepruebaEdit(PghResultadoPruebaReprueba registro) {
+		
+	    ResultadoPruebaRepruebaDTO registroDTO = new ResultadoPruebaRepruebaDTO();
+		
+	    registroDTO.setIdResultadoPruebaReprueba(registro.getIdResultadoPruebaReprueba());
+	    registroDTO.setFechaProximaPrueba(registro.getFechaProximaPrueba());
+		
+		return registroDTO;
+	}
 }

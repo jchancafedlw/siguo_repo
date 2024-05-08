@@ -4,16 +4,24 @@ import static gob.osinergmin.siguoweb.util.UtilComunes.isAnyOf;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO;
+import gob.osinergmin.siguoweb.dto.ResultadoPruebaDocumentoVDTO;
+import gob.osinergmin.siguoweb.dto.ResultadoPruebaRepruebaDTO;
+import gob.osinergmin.siguoweb.dto.SolicitudPruebaRepruebaDTO;
 import gob.osinergmin.siguoweb.dto.TanqueAccesorioDTO;
 import gob.osinergmin.siguoweb.dto.TanqueEquipamientoDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpConfigDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpPlantaEnvasadoraDTO;
+import gob.osinergmin.siguoweb.dto.filter.ResultadoPruebaDocumentoFilter;
+import gob.osinergmin.siguoweb.dto.filter.SolicitudPruebaRepruebaFilter;
 import gob.osinergmin.siguoweb.exception.BusinessException;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.ResultadoPruebaDocumentoService;
+import gob.osinergmin.siguoweb.service.SolicitudPruebaRepruebaService;
 import gob.osinergmin.siguoweb.service.TanqueGlpPlantaEnvasadoraService;
 import gob.osinergmin.siguoweb.service.business.TanqueGlpPlantaEnvConfigBusiness;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
+import groovy.ui.Console;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -51,6 +59,10 @@ import org.springframework.web.multipart.MultipartFile;
 public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericController {
 	private static final Logger log = LoggerFactory.getLogger(AlmacenamientoTanquesGlpPlantaEnvController.class);
 	
+	
+    @Inject
+    private SolicitudPruebaRepruebaService solicitudPruebaRepruebaService;
+	
     @Inject
     private TanqueGlpPlantaEnvasadoraService tanqueGlpService;
     
@@ -59,6 +71,10 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
     
     @Inject
     private TanqueGlpPlantaEnvConfigBusiness tanqueGlpPlantaEnvConfigBusiness;
+    
+    @Inject
+    ResultadoPruebaDocumentoService resultadoPruebaDocumentoService;
+    
     
     @Value("${ruta.archivos.temporales}")
     private String rutaArchivosTemporales;
@@ -98,6 +114,93 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
     	return result;
     }
     
+    //AFC
+    @RequestMapping(value = "/buscarInspeccionTanquesGlpPlantaEnv", method = RequestMethod.GET)
+    public @ResponseBody
+    Map<String, Object> listarSolicitudPruebaReprueba(SolicitudPruebaRepruebaFilter filtro, int rows, int page, HttpSession session, HttpServletRequest request) {
+
+        log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarSolicitudPruebaReprueba - Inicio");
+        List<SolicitudPruebaRepruebaDTO> listado = null;
+        Map<String, Object> retorno = new HashMap<String, Object>();
+        try {
+        	
+        	if(filtro.getIdUnidadSupervisadaGLP() == 168979) {
+        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaRepruebaParaTanqueGLP2(filtro);
+        	}else {
+        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaReprueba(filtro);	
+        	}
+            Long contador = (long) listado.size();
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = indiceInicial + rows;
+            List<SolicitudPruebaRepruebaDTO> listadoPaginado = listado.subList(indiceInicial, indiceFinal > listado.size() ? listado.size() : indiceFinal);
+            Long numeroFilas = (contador / rows);
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
+
+            retorno.put("total", numeroFilas);
+            retorno.put("pagina", page);
+            retorno.put("registros", contador);
+            retorno.put("filas", listadoPaginado);
+            log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarSolicitudPruebaReprueba - Fin");
+        } catch (Exception ex) {
+            log.error("AlmacenamientoTanquesGlpPlantaEnvController - listarSolicitudPruebaReprueba - Ocurrio un error", ex);
+        }
+        return retorno;
+    }
+    
+    @RequestMapping(value = "/abrirInspeccionTanqueGlpPlantaEnv", method = RequestMethod.POST)
+	public String abrirInspeccionTanqueGlpPlantaEnv (String accion, ResultadoPruebaRepruebaDTO criteria, HttpSession sesion, Model model ) {
+		try {
+	        
+			long idsolicitud = criteria.getIdSolicitudPruebaReprueba();
+			List<ResultadoPruebaRepruebaDTO> lista = solicitudPruebaRepruebaService.obtenerPruebaRepruebaParaTanqueGLPById(criteria);
+			ObjectMapper objectMapper = new ObjectMapper();
+	        String tanqueDTOJson = objectMapper.writeValueAsString(lista);
+	        
+	        List<SolicitudPruebaRepruebaDTO> lista2 = solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById(idsolicitud);
+	        
+	        for (SolicitudPruebaRepruebaDTO solicitud : lista2) {
+	            if (solicitud.getRealizadoPor() == null) { // Reemplaza "getPropiedad()" con el método que obtiene la propiedad que deseas verificar
+	    	
+	            	lista2 = solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById2(idsolicitud);
+      
+	                break;
+	            }
+	        }
+	        
+			ObjectMapper objectMapper2 = new ObjectMapper();
+	        String solicitudDTOJson = objectMapper2.writeValueAsString(lista2);
+	        
+	        model.addAttribute("tanqueDTO", solicitudPruebaRepruebaService.obtenerPruebaRepruebaParaTanqueGLPById(criteria));
+	        model.addAttribute("tanqueDTOJson", tanqueDTOJson);
+	        model.addAttribute("solicitudDTO", solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById(idsolicitud));
+	        model.addAttribute("solicitudDTOJson", solicitudDTOJson);
+	        model.addAttribute("accion", accion);
+	        
+		} catch (Exception e) {
+			log.error("Error: abrirMantenimientoTanqueGlpPlantaEnv",e);
+	    }
+		return ConstantesWeb.Navegacion.PAGE_ABRIR_DIALOG_INSPECCION_TANQUE_GLP_PLANTA_ENVASADORA;
+	}
+    
+    @RequestMapping(value = "/listarDocumentosArray", method = RequestMethod.POST)
+    public @ResponseBody Map<String, Object> listarDocumentosArray(ResultadoPruebaDocumentoFilter filtro) {
+        log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarDocumentosArray - Inicio");
+        Map<String, Object> retorno = new HashMap<String, Object>();
+        try {
+            List<ResultadoPruebaDocumentoVDTO> listado;
+            listado = resultadoPruebaDocumentoService.listarResultadoPruebaDocumento(filtro);
+            retorno.put("filas", listado);
+            log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarDocumentosArray - fin");
+        } catch (Exception ex) {
+            log.error("AlmacenamientoTanquesGlpPlantaEnvController - listarDocumentosArray - Ocurrio un error " + ex.getMessage());
+        }
+        return retorno;
+    }
+    
+    //AFC
+    
 	@RequestMapping(value = "/abrirMantenimientoTanqueGlpPlantaEnv", method = RequestMethod.POST)
 	public String abrirMantenimientoTanqueGlpPlantaEnv (String accion, TanqueGlpPlantaEnvasadoraDTO criteria, HttpSession sesion, Model model ) {
 		try {
@@ -110,6 +213,8 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
 	        model.addAttribute("radiografiadoLongList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_RADIAGRAFIADO_LONG_GLP_PLANT_ENV, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("radiagrafiadoCircList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_RADIAGRAFIADO_CIRC_GLP_PLANT_ENV, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("certificadorList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_CERTIFICADOR_TANQUE_GLP_PLANT_ENV, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("tipoDiametroList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.TIPOS_DIAMETRO_TANQUES_GLP_PLANTAS_ENVASADORAS, Constantes.APLICACION_SIGUO)); //AFC
+	        model.addAttribute("unidadSuperficieList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.UNIDAD_MEDIDA_SUPERFICIE_TANQUES_GLP_PLANTAS_ENVASADORAS, Constantes.APLICACION_SIGUO)); //AFC
  
 	        if(accion.equals(Constantes.ACCION_NUEVO)){
 	        	TanqueGlpPlantaEnvasadoraDTO dto = new TanqueGlpPlantaEnvasadoraDTO();
@@ -452,5 +557,12 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
 //		}
 //		return permiteAgregarServicio;
 //    }
+    //AFC
+    @RequestMapping(value = "/abrirInspTanqueGlpPlantaEnv", method = RequestMethod.GET)
+	public String abrirInspTanqueGlpPlantaEnv(Long idUnidadSupervisada,Model model, HttpSession sesion) {
+		return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_INSPECCION_TANQUE_GLP_PLANTA_ENVASADORA;
+	}
+	
+  //AFC
 
 }

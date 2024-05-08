@@ -22,13 +22,13 @@ var mantTanqueGlpPlantaEnv = {
 
 	    $form.find('#numeroSerie').alphanum(constant.valida.alphanum.numeroSerieTanque);
 	    $form.find('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
-	    $form.find('#capacidadTotal').numeric(constant.valida.alphanum.decimalTanques);
+	    $form.find('#capacidadTotal').numeric(constant.valida.alphanum.numeros);
 	    $form.find('#areaSuperficieExternaTanque').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#longitudTotal').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#diametroExterior').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#espesorNominalCuerpo').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#espesorNominalCabezal').numeric(constant.valida.alphanum.decimalTanques);
-	    $form.find('#presionDiseno').numeric(constant.valida.alphanum.numeros);
+	    $form.find('#presionDiseno').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#certificadoConformidad').alphanum(constant.valida.alphanum.alfanumerico);
 	},
 		
@@ -65,6 +65,10 @@ var mantTanqueGlpPlantaEnv = {
 			nombreInspector: $form.find("#nombreInspector").val(),
 			nombreOrganismoAcreditadoInacal: $form.find("#nombreOrganismoAcreditadoInacal").val(),
 			certificadoConformidad: $form.find("#certificadoConformidad").val(),
+			idUMAreaSuperficieExterna: $("#idUMAreaSuperficieExterna").val(),
+			idTtipoDiametroExterior: $("#tipoDiametroExterior").val(),
+		    diametroCuerpo: $("#diametroCuerpo").val(),
+		    idTipoDiametroCuerpo: $("#idDiametroCuerpoTipo").val(),
 		};
 	    
 	    $.ajax({
@@ -112,6 +116,27 @@ var mantTanqueGlpPlantaEnv = {
 	    var fechaCertificacion = $form.find("#fechaCertificacion").val();
 	    var anioFabricacion = $form.find("#anioFabricacion").val();
  	   	var mesFabricacion = $form.find("#idMesFabricacion").val();
+	    var capacidadTotal = $form.find('#capacidadTotal').val();
+	    var presionDiseno = $form.find('#presionDiseno').val();
+	    
+	    
+//	    if (esDecimal(presionDiseno)) {
+//	    	 alert('Presion de dise\u00F1o ingresada no es v\u00E1lido.');
+//	 		 $form.find("#presionDiseno").focus();
+//	 		 return false;
+//	    }
+ 	   	
+	    if( presionDiseno.trim() == '' ){
+	    	alert('La presi\u00F3n de dise\u00F1o ingresado no es v\u00E1lido.');
+	    	$form.find("#presionDiseno").focus();
+	    	return false;
+	    }
+	    
+ 	   if($.trim(capacidadTotal)=='0'){
+ 		  alert('La capacidad de galones ingresada no es v\u00E1lido.');
+ 		   $form.find("#capacidadTotal").focus();
+ 		  return false;
+		}
 	    
  	   	if( anioFabricacion == '' && mesFabricacion != '' ){
 	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
@@ -140,6 +165,12 @@ var mantTanqueGlpPlantaEnv = {
 	    	return false;
 	    }
 	    }
+	    
+	    if( fechaInstalacion == '' ){
+	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
+	 		   $form.find("#fechaInstalacion").focus();
+	 		   return false;
+		 	}
 	    
 	    if( fechaInstalacion != '' ){
 	    var aoDate = fechaInstalacion.split("/");
@@ -189,9 +220,10 @@ var mantTanqueGlpPlantaEnv = {
 	    return true;
 	},
 
+	
     gridConsultaAccesoriosTanqueGlpPlantaEnv: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Servicio', 'Accesorio', 'Marca', 'Modelo', 'Nº Serie', 'Mes - A\u00F1o de Fabricaci\u00F3n', '',
+            'idTanqueEquipamiento', 'Servicio', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', '',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
@@ -199,7 +231,7 @@ var mantTanqueGlpPlantaEnv = {
             { name : "accesorio", width : 150, sortable : false, hidden: false, align : "center" },
             { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
-            { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
+            //{ name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
             { name : "mesAnioFabricacion", width : 120, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpPlantaEnv.mesAnioColumnFormatter},
             { name : "descargar", width : 30, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpPlantaEnv.descargarAdjuntoFormatter},
         ];
@@ -284,6 +316,12 @@ var mantTanqueGlpPlantaEnv = {
     	return output;
     	}
 };
+
+function esDecimal(cadena) {
+    // Expresión regular para verificar si la cadena es un número decimal
+    var expresionRegular = /^\d*\.?\d+$/;
+    return expresionRegular.test(cadena);
+}
 
 $(function() {
 	mantTanqueGlpPlantaEnv.init();

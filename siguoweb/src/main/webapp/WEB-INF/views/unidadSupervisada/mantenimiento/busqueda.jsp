@@ -543,4 +543,22 @@
 	</jsp:attribute>
 </t:templateMantenimientos>
 
+<script>
+    // Obtener todos los inputs
+    var inputs = document.querySelectorAll('input[type="text"]');
 
+    // Agregar un listener para el evento de pegado a cada input
+    inputs.forEach(function(input) {
+        input.addEventListener('paste', function(event) {
+            // Prevenir el comportamiento predeterminado de pegar
+            event.preventDefault();
+            
+            // Obtener el contenido que se está pegando
+            var clipboardData = event.clipboardData || window.clipboardData;
+            var pastedText = clipboardData.getData('text');
+
+            // Pegar el texto en el input
+            input.value += pastedText;
+        });
+    });
+</script>

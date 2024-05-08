@@ -36,10 +36,10 @@
 					    <strong>N&#176; TANQUE</strong><br/>
 					    <c:out value="${tanqueDTO.numero}"></c:out>
 				    </div>
-				    <div class="col-3">
+				    <!-- <div class="col-3">
 					    <strong>N&#176; SERIE</strong><br/>
 					    <c:out value="${tanqueDTO.numeroSerie}"></c:out>
-				    </div>
+				    </div> -->
 				    <div class="col-3">
 					    <strong>CAPACIDAD DEL TANQUE</strong><br/>
 					    <c:out value="${tanqueDTO.capacidadTanque}"></c:out>

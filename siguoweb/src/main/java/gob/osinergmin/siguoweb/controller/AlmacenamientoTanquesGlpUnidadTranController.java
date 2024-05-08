@@ -95,6 +95,7 @@ public class AlmacenamientoTanquesGlpUnidadTranController extends GenericControl
 	        model.addAttribute("tipoTanqueList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_GLP_UNIDAD_TRAN, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoCabezalList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CABEZAL_GLP_UNIDAD_TRAN, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("ubicacionManholeList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_UBICACION_MONHOLE_GLP_UNIDAD_TRAN, Constantes.APLICACION_SIGUO));
+	        model.addAttribute("formaMontajeList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_FORMA_MONTAJE_TANQUE_GLP_UNIDAD_TRAN, Constantes.APLICACION_SIGUO));
 
 	        if(accion.equals(Constantes.ACCION_NUEVO)){
 	        	TanqueGlpUnidadTransporteDTO dto = new TanqueGlpUnidadTransporteDTO();

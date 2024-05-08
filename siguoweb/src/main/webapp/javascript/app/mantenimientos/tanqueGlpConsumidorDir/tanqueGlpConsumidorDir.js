@@ -40,7 +40,7 @@ var mainTanqueGlpConsumidorDir = {
             colModel: columnas,
             height: "auto",
             viewrecords: true,
-            caption: "Listado de Tanques de GLP de Consumidores Directos",
+            caption: "Listado de Tanques de GLP",//AFC
             jsonReader: {
                 root: "filas",
                 page: "pagina",
@@ -90,7 +90,7 @@ var mainTanqueGlpConsumidorDir = {
     },
     
     abrirDialogMantenimientoTanqueGlpConsumidorDir: function(accion, rowId, gridId) {
-        var tipoAlmacenamiento = 'Tanque de GLP de Consumidores Directos';
+        var tipoAlmacenamiento = 'Tanque de GLP';//AFC
         var titleDialog;
         var row = $('#'+gridId).jqGrid("getRowData",rowId);
         var data = {

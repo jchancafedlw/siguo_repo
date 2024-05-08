@@ -207,6 +207,9 @@ public class ConstantesWeb {
         public static final String PAGE_ABRIR_MANTENIMIENTO_EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENVASADORA = "mantenimientos/tanqueGlpPlantaEnv/mantenimientoEquipamientoTanqueGlpPlantaEnv";
         public static final String PAGE_ABRIR_MANTENIMIENTO_ACCESORIO_TANQUE_GLP_PLANTA_ENVASADORA = "mantenimientos/tanqueGlpPlantaEnv/mantenimientoAccesorioTanqueGlpPlantaEnv";
         
+        public static final String PAGE_ABRIR_MANTENIMIENTO_INSPECCION_TANQUE_GLP_PLANTA_ENVASADORA = "mantenimientos/tanqueGlpPlantaEnv/InsTanqueGlpPlantaEnv"; //AFC
+        public static final String PAGE_ABRIR_DIALOG_INSPECCION_TANQUE_GLP_PLANTA_ENVASADORA = "mantenimientos/tanqueGlpPlantaEnv/frmResultadoPruebaGLP"; //AFC
+
         public static final String PAGE_ABRIR_TANQUE_GLP_UNIDAD_TRANSPORTE = "mantenimientos/tanqueGlpUnidadTran/tanqueGlpUnidadTran";
         public static final String PAGE_ABRIR_MANTENIMIENTO_TANQUE_GLP_UNIDAD_TRANSPORTE = "mantenimientos/tanqueGlpUnidadTran/mantenimientoTanqueGlpUnidadTran";
         public static final String PAGE_ABRIR_ACCESORIO_TANQUE_GLP_UNIDAD_TRANSPORTE = "mantenimientos/tanqueGlpUnidadTran/accesorioTanqueGlpUnidadTran";
@@ -218,6 +221,8 @@ public class ConstantesWeb {
         public static final String PAGE_ABRIR_ACCESORIO_TANQUE_GLP_CONSUMIDOR_DIRECTO = "mantenimientos/tanqueGlpConsumidorDir/accesorioTanqueGlpConsumidorDir";
         public static final String PAGE_ABRIR_MANTENIMIENTO_EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIRECTO = "mantenimientos/tanqueGlpConsumidorDir/mantenimientoEquipamientoTanqueGlpConsumidorDir";
         public static final String PAGE_ABRIR_MANTENIMIENTO_ACCESORIO_TANQUE_GLP_CONSUMIDOR_DIRECTO = "mantenimientos/tanqueGlpConsumidorDir/mantenimientoAccesorioTanqueGlpConsumidorDir";
+
+		
         
     }
     /* OSINE_SFS-598 - RSIS 18 - Inicio */

@@ -95,7 +95,7 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
     private BigDecimal espesorCuerpo;
     
     @Column(name = "PRESION_DISENO_CUERPO")
-    private BigDecimal presionDisenoCuerpo;
+    private Long presionDisenoCuerpo;
     
     @Column(name = "PRESION_PRUEBA_HIDROSTATICA")
     private BigDecimal presionPruebaHidrostatica;
@@ -129,7 +129,12 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
     
     @Column(name = "ES_REGISTRO")
     private String estadoRegistro;
-
+    
+    //afc
+    @Column(name = "DIAMETRO_EXTERIOR")
+    private BigDecimal diametroExterior;
+    //afc
+    
 	public Long getIdTanqueGlpConsumidorDir() {
 		return idTanqueGlpConsumidorDir;
 	}
@@ -282,11 +287,11 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
 		this.espesorCuerpo = espesorCuerpo;
 	}
 
-	public BigDecimal getPresionDisenoCuerpo() {
+	public Long getPresionDisenoCuerpo() {
 		return presionDisenoCuerpo;
 	}
 
-	public void setPresionDisenoCuerpo(BigDecimal presionDisenoCuerpo) {
+	public void setPresionDisenoCuerpo(Long presionDisenoCuerpo) {
 		this.presionDisenoCuerpo = presionDisenoCuerpo;
 	}
 
@@ -373,6 +378,17 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
 		this.estadoRegistro = estadoRegistro;
 	}
 
+	//AFC	
+	public BigDecimal getDiametroExterior() {
+		return diametroExterior;
+	}
+
+	public void setDiametroExterior(BigDecimal diametroExterior) {
+		this.diametroExterior = diametroExterior;
+	}
+	
+	//AFC
+	
 	@Override
     public int hashCode() {
         int hash = 0;

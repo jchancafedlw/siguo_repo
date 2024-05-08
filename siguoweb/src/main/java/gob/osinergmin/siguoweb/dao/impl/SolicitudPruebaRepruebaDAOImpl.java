@@ -17,7 +17,9 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import gob.osinergmin.siguoweb.dao.SolicitudPruebaRepruebaDAO;
+import gob.osinergmin.siguoweb.domain.builder.ResultadoPruebaRepruebaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.SolicitudPruebaRepruebaBuilder;
+import gob.osinergmin.siguoweb.dto.ResultadoPruebaRepruebaDTO;
 import gob.osinergmin.siguoweb.dto.SolicitudPruebaRepruebaDTO;
 import gob.osinergmin.siguoweb.dto.filter.SolicitudPruebaRepruebaFilter;
 import gob.osinergmin.siguoweb.service.CrudDAO;
@@ -40,7 +42,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
        LOG.info("SolicitudPruebaRepruebaDAOImpl - find - Inicio");
     	List<SolicitudPruebaRepruebaDTO> listado;
         
-        Query query = getFindQuery(filtro);
+        Query query = getFindQueryPruebaTanqueGLP(filtro);
         
         LOG.info(query.toString());
         
@@ -49,6 +51,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
         LOG.info("SolicitudPruebaRepruebaDAOImpl - find - Fin");
         return listado;
     }
+    
     
   //UITLIZADO CON FIND
     private Query getFindQuery(SolicitudPruebaRepruebaFilter filtro) {
@@ -286,5 +289,165 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 	        return query;
 	    }  
     
+    //AFC
+    @Override
+    public List<SolicitudPruebaRepruebaDTO> findTanqueGLP2(SolicitudPruebaRepruebaFilter filtro)throws SolicitudPruebaRepruebaException {
+        
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - findTanqueGLP2 - Inicio");
+        List<SolicitudPruebaRepruebaDTO> listado;
+        
+        Query query = getFindQueryPruebaTanqueGLP2(filtro);
+        
+        LOG.info(query.toString());
+        
+        listado = SolicitudPruebaRepruebaBuilder.toListSolicitudPruebaRepruebaDto2(query.getResultList());
+
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - findTanqueGLP2 - Fin");
+        return listado;
+    }
+    
+    private Query getFindQueryPruebaTanqueGLP2(SolicitudPruebaRepruebaFilter filtro) {
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP2 - Inicio");
+
+        Query query=null;
+        try{
+                    
+			if (filtro.getIdUnidadSupervisadaGLP() != null) {
+				LOG.info("Existe idUnidadSupervisadaGLP");
+
+				query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaInspeccionPE.findByAllTanqueGLP");
+				query.setParameter("estado", "%" + "F" + "%");
+				query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
+			}
+             
+            LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP2 - Fin");
+            }catch(Exception e){
+                LOG.error("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP2 - Ocurrio un error ",e);
+                
+            }
+            return query;
+        }
+
+    private Query getFindQueryPruebaTanqueGLP(SolicitudPruebaRepruebaFilter filtro) {
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP - Inicio");
+
+        Query query=null;
+        try{
+                    
+			if (filtro.getIdUnidadSupervisadaGLP() != null) {
+				LOG.info("Existe idUnidadSupervisadaGLP");
+				
+				
+				query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findByAllTanqueGLPByEstate");
+				
+				if (filtro.getFlagInspeccion() != null && !filtro.getFlagInspeccion().equals("")) {
+					query.setParameter("flagInspeccion", "%" + filtro.getFlagInspeccion().toUpperCase() + "%");
+				} else {
+					query.setParameter("flagInspeccion", null);
+				}
+				query.setParameter("estado", "%" + "F" + "%");
+				
+				query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
+			}
+             
+            LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP - Fin");
+            }catch(Exception e){
+                LOG.error("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLP - Ocurrio un error ",e);
+                
+            }
+            return query;
+        }
+
+	@SuppressWarnings("unchecked")
+	@Override
+	public List<ResultadoPruebaRepruebaDTO> findByIDResultadoPrueba(Long idSolicitud){
+	LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Inicio");
+
+    Query query=null;
+	List<ResultadoPruebaRepruebaDTO> listado = null;
+	
+    try{
+
+		if (idSolicitud != null) {
+			LOG.info("Existe idSolicitudPruebaReprueba");
+
+			query = crud.getEm().createNamedQuery("PghResultadoPruebaReprueba.findByIdPruebaReprueba");
+			query.setParameter("idResultadoPruebaReprueba", idSolicitud);
+		}
+         
+		
+        listado = ResultadoPruebaRepruebaBuilder.toListResultadoPruebaRepruebaDto(query.getResultList());
+
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Fin");
+        }catch(Exception e){
+            LOG.error("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Ocurrio un error ",e);
+            
+        }
+    
+        return listado;
+	}
+
+
+	@Override
+	public List<SolicitudPruebaRepruebaDTO> findByIDSolicitudOPrueba(Long idSolicitud){
+	LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Inicio");
+
+    Query query=null;
+	List<SolicitudPruebaRepruebaDTO> listado = null;
+	
+    try{
+
+		if (idSolicitud != null) {
+			LOG.info("Existe idSolicitudPruebaReprueba");
+
+			query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaInspeccionPE.findByIDSolicitudOPrueba");
+			query.setParameter("idSolicitudPruebaReprueba", idSolicitud);
+		}
+         
+		
+        listado = SolicitudPruebaRepruebaBuilder.toListSolicitudPruebaRepruebaDto2(query.getResultList());
+
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Fin");
+        }catch(Exception e){
+            LOG.error("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Ocurrio un error ",e);
+            
+        }
+    
+        return listado;
+	}
+
+
+	@Override
+	public List<SolicitudPruebaRepruebaDTO> findByIDSolicitudOPruebaGLP(Long idsolicitud) {
+		LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPruebaGLP - Inicio");
+
+	    Query query=null;
+		List<SolicitudPruebaRepruebaDTO> listado = null;
+		
+	    try{
+
+			if (idsolicitud != null) {
+				LOG.info("Existe idSolicitudPruebaReprueba");
+
+				query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findByIDSolicitudOPruebaGLP");
+				query.setParameter("idSolicitudPruebaReprueba", idsolicitud);
+			}
+	         
+			
+	        listado = SolicitudPruebaRepruebaBuilder.toListSolicitudPruebaRepruebaDto(query.getResultList());
+
+	        LOG.info("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPruebaGLP - Fin");
+	        }catch(Exception e){
+	            LOG.error("SolicitudPruebaRepruebaDAOImpl - findByIDSolicitudOPrueba - Ocurrio un error ",e);
+	            
+	        }
+	    
+	        return listado;
+	}
+    
+	
+	
+    
+    //AFC
     
 }

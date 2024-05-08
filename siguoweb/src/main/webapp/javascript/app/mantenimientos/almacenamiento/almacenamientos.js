@@ -88,7 +88,7 @@ var mantenimientoAlmacenamiento ={
             	idUnidadSupervisada: $('#IdUnidadSupervisada').val()
             },
             hidegrid: false,
-            rowNum: 5,
+            rowNum: 20,
             mtype:'GET',
             pager: "#paginacion"+nombreGrid,
             emptyrecords: "No se encontraron resultados",

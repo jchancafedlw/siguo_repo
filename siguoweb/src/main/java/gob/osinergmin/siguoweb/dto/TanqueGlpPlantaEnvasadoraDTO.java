@@ -38,7 +38,7 @@ public class TanqueGlpPlantaEnvasadoraDTO extends GenericDTO implements Serializ
     private String radiagrafiadoLongitudinal;
     private Long idRadiagrafiadoCircunferencial;
     private String radiagrafiadoCircunferencial;
-    private Integer presionDiseno;
+    private BigDecimal presionDiseno;
     private String fechaCertificacion;
     private Long idCertificadoPor;
     private String certificadoPor;
@@ -46,6 +46,15 @@ public class TanqueGlpPlantaEnvasadoraDTO extends GenericDTO implements Serializ
     private String nombreOrganismoAcreditadoInacal;
     private String certificadoConformidad;
     private String estadoRegistro;
+    //AFC
+    private Long idUMAreaSuperficieExterna;  
+    private String umAreaSuperficieExterna;  
+    private Long idTtipoDiametroExterior;
+    private String tipoDiametroExterior;
+    private BigDecimal diametroCuerpo;
+    private Long idTipoDiametroCuerpo;
+    private String tipoDiametroCuerpo;
+  //AFC
     
 	public Long getIdTanqueGlpPlantaEnv() {
 		return idTanqueGlpPlantaEnv;
@@ -223,10 +232,10 @@ public class TanqueGlpPlantaEnvasadoraDTO extends GenericDTO implements Serializ
 	public void setRadiagrafiadoCircunferencial(String radiagrafiadoCircunferencial) {
 		this.radiagrafiadoCircunferencial = radiagrafiadoCircunferencial;
 	}
-	public Integer getPresionDiseno() {
+	public BigDecimal getPresionDiseno() {
 		return presionDiseno;
 	}
-	public void setPresionDiseno(Integer presionDiseno) {
+	public void setPresionDiseno(BigDecimal presionDiseno) {
 		this.presionDiseno = presionDiseno;
 	}
 	public String getFechaCertificacion() {
@@ -284,5 +293,50 @@ public class TanqueGlpPlantaEnvasadoraDTO extends GenericDTO implements Serializ
 	public void setEstadoRegistro(String estadoRegistro) {
 		this.estadoRegistro = estadoRegistro;
 	}
+	//AFC  
+	public Long getIdUMAreaSuperficieExterna() {
+		return idUMAreaSuperficieExterna;
+	}
+	public void setIdUMAreaSuperficieExterna(Long idUMAreaSuperficieExterna) {
+		this.idUMAreaSuperficieExterna = idUMAreaSuperficieExterna;
+	}
+	public String getUmAreaSuperficieExterna() {
+		return umAreaSuperficieExterna;
+	}
+	public void setUmAreaSuperficieExterna(String umAreaSuperficieExterna) {
+		this.umAreaSuperficieExterna = umAreaSuperficieExterna;
+	}
+	public Long getIdTtipoDiametroExterior() {
+		return idTtipoDiametroExterior;
+	}
+	public void setIdTtipoDiametroExterior(Long idTtipoDiametroExterior) {
+		this.idTtipoDiametroExterior = idTtipoDiametroExterior;
+	}
+	public String getTipoDiametroExterior() {
+		return tipoDiametroExterior;
+	}
+	public void setTipoDiametroExterior(String tipoDiametroExterior) {
+		this.tipoDiametroExterior = tipoDiametroExterior;
+	}
+	public BigDecimal getDiametroCuerpo() {
+		return diametroCuerpo;
+	}
+	public void setDiametroCuerpo(BigDecimal diametroCuerpo) {
+		this.diametroCuerpo = diametroCuerpo;
+	}
+	public Long getIdTipoDiametroCuerpo() {
+		return idTipoDiametroCuerpo;
+	}
+	public void setIdTipoDiametroCuerpo(Long idTipoDiametroCuerpo) {
+		this.idTipoDiametroCuerpo = idTipoDiametroCuerpo;
+	}
+	public String getTipoDiametroCuerpo() {
+		return tipoDiametroCuerpo;
+	}
+	public void setTipoDiametroCuerpo(String tipoDiametroCuerpo) {
+		this.tipoDiametroCuerpo = tipoDiametroCuerpo;
+	}
+	
+	//AFC
 
 }

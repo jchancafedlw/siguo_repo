@@ -24,14 +24,16 @@ var mantTanqueGlpConsumidorDir = {
 	    $form.find('#numeroSerie').alphanum(constant.valida.alphanum.numeroSerieTanque);
 	    $form.find('#anioFabricacion').alphanum(constant.valida.alphanum.numeros);
 	    $form.find('#codigoFabricacion').alphanum(constant.valida.alphanum.alfanumerico);
-	    $form.find('#capacidadTanque').numeric(constant.valida.alphanum.decimalTanques);
+	    $form.find('#capacidadTanque').numeric(constant.valida.alphanum.numeros);//AFC
 	    $form.find('#espesorNominalCabezal').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#longitudTotalCuerpo').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#espesorCuerpo').numeric(constant.valida.alphanum.decimalTanques);
-	    $form.find('#presionDisenoCuerpo').numeric(constant.valida.alphanum.decimalTanques);
+	    $form.find('#presionDisenoCuerpo').numeric(constant.valida.alphanum.numeros);
 	    $form.find('#presionPruebaHidrostatica').numeric(constant.valida.alphanum.decimalTanques);
 	    $form.find('#certificadorConformidad').alphanum(constant.valida.alphanum.alfanumerico);
 	    $form.find('#certificadorAutorizacionReporteDatos').alphanum(constant.valida.alphanum.alfanumerico);
+	    $form.find("#diametroExterior").numeric(constant.valida.alphanum.decimalTanques);//afc
+
 	},
 		
 	guardarTanque: function(accion){
@@ -68,6 +70,7 @@ var mantTanqueGlpConsumidorDir = {
 		    agenciaAutorizadaNbReporteDatos: $form.find("#agenciaAutorizadaNbReporteDatos").val(),
 		    inspectorAuotorizadoReporteDatos: $form.find("#inspectorAuotorizadoReporteDatos").val(),
 		    fechaInspeccionReporteDatos: $form.find("#fechaInspeccionReporteDatos").val(),
+		    diametroExterior: $form.find("#diametroExterior").val(),//afc
 		};
 	    
 	    $.ajax({
@@ -115,6 +118,48 @@ var mantTanqueGlpConsumidorDir = {
 	    var fechaCertificacion = $form.find("#fechaCertificacion").val();
 	    var anioFabricacion = $form.find("#anioFabricacion").val();
  	   	var mesFabricacion = $form.find("#idMesFabricacion").val();
+ 	    var presionPruebaHidrostatica = $form.find('#presionPruebaHidrostatica').val();
+ 	    var diametroExterior = $form.find('#diametroExterior').val();
+ 	    var presionDisenoCuerpo = $form.find('#presionDisenoCuerpo').val();
+ 	    var capacidadTanque = $form.find('#capacidadTanque').val();
+ 	   
+ 	
+ 	    if (!esPositivo(diametroExterior)) {
+	    	 alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
+	 		 $form.find("#diametroExterior").focus();
+	 		 return false;
+ 	     }
+ 	   
+ 	   if (!esPositivo(capacidadTanque)) {
+	    	 alert('Capacidad de tanque ingresado no es v\u00E1lido.');
+	 		 $form.find("#capacidadTanque").focus();
+	 		 return false;
+	     }
+ 	   
+	    if( presionDisenoCuerpo.trim() == '' ){
+	    	alert('El MAWP ingresado no es v\u00E1lido.');
+	    	$form.find("#presionDisenoCuerpo").focus();
+	    	return false;
+	    }
+ 	 
+	  
+		  if( diametroExterior.trim() == '' ){
+	    	alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
+	    	$form.find("#diametroExterior").focus();
+	    	return false;
+	    }
+	  
+// 	  if (esDecimal(presionPruebaHidrostatica)) {
+//	    	 alert('Presi\u00F3n de Prueba Hidrost\u00E1tica ingresada no es v\u00E1lido.');
+//	 		 $form.find("#presionPruebaHidrostatica").focus();
+//	 		 return false;
+//	    }
+ 	   	
+		  if( presionPruebaHidrostatica.trim() == '' ){
+		    	alert('El PSI ingresado no es v\u00E1lido.');
+		    	$form.find("#presionPruebaHidrostatica").focus();
+		    	return false;
+		    }
  	   	
  	   	if( anioFabricacion == '' && mesFabricacion != '' ){
 	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
@@ -144,6 +189,12 @@ var mantTanqueGlpConsumidorDir = {
 		    }
 	    }
 	    
+	    if( fechaInstalacion == '' ){
+	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
+	 		   $form.find("#fechaInstalacion").focus();
+	 		   return false;
+		 	}
+		 	   
 	    if( fechaInstalacion != '' ){
 		    var aoDate = fechaInstalacion.split("/");
 		    if( aoDate != null ){
@@ -194,14 +245,13 @@ var mantTanqueGlpConsumidorDir = {
 
     gridConsultaAccesoriosTanqueGlpConsumidorDir: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', 'Nº Serie', 'Mes - A\u00F1o de Fabricaci\u00F3n',
+            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo',/* 'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
-            { name : "accesorio", width : 150, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpConsumidorDir.accesorioColumnFormatter},
-            { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
+            { name : "tanqueEquipamiento.equipamiento", width : 150, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.accesorioColumnFormatter},            { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
-            { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
+            //{ name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
             { name : "mesAnioFabricacion", width : 120, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpConsumidorDir.mesAnioColumnFormatter},
         ];
         
@@ -264,11 +314,29 @@ var mantTanqueGlpConsumidorDir = {
     		output = rowObject.equipamiento + ' ' + rowObject.numeroEquipamiento; 
     	}
     	if( rowObject.accesorio != null ){
-    		output = '<span class="equipamientoPadre">' + rowObject.equipamiento + ' ' + rowObject.numeroEquipamientoPadre + '</span> - ' + rowObject.accesorio; 
+    		output = '<span class="equipamientoPadre">' + rowObject.tanqueEquipamiento.equipamiento  + '</span> - ' + rowObject.accesorio; 
     	}
     	return output;
     },
 };
+
+//function esDecimal(cadena) {
+//    // Expresión regular para verificar si la cadena es un número decimal
+//	var expresionRegular = /^\d+(\.\d+)?$/;
+//		 if (expresionRegular.test(cadena)) {
+//			 return true;
+//         } else {
+//        	 return false;
+//         }
+//}
+
+function esPositivo(cadena) {
+    // Expresión regular para verificar si la cadena es un número decimal
+    //var expresionRegular = /^\d*\.?\d+$/;
+	 var expresionRegular = /^\d+(\.\d+)?$/;
+    // Verificar si la cadena cumple con el formato de número decimal y si es mayor o igual a cero
+    return expresionRegular.test(cadena) && parseFloat(cadena) >= 0;
+}
 
 $(function() {
 	mantTanqueGlpConsumidorDir.init();

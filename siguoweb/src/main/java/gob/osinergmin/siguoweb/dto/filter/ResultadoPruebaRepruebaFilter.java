@@ -22,6 +22,7 @@ public class ResultadoPruebaRepruebaFilter extends BasePaginatorFilter{
 	private Date fechaEmisionCertificado;
 	private String numeroInforme;
 	private Date fechaProximaPrueba;
+	private String realizadoPor;
 	
 	public Long getIdResultadoPruebaReprueba() {
 		return idResultadoPruebaReprueba;
@@ -113,6 +114,12 @@ public class ResultadoPruebaRepruebaFilter extends BasePaginatorFilter{
 	public void setFechaProximaPrueba(Date fechaProximaPrueba) {
 		this.fechaProximaPrueba = fechaProximaPrueba;
 	}
-	
+	//AFC
+	public String getRealizadoPor() {
+		return realizadoPor;
+	}
+	public void setRealizadoPor(String realizadoPor) {
+		this.realizadoPor = realizadoPor;
+	}
 	
 }

@@ -65,6 +65,7 @@ public class SolicitudPruebaRepruebaDTO {
 	/*private String estado2;
 	private String estado3;
 	private String estado4;*/
+    private String realizadoPor;	//AFC
 		
 	public Long getIdSolicitudPruebaReprueba() {
 		return idSolicitudPruebaReprueba;
@@ -328,7 +329,14 @@ public class SolicitudPruebaRepruebaDTO {
 		this.idPersonalAutorizado = idPersonalAutorizado;
 	}
 	
-	
+	//AFC
+	public String getRealizadoPor() {
+		return realizadoPor;
+	}
+	public void setRealizadoPor(String realizadoPor) {
+		this.realizadoPor = realizadoPor;
+	}
+	//AFC
 		
 	
 	//--------------------------

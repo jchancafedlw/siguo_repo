@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 
@@ -23,6 +24,12 @@ public class ResultadoPruebaRepruebaDTO {
 	private Date fechaInforme;
 	private String tipoPersonal;
 	private String flagPersona;
+	private BigDecimal velocidadCorrosion;
+	private BigDecimal vidaRemanente;
+	private Date fechaInterna;
+	private Date fechaSigInterna;
+	private Integer estado;
+	private String realizadoPor;//afc
 	
 	public Long getIdResultadoPruebaReprueba() {
 		return idResultadoPruebaReprueba;
@@ -132,5 +139,43 @@ public class ResultadoPruebaRepruebaDTO {
 	public void setFlagPersona(String flagPersona) {
 		this.flagPersona = flagPersona;
 	}
+    public BigDecimal getVelocidadCorrosion() {
+        return velocidadCorrosion;
+    }
+    public void setVelocidadCorrosion(BigDecimal velocidadCorrosion) {
+        this.velocidadCorrosion = velocidadCorrosion;
+    }
+    public BigDecimal getVidaRemanente() {
+        return vidaRemanente;
+    }
+    public void setVidaRemanente(BigDecimal vidaRemanente) {
+        this.vidaRemanente = vidaRemanente;
+    }
+    public Date getFechaInterna() {
+        return fechaInterna;
+    }
+    public void setFechaInterna(Date fechaInterna) {
+        this.fechaInterna = fechaInterna;
+    }
+    public Date getFechaSigInterna() {
+        return fechaSigInterna;
+    }
+    public void setFechaSigInterna(Date fechaSigInterna) {
+        this.fechaSigInterna = fechaSigInterna;
+    }
+    public Integer getEstado() {
+        return estado;
+    }
+    public void setEstado(Integer estado) {
+        this.estado = estado;
+    }
 	
+    //AFC
+   	public String getRealizadoPor() {
+   		return realizadoPor;
+   	}
+   	public void setRealizadoPor(String realizadoPor) {
+   		this.realizadoPor = realizadoPor;
+   	}
+   	//AFC
 }

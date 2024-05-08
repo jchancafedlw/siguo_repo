@@ -115,7 +115,8 @@
 				    		id="nombreFabricante" 
 				    		name="nombreFabricante"
 				    		maxlength=100
-				    		value="${tanqueDTO.nombreFabricante}">
+				    		value="${tanqueDTO.nombreFabricante}"
+				    		onkeydown="eliminarEspacioInicial(event)">
 				  </div>
 			  	</div>
 			  </div>
@@ -135,6 +136,18 @@
 				    	value="${tanqueDTO.fechaMontaje}">
 				  </div>
 			    </div>
+			    
+			    <div class="col-4">
+				  <div class="form-group">
+				    <label for="idFormaMontaje">Forma de Montaje</label>
+	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control" validate="[O]">
+                       <option value="">--Seleccione--</option>
+               	        <c:forEach items="${formaMontajeList}" var="bean">
+                           <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idFormaMontaje == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                       </c:forEach>
+                  	</select>
+				  </div>
+			    </div>	 
 
 			  </div>
 		  
@@ -227,7 +240,7 @@
 			  	<div class="row">
 				  	<div class="col-4">
 				  	 	<div class="form-group">
-					    	<label for="longitudTotalCuerpo">Longitud total (m)</label>
+					    	<label for="longitudTotalCuerpo">Longitud total del cuerpo (m)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -235,6 +248,19 @@
 					    		name="longitudTotalCuerpo"
 					    		maxlength=10
 					    		value="${tanqueDTO.longitudTotalCuerpo}">
+					  </div>
+				  	</div>
+				  	
+				  	<div class="col-4">
+				  	 	<div class="form-group">
+					    	<label for="diametroExterior">Di&aacute;metro exterior (m)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control decimal_positivo_2" 
+					    		id="diametroExterior" 
+					    		name="diametroExterior"
+					    		maxlength=10
+					    		value="${tanqueDTO.diametroExterior}">
 					  </div>
 				  	</div>
 				  	
@@ -278,7 +304,7 @@
 		  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n</label>
+					    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n del Tanque</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -451,4 +477,23 @@
 			</div>
 		</form>
     </body>
+<script type="text/javascript">
+	$(function(){   
+	     $(".integer_positivo").numeric({ decimal: false, negative : false }); 
+	     $(".decimal_positivo_1").numeric({decimalPlaces: 1, negative : false }); 
+	     $(".decimal_positivo_2").numeric({decimalPlaces: 2, negative : false });
+	     $(".decimal_positivo").numeric({ negative : false }); 
+	    
+	});  
+	
+	  function eliminarEspacioInicial(event) {
+	        var input = event.target;
+	        if (event.keyCode === 32 && input.selectionStart === 0) {
+	            event.preventDefault();
+	        }
+	    }
+
+</script>
 </html>
+
+

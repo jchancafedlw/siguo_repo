@@ -81,14 +81,14 @@ var mainAccesorioTanqueGlpConsumidorDir = {
 
     gridAccesoriosTanqueGlpConsumidorDir: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Servicio', 'Marca', 'Modelo', 'Nº Serie', 'Mes - A\u00F1o de Fabricaci\u00F3n', '',
+            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', '',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
             { name : "tanqueEquipamiento.equipamiento", width : 150, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.accesorioColumnFormatter},
             { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
-            { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
+           // { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
             { name : "mesAnioFabricacion", width : 100, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.mesAnioColumnFormatter},
             { name : "descargar", width : 20, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.descargarAdjuntoFormatter},
         ];
@@ -295,7 +295,34 @@ var mantAccesorioTanqueGlpConsumidorDir = {
 		    	$(this).find(".accesorioModelo").focus();
 		    	accesoriosValidos = false;
 		    	return false;
+		    }
+			if( $(this).find(".accesorioAnioFabricacion").val() != undefined ) {
+				
+				
+				if( $(this).find(".accesorioAnioFabricacion").val().trim() == ''){
+			    	alert('El año ingresado no es v\u00E1lido.');
+			    	$(this).find(".accesorioModelo").focus();
+			    	accesoriosValidos = false;
+			    	return false;
 		    }	
+				
+				if( $(this).find(".accesorioAnioFabricacion").val().trim().length != 4 ) {
+					alert('El año ingresado no es v\u00E1lido.');
+			    	$(this).find(".accesorioAnioFabricacion").focus();
+			    	accesoriosValidos = false;
+			    	return false;
+				}
+				
+				var anioActual = new Date().getFullYear();
+	            var anioIngresado = parseInt($(this).find(".accesorioAnioFabricacion").val().trim());
+	            if (anioIngresado < 1000 || anioIngresado > anioActual) {
+	            
+	            	alert('Por favor, ingrese un año válido.');
+	            	$(this).find(".accesorioAnioFabricacion").focus();
+	            	accesoriosValidos = false;
+			    	return false;
+	            }
+			}
 		});
 		
 		if( !accesoriosValidos ){

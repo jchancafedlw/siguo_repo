@@ -32,7 +32,7 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private BigDecimal longitudTotalCuerpo;
     private String materialCuerpo;
     private BigDecimal espesorCuerpo;
-    private BigDecimal presionDisenoCuerpo;
+    private Long presionDisenoCuerpo;
     private BigDecimal presionPruebaHidrostatica;
     private String certificadoConformidad;
     private String empresaCertificacion;
@@ -43,7 +43,8 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private String inspectorAuotorizadoReporteDatos;
     private String fechaInspeccionReporteDatos;
     private String estadoRegistro;
-
+    private BigDecimal diametroExterior;//afc
+    
 	public Long getIdTanqueGlpConsumidorDir() {
 		return idTanqueGlpConsumidorDir;
 	}
@@ -196,11 +197,11 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 		this.espesorCuerpo = espesorCuerpo;
 	}
 
-	public BigDecimal getPresionDisenoCuerpo() {
+	public Long getPresionDisenoCuerpo() {
 		return presionDisenoCuerpo;
 	}
 
-	public void setPresionDisenoCuerpo(BigDecimal presionDisenoCuerpo) {
+	public void setPresionDisenoCuerpo(Long presionDisenoCuerpo) {
 		this.presionDisenoCuerpo = presionDisenoCuerpo;
 	}
 
@@ -326,5 +327,15 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 	public void setMesFabricacion(String mesFabricacion) {
 		this.mesFabricacion = mesFabricacion;
 	}
+	
+	//AFC
+	public BigDecimal getDiametroExterior() {
+		return diametroExterior;
+	}
+
+	public void setDiametroExterior(BigDecimal diametroExterior) {
+		this.diametroExterior = diametroExterior;
+	}
+	//AFC
 
 }
