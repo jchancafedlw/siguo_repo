@@ -842,6 +842,7 @@ function llenarDatosFrmResultado() {
 
 		//llenarDatosFrmResultado(idResPruebaReprueba);
 		llenarArrayTbDocumentos(idResPruebaReprueba);
+		listarDocumentosLocal(0);
 	//}
 	
 }
@@ -913,7 +914,7 @@ function llenarArrayTbDocumentos(idResultadoPruebaReprueba) {
 				idDocumentoAdjunto = value.idDocumentoAdjunto;
 				nombreDocumento = value.nombreDocumento;
 				archivoAdjunto = value.archivoAdjunto
-
+				
 				var objeto = {};
 
 				objeto['idResultadoPruebaDocumento'] = idResultadoPD;
@@ -936,6 +937,7 @@ function llenarArrayTbDocumentos(idResultadoPruebaReprueba) {
 
 function listarDocumentosLocal(flg_load) {
 
+	
 	if (flg_load === undefined) {
 		flg_load = 1;
 	}
@@ -999,7 +1001,7 @@ function listarDocumentosLocal(flg_load) {
 
 	jQuery.extend($.fn.fmatter, {
 		ArchivoRPH: function(cellvalue, options, rowdata) {
-			
+
 			return "<img src=\"" + baseURL + "/../images/file_doc.png\" class='DescargarDocumentosRPHExt' id='" + rowdata.nombreDocumento + "%" + rowdata.archivoAdjunto + "' style=\"cursor: pointer;\" title=\"Descargar\"/>"
 
 		}

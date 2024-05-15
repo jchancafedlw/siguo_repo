@@ -296,10 +296,10 @@
 					    	<input 
 					    		type="text" 
 					    		class="form-control integer_positivo" 
-					    		id="presionDisenoCuerpo" 
-					    		name="presionDisenoCuerpo"
+					    		id="presionPruebaHidrostatica" 
+					    		name="presionPruebaHidrostatica"
 					    		maxlength=10
-					    		value="${tanqueDTO.presionDisenoCuerpo}">
+					    		value="${tanqueDTO.presionPruebaHidrostatica}">
 					  </div>
 				  	</div>
 				  	
@@ -309,10 +309,10 @@
 					    	<input 
 					    		type="text" 
 					    		class="form-control integer_positivo" 
-					    		id="presionPruebaHidrostatica" 
-					    		name="presionPruebaHidrostatica"
+					    		id="presionDisenoCuerpo" 
+					    		name="presionDisenoCuerpo"
 					    		maxlength=10
-					    		value="${tanqueDTO.presionPruebaHidrostatica}">
+					    		value="${tanqueDTO.presionDisenoCuerpo}">
 					  </div>
 				  	</div>
 		  	
@@ -495,7 +495,7 @@
 	        }
 	    }
 	  
-	  var input = document.getElementById('presionPruebaHidrostatica');
+	  var input = document.getElementById('presionDisenoCuerpo');
 
       input.addEventListener('keydown', function(event) {
    

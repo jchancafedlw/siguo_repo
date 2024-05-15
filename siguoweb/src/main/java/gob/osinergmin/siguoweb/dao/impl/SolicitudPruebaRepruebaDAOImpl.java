@@ -444,8 +444,52 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 	    
 	        return listado;
 	}
+
+
+	@Override
+	public List<SolicitudPruebaRepruebaDTO> findUT(SolicitudPruebaRepruebaFilter filtro) {
+		LOG.info("SolicitudPruebaRepruebaDAOImpl - findUT - Inicio");
+    	List<SolicitudPruebaRepruebaDTO> listado;
+        
+        Query query = getFindQueryPruebaTanqueGLPUT(filtro);
+        
+        LOG.info(query.toString());
+        
+        listado = SolicitudPruebaRepruebaBuilder.toListSolicitudPruebaRepruebaUTDto(query.getResultList());
+
+        LOG.info("SolicitudPruebaRepruebaDAOImpl - findUT - Fin");
+        return listado;
+	}
     
+	  private Query getFindQueryPruebaTanqueGLPUT(SolicitudPruebaRepruebaFilter filtro) {
+	        LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLPUT - Inicio");
+
+	        Query query=null;
+	        try{
+	                    
+				if (filtro.getIdUnidadSupervisadaGLP() != null) {
+					LOG.info("Existe idUnidadSupervisadaGLP");
+					
+					
+					query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaUTV.findByAllTanqueGLPByEstate");
+    
+					if (filtro.getFlagInspeccion() != null && !filtro.getFlagInspeccion().equals("")) {
+						query.setParameter("flagInspeccion", "%" + filtro.getFlagInspeccion().toUpperCase() + "%");
+					} else {
+						query.setParameter("flagInspeccion", null);
+					}
+					query.setParameter("estado", "%" + "F" + "%");
+					
+					query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
+				}
+	             
+	            LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLPUT - Fin");
+	            }catch(Exception e){
+	                LOG.error("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLPUT - Ocurrio un error ",e);
 	
+	            }
+	            return query;
+	        }
 	
     
     //AFC

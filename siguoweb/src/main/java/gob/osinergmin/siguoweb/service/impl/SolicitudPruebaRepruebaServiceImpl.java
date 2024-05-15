@@ -156,5 +156,19 @@ public class SolicitudPruebaRepruebaServiceImpl implements SolicitudPruebaReprue
 		return retorno;
 	}
 
+	@Override
+	public List<SolicitudPruebaRepruebaDTO> listarSolicitudPruebaRepruebaUT(SolicitudPruebaRepruebaFilter filtro) {
+		LOG.info("SolicitudPruebaRepruebaServiceImpl - listarSolicitudPruebaReprueba - Inicio");
+        List<SolicitudPruebaRepruebaDTO> retorno=null;
+        try{
+            retorno = solicitudpruebarepruebaDAO.findUT(filtro);
+            LOG.info("cuenta -size: "+retorno.size());
+            LOG.info("SolicitudPruebaRepruebaServiceImpl - listarSolicitudPruebaReprueba - Fin");
+        }catch(Exception ex){
+            LOG.error("SolicitudPruebaRepruebaServiceImpl - listarSolicitudPruebaReprueba - Ocurrio un error ",ex);
+        }
+        return retorno;
+	}
+
 	
 }

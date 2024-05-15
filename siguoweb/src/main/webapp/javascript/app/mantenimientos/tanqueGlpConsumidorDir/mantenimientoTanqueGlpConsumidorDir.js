@@ -249,7 +249,8 @@ var mantTanqueGlpConsumidorDir = {
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
-            { name : "tanqueEquipamiento.equipamiento", width : 150, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.accesorioColumnFormatter},            { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
+            { name : "tanqueEquipamiento.equipamiento", width : 150, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpConsumidorDir.accesorioColumnFormatter},            
+            { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
             //{ name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
             { name : "mesAnioFabricacion", width : 120, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpConsumidorDir.mesAnioColumnFormatter},
@@ -309,12 +310,13 @@ var mantTanqueGlpConsumidorDir = {
     },
     
     accesorioColumnFormatter: function(cellvalue, options, rowObject){
+    
     	var output = '';
-    	if( rowObject.equipamiento != null ){
-    		output = rowObject.equipamiento + ' ' + rowObject.numeroEquipamiento; 
+    	if( rowObject.tanqueEquipamiento.equipamiento != null ){
+    		output = '<span class="equipamientoPadre">' + rowObject.tanqueEquipamiento.equipamiento +  '</span> - ' + rowObject.tanqueEquipamiento.numeroEquipamiento; 
     	}
-    	if( rowObject.accesorio != null ){
-    		output = '<span class="equipamientoPadre">' + rowObject.tanqueEquipamiento.equipamiento  + '</span> - ' + rowObject.accesorio; 
+    	if( rowObject.tanqueEquipamiento.accesorio != null ){
+    		output = '<span class="equipamientoPadre">' + rowObject.tanqueEquipamiento.equipamiento  + '</span> - ' + rowObject.tanqueEquipamiento.accesorio; 
     	}
     	return output;
     },

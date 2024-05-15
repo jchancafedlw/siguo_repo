@@ -29,5 +29,7 @@ public interface SolicitudPruebaRepruebaDAO {
 	public List<SolicitudPruebaRepruebaDTO> findByIDSolicitudOPrueba(Long idSolicitud)throws SolicitudPruebaRepruebaException; //AFC
 
 	public List<SolicitudPruebaRepruebaDTO> findByIDSolicitudOPruebaGLP(Long idsolicitud) throws SolicitudPruebaRepruebaException;//AFC
+
+	public List<SolicitudPruebaRepruebaDTO> findUT(SolicitudPruebaRepruebaFilter filtro);
  
 }

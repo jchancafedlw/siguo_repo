@@ -30,6 +30,7 @@ public class ResultadoPruebaRepruebaDTO {
 	private Date fechaSigInterna;
 	private Integer estado;
 	private String realizadoPor;//afc
+	private Long idUnidadSupervisadaGLP;//afc
 	
 	public Long getIdResultadoPruebaReprueba() {
 		return idResultadoPruebaReprueba;
@@ -177,5 +178,12 @@ public class ResultadoPruebaRepruebaDTO {
    	public void setRealizadoPor(String realizadoPor) {
    		this.realizadoPor = realizadoPor;
    	}
+	public Long getIdUnidadSupervisadaGLP() {
+		return idUnidadSupervisadaGLP;
+	}
+	public void setIdUnidadSupervisadaGLP(Long idUnidadSupervisadaGLP) {
+		this.idUnidadSupervisadaGLP = idUnidadSupervisadaGLP;
+	}
+   	
    	//AFC
 }

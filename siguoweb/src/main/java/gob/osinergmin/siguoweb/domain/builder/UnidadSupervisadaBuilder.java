@@ -38,7 +38,7 @@ public class UnidadSupervisadaBuilder {
 		    registroDTO.setNumeroIdentificacion(registro.getNumeroIdentificacion());
 		    registroDTO.setIdActividad(registro.getIdActividad());
 		    registroDTO.setActivarScopGlp(registro.getActivarScopGlp());
-		   
+		    registroDTO.setCodigo(registro.getCodigo());
 	        return registroDTO;
 	}
 	

@@ -3,6 +3,7 @@ package gob.osinergmin.siguoweb.controller;
 import static gob.osinergmin.siguoweb.util.UtilComunes.isAnyOf;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.filter.UnidadSupervisadaFilter;
 import gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO;
 import gob.osinergmin.siguoweb.dto.ResultadoPruebaDocumentoVDTO;
 import gob.osinergmin.siguoweb.dto.ResultadoPruebaRepruebaDTO;
@@ -11,6 +12,7 @@ import gob.osinergmin.siguoweb.dto.TanqueAccesorioDTO;
 import gob.osinergmin.siguoweb.dto.TanqueEquipamientoDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpConfigDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpPlantaEnvasadoraDTO;
+import gob.osinergmin.siguoweb.dto.UnidadSupervisadaVDTO;
 import gob.osinergmin.siguoweb.dto.filter.ResultadoPruebaDocumentoFilter;
 import gob.osinergmin.siguoweb.dto.filter.SolicitudPruebaRepruebaFilter;
 import gob.osinergmin.siguoweb.exception.BusinessException;
@@ -18,6 +20,7 @@ import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.service.ResultadoPruebaDocumentoService;
 import gob.osinergmin.siguoweb.service.SolicitudPruebaRepruebaService;
 import gob.osinergmin.siguoweb.service.TanqueGlpPlantaEnvasadoraService;
+import gob.osinergmin.siguoweb.service.UnidadSupervisadaVService;
 import gob.osinergmin.siguoweb.service.business.TanqueGlpPlantaEnvConfigBusiness;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
@@ -75,6 +78,8 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
     @Inject
     ResultadoPruebaDocumentoService resultadoPruebaDocumentoService;
     
+    @Inject
+    private UnidadSupervisadaVService unidadsupervisadaVService;
     
     @Value("${ruta.archivos.temporales}")
     private String rutaArchivosTemporales;
@@ -122,13 +127,34 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
         log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarSolicitudPruebaReprueba - Inicio");
         List<SolicitudPruebaRepruebaDTO> listado = null;
         Map<String, Object> retorno = new HashMap<String, Object>();
+        
+        UnidadSupervisadaFilter filter = new UnidadSupervisadaFilter();
+    	filter.setIdUnidadSupervisada(filtro.getIdUnidadSupervisadaGLP());
+    	
+    	List<UnidadSupervisadaVDTO> listadoSu;
+    	listadoSu = unidadsupervisadaVService.ListarUnidadSupervisada(filter);
+    	
         try {
         	
-        	if(filtro.getIdUnidadSupervisadaGLP() == 168979) {
+        	for (UnidadSupervisadaVDTO unidad : listadoSu) {
+ 	            if (unidad.getCodigo().equals("070") ) { // Reemplaza "getPropiedad()" con el método que obtiene la propiedad que deseas verificar
         		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaRepruebaParaTanqueGLP2(filtro);
-        	}else {
-        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaReprueba(filtro);	
+ 	            	break;
+ 	            } else if (unidad.getCodigo().equals("072") || unidad.getCodigo().equals("038") ){
+ 	            	listado = solicitudPruebaRepruebaService.listarSolicitudPruebaRepruebaUT(filtro);
+ 	            	break;
+ 	            } else {
+ 	            	listado = solicitudPruebaRepruebaService.listarSolicitudPruebaReprueba(filtro);
+ 	            	break;
+ 	            }
+
         	}
+        	
+//        	if(filtro.getIdUnidadSupervisadaGLP() == 168979) {
+//        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaRepruebaParaTanqueGLP2(filtro);
+//        	}else {
+//        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaReprueba(filtro);	
+//        	}
             Long contador = (long) listado.size();
             int indiceInicial = (page - 1) * rows;
             int indiceFinal = indiceInicial + rows;
@@ -158,15 +184,23 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
 			ObjectMapper objectMapper = new ObjectMapper();
 	        String tanqueDTOJson = objectMapper.writeValueAsString(lista);
 	        
-	        List<SolicitudPruebaRepruebaDTO> lista2 = solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById(idsolicitud);
+	        List<SolicitudPruebaRepruebaDTO> lista2 = null;
 	        
-	        for (SolicitudPruebaRepruebaDTO solicitud : lista2) {
-	            if (solicitud.getRealizadoPor() == null) { // Reemplaza "getPropiedad()" con el método que obtiene la propiedad que deseas verificar
+	        UnidadSupervisadaFilter filter = new UnidadSupervisadaFilter();
+        	filter.setIdUnidadSupervisada(criteria.getIdUnidadSupervisadaGLP());
+        	
+        	List<UnidadSupervisadaVDTO> listadoSu;
+        	listadoSu = unidadsupervisadaVService.ListarUnidadSupervisada(filter);
+        	
+        	for (UnidadSupervisadaVDTO unidad : listadoSu) {
+	 	            if (!unidad.getCodigo().equals("070") ) { // Reemplaza "getPropiedad()" con el método que obtiene la propiedad que deseas verificar
 	    	
 	            	lista2 = solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById2(idsolicitud);
       
-	                break;
+	 	            } else {
+	 	            	lista2 = solicitudPruebaRepruebaService.obtenerSolicitudRepruebaParaTanqueGLPById(idsolicitud);
 	            }
+
 	        }
 	        
 			ObjectMapper objectMapper2 = new ObjectMapper();

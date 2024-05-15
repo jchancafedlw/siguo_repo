@@ -13,6 +13,7 @@ public class UnidadSupervisadaVDTO {
     private String razonSocial;
     private Long idActividad;
     private String activarScopGlp;
+    private String codigo; 
     
 	public Long getIdUnidadSupervisada() {
 		return idUnidadSupervisada;
@@ -81,5 +82,11 @@ public class UnidadSupervisadaVDTO {
 		this.activarScopGlp = activarScopGlp;
 	}  
 	
+	public String getCodigo() {
+		return codigo;
+	}
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}  
 	
 }

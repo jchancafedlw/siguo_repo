@@ -27,5 +27,6 @@ public interface SolicitudPruebaRepruebaService {
 	List<SolicitudPruebaRepruebaDTO> obtenerSolicitudRepruebaParaTanqueGLPById(long idsolicitud);//AFC
 	public List<SolicitudPruebaRepruebaDTO> listarResultadoPruebaReprueba(SolicitudPruebaRepruebaFilter filtro);
 	List<SolicitudPruebaRepruebaDTO> obtenerSolicitudRepruebaParaTanqueGLPById2(long idsolicitud);//AFC
+	public List<SolicitudPruebaRepruebaDTO> listarSolicitudPruebaRepruebaUT(SolicitudPruebaRepruebaFilter filtro);
 
 }

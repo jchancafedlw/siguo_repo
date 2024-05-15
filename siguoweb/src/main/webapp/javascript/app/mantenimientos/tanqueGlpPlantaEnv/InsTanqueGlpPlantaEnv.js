@@ -111,6 +111,7 @@ var mainTanqueGlpPlantaEnv = {
             accion : accion,
             idResultadoPruebaReprueba : row.idResultadoPruebaReprueba,
             idSolicitudPruebaReprueba : row.idSolicitudPruebaReprueba,
+            idUnidadSupervisadaGLP 	  :	row.idUnidadSupervisadaGLP,
         };        var sel = row.flagInspeccion;
  
        // switch (accion) {
@@ -244,6 +245,7 @@ jQuery.extend($.fn.fmatter, {
 
 jQuery.extend($.fn.fmatter, {
 	fmtFlagInspeccion: function(cellvalue, options, rowdata) {
+
 		var sel = rowdata.flagInspeccion;
 		var tex = '';
 

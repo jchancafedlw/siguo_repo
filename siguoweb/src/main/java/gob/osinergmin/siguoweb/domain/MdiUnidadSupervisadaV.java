@@ -49,6 +49,8 @@ public class MdiUnidadSupervisadaV {
     @Column(name = "ACTIVAR_SCOP_TANQUE_GLP")
     private String activarScopGlp;
 
+    @Column(name = "CODIGO")
+    private String codigo;
     
 	public MdiUnidadSupervisadaV() {
 		
@@ -158,6 +160,13 @@ public class MdiUnidadSupervisadaV {
 		this.activarScopGlp = activarScopGlp;
 	}
 
+	public String getCodigo() {
+		return codigo;
+	}
+
+	public void setCodigo(String codigo) {
+		this.codigo = codigo;
+	}
 	@Override
     public int hashCode() {
         int hash = 0;
