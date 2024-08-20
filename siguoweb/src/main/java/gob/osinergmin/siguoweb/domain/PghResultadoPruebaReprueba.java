@@ -102,6 +102,10 @@ public class PghResultadoPruebaReprueba  extends Auditoria{
 
 	@Column(name = "REALIZADO_POR")
 	private String realizadoPor;
+	
+	@Column(name = "SUB_TIPO_INSPECCION")
+	private String tipoInspeccion;
+	
 	//AFC
 	
 	public PghResultadoPruebaReprueba() {
@@ -334,6 +338,14 @@ public class PghResultadoPruebaReprueba  extends Auditoria{
 	
 	//AFC
 	
+	public String getTipoInspeccion() {
+		return tipoInspeccion;
+	}
+
+	public void setTipoInspeccion(String tipoInspeccion) {
+		this.tipoInspeccion = tipoInspeccion;
+	}
+
 	@Override
     public int hashCode() {
         int hash = 0;

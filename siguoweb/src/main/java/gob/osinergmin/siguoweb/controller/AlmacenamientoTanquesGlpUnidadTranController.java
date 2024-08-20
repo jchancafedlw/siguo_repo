@@ -14,26 +14,35 @@ import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.io.FilenameUtils;
+import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang.StringUtils;
 import org.codehaus.jackson.map.ObjectMapper;
 import org.codehaus.jackson.type.TypeReference;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
 @RequestMapping("/tanqueGlpUnidadTran")
@@ -321,6 +330,63 @@ public class AlmacenamientoTanquesGlpUnidadTranController extends GenericControl
             log.error("Error al eliminar el equipamiento del Tanque de GLP: ", ex);
         }
     	return result;
+    }
+    
+    @RequestMapping(value = "/subirDocumentoAdjunto", method= RequestMethod.POST)
+    public @ResponseBody Map<String,Object> subirDocumentoAdjunto(@RequestParam("accesorioUploadDocumentoAdjunto") MultipartFile multipartFile, HttpSession session,HttpServletRequest request){
+    	Map<String,Object> result = new HashMap<String,Object>();
+        try{
+        	log.info("Subiendo documento adjunto ...");
+        	
+            if (multipartFile != null) {
+            	log.info("Archivo subido - Archivo: [{}], Tamano: [{}] ", multipartFile.getOriginalFilename(), multipartFile.getBytes().length);
+            	
+            	String nombreTemporal = UUID.randomUUID().toString() + "." + FilenameUtils.getExtension(multipartFile.getOriginalFilename()).toLowerCase();
+            	String path = rutaArchivosTemporales + nombreTemporal;
+            	
+            	File target = new File(path);
+
+            	FileUtils.writeByteArrayToFile(target, multipartFile.getBytes());
+            	
+            	DocumentoAdjuntoDTO documentoAdjuntoDTO = new DocumentoAdjuntoDTO();
+                documentoAdjuntoDTO.setNombreDocumento(multipartFile.getOriginalFilename());
+                documentoAdjuntoDTO.setNombreTemporalDocumento(nombreTemporal);
+
+                result.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+                result.put("archivo", documentoAdjuntoDTO);
+            }
+
+            log.debug("Archivo subido correctamente");     
+        }catch(Exception e){ 
+            result.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+            result.put(ConstantesWeb.VV_MENSAJE, e.getMessage());
+            
+            log.error("Ocurrio un error al subir el documento", e);
+        }        
+        return result;
+    }
+    
+    @RequestMapping(value="/descargarDocumentoAdjunto", method = RequestMethod.GET, produces = MediaType.APPLICATION_OCTET_STREAM_VALUE)
+    public @ResponseBody byte[] descargarDocumentoAdjunto(HttpSession session, HttpServletRequest request, HttpServletResponse response){
+    	try{
+    		String idDocumentoAdjunto = request.getParameter("idDocumentoAdjunto"); 
+    		String nombreDocumento = request.getParameter("nombreDocumento");
+    		String nombreTemporalDocumento = request.getParameter("nombreTemporalDocumento");
+    		if( StringUtils.isNotBlank(idDocumentoAdjunto) ){
+    			DocumentoAdjuntoDTO documentoAdjunto = tanqueGlpService.obtenerDocumentoAdjuntoById(Long.valueOf(idDocumentoAdjunto));
+                response.setHeader("Content-disposition", "attachment; filename=" + nombreDocumento);
+                return documentoAdjunto.getArchivoAdjunto();
+    		}
+    		if( StringUtils.isNotBlank(nombreTemporalDocumento) ){
+    			String path = rutaArchivosTemporales + nombreTemporalDocumento;
+                response.setHeader("Content-disposition", "attachment; filename=" + nombreDocumento);
+    			InputStream input = new FileInputStream(path);
+    			return IOUtils.toByteArray(input);
+    		}
+    	}catch(Exception e){
+    		log.error("Error al descargar el documento adjunto", e);
+    	}
+		return null;
     }
 
 }

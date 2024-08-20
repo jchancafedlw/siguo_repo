@@ -65,12 +65,12 @@ var mainAccesorioTanqueGlpPlantaEnv = {
             success:function(data){
 	            ocultaLoading();
 	            if(data.resultado == "SUCCESS"){
-	            	if( data.permitido == true ){
+	            	//if( data.permitido == true ){
 	            		mantAccesorioTanqueGlpPlantaEnv.abrirDialogAccesorioTanqueGlpPlantaEnv(constant.accion.insertar, '');
-	            	}else{
-	            		tipoEquipamiento = $form.find("#accesorioIdEquipamiento option:selected" ).text();
-	            		mensajeGrowl("error", "No es posible registrar m\u00e1s accesorios de tipo " + tipoEquipamiento, "");
-	            	}
+	            	//}else{
+	            	//	tipoEquipamiento = $form.find("#accesorioIdEquipamiento option:selected" ).text();
+	            	//	mensajeGrowl("error", "No es posible registrar m\u00e1s accesorios de tipo " + tipoEquipamiento, "");
+	            	//}
 	            }else{
 	            	mensajeGrowl("error", data.mensaje, "");
 	            }

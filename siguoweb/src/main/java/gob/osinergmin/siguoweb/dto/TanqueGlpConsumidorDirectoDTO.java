@@ -44,6 +44,15 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private String fechaInspeccionReporteDatos;
     private String estadoRegistro;
     private BigDecimal diametroExterior;//afc
+    private Integer numeroCertificadoCI;
+    private String organismoInsperccionCI;
+    private String codigoInsperccionCI;
+    private String fechaCertificacionCI;
+    private Integer anioCertificacionCI;
+    private String fabricacionCI;
+    private Integer vidaRemaneteCI;
+    private String fechaInspeccionExternaCI;
+    private String fechaInspeccionInternaCI;
     
 	public Long getIdTanqueGlpConsumidorDir() {
 		return idTanqueGlpConsumidorDir;
@@ -336,6 +345,80 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 	public void setDiametroExterior(BigDecimal diametroExterior) {
 		this.diametroExterior = diametroExterior;
 	}
+
+	public Integer getNumeroCertificadoCI() {
+		return numeroCertificadoCI;
+	}
+
+	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+		this.numeroCertificadoCI = numeroCertificadoCI;
+	}
+
+	public String getOrganismoInsperccionCI() {
+		return organismoInsperccionCI;
+	}
+
+	public void setOrganismoInsperccionCI(String organismoInsperccionCI) {
+		this.organismoInsperccionCI = organismoInsperccionCI;
+	}
+
+	public String getCodigoInsperccionCI() {
+		return codigoInsperccionCI;
+	}
+
+	public void setCodigoInsperccionCI(String codigoInsperccionCI) {
+		this.codigoInsperccionCI = codigoInsperccionCI;
+	}
+
+	public String getFechaCertificacionCI() {
+		return fechaCertificacionCI;
+	}
+
+	public void setFechaCertificacionCI(String fechaCertificacionCI) {
+		this.fechaCertificacionCI = fechaCertificacionCI;
+	}
+
+	public Integer getAnioCertificacionCI() {
+		return anioCertificacionCI;
+	}
+
+	public void setAnioCertificacionCI(Integer anioCertificacionCI) {
+		this.anioCertificacionCI = anioCertificacionCI;
+	}
+
+	public String getFabricacionCI() {
+		return fabricacionCI;
+	}
+
+	public void setFabricacionCI(String fabricacionCI) {
+		this.fabricacionCI = fabricacionCI;
+	}
+
+	public Integer getVidaRemaneteCI() {
+		return vidaRemaneteCI;
+	}
+
+	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+		this.vidaRemaneteCI = vidaRemaneteCI;
+	}
+
+	public String getFechaInspeccionExternaCI() {
+		return fechaInspeccionExternaCI;
+	}
+
+	public void setFechaInspeccionExternaCI(String fechaInspeccionExternaCI) {
+		this.fechaInspeccionExternaCI = fechaInspeccionExternaCI;
+	}
+
+	public String getFechaInspeccionInternaCI() {
+		return fechaInspeccionInternaCI;
+	}
+
+	public void setFechaInspeccionInternaCI(String fechaInspeccionInternaCI) {
+		this.fechaInspeccionInternaCI = fechaInspeccionInternaCI;
+	}
+	
+	
 	//AFC
 
 }

@@ -41,6 +41,16 @@ legend.scheduler-border {
        		overflow-x: hidden !important;
 }
 
+.checkbox-container {
+	display: flex;
+	flex-wrap: wrap;
+	margin: 20px;
+}
+
+.checkbox-container label {
+	flex: 1 1 50%; /* Cada label ocupará el 50% del ancho disponible */
+	margin-bottom: 10px;
+}
 </style>
 
 <body>
@@ -259,6 +269,60 @@ legend.scheduler-border {
 					</div>
 				</div>
 
+				<div class="form-group">
+					<div class="row checkbox-container" id="dInspPar">
+						<div class="row">
+							<label class="control-label col-sm-12" for="txtFechaIns579Sig"
+								style="display: block; text-align: left;">Seleccione las
+								inspecciones realizadas: </label>
+						</div>
+						<div class="checkbox-container">
+							<label> <input type="checkbox" id="inspec_visual_ext"
+								value="inspec_visual_ext" class="form-check-input">Inspección visual externa
+							</label> <label> <input type="checkbox" id="med_espesores"
+								value="med_espesores" class="form-check-input"> Medición de espesores
+							</label> <label> <input type="checkbox" id="ultrasonido"
+								value="ultrasonido" class="form-check-input"> Ultrasonido
+							</label> <label> <input type="checkbox" id="tin_pen"
+								value="tin_pen" class="form-check-input"> Tintes penetrantes
+							</label> <label> <input type="checkbox" id="exam_rad"
+								value="exam_rad" class="form-check-input"> Exámenes radiográficos
+							</label> <label> <input type="checkbox" id="cont_sis_pro"
+								value="cont_sis_pro" class="form-check-input"> Control de los sistemas de
+								protección catódica
+							</label> <label> <input type="checkbox" id="insp_acce"
+								value="insp_acce" class="form-check-input"> Inspección de accesorios
+							</label>
+						</div>
+					</div>
+
+					<div class="row checkbox-container" id="dInspTotal">
+						<div class="row">
+							<label class="control-label col-sm-12" for="txtFechaIns579Sig"
+								style="display: block; text-align: left;">Seleccione las
+								inspecciones realizadas: </label>
+						</div>
+						<div class="checkbox-container">
+							<label> <input type="checkbox" id="inspec_visual_ext2"
+								value="inspec_visual_ext2" class="form-check-input"> Inspección visual externa
+							</label> <label> <input type="checkbox" id="insp_int"
+								value="insp_int" class="form-check-input"> Inspección interna
+							</label> <label> <input type="checkbox" id="exa_esp"
+								value="exa_esp" class="form-check-input"> Exámen de espesores
+							</label> <label> <input type="checkbox" id="pru_res_hidr"
+								value="pru_res_hidr" class="form-check-input"> Prueba de resistencia a presión
+								hidrostática
+							</label> <label> <input type="checkbox" id="ens_emi_acu"
+								value="ens_emi_acu" class="form-check-input"> Ensayo por emisión acústica
+							</label> <label> <input type="checkbox" id="reem_val_acc"
+								value="reem_val_acc" class="form-check-input"> Reemplazo de válvulas y accesorios
+								del tanque
+							</label> <label> <input type="checkbox" id="otros" value="otros" class="form-check-input">
+								Otros
+							</label>
+						</div>
+					</div>
+				</div>
 				<div class="row">&nbsp;&nbsp;&nbsp;&nbsp;</div>
 
 			<c:forEach items="${tanqueDTO}" var="tanque">

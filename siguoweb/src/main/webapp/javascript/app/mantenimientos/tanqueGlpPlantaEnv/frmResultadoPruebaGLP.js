@@ -56,6 +56,8 @@ $(function() {
 	$("#txtFechaSigInps2").attr('disabled', 'disabled');
 	$("#btnVersionarPGLP").hide();
 	$("#txtInsRea").attr('disabled', 'disabled');//afc
+	deshabilitarDiv("dInspTotal");
+	deshabilitarDiv("dInspPar")
 
 	llenarDatosFrmResultado()
 	horaActual();
@@ -754,6 +756,7 @@ function convertirFecha(f) {
 function llenarDatosFrmResultado() {
 	//prueba reprueba  
 	var pruebaReprueba = tanqueDTO[0];
+	console.log(pruebaReprueba);
 	var resultado = pruebaReprueba.resultadoPrueba; 
 	var vidaRemanente2 = pruebaReprueba.vidaRemanente;
 	var vidaRemanente1 = pruebaReprueba.vidaRemanente;
@@ -761,9 +764,11 @@ function llenarDatosFrmResultado() {
 	var txtFechaInsInterna = convertirFecha(pruebaReprueba.fechaInterna);
 	var txtFechaSigInps2 = convertirFecha(pruebaReprueba.fechaSigInterna);
 	var idResPruebaReprueba = pruebaReprueba.idResultadoPruebaReprueba;
+	var tipoInspeccion = pruebaReprueba.tipoInspeccion;
 	
 	//solicitud prueba
 	var solicitudTanque = solicitudDTO[0];
+	console.log(solicitudTanque);
 	var insp = solicitudTanque.flagInspeccion; 
 	var txtFechaInsPrev = convertirFecha(solicitudTanque.fechaInicio);
 	var txtFechaIns579 = convertirFecha(solicitudTanque.fechaInicio);
@@ -782,27 +787,36 @@ function llenarDatosFrmResultado() {
 	document.getElementById('cmbTipo_GLP_E').disabled = true;
 	$("#numeroSerie").text("Tanque GLP N° " + numeroSerieGLP);
 
+
 	
+	//$("#nota1").text("Nota: La inspección preventiva hace referencia a inspección de accesorios (válvulas internas, de seguridad, entre otros) y del tanque.");
+
 	if (insp == "INSPRE") {
 
 		$("#dInspPrev").show();
 		$("#dInspApi510").hide();
 		$("#dInsA579").hide();
-		$("#nota1").text("Nota: La inspección preventiva hace referencia a inspección de accesorios (válvulas internas, de seguridad, entre otros) y del tanque.");
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$("#nota1").text("Nota: La inspección preventiva está relacionada con aquellas inspecciones periódicas, programadas en intervalos distintos a los requeridos por API 510; incluye la inspección de accesorios (válvulas internas, válvulas de seguridad, entre otros) e inspección visual del tanque.");
 		$('#txtFechaInsPrev').val(txtFechaInsPrev);
 		
 	} else if (insp == "INSA510I") {
 		$("#dInspPrev").show();
 		$("#dInspApi510").hide();
 		$("#dInsA579").hide();
-		$("#nota2").text("Nota: La inspección API 510 durante la instalación requiere el certificado y registro de Inspección de la instalación correcta del equipo, registro de inspección de la placa de identificación y registro de inspección de la válvula de seguridad.");
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$("#nota2").text("Nota: La inspección API 510 durante la instalación está relacionada con aquella inspección efectuada al momento de la instalación del tanque.");
 		$('#txtFechaInsPrev').val(txtFechaInsPrev);
 	}
 	else if (insp == "INSA510") {
 		$("#dInspPrev").hide();
 		$("#dInspApi510").show();
 		$("#dInsA579").hide();
-		$("#nota3").text("Nota: La inspección API 510 requiere el certificado y registro de Inspección de la instalación correcta del equipo, registro de inspección de la placa de identificación y registro de inspección de la válvula de seguridad.");
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$("#nota3").text("Nota: La inspección API 510 está relacionada con aquellas inspecciones periódicas, según la periodicidad requerida por el Código API 510 y que incluye la inspección interna y/o externa.");
 		$('#txtFechaInsExterna').val(txtFechaInsExterna);
 		$('#txtFechaSigInps1').val(txtFechaSigInps1);
 		$('#txtFechaInsInterna').val(txtFechaInsInterna);
@@ -815,7 +829,9 @@ function llenarDatosFrmResultado() {
 		$("#dInsA579").show();
 		$("#dInspPrev").hide();
 		$("#dInspApi510").hide();
-		$("#nota4").text("Nota: Se requiere que se adjunte el Certificado de Inspección API 579-1/ASME FSS-1.");
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$("#nota4").text("Nota: La inspección API 579-1/ASME FFS-1 está relacionada con aquella inspección para determinar si el tanque aún puede continuar en servicio.");
 		$('#txtFechaIns579').val(txtFechaIns579);
 		$('#txtFechaIns579Sig').val(txtFechaIns579Sig);
 		$('#vidaRemanente2').val(vidaRemanente2);
@@ -825,7 +841,9 @@ function llenarDatosFrmResultado() {
 		$("#dInspPrev").show();
 		$("#dInspApi510").hide();
 		$("#dInsA579").hide();
-		$("#nota5").text("Nota: Alteración, Reparación o Reclasificación hace referencia a inspección de accesorios");
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$("#nota5").text("Nota: La alteración, reparación o reclasificación requiere la presentación de toda la información exigida en el código API 510 y cualquier otra información pertinente que acredite las acciones efectuadas.");
 		$('#txtFechaInsPrev').val(txtFechaInsPrev);
 		
 	}else if (insp == "INSDIN" || insp == "INSPER" || insp == "PRUPER" || insp == "INSREP" || insp == "INSMOD" || insp == "INSREU") {
@@ -834,10 +852,81 @@ function llenarDatosFrmResultado() {
 		$("#dInspRea").show();
 		$("#dInspApi510").hide();
 		$("#dInsA579").hide();
+		$("#dInspPar").hide();
+		$("#dInspTotal").hide();
+		$('#txtFechaInsPrev').val(txtFechaInsPrev);
+		$('#txtInsRea').val(txtInsRea);
+	}
+	
+	
+	if (insp == "INSPPAR") {
+		$("#dInspPar").show();
+		$("#dInspRea").show();
+		$("#dInspTotal").hide();
+		$("#dInspPrev").show();
+		$('#txtFechaInsPrev').val(txtFechaInsPrev);
+		$('#txtInsRea').val(txtInsRea);
+	}
+	if (insp == "INSPTOT") {
+		$("#dInspTotal").show();
+		$("#dInspRea").show();
+		$("#dInspPar").hide();
+		$("#dInspPrev").show();
+		$('#txtFechaInsPrev').val(txtFechaInsPrev);
+		$('#txtInsRea').val(txtInsRea);
+	}
+	
+	if (insp == "INSPEX" || insp == "INSPIN" || insp == "INSPACC" || insp == "RECAPER" || insp == "RECAREP" || insp == "RECAALT" || insp == "RECAREU") {
+		if (txtFechaInsPrev != null && txtFechaInsPrev != "" && txtFechaInsPrev != 0) {
+			$("#dInspPrev").show();
+			$("#dInspRea").show();
+			$("#dInspPar").hide();
+			$("#dInspTotal").hide();
 		$('#txtFechaInsPrev').val(txtFechaInsPrev);
 		$('#txtInsRea').val(txtInsRea);
 	}
 
+	}
+	
+	if (insp == "INSPEXT" || insp == "INSPINT" || insp == "INPSHIDR" || insp == "PRUHER" || insp == "MEDESP" || insp == "REVOPE"||
+			insp == "INSPREPA" || insp == "INSPMOD" || insp == "INSPREC" || insp == "INSPREI" || insp == "MANBOM" || insp == "MANSIS"||
+			insp == "VERVALINT" || insp == "INSPRUEMAN" || insp == "OTROS" ) {
+		
+		if (txtFechaInsPrev != null && txtFechaInsPrev != "" && txtFechaInsPrev != 0) {
+			$("#dInspPrev").show();
+			$("#dInspRea").show();
+			$("#dInspPar").hide();
+			$("#dInspTotal").hide();
+			$('#txtFechaInsPrev').val(txtFechaInsPrev);
+			$('#txtInsRea').val(txtInsRea);
+		}
+	}
+	
+	if (insp == "INSPMOD" || insp == "INSPREC" || insp == "INSPREU" || insp == "INPSREPA") {
+		if (txtFechaInsPrev != null && txtFechaInsPrev != "" && txtFechaInsPrev != 0) {
+			$("#dInspPrev").show();
+			$("#dInspRea").show();
+			$("#dInspPar").hide();
+			$("#dInspTotal").hide();
+			$('#txtFechaInsPrev').val(txtFechaInsPrev);
+			$('#txtInsRea').val(txtInsRea);
+		}
+
+	}
+	
+	if (insp == "INSPPAR" || insp == "INSPTOT"){
+		const concatenado = tipoInspeccion;
+        if (concatenado) {
+           const valores = concatenado.split(", ");
+            valores.forEach(valor => {
+               const checkbox = document.querySelector(`input[value="${valor}"]`);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+        }
+	}
+	
 	 //if (estado == "FINALIZADO") {
 
 		//llenarDatosFrmResultado(idResPruebaReprueba);
@@ -1006,4 +1095,12 @@ function listarDocumentosLocal(flg_load) {
 
 		}
 	});
+}
+
+function deshabilitarDiv(divcontainer) {
+    const container = document.getElementById(divcontainer);
+    const checkboxes = container.querySelectorAll("input[type=checkbox]");
+    checkboxes.forEach(checkbox => {
+        checkbox.disabled = true;
+    });
 }

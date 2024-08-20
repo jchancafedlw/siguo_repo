@@ -385,15 +385,38 @@ public class TanqueGlpConsumidorDirectoServiceImpl implements TanqueGlpConsumido
 					accesorio.setAccesorio(null);
 				}
 				
-//				DocumentoAdjuntoDTO documentoAdjuntoDTO = accesorio.getDocumentoAdjunto();
-//				if( documentoAdjuntoDTO != null && documentoAdjuntoDTO.getIdDocumentoAdjunto() != null ){
-//					documentoAdjuntoDTO = obtenerDocumentoAdjuntoById(documentoAdjuntoDTO.getIdDocumentoAdjunto());
-//					accesorio.setDocumentoAdjunto(documentoAdjuntoDTO);
-//	}
+				DocumentoAdjuntoDTO documentoAdjuntoDTO = accesorio.getDocumentoAdjunto();
+				if( documentoAdjuntoDTO != null && documentoAdjuntoDTO.getIdDocumentoAdjunto() != null ){
+//					PghDocumentoAdjunto documentoDomain = crudService.find(documentoAdjuntoDTO.getIdDocumentoAdjunto(), PghDocumentoAdjunto.class);
+//					documentoAdjuntoDTO.setNombreDocumento(nombreDocumento);
+					
+					documentoAdjuntoDTO = obtenerDocumentoAdjuntoById(documentoAdjuntoDTO.getIdDocumentoAdjunto());
+					accesorio.setDocumentoAdjunto(documentoAdjuntoDTO);
+				}
 				result.add(accesorio);
 			}
 		}
 		return result;
+	}
+	
+	@Override
+	@Transactional(readOnly = true)
+	public DocumentoAdjuntoDTO obtenerDocumentoAdjuntoById(Long idDocumentoAdjunto) {
+		PghDocumentoAdjunto domain = crudService.find(idDocumentoAdjunto, PghDocumentoAdjunto.class);
+		DocumentoAdjuntoDTO result = DocumentoAdjuntoBuilder.getDto(domain);
+		return result;
+	}
+
+	private String getDescripcionMaestroColumna(Long id){
+		if( id == null ){
+			return null;
+		}
+
+		MdiMaestroColumna domain = (MdiMaestroColumna) crudService.find(id, MdiMaestroColumna.class);
+		if( domain == null ){
+			return null;
+		}
+		return domain.getDescripcion();
 	}
 	
 	private List<TanqueEquipamientoDTO> listarEquipamientosByTanque(Long idTanqueGlp){
@@ -435,17 +458,5 @@ public class TanqueGlpConsumidorDirectoServiceImpl implements TanqueGlpConsumido
 		Integer numeroEquipamiento = (Integer) crudService.findByNamedQuerySingleResult("PghTanqueEquipamiento.getNumeroByTanqueGlpConsumidorDir", parameters);
 		return numeroEquipamiento + 1;
 	}
-
-	private String getDescripcionMaestroColumna(Long id){
-		if( id == null ){
-			return null;
-		}
-
-		MdiMaestroColumna domain = (MdiMaestroColumna) crudService.find(id, MdiMaestroColumna.class);
-		if( domain == null ){
-			return null;
-		}
-		return domain.getDescripcion();
-	}
-
+	
 }

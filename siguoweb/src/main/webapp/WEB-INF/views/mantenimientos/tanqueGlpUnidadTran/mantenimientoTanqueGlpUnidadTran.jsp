@@ -192,11 +192,35 @@
                         </c:forEach>
                    	</select>
 				  </div>
+			  	</div>				  		  	
+			  	<div class="col-4">
+			  	  <div class="form-group">
+				    	<label for="idUbicacionMonholeCuerpo">Ubicaci&oacute;n del manhole</label>
+   		                <select id="idUbicacionMonholeCuerpo" name="idUbicacionMonholeCuerpo" class="form-control">
+                         <option value="">--Seleccione--</option>
+                  	        <c:forEach items="${ubicacionManholeList}" var="bean">
+                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idUbicacionMonholeCuerpo == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
+                         </c:forEach>
+                    	</select>
+				  </div>
+			  	</div>
+	  	
+			  	<div class="col-4">
+			  	  <div class="form-group">
+				    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n del Tanque</label>
+				    	<input 
+				    		type="text" 
+				    		class="form-control" 
+				    		id="fechaUltimaCertificacionCuerpo" 
+				    		name="fechaUltimaCertificacionCuerpo"
+				    		maxlength=100
+				    		value="${tanqueDTO.fechaUltimaCertificacionCuerpo}">
+				  </div>
 			  	</div>
 				  	
 			  </div>
 			  
-			  <div class="row">
+			  <!-- <div class="row">
 				  	<div class="col-4">
 				  	 	<div class="form-group">
 					    	<label for="idTipoCabezal">Tipo de Cabezal</label>
@@ -207,11 +231,14 @@
 	                         </c:forEach>
 	                    	</select>
 					  </div>
-				  	</div>
+				  	</div> 	  	 	
+			  	</div>-->
 			  	
+			  	<span class="ft mb-3">Cabezal:</span>
+			  	<div class="row">
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="materialCuerpo">Material del Cabezal</label>
+					    	<label for="materialCuerpo">Material</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -224,7 +251,7 @@
 			  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="espesorNominalCabezal">Espesor del cabezal (mm)</label>
+					    	<label for="espesorNominalCabezal">Espesor m&iacute;nimo(mm)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -234,39 +261,14 @@
 					    		value="${tanqueDTO.espesorNominalCabezal}">
 					  </div>
 				  	</div>
+				</div>  	
 				  	 	
-			  	</div>
-			  	
+				<span class="ft mb-3">Cuerpo:</span>
 			  	<div class="row">
-				  	<div class="col-4">
-				  	 	<div class="form-group">
-					    	<label for="longitudTotalCuerpo">Longitud total del cuerpo (m)</label>
-					    	<input 
-					    		type="text" 
-					    		class="form-control" 
-					    		id="longitudTotalCuerpo" 
-					    		name="longitudTotalCuerpo"
-					    		maxlength=10
-					    		value="${tanqueDTO.longitudTotalCuerpo}">
-					  </div>
-				  	</div>
-				  	
-				  	<div class="col-4">
-				  	 	<div class="form-group">
-					    	<label for="diametroExterior">Di&aacute;metro exterior (m)</label>
-					    	<input 
-					    		type="text" 
-					    		class="form-control decimal_positivo_2" 
-					    		id="diametroExterior" 
-					    		name="diametroExterior"
-					    		maxlength=10
-					    		value="${tanqueDTO.diametroExterior}">
-					  </div>
-				  	</div>
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for=materialCuerpo>Material del Cuerpo</label>
+					    	<label for=materialCuerpo>Material</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -276,10 +278,9 @@
 					    		value="${tanqueDTO.materialCuerpo}">
 					  </div>
 				  	</div>
-		  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="espesorCuerpo">Espesor del cuerpo (mm)</label>
+					    	<label for="espesorCuerpo">Espesor nomimal (mm)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
@@ -289,29 +290,29 @@
 					    		value="${tanqueDTO.espesorCuerpo}">
 					  </div>
 				  	</div>
-		  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="idUbicacionMonholeCuerpo">Ubicaci&oacute;n del manhole</label>
-	   		                <select id="idUbicacionMonholeCuerpo" name="idUbicacionMonholeCuerpo" class="form-control">
-	                         <option value="">--Seleccione--</option>
-	                  	        <c:forEach items="${ubicacionManholeList}" var="bean">
-	                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idUbicacionMonholeCuerpo == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
-	                         </c:forEach>
-	                    	</select>
+					    	<label for="longitudTotalCuerpo">Longitud total (m)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="longitudTotalCuerpo" 
+					    		name="longitudTotalCuerpo"
+					    		maxlength=10
+					    		value="${tanqueDTO.longitudTotalCuerpo}">
 					  </div>
 				  	</div>
 		  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n del Tanque</label>
+					    	<label for="diametroExterior">Di&aacute;metro interior (m)</label>
 					    	<input 
 					    		type="text" 
-					    		class="form-control" 
-					    		id="fechaUltimaCertificacionCuerpo" 
-					    		name="fechaUltimaCertificacionCuerpo"
-					    		maxlength=100
-					    		value="${tanqueDTO.fechaUltimaCertificacionCuerpo}">
+					    		class="form-control decimal_positivo_2" 
+					    		id="diametroExterior" 
+					    		name="diametroExterior"
+					    		maxlength=10
+					    		value="${tanqueDTO.diametroExterior}">
 					  </div>
 				  	</div>
 		  	
@@ -379,7 +380,7 @@
 					    		value="${tanqueDTO.certificadorAutorizacionReporteDatos}">
 					  </div>
 				  	</div>
-				  	<div class="col-4">
+				  	<!-- <div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="nombreFabricanteReporteDatos">Fabricante</label>
 					    	<input 
@@ -390,7 +391,7 @@
 					    		maxlength=100
 					    		value="${tanqueDTO.nombreFabricanteReporteDatos}">
 					  </div>
-				  	</div>
+				  	</div> -->
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="agenciaAutorizadaNbReporteDatos">Agencia autorizada de la National Board</label>
@@ -428,7 +429,120 @@
 					  </div>
 				  	</div>
 			  </div>
-
+			  <span class="ft">CERTIFICADO DE INSPECCI&Oacute;N:</span>
+			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
+  
+			 	<div class="row">
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="numeroCertificadoCI">N&#186; de Certificado</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="numeroCertificadoCI" 
+					    		name=numeroCertificadoCI
+					    		maxlength=100
+					    		value="${tanqueDTO.numeroCertificadoCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="organismoInsperccionCI">Organismo de Inspecci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="organismoInsperccionCI" 
+					    		name="organismoInsperccionCI"
+					    		maxlength=100
+					    		value="${tanqueDTO.organismoInsperccionCI}"
+					    		onkeydown="eliminarEspacioInicial(event)">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="codigoInsperccionCI">C&oacute;digo de Inspecci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="codigoInsperccionCI" 
+					    		name="codigoInsperccionCI"
+					    		maxlength=100
+					    		value="${tanqueDTO.codigoInsperccionCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fechaCertificacionCI">Fecha de Certificaci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fechaCertificacionCI" 
+					    		name="fechaCertificacionCI"
+					    		maxlength=100
+					    		value="${tanqueDTO.fechaCertificacionCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="anioCertificacionCI">A&#241;o de Fabricaci&oacute;n</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="anioCertificacionCI" 
+					    		name="anioCertificacionCI"
+					    		maxlength=10
+					    		value="${tanqueDTO.anioCertificacionCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fabricacionCI">Fabricante</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fabricacionCI" 
+					    		name="fabricacionCI"
+					    		maxlength=10
+					    		value="${tanqueDTO.fabricacionCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="vidaRemaneteCI">Vida remanente del recipiente (a&#241;os)</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="vidaRemaneteCI" 
+					    		name="vidaRemaneteCI"
+					    		maxlength=10
+					    		value="${tanqueDTO.vidaRemaneteCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fechaInspeccionExternaCI">Fecha pr&oacute;xima inspecci&oacute;n externa</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fechaInspeccionExternaCI" 
+					    		name="fechaInspeccionExternaCI"
+					    		maxlength=10
+					    		value="${tanqueDTO.fechaInspeccionExternaCI}">
+					  </div>
+				  	</div>
+				  	<div class="col-4">
+				  	  <div class="form-group">
+					    	<label for="fechaInspeccionInternaCI">Fecha pr&oacute;xima inspecci&oacute;n interna</label>
+					    	<input 
+					    		type="text" 
+					    		class="form-control" 
+					    		id="fechaInspeccionInternaCI" 
+					    		name="fechaInspeccionInternaCI"
+					    		maxlength=10
+					    		value="${tanqueDTO.fechaInspeccionInternaCI}">
+					  </div>
+				  	</div>
+			  </div>
 			  <div class="row form-group">
 				<div class="col-12">
 					<br/>

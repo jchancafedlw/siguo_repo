@@ -604,7 +604,7 @@ function listarSolicitudesPendientesPruebaHermeticidad(flg_load) {
 		colModel: columnas,
 		height: "auto",
 		viewrecords: true,
-		caption: "Listado de Solicitudes de Pruebas de Hermeticidad",
+		caption: "Listado de Solicitudes de Pruebas de Hermeticidad", 
 		jsonReader: {
 			root: "filas",
 			page: "pagina",
@@ -762,7 +762,7 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 	//    if (id_optionA == 1){
 	//    	var buscaNSolicitudA = $("#txtBusquedaSolA").val();}else{
 	//    		if (id_optionA == 2){
-	//    			var buscaEmpresaA = $("#txtBusquedaSolA").val();}
+	    			var buscaEmpresaA = $("#txtBusquedaSolA").val();
 	//		}
 
 
@@ -771,10 +771,10 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 		datatype: "json",
 		postData: {
 			flg_load: flg_load,
-			idTipoPrueba: '1234',
+			idTipoPrueba: '2504',
 			estado: 'F',
-			nroSolicitudUnidadSupervisa: $("#codigoOsinergmin").val(),
-			empresaAcreditada: null,
+			//nroSolicitudUnidadSupervisa: $("#codigoOsinergmin").val(),
+			empresaAcreditada: OrgInspSTE.toUpperCase(),
 			empresaUOTanque: buscaEmpresaA
 		},
 		hidegrid: false,
@@ -853,6 +853,8 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 			} else {
 				if (sel == "N") {
 					tex = 'NO HERMETICO';
+				}if (sel == "I") {
+					tex = 'PRUEBA INCOMPLETA';
 				}
 			}
 			return tex;

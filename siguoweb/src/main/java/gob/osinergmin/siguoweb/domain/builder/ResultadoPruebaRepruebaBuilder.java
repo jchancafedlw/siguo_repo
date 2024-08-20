@@ -51,6 +51,7 @@ public class ResultadoPruebaRepruebaBuilder {
 	    registroDTO.setFechaInterna(registro.getFechaInterna());
 	    registroDTO.setFechaSigInterna(registro.getFechaSigInterna());
 	    registroDTO.setEstado(registro.getEstado());
+	    registroDTO.setTipoInspeccion(registro.getTipoInspeccion());
 		return registroDTO;
 	}
     

@@ -22,6 +22,7 @@
 			.table-accesorios .options{
 			    display: inline-block;
 			 	margin-right: 10px;  
+			 	padding-top: 5px;
 			}
 		</style>
 	</head>
@@ -40,7 +41,7 @@
 				  		<td align="center">MODELO</td>
 				  		<!--<c:if test="${configEquipamiento.numeroSerieRequerido}">
 				  		<td align="center">N&#186; SERIE</td>
-				  		</c:if>-->
+				  		</c:if> -->
 				  		<c:if test="${configEquipamiento.mesAnioRequerido}">
 				  		<td align="center" colspan="2">MES - AÑO DE FABRICACI&Oacute;N</td>
 				  		</c:if>
@@ -57,8 +58,8 @@
 		    			<strong><c:out value="${accesorioConfig.accesorio}"></c:out></strong>
 		    		</td>
 		    		</c:if>
-			  		<td width="180px">
-			  			<input type="hidden" name="accesorioIdTanqueAccesorio" class="accesorioIdTanqueAccesorio" data-index="${status.index}" value="${accesorioConfig.accesorioValue.idTanqueAccesorio}"/>
+			  		<td width="180px">			  		
+			  			<input type="hidden" name="accesorioIdTanqueAccesorio" class="accesorioIdTanqueAccesorio" data-index="${status.index}" value="${accesorioConfig.accesorioValue.idTanqueAccesorio}" />
 			  			<input type="hidden" name="accesorioId" class="accesorioId" data-index="${status.index}" value="${accesorioConfig.idAccesorio}"/>
 			  			<input type="hidden" name="accesorioIdDocumentoAdjunto" data-index="${status.index}" class="accesorioIdDocumentoAdjunto" value="${accesorioConfig.accesorioValue.documentoAdjunto.idDocumentoAdjunto}"/>
 			  			<input type="hidden" name="accesorioNombreDocumento" data-index="${status.index}" class="accesorioNombreDocumento" value="${accesorioConfig.accesorioValue.documentoAdjunto.nombreDocumento}"/>
@@ -79,7 +80,6 @@
 					    	maxlength="100"
 					    	value="${accesorioConfig.accesorioValue.modelo}"/>
 			  		</td>
-			  		
 			  		<!--<c:if test="${configEquipamiento.numeroSerieRequerido}">
 			  		<td width="180px">
 			  			<c:if test="${accesorioConfig.numeroSerieRequerido}">
@@ -92,7 +92,6 @@
 				    	</c:if>
 			  		</td>
 			  		</c:if>-->
-			  		
 			  		<c:if test="${configEquipamiento.mesAnioRequerido}">
 			  		<td width="180px">
 			  			<c:if test="${accesorioConfig.mesAnioRequerido}">

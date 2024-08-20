@@ -144,6 +144,35 @@ public class PghTanqueGlpUnidadTransporteTmp extends GenericoDomain implements S
     @Column(name = "ID_FORMA_MONTAJE")
     private Long idFormaMontaje;
     
+    @Column(name = "NUMERO_CERTIFICADO_CI")
+    private Integer numeroCertificadoCI;
+
+    @Column(name = "ORGANISMO_INSPECCION_CI")
+    private String organismoInsperccionCI;
+    
+    @Column(name = "CODIGO_INSPECCION_CI")
+    private String codigoInsperccionCI;
+    
+    @Column(name = "FECHA_CERTIFICACION_CI")
+    @Temporal(TemporalType.DATE)
+    private Date fechaCertificacionCI;
+    
+    @Column(name = "ANIO_FABRICACION_CI")
+    private Integer anioCertificacionCI;
+    
+    @Column(name = "FABRICACION_CI")
+    private String fabricacionCI;
+    
+    @Column(name = "VIDA_REMANENTE_CI")
+    private Integer vidaRemaneteCI;
+    
+    @Column(name = "FECHA_PROX_INS_EXTERNA_CI")
+    @Temporal(TemporalType.DATE)
+    private Date fechaInspeccionExternaCI;
+    
+    @Column(name = "FECHA_PROX_INS_INTERNA_CI")
+    @Temporal(TemporalType.DATE)
+    private Date fechaInspeccionInternaCI;
     //afc
     
 	public Long getIdTanqueGlpUnidadTran() {
@@ -438,8 +467,82 @@ public class PghTanqueGlpUnidadTransporteTmp extends GenericoDomain implements S
 	public void setIdFormaMontaje(Long idFormaMontaje) {
 		this.idFormaMontaje = idFormaMontaje;
 	}
+	
+	
 	//AFC
 	
+	public Integer getNumeroCertificadoCI() {
+		return numeroCertificadoCI;
+	}
+
+	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+		this.numeroCertificadoCI = numeroCertificadoCI;
+	}
+
+	public String getOrganismoInsperccionCI() {
+		return organismoInsperccionCI;
+	}
+
+	public void setOrganismoInsperccionCI(String organismoInsperccionCI) {
+		this.organismoInsperccionCI = organismoInsperccionCI;
+	}
+
+	public String getCodigoInsperccionCI() {
+		return codigoInsperccionCI;
+	}
+
+	public void setCodigoInsperccionCI(String codigoInsperccionCI) {
+		this.codigoInsperccionCI = codigoInsperccionCI;
+	}
+
+	public Date getFechaCertificacionCI() {
+		return fechaCertificacionCI;
+	}
+
+	public void setFechaCertificacionCI(Date fechaCertificacionCI) {
+		this.fechaCertificacionCI = fechaCertificacionCI;
+	}
+
+	public Integer getAnioCertificacionCI() {
+		return anioCertificacionCI;
+	}
+
+	public void setAnioCertificacionCI(Integer anioCertificacionCI) {
+		this.anioCertificacionCI = anioCertificacionCI;
+	}
+
+	public String getFabricacionCI() {
+		return fabricacionCI;
+	}
+
+	public void setFabricacionCI(String fabricacionCI) {
+		this.fabricacionCI = fabricacionCI;
+	}
+
+	public Integer getVidaRemaneteCI() {
+		return vidaRemaneteCI;
+	}
+
+	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+		this.vidaRemaneteCI = vidaRemaneteCI;
+	}
+
+	public Date getFechaInspeccionExternaCI() {
+		return fechaInspeccionExternaCI;
+	}
+
+	public void setFechaInspeccionExternaCI(Date fechaInspeccionExternaCI) {
+		this.fechaInspeccionExternaCI = fechaInspeccionExternaCI;
+	}
+
+	public Date getFechaInspeccionInternaCI() {
+		return fechaInspeccionInternaCI;
+	}
+
+	public void setFechaInspeccionInternaCI(Date fechaInspeccionInternaCI) {
+		this.fechaInspeccionInternaCI = fechaInspeccionInternaCI;
+	}
+
 	@Override
     public int hashCode() {
         int hash = 0;

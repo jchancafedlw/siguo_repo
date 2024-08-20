@@ -1,6 +1,7 @@
 package gob.osinergmin.siguoweb.service;
 
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO;
 import gob.osinergmin.siguoweb.dto.TanqueAccesorioDTO;
 import gob.osinergmin.siguoweb.dto.TanqueEquipamientoDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpConsumidorDirectoDTO;
@@ -20,4 +21,5 @@ public interface TanqueGlpConsumidorDirectoService {
 	TanqueEquipamientoDTO obtenerTanqueEquipamientoById(Long idTanqueEquipamiento);
 	List<TanqueAccesorioDTO> listarAccesoriosByTanque(Long idTanqueGlp);
 	Integer obtenerNumeroEquipamientoByTanqueGlpConsumidorDir(Long idTanqueGlp, Long idEquipamiento);
+	DocumentoAdjuntoDTO obtenerDocumentoAdjuntoById(Long idDocumentoAdjunto);
 }

@@ -66,6 +66,9 @@ public class GenericController {
             dto.setUsuarioActualizacion(getUserLoginFromSession(request));
             dto.setFechaActualizacion(new Date());
             dto.setIpActualizacion(getUserTerminalFromSession());
+            dto.setUsuarioCreacion(getUserLoginFromSession(request));//AFC
+            dto.setIpCreacion(getUserTerminalFromSession());//AFC
+            dto.setFechaCreacion(new Date());
         } else {
             dto.setUsuarioCreacion(getUserLoginFromSession(request));
             dto.setFechaCreacion(new Date());

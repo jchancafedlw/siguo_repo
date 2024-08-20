@@ -138,6 +138,12 @@ var mantTanqueGlpPlantaEnv = {
  		  return false;
 		}
 	    
+ 	   if($.trim(capacidadTotal)<80){
+ 		  alert('La capacidad del tanque debe ser mayor o igual a 80 galones.');
+ 		   $form.find("#capacidadTotal").focus();
+ 		  return false;
+		}
+ 	   
  	   	if( anioFabricacion == '' && mesFabricacion != '' ){
 	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
 	    	$form.find("#anioFabricacion").focus();

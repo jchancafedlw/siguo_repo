@@ -34,7 +34,19 @@
 	                  	</select>
 					  </div>
 				    </div>
-
+					
+					 <c:if test="${configEquipamiento.flagCombinaciones}">
+				    <div class="col-8">
+				  		<label for="accesorioCombinacionValvula">Combinaci&oacute;n de v&aacute;lvulas</label>
+					    <select id="accesorioCombinacionValvula" name="accesorioCombinacionValvula" class="form-control" <c:if test="${accion == 'modificar'}">disabled</c:if>>
+					       <option value="">-- Seleccione --</option>
+                	       <c:forEach items="${configEquipamiento.combinaciones}" var="bean">
+	                           <option value='${bean.key}' <c:if test="${configEquipamiento.equipamientoValue.combinacionValvula eq bean.key}">selected</c:if>>${bean.value.LABEL}</option>
+	                       </c:forEach> 
+	                  	</select>
+				    </div>
+				    </c:if>
+				    
 			  	</div>
 
 		      	<div id="formMantSubaccesoriosTanqueGlpConsumidorDir" style="min-height: 170px">

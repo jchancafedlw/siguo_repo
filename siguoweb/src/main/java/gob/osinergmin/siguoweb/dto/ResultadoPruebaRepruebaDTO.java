@@ -3,6 +3,8 @@ package gob.osinergmin.siguoweb.dto;
 import java.math.BigDecimal;
 import java.util.Date;
 
+import javax.persistence.Column;
+
 
 public class ResultadoPruebaRepruebaDTO {
 
@@ -31,6 +33,8 @@ public class ResultadoPruebaRepruebaDTO {
 	private Integer estado;
 	private String realizadoPor;//afc
 	private Long idUnidadSupervisadaGLP;//afc
+	private String tipoInspeccion;
+	
 	
 	public Long getIdResultadoPruebaReprueba() {
 		return idResultadoPruebaReprueba;
@@ -184,6 +188,13 @@ public class ResultadoPruebaRepruebaDTO {
 	public void setIdUnidadSupervisadaGLP(Long idUnidadSupervisadaGLP) {
 		this.idUnidadSupervisadaGLP = idUnidadSupervisadaGLP;
 	}
+	public String getTipoInspeccion() {
+		return tipoInspeccion;
+	}
+	public void setTipoInspeccion(String tipoInspeccion) {
+		this.tipoInspeccion = tipoInspeccion;
+	}
+   	
    	
    	//AFC
 }

@@ -42,7 +42,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
        LOG.info("SolicitudPruebaRepruebaDAOImpl - find - Inicio");
     	List<SolicitudPruebaRepruebaDTO> listado;
         
-        Query query = getFindQueryPruebaTanqueGLP(filtro);
+        Query query = getFindQuery(filtro);
         
         LOG.info(query.toString());
         

@@ -2258,8 +2258,10 @@ function RegistrarResultadoPruebaHermeticidad(estadoSolicitud,idResultadoPruebaR
     
     if ($('#txtResultado').html() == "HERMETICO"){
     	var resPrueba = "A";
-    }else{
+    }else if ($('#txtResultado').html() == "NO HERMETICO"){
     	var resPrueba = "N";
+    }else {
+    	var resPrueba = "I";
     }
     
               

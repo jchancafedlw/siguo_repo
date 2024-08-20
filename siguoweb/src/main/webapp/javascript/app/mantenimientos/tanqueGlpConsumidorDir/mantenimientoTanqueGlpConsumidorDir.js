@@ -18,7 +18,11 @@ var mantTanqueGlpConsumidorDir = {
 	    $form.find('#fechaInstalacion').datepicker();
 	    $form.find('#fechaCertificacion').datepicker();
 	    $form.find('#fechaInspeccionReporteDatos').datepicker();
-
+	    
+	    $form.find('#fechaCertificacionCI').datepicker();
+	    $form.find('#fechaInspeccionExternaCI').datepicker();
+	    $form.find('#fechaInspeccionInternaCI').datepicker();
+	    
 	    confirmer.start();
 
 	    $form.find('#numeroSerie').alphanum(constant.valida.alphanum.numeroSerieTanque);
@@ -71,6 +75,16 @@ var mantTanqueGlpConsumidorDir = {
 		    inspectorAuotorizadoReporteDatos: $form.find("#inspectorAuotorizadoReporteDatos").val(),
 		    fechaInspeccionReporteDatos: $form.find("#fechaInspeccionReporteDatos").val(),
 		    diametroExterior: $form.find("#diametroExterior").val(),//afc
+		    //cambios
+			numeroCertificadoCI: $("#numeroCertificadoCI").val(),
+			organismoInsperccionCI: $("#organismoInsperccionCI").val(),
+			codigoInsperccionCI: $("#codigoInsperccionCI").val(),
+			fechaCertificacionCI: $("#fechaCertificacionCI").val(),
+			anioCertificacionCI: $("#anioCertificacionCI").val(),
+			fabricacionCI: $("#fabricacionCI").val(),
+			vidaRemaneteCI: $("#vidaRemaneteCI").val(),
+			fechaInspeccionExternaCI: $("#fechaInspeccionExternaCI").val(),
+			fechaInspeccionInternaCI: $("#fechaInspeccionInternaCI").val(),
 		};
 	    
 	    $.ajax({

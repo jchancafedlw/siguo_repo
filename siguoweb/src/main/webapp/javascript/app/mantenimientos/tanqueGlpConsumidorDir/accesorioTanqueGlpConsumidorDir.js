@@ -81,7 +81,7 @@ var mainAccesorioTanqueGlpConsumidorDir = {
 
     gridAccesoriosTanqueGlpConsumidorDir: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', '',
+            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', ' ',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
@@ -366,10 +366,15 @@ var mantAccesorioTanqueGlpConsumidorDir = {
 			accesorios.push(accesorio);
 		});
 
+		var combinacionValvula = $('#formMantAccesorioTanqueGlpConsumidorDir').find("#accesorioCombinacionValvula").val();
+		combinacionValvula = combinacionValvula == undefined ? '': combinacionValvula;
+		
+		
 		var data = {
 			idTanqueEquipamiento: $('#formMantAccesorioTanqueGlpConsumidorDir').find("#accesorioIdTanqueEquipamiento").val(),
 			idTanqueGlpConsumidorDirecto: $('#formAccesorioTanqueGlpConsumidorDir').find("#accesorioIdTanqueGlpConsumidorDir").val(),
 			idEquipamiento: $('#formMantAccesorioTanqueGlpConsumidorDir').find("#idTipoEquipamiento").val(),
+			combinacionValvula: combinacionValvula,
 			accesorios: accesorios
 		};
 		

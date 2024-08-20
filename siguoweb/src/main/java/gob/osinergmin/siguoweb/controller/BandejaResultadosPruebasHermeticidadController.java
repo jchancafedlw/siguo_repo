@@ -74,7 +74,7 @@ public class BandejaResultadosPruebasHermeticidadController {
     public @ResponseBody
     Map<String, Object> listarSolicitudPruebaReprueba(SolicitudPruebaRepruebaFilter filtro, int rows, int page, HttpSession session, HttpServletRequest request) {
 
-        LOG.info("BandejaResultadosPruebasHermeticidadController - listarSolicitudPruebaReprueba - Inicio");
+        LOG.info("BandejaResultadosPruebasHermeticidadController - listarSolicitudPruebaReprueba - Inicio"); 
 
         Map<String, Object> retorno = new HashMap<String, Object>();
         try {

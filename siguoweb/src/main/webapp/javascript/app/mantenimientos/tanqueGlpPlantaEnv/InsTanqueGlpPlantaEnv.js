@@ -2,7 +2,7 @@ var mainTanqueGlpPlantaEnv = {
     gridTanqueGlpPlantaEnv: function(gridId) {
         $("link[href*='bootstrap.min.css']").remove();
 
-        var nombres = ['', '', '', '', '', '', 'N&deg; INSPECCIÓN ', 'RAZON SOCIAL', 'TANQUE GLP', 'TIPO DE INSPECCIÓN', 'ESTADO', 'FECHA' + '\n' + 'DE LA'+ '\n' +'INSPECCI&Oacute;N','FECHA' + '\n' + 'DE '+ '\n' + 'SIGUIENTE'+ '\n' +'INSPECCI&Oacute;N', 'FECHA DE REGISTRO', ''];
+        var nombres = ['', '', '', '', '', '', 'N&deg; INSPECCIÓN ', 'RAZON SOCIAL', 'TANQUE GLP', 'TIPO DE INSPECCIÓN', 'ESTADO', 'FECHA' + '\n' + 'DE LA'+ '\n' +'INSPECCI&Oacute;N',/*'FECHA' + '\n' + 'DE '+ '\n' + 'SIGUIENTE'+ '\n' +'INSPECCI&Oacute;N',*/ 'FECHA DE REGISTRO', ''];
     	var columnas = [
 
     		{ name: "idTanqueGLP", width: 30, sortable: false, hidden: true, align: "left" },
@@ -17,7 +17,7 @@ var mainTanqueGlpPlantaEnv = {
     		{ name: "flagInspeccion", width: 285, sortable: false, align: "left", formatter: "fmtFlagInspeccion" },
     		{ name: "estado", width: 100, sortable: false, hidden: false, align: "left", formatter: "fmtEstadoSolicitud" },
     		{ name: "fechaInicio", width: 95, sortable: false, hidden: false, align: "left", formatter: "fmtFechaInicio" },
-    		{ name: "fechaFin", width: 105, sortable: false, hidden: false, align: "left", formatter: "fmtFechaF" },
+    		//{ name: "fechaFin", width: 105, sortable: false, hidden: false, align: "left", formatter: "fmtFechaF" },
     		{ name: "fechaCreacion", width: 95, sortable: false, hidden: false, align: "left", formatter: "fmtFechaC" },
     		{ name: "fechaSolicitud", width: 75, sortable: false, hidden: true, align: "left", formatter: "fmtFechaS" },
     		
@@ -272,6 +272,68 @@ jQuery.extend($.fn.fmatter, {
 		} else if (sel == "INSREU") {
 			tex = "REUBICACIÓN";
 		}
+    		
+		//gasocentro       
+        if (sel == "INSPEX") {
+        	tex = "INSPECCIÓN EXTERNA";
+		} else if (sel == "INSPIN") {
+			tex = "INSPECCIÓN INTERNA";
+		} else if (sel == "INSPACC") {
+			tex = "INSPECCIÓN DE ACCESORIOS";
+		} else if (sel == "RECAPER") {
+			tex = "RECALIFICACIÓN PERIÓDICA";
+		} else if (sel == "RECAREP") {
+			tex = "RECALIFICACIÓN POR REPARACIÓN";
+		} else if (sel == "RECAALT") {
+			tex = "RECALIFICACIÓN POR ALTERACIÓN";
+		}else if (sel == "RECAREU") {
+			tex = "RECALIFICACIÓN POR REUBICACIÓN"; 
+		//consumidor directo
+		}else if (sel == "INSPPAR") {
+			tex = "INSPECCIÓN PARCIAL";
+		} else if (sel == "INSPTOT") {
+			tex = "INSPECCIÓN TOTAL";
+		} else if (sel == "INSPMOD") {
+			tex = "MODIFICACIÓN";
+		} else if (sel == "INSPREC") {
+			tex = "RECALIFICACIÓN";
+		} else if (sel == "INSPREU") {
+			tex = "REUBICACIÓN";
+		}else if (sel == "INPSREPA") {
+			tex = "REPARACIÓN";    		
+        //uni transporte
+		}else if (sel == "INSPEXT") {
+			tex = "INSPECCIÓN EXTERNA";
+		} else if (sel == "INSPINT") {
+			tex = "INSPECCIÓN INTERNA";
+		} else if (sel == "INPSHIDR") {
+			tex = "PRUEBA HIDROSTÁTICA";
+		} else if (sel == "PRUHER") {
+			tex = "PRUEBA DE HERMETICIDAD (PRUEBA DE FUGAS)";
+		} else if (sel == "MEDESP") {
+			tex = "MEDICIÓN DE ESPESORES";
+		}else if (sel == "REVOPE") {
+			tex = "REVISIÓN DE OPERATIVIDAD DE TANQUES Y ACCESORIOS";    		
+		}else if (sel == "INSPREP") {
+			tex = "REPARACIÓN";
+		} else if (sel == "INSPMOD") {
+			tex = "MODIFICACIÓN";
+		}else if (sel == "INSPREC") {
+			tex = "RECALIFICACIÓN";
+		} else if (sel == "INSPREI") {
+			tex = "REINSTALACIÓN";
+		}else if (sel == "MANBOM") {
+			tex = "MANTENIMIENTO DE LA BOMBA Y MEDIDOR";
+		} else if (sel == "MANSIS") {
+			tex = "MANTENIMIENTO DEL SISTEMA DE TUBERÍAS";
+		}else if (sel == "VERVALINT") {
+			tex = "VERIFICACIÓN DE CIERRE DE VÁLVULAS INTERNAS DE CIERRE AUTOMÁTICO";
+		} else if (sel == "INSPRUEMAN") {
+			tex = "INSPECCIONES Y PRUEBAS DE LAS MANGUERAS PARA DESCARGA DE GLP";
+		}else if (sel == "OTROS") {
+			tex = "OTROS";
+		}
+        
     		
 		return tex;
 	}

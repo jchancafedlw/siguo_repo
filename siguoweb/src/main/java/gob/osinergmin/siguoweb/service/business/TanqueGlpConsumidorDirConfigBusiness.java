@@ -28,36 +28,150 @@ public class TanqueGlpConsumidorDirConfigBusiness{
     @Inject
     private TanqueGlpConsumidorDirectoService tanqueGlpService;
   
-    private static List<TanqueGlpConfigDTO> CONFIG_TIPO_EQUIPAMIENTO = null;
-    private static List<TanqueGlpAccesorioConfigDTO> CONFIG_SUBACCESORIOS = null;
+    private static Map<String, Object> ENTRADA_VAPOR_GASOCENTRO = null;
+    private static Map<String, Object> SALIDA_VAPOR_GASOCENTRO = null;
+    private static Map<String, Object> ENTRADA_LIQUIDO_GASOCENTRO = null;
+    private static Map<String, Object> SALIDA_LIQUIDO_GASOCENTRO = null;
     
     static{
+    	ENTRADA_VAPOR_GASOCENTRO = new HashMap<String, Object>();
+    	ENTRADA_VAPOR_GASOCENTRO.put("VCH+VC", getCombinacion("V\u00c1LVULA CHECK + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_VAPOR_GASOCENTRO.put("VEF+VC", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_VAPOR_GASOCENTRO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	
+
+    	
+    	SALIDA_VAPOR_GASOCENTRO = new HashMap<String, Object>();
+    	SALIDA_VAPOR_GASOCENTRO.put("VEF+VC", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	SALIDA_VAPOR_GASOCENTRO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	
+    	
+    	ENTRADA_LIQUIDO_GASOCENTRO = new HashMap<String, Object>();
+    	ENTRADA_LIQUIDO_GASOCENTRO.put("VCH+VC", getCombinacion("V\u00c1LVULA CHECK + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_LIQUIDO_GASOCENTRO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	
+    	
+    	SALIDA_LIQUIDO_GASOCENTRO = new HashMap<String, Object>();
+    	SALIDA_LIQUIDO_GASOCENTRO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	SALIDA_LIQUIDO_GASOCENTRO.put("VEFL", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO DE RETIRO DE L\u00EDQUIDO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO_EXTRACCION_LIQUIDO}));
+
+    	
+    }
+    
+    private static Map<String, Object> ENTRADA_VAPOR = null;
+    private static Map<String, Object> SALIDA_VAPOR = null;
+    private static Map<String, Object> ENTRADA_LIQUIDO = null;
+    private static Map<String, Object> SALIDA_LIQUIDO = null;
+    static{
+    	ENTRADA_VAPOR = new HashMap<String, Object>();
+    	ENTRADA_VAPOR.put("VCH+VC", getCombinacion("V\u00c1LVULA CHECK + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_VAPOR.put("VEF+VC", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_VAPOR.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	ENTRADA_VAPOR.put("MV", getCombinacion("MULTIV\u00c1LVULA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_MULTIVALVULA}));
+
+    	
+    	SALIDA_VAPOR = new HashMap<String, Object>();
+    	SALIDA_VAPOR.put("VEF+VC", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	SALIDA_VAPOR.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	SALIDA_VAPOR.put("MV", getCombinacion("MULTIV\u00c1LVULA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_MULTIVALVULA}));
+    	
+    	ENTRADA_LIQUIDO = new HashMap<String, Object>();
+    	ENTRADA_LIQUIDO.put("VCH+VC", getCombinacion("V\u00c1LVULA CHECK + V\u00c1LVULA DE CIERRE POSITIVO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO}));
+    	ENTRADA_LIQUIDO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	ENTRADA_LIQUIDO.put("VDCH", getCombinacion("V\u00c1LVULA DE LLENADO DE DOBLE CHECK", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_LLENADO_DOBLE_CHECK}));
+    	
+    	SALIDA_LIQUIDO = new HashMap<String, Object>();
+    	SALIDA_LIQUIDO.put("VI", getCombinacion("V\u00c1LVULA INTERNA", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA}));
+    	SALIDA_LIQUIDO.put("VEFL", getCombinacion("V\u00c1LVULA DE EXCESO DE FLUJO DE EXTRACCI\\u00F3N DE L\u00EDQUIDO", new String[]{Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO_EXTRACCION_LIQUIDO}));
+    }
+    
+    
+    
+    private static List<TanqueGlpConfigDTO> CONFIG_TIPO_EQUIPAMIENTO = null;
+    private static List<TanqueGlpAccesorioConfigDTO> CONFIG_SUBACCESORIOS = null;
+    static{
     	CONFIG_TIPO_EQUIPAMIENTO = new ArrayList<TanqueGlpConfigDTO>();
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_ALIVIO, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_LIQ, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_VAP, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_DRENAJE, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_VARIABLE_FLOT, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_TERMOMETRO, true, -1, null));
     	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_MANOMETRO, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_NIVEL_VAR, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_NIVEL_FIJO, true, -1, null));
-    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_TERMOMETRO, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_LIQ, true, -1, ENTRADA_LIQUIDO));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_VAP, true, -1, ENTRADA_VAPOR));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA_LIQ, true, -1, SALIDA_LIQUIDO));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA_VAP, true, -1, SALIDA_VAPOR));
+    	CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SEG_INTE_TIPO_RESORTE, true, -1, null));
+    	//CONFIG_TIPO_EQUIPAMIENTO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_TERMOMETRO, true, -1, null));
 
     	CONFIG_SUBACCESORIOS = new ArrayList<TanqueGlpAccesorioConfigDTO>();
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_ALIVIO, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_LIQ, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_VAP, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_DRENAJE, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_MANOMETRO, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_NIVEL_VAR, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_NIVEL_FIJO, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_TERMOMETRO, true, true, false));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_MEDIDOR_VARIABLE_FLOT, true, false, false));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_TERMOMETRO, true, false, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_MANOMETRO, true, false, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_LIQ, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_INGRESO_VAP, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA_LIQ, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SALIDA_VAP, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_VALVULA_SEG_INTE_TIPO_RESORTE, true, true, true));
+    	//CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR_TERMOMETRO, true, true, false));
+    	
+
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_EMERGENCIA, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_LLENADO_DOBLE_CHECK, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_MULTIVALVULA, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO_EXTRACCION_LIQUIDO, true, true, true));
     };
 
+    
+    private static List<TanqueGlpConfigDTO> CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO = null;
+    private static List<TanqueGlpAccesorioConfigDTO> CONFIG_SUBACCESORIOS_GASOCENTRO = null;
+    
+    static{
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO = new ArrayList<TanqueGlpConfigDTO>();
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_MEDIDOR_NIVEL_LOC, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_TERMOMETRO, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_EXCESO, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_INGRESO_LIQ, true, -1, ENTRADA_LIQUIDO_GASOCENTRO));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_INGRESO_VAP, true, -1, ENTRADA_VAPOR_GASOCENTRO));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_MANOMETRO, true, -1, null));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_SALIDA_LIQ, true, -1, SALIDA_LIQUIDO_GASOCENTRO));
+    	CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO.add(getConfigEquipamiento(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_SALIDA_VAP, true, -1, SALIDA_VAPOR_GASOCENTRO));
+
+    	CONFIG_SUBACCESORIOS_GASOCENTRO = new ArrayList<TanqueGlpAccesorioConfigDTO>();
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_MEDIDOR_NIVEL_LOC, true, false, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_TERMOMETRO, true, false, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_EXCESO, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_INGRESO_LIQ, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_INGRESO_VAP, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_MANOMETRO, true, false, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_SALIDA_LIQ, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO_VALVULA_SALIDA_VAP, true, true, true));
+    	
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CHECK, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_EMERGENCIA, true, true, true));
+    	CONFIG_SUBACCESORIOS_GASOCENTRO.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO_EXTRACCION_LIQUIDO, true, true, true));
+    };
+    
     /**
      * El maximo de Accesorios permitidos igual a -1 indica que no tiene limite
      */
+    
+    public static boolean hasCombinacion(String codigoEquipamiento){
+    	boolean result = false;
+    	for( TanqueGlpConfigDTO c: CONFIG_TIPO_EQUIPAMIENTO ){
+    		if( !c.getIdConfig().equalsIgnoreCase(codigoEquipamiento) ){
+    			continue;
+    		}
+    		result = c.isFlagCombinaciones();
+    		break;
+    	}
+    	return result;
+    }
+    
     private static TanqueGlpConfigDTO getConfigEquipamiento(String idConfig, boolean flagMultiple, int maximoAccesoriosPermitidos, Map<String, Object> combinaciones){
     	TanqueGlpConfigDTO config = new TanqueGlpConfigDTO();
     	config.setIdConfig(idConfig);
@@ -95,39 +209,81 @@ public class TanqueGlpConsumidorDirConfigBusiness{
     	return null;
     }
     
+    private TanqueGlpAccesorioConfigDTO getConfigBySubaccesorioEquipamientoGasocentro(String subaccesorio){
+    	for( TanqueGlpAccesorioConfigDTO s: CONFIG_SUBACCESORIOS_GASOCENTRO ){
+    		if( s.getIdConfig().equalsIgnoreCase(subaccesorio) ){
+    			TanqueGlpAccesorioConfigDTO config = new TanqueGlpAccesorioConfigDTO();
+    			BeanUtils.copyProperties(s, config);
+    			return config;
+    		}
+    	}
+    	return null;
+    }
+    
     public TanqueGlpConfigDTO getConfigByTipoEquipamiento(Long idTipoEquipamiento) throws Exception{
     	MaestroColumnaDTO tipoEquipamiento = maestroColumnaServiceNeg.obtenerDatoGenerico(idTipoEquipamiento);
     	
     	String codigoEquipamiento = tipoEquipamiento.getCodigo();
     	TanqueGlpConfigDTO result = null;
 		
+    	String gasocentro = codigoEquipamiento.split("-")[0];
+    	
+    	if (gasocentro.equalsIgnoreCase("EQUIPTAGLPGC")) {
+    		
+    	
+    		for( TanqueGlpConfigDTO c: CONFIG_TIPO_EQUIPAMIENTO_GASOCENTRO ){
+	    		if( !c.getIdConfig().equalsIgnoreCase(codigoEquipamiento) ){
+	    			continue;
+	    		}
+	
+	    		result = c.copy();
+	
+				MaestroColumnaDTO maestroColumnaDTO = getMaestroColumna(Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO, codigoEquipamiento);
+				result.setIdTipoEquipamiento(maestroColumnaDTO.getIdMaestroColumna());
+				result.setTipoEquipamiento(maestroColumnaDTO.getDescripcion());
+				result.setCodigoTipoEquipamiento(maestroColumnaDTO.getCodigo());
+				
+				if( result.isFlagCombinaciones() ){
+					break;
+				}
+	
+				TanqueGlpAccesorioConfigDTO subAccesorioConfig = getConfigBySubaccesorioEquipamientoGasocentro(codigoEquipamiento);
+				subAccesorioConfig.setIdAccesorio(maestroColumnaDTO.getIdMaestroColumna());
+				subAccesorioConfig.setAccesorio(maestroColumnaDTO.getDescripcion());
+				result.addAccesorioConfig(subAccesorioConfig);
+				break;
+    		}
+    	}else {
     	for( TanqueGlpConfigDTO c: CONFIG_TIPO_EQUIPAMIENTO ){
     		if( !c.getIdConfig().equalsIgnoreCase(codigoEquipamiento) ){
     			continue;
     		}
-
+	
     		result = c.copy();
-
+	
 			MaestroColumnaDTO maestroColumnaDTO = getMaestroColumna(Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR, codigoEquipamiento);
 			result.setIdTipoEquipamiento(maestroColumnaDTO.getIdMaestroColumna());
 			result.setTipoEquipamiento(maestroColumnaDTO.getDescripcion());
 			result.setCodigoTipoEquipamiento(maestroColumnaDTO.getCodigo());
 			
-			if( result.isFlagCombinaciones() ){
+				if(result.isFlagCombinaciones() ){
 				break;
 			}
-
+	
 			TanqueGlpAccesorioConfigDTO subAccesorioConfig = getConfigBySubaccesorioEquipamiento(codigoEquipamiento);
 			subAccesorioConfig.setIdAccesorio(maestroColumnaDTO.getIdMaestroColumna());
 			subAccesorioConfig.setAccesorio(maestroColumnaDTO.getDescripcion());
 			result.addAccesorioConfig(subAccesorioConfig);
 			break;
     	}
+    	}
     	return result;
     }
      
     public TanqueGlpConfigDTO getConfigByTipoEquipamiento(Long idTipoEquipamiento, String combinacionValvula) throws Exception{
     	TanqueGlpConfigDTO configEquipamientoPadre = getConfigByTipoEquipamiento(idTipoEquipamiento);
+    	
+    	
     	if( StringUtils.isBlank(combinacionValvula) ){
 	    	return configEquipamientoPadre;
     	}
@@ -135,6 +291,19 @@ public class TanqueGlpConsumidorDirConfigBusiness{
 		Map<String, Object> combinaciones = configEquipamientoPadre.getCombinaciones();
 		Map<String, Object> combinacion = (Map<String, Object>) combinaciones.get(combinacionValvula);
 		String[] accesorios = (String[]) combinacion.get("SUBACCESORIOS");
+		String gasocentro = configEquipamientoPadre.getCodigoTipoEquipamiento().split("-")[0];
+		
+		if(gasocentro.equalsIgnoreCase("EQUIPTAGLPGC")) {
+			for( String accesorio: accesorios ){
+				MaestroColumnaDTO maestroColumnaDTO = getMaestroColumna(Constantes.DOMINIO_ACCESORIOS_TANQUE_GLP_PLANT_ENV, accesorio);
+				
+				TanqueGlpAccesorioConfigDTO config = getConfigBySubaccesorioEquipamientoGasocentro(accesorio);
+				config.setIdConfig(accesorio);
+				config.setIdAccesorio(maestroColumnaDTO.getIdMaestroColumna());
+				config.setAccesorio(maestroColumnaDTO.getDescripcion());
+				configEquipamientoPadre.addAccesorioConfig(config);
+			}
+		}else {
 		for( String accesorio: accesorios ){
 			MaestroColumnaDTO maestroColumnaDTO = getMaestroColumna(Constantes.DOMINIO_ACCESORIOS_TANQUE_GLP_PLANT_ENV, accesorio);
 			
@@ -144,7 +313,7 @@ public class TanqueGlpConsumidorDirConfigBusiness{
 			config.setAccesorio(maestroColumnaDTO.getDescripcion());
 			configEquipamientoPadre.addAccesorioConfig(config);
 		}
-
+		}
     	return configEquipamientoPadre;
     }
     
@@ -182,13 +351,13 @@ public class TanqueGlpConsumidorDirConfigBusiness{
 		return accesoriosList.get(0);
 	}
 	
-	public boolean permiteAgregarAccesorio(Long idTanqueGlpPlantaEnv, Long idTipoEquipamiento) throws Exception{
+	public boolean permiteAgregarAccesorio(Long idTanqueGlpConsumidorDir, Long idTipoEquipamiento) throws Exception{
 		TanqueGlpConfigDTO configEquipamiento = getConfigByTipoEquipamiento(idTipoEquipamiento);
 		if( configEquipamiento.getMaximoAccesoriosPermitidos() == - 1 ){
 			return true;
 		}
 
-		List<TanqueAccesorioDTO> accesorios = tanqueGlpService.listarAccesoriosByTanque(idTanqueGlpPlantaEnv);
+		List<TanqueAccesorioDTO> accesorios = tanqueGlpService.listarAccesoriosByTanque(idTanqueGlpConsumidorDir);
 		int cantAccesorios = 0;
 		for( TanqueAccesorioDTO accesorio: accesorios ){
 			if( accesorio.getTanqueEquipamiento().getIdEquipamiento().compareTo(idTipoEquipamiento) == 0 ){

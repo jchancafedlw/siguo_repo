@@ -81,7 +81,7 @@ var mainAccesorioTanqueGlpUnidadTran = {
 
     gridAccesoriosTanqueGlpUnidadTran: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Servicio', 'Accesorio', 'Marca', 'Modelo',/* 'Nº Serie', */'Mes - A\u00F1o de Fabricaci\u00F3n', '',
+            'idTanqueEquipamiento', 'Servicio', 'Accesorio', 'Marca', 'Modelo',/* 'Nº Serie', */'Mes - A\u00F1o de Fabricaci\u00F3n', ' ',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
