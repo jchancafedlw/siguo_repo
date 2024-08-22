@@ -71,6 +71,7 @@ import gob.osinergmin.siguoweb.dto.SolicitudPruebaRepruebaDTO;
       registroDTO.setNumeroCompartimiento(registro.getNumeroCompartimiento());
       registroDTO.setIdAlmacenamiento(registro.getIdAlmacenamiento());
       registroDTO.setNumeroTanque(registro.getNumeroTanque());
+      registroDTO.setNumeroTanqueHermeticidad(registro.getNumeroTanqueHermeticidad());
       registroDTO.setEstado(registro.getEstado());
       registroDTO.setFechaSolicitud(registro.getFechaSolicitud());
       registroDTO.setFechaCreacion(registro.getFechaCreacion());

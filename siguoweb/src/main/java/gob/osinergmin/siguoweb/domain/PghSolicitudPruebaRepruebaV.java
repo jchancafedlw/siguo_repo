@@ -264,6 +264,12 @@ public class PghSolicitudPruebaRepruebaV{
     @Column(name = "REALIZADO_POR")
     private String realizadoPor;
     
+    @Column(name = "NUMERO_TANQUE_HERMETICIDAD")
+    private String numeroTanqueHermeticidad;
+    @Size(max = 50)
+    
+    
+    
     public PghSolicitudPruebaRepruebaV() {
     }
     
@@ -574,6 +580,15 @@ public class PghSolicitudPruebaRepruebaV{
 		this.realizadoPor = realizadoPor;
 	}	
 		
+	
+	public String getNumeroTanqueHermeticidad() {
+		return numeroTanqueHermeticidad;
+	}
+
+	public void setNumeroTanqueHermeticidad(String numeroTanqueHermeticidad) {
+		this.numeroTanqueHermeticidad = numeroTanqueHermeticidad;
+	}
+
 	@Override
     public int hashCode() {
         int hash = 0;

@@ -624,12 +624,13 @@ function listarSolicitudesPendientesPruebaHermeticidad(flg_load) {
 	//Descripcion Tanque
 	jQuery.extend($.fn.fmatter, {
 		fmtNTanque: function(cellvalue, options, rowdata) {
-			var Ntanque = rowdata.numeroTanque;
+			var Ntanque = rowdata.numeroTanqueHermeticidad;
 
 			return "Tanque N° " + Ntanque;
 		}
 	});
 
+	
 	//Botones Links
 	jQuery.extend($.fn.fmatter, {
 		OpcionesSol: function(cellvalue, options, rowdata) {
@@ -808,7 +809,7 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 	//Descripcion Tanque
 	jQuery.extend($.fn.fmatter, {
 		fmtNTanque2: function(cellvalue, options, rowdata) {
-			var Ntanque = rowdata.numeroTanque;
+			var Ntanque = rowdata.numeroTanqueHermeticidad;
 
 			return "Tanque N° " + Ntanque;
 		}

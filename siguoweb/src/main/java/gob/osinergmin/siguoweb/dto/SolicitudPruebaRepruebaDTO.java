@@ -33,6 +33,7 @@ public class SolicitudPruebaRepruebaDTO {
 	private Long numeroCompartimiento;
 	private Long idAlmacenamiento;
 	private String numeroTanque;
+	private String numeroTanqueHermeticidad;
 	private Long idModulo;
 	private Long modulo;
 	private Long cilindro;
@@ -337,6 +338,12 @@ public class SolicitudPruebaRepruebaDTO {
 		this.realizadoPor = realizadoPor;
 	}
 	//AFC
+	public String getNumeroTanqueHermeticidad() {
+		return numeroTanqueHermeticidad;
+	}
+	public void setNumeroTanqueHermeticidad(String numeroTanqueHermeticidad) {
+		this.numeroTanqueHermeticidad = numeroTanqueHermeticidad;
+	}
 		
 	
 	//--------------------------
