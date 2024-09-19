@@ -1,5 +1,7 @@
 package gob.osinergmin.siguoweb.controller;
 
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -71,28 +73,58 @@ public class RepruebasCilindroGNVController {
 			int rows, int page, HttpSession session, HttpServletRequest request) {
 
 		LOG.info("RepruebasCilindroGNVController - listarSolicitudPruebaReprueba - Inicio");
+	    	
+	        Map<String,Object> retorno=new HashMap<String,Object>();
+	        try{
+	        	 List<SolicitudPruebaRepruebaDTO> listado = null;
+	        	if(filtro.getIdUnidSupervModulo() !=null){
+	            listado = solicitudPruebaRpbaservice.listarSolicitudPruebaReprueba(filtro);
+	    
 
-		Map<String, Object> retorno = new HashMap<String, Object>();
-		try {
-			List<SolicitudPruebaRepruebaDTO> listado = solicitudPruebaRpbaservice.listarSolicitudPruebaReprueba(filtro);
+	            // Map para almacenar el �ltimo registro por cilindro (clave de tipo Long)
+	            Map<Long, SolicitudPruebaRepruebaDTO> cilindrosMap = new HashMap<Long, SolicitudPruebaRepruebaDTO>();
 
-			Long contador = (long) listado.size();
+	            // Recorrer la lista de solicitudes
+	            for (SolicitudPruebaRepruebaDTO solicitud : listado) {
+	                Long idCilindro = solicitud.getCilindro();  // El identificador del cilindro ahora es de tipo Long
+	                Date fechaSolicitud = solicitud.getFechaSolicitud();  // Obtener la fecha de solicitud
+
+	                // Si el cilindro ya est� en el mapa, se compara la fecha de solicitud
+	                if (cilindrosMap.containsKey(idCilindro)) {
+	                    Date fechaActual = cilindrosMap.get(idCilindro).getFechaSolicitud();
+
+	                    // Si la nueva fecha es posterior, se actualiza el registro
+	                    if (fechaSolicitud.after(fechaActual)) {
+	                        cilindrosMap.put(idCilindro, solicitud);
+	                    }
+	                } else {
+	                    // Si no est� en el mapa, se agrega
+	                    cilindrosMap.put(idCilindro, solicitud);
+	                }
+	            }
+
+	            // Convertir el Map a List
+	            List<SolicitudPruebaRepruebaDTO> listadoFiltrado = new ArrayList<SolicitudPruebaRepruebaDTO>(cilindrosMap.values());
+
+	            // Paginaci�n
+	            Long contador = (long) listadoFiltrado.size();
 			int indiceInicial = (page - 1) * rows;
-			int indiceFinal = indiceInicial + rows;
-			List<SolicitudPruebaRepruebaDTO> listadoPaginado = listado.subList(indiceInicial,
-					indiceFinal > listado.size() ? listado.size() : indiceFinal);
+	            int indiceFinal = Math.min(indiceInicial + rows, listadoFiltrado.size());
+	            List<SolicitudPruebaRepruebaDTO> listadoPaginado = listadoFiltrado.subList(indiceInicial, indiceFinal);
+
 			Long numeroFilas = (contador / rows);
 			if ((contador % rows) > 0) {
 				numeroFilas = numeroFilas + 1L;
 			}
-
+	               
 			retorno.put("total", numeroFilas);
 			retorno.put("pagina", page);
 			retorno.put("registros", contador);
 			retorno.put("filas", listadoPaginado);
+	        	}
 			LOG.info("RepruebasCilindroGNVController - listarSolicitudPruebaReprueba - Fin");
-		} catch (Exception ex) {
-			LOG.error("RepruebasCilindroGNVController - listarSolicitudPruebaReprueba - Ocurrio un error ", ex);
+	        }catch(Exception ex){
+	        	LOG.error("RepruebasCilindroGNVController - listarSolicitudPruebaReprueba - Ocurrio un error ",ex);
 		}
 		return retorno;
 	}
