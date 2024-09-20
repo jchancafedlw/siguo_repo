@@ -34,7 +34,7 @@
 		<div class="row">
 			<div class="col-6">
 				<div class="form-group">
-					<label for="numeroModulo">Nuevo Módulo</label>
+					<label for="numeroModulo">Nuevo M&oacute;dulo</label>
 					<input
 							type="text"
 							id="numeroModulo"

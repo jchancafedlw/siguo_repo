@@ -12,7 +12,7 @@
 	<jsp:attribute name="bodyArea">
 <form id="frmNuevoModulo">
     <fieldset>
-				<legend>Nuevo Módulo</legend>
+				<legend>Nuevo M&oacute;dulo</legend>
 <table class="tableCenter">
 	<tr>
 		<td><label>Ruta :</label></td>
@@ -23,7 +23,7 @@
 		<td><input id="txtNombre" type="text"  name="descripcion"  style="width: 250px"/>*</td>	    				
 	</tr>	
         <tr>
-		<td><label>Descripción:</label></td>
+		<td><label>Descripci&oacute;n:</label></td>
 		<td><input id="txtDescripcion" type="text"  name="observaciones"  style="width: 250px"/></td>	    				
 	</tr>
 </table> 
@@ -40,9 +40,9 @@
                 
             </div>
               <div id="dialogConfirmacionRegistro" class="dialog" style="display: none;"
-             title="Confirmación">
+             title="Confirmaci&oacute;n">
             <p> <span class="ui-icon ui-icon-alert" id="icon"></span>
-                Ud está seguro de registrar estos cambios?
+                Ud esta seguro de registrar estos cambios?
             </p>
             <div id="botones"> 
                 <button id="btnConfirmacionSi" type="button"  class="btnSimple"><fmt:message key="comun.confirmacion.afirmativo" /></button>

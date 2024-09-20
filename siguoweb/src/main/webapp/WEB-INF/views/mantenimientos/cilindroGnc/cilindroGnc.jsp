@@ -26,7 +26,7 @@
    		<div style="width: 690px;margin-left:1%;">
    		<c:if test="${tipo=='MO'}">
 			<div class="fila"   style="margin-bottom:10px;text-align:right;">
-				<input type="button" value="Nuevo Módulo" name="" class="btn_a btn_small" id="btnNuevoModulo" title="Nuevo Módulo">
+				<input type="button" value="Nuevo Módulo" name="" class="btn_a btn_small" id="btnNuevoModulo" title="Nuevo M&oacute;dulo">
 				<!-- BITMINDS - FORZAR SALTAR SEGURIDAD - Inicio-->
         		<!--<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>-->
         		<input type="button" value="Nuevo Cilindro GNC" name="" class="btn_a btn_medium" id="btnNuevoCilindroGnc" title="Nuevo">
