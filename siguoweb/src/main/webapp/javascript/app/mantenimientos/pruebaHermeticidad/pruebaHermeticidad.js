@@ -824,6 +824,9 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 
 			if (est == "I" || est == "F") {
 				return "<a class='ConsultarPH' id='" + rowdata.idResultadoPruebaReprueba + "%" + rowdata.idEmpresaAcreditada + "%" + rowdata.idCompartimiento + "%" + rowdata.numeroCompartimiento + "%" + rowdata.numeroTanque + "%" + fInicio + "%" + rowdata.resultadoPrueba + "%" + rowdata.idUnidSupervTanque +"%" + rowdata.empresaAcreditada + "' style='cursor: pointer;text-decoration:none;' ><u> Consultar </u></a>";
+			}else{
+				return "<a class='ConsultarPH' id='" + rowdata.idResultadoPruebaReprueba + "%" + rowdata.idEmpresaAcreditada + "%" + rowdata.idCompartimiento + "%" + rowdata.numeroCompartimiento + "%" + rowdata.numeroTanque + "%" + fInicio + "%" + rowdata.resultadoPrueba + "%" + rowdata.idUnidSupervTanque +"%" + rowdata.empresaAcreditada + "' style='cursor: pointer;text-decoration:none; display:none;'><u> Consultar </u></a>";
+
 			}
 		}
 	});
@@ -831,17 +834,41 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 	//Estado
 	jQuery.extend($.fn.fmatter, {
 		fmtEstadoSol2: function(cellvalue, options, rowdata) {
+			
 			var sel = rowdata.estado;
-			var tex = '';
-			if (sel == "F") {
-				tex = 'FINALIZADO';
-			} else {
-				if (sel == "I") {
-					tex = 'PRUEBA CONCLUIDA';
+            var tex ='';
+            if(sel=="P"){
+            	tex='PROGRAMADO ';
+            	return tex;
+            }else{
+            	if(sel=="R"){
+                	tex='REPROGRAMADO ';
+                	return tex;
+                }else{
+                	if(sel=="C"){
+                    	tex='CANCELADO ';
+                    	return tex;
+                    }else{
+                    	if(sel=="E"){
+                        	tex='EN REGISTRO ';
+                        	return tex;
+                        }else{
+                        	if(sel=="I"){
+                            	tex='PRUEBA CONCLUIDA ';
+                            	return tex ;
+                            }else{
+                            	if(sel=="F"){
+                                	tex='FINALIZADO ';
+                                	return tex;
+                                }
+                            }
+                        }
+                    }
 				}
 			}
-			return tex;
+            //return tex+"<img src=\"" + baseURL + "/../images/info2.png\" class='InformeES' id='"+ rowdata.idSolicitudPruebaReprueba +"%"+ rowdata.estado+"'style=\"cursor: pointer; width: 16px;\" title=\"Informe de Estado\"/>" ;
 		}
+	
 	});
 
 	//Estado

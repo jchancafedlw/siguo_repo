@@ -65,7 +65,7 @@ import gob.osinergmin.siguoweb.util.Constantes;
 																												    		" upper(e.nroSolicitudUnidadSupervisa) like :nroSolicitudUnidadSupervisa and" +
 																												    		" (:empresaAcreditada IS NULL OR upper(e.empresaAcreditada) = :empresaAcreditada) and" +
 																															" upper(e.empresaUOTanque) like :empresaUOTanque and" +
-																															" (upper(e.estado) like :estado or upper(e.estado) like 'I')"),
+																															" (upper(e.estado) like :estado or upper(e.estado) like 'P' or upper(e.estado) like 'E' or upper(e.estado) like 'C' or upper(e.estado) like 'I')"),
     //BUSCAR ULTIMO NUMERO DE SOLICITUD X TIPO PRUEBA
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByUltimoSOL", query = "SELECT a FROM PghSolicitudPruebaRepruebaV a WHERE a.idSolicitudPruebaReprueba = (SELECT max(a.idSolicitudPruebaReprueba)"+
 																															" FROM PghSolicitudPruebaRepruebaV a WHERE (a.idUnidSupervTanque = :idUnidSupervTanque or"+
