@@ -110,12 +110,13 @@ public class AlmacenamientoCilindroGncController extends GenericController{
 		List<MaestroColumnaDTO> tipoCilindroList = null;
 		if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_VEHICULO_TRANS_GNV) ){
 			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
-			tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
+			//tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
 		}else if( actividadViewDTO.getCodigo().equals(Constantes.CODIGO_ACTIVIDAD_UNIDAD_MOVIL_GNC) ){
 			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
-			tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
+			//tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
 		}else{
 			tipoCilindroList = maestroColumnaServiceNeg.findByAllDominioAplicacion(Constantes.DOMINIO_TIPO_CILINDRO_CILGNC, Constantes.APPLICACION);
+			tipoCilindroList = UtilComunes.getMaestroColumnasByCodigo(tipoCilindroList, Constantes.TIPO_CILINDRO_GNC_TIPO_1);
 		}
 		
 		model.addAttribute("tipoCilindroLst", tipoCilindroList);
