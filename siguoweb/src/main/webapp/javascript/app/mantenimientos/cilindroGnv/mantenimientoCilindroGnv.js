@@ -33,7 +33,38 @@ var mantenimientoCilindroGnv = {
     validaGuardarMantenimiento: function(accion) {
         var validar = $('#formMantenimientoCilindroGnv').validateAllForm("#validaMsjMantenimientoCilindroGnv");
         var pregunta = "";
+        
+        
+        const fechaInstalacion = document.getElementById('fechaInstalacion').value;
+        const fechaCertificacionFabricacion = document.getElementById('fechaCertificacionFabricacion').value;
+        const fechaReprueba = document.getElementById('fechaReprueba').value;
+        const fechaProximaReprueba = document.getElementById('fechaProximaReprueba').value;
 
+        if (!validarFecha(fechaInstalacion)||fechaInstalacion == null) {
+            alert('Por favor, ingrese una Fecha de Instalación válida en el formato dd/MM/yyyy.');
+            return; 
+        }
+        
+        if (!validarFecha(fechaCertificacionFabricacion)||fechaCertificacionFabricacion == null) {
+            alert('Por favor, ingrese una Fecha de certificación de fabricación válida en el formato dd/MM/yyyy.');
+            return; 
+        }
+        
+        if(fechaReprueba !=''){
+        	 if (!validarFecha(fechaReprueba)) {
+                 alert('Por favor, ingrese una Fecha de proxima reprueba válida en el formato dd/MM/yyyy.');
+                 return; 
+             }
+        }
+       
+        if(fechaInstalacion != ''){
+	        if (!validarFecha(fechaProximaReprueba)) {
+	            alert('Por favor, ingrese una Fecha de reprueba válida en el formato dd/MM/yyyy.');
+	            return; 
+	        }
+        }
+        
+        
         switch (accion) {
             case constant.accion.insertar:
                 pregunta = constant.preguntaConfirmacion.save;
@@ -217,3 +248,8 @@ $(function(){
     twoDigits();
     confirmer.start();
 });
+
+function validarFecha(fecha) {
+    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/;
+    return regex.test(fecha);
+}

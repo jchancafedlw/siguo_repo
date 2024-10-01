@@ -630,6 +630,14 @@ function camposQueFaltanRegistrar() {
 		
 		} 
     
+		var txtFechaProxReprueba = $('#txtFechaProxReprueba').val();
+	    
+		if(txtFechaProxReprueba.length <= 0) {
+	  
+			FechaProxReprueba = '<span style="padding-left: 20px;">Ingresar una fecha próxima de reprueba.</span><br>';    
+	        encontrado = 1; 
+		} 
+    
 	}else if ($("#cmbResultReprueba").val() == 'C'){
 		
 		var txtFechaInforme = $("#txtFechaInforme").val();
@@ -654,13 +662,7 @@ function camposQueFaltanRegistrar() {
 	    
 	}
 	
-	var txtFechaProxReprueba = $('#txtFechaProxReprueba').val();
-    
-	if(txtFechaProxReprueba.length <= 0) {
-  
-		FechaProxReprueba = '<span style="padding-left: 20px;">Ingresar una fecha próxima de reprueba.</span><br>';    
-        encontrado = 1; 
-	} 
+
  
 	if (dataDocumentAdj.length <= 0) {
   
