@@ -87,6 +87,7 @@
 						    	id="fechaInstalacion" 
 						    	name="fechaInstalacion"
 		  					   	class="form-control"
+		  					   	maxlength=4
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaInstalacion}" />"/>
 						  </div>
 			    	</div>
@@ -170,6 +171,7 @@
 						    	type="text"  
 						    	id="capacidad"
 						    	name="capacidad"
+						    	validate="[O]"
 		  					   	class="form-control two-digits"
 		  					   	value="${cilindroGnvDto.capacidad}">
 						  </div>
@@ -221,6 +223,7 @@
 						    	type="text"  
 						    	id="presionTrabajo"
 						    	name="presionTrabajo"
+						    	validate="[O]"
 		  					   	class="form-control two-digits"
 		  					   	value="${cilindroGnvDto.presionTrabajo}">
 						</div>
@@ -246,6 +249,7 @@
 						    	type="text"  
 						    	id="fechaReprueba"
 						    	name="fechaReprueba"
+						    	maxlength=4
 						    	onchange="mantenimientoCilindroGnv.establecerFechaProximaReprueba(this.value, null)"
 		  					   	class="form-control"
 								value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaReprueba}"/>" />
@@ -258,6 +262,7 @@
 						    	type="text"  
 						    	id="presionReprueba"
 						    	name="presionReprueba"
+						    	validate="[O]"
 		  					   	class="form-control two-digits"
 		  					   	value="${cilindroGnvDto.presionReprueba}">
 						</div>
@@ -298,6 +303,7 @@
 						    	id="fechaProximaReprueba"
 						    	name="fechaProximaReprueba"
 		  					   	class="form-control"
+		  					   	maxlength=4
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaProximaReprueba}"/>">
 						  </div>
 			    	</div>
