@@ -502,9 +502,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        	}
 		        	
 		        	if (value.equals("RepruebaGNC")){ 
-		        		if(tipoRevisionSolicitud.equals("3") || tipoRevisionSolicitud.equals("0")) {
+		        		if(tipoRevisionSolicitud.equals("3") || tipoRevisionSolicitud.equals("0") || tipoRevisionSolicitud.equals("6")) {
 		        			exportarRpbaGnc = repruebaGncService.listarRepruebasGnc(filtroUnidad);
-		        		}else if(tipoRevisionSolicitud.equals("6")){
+		        		}else if(tipoRevisionSolicitud.equals("7")){
 		        			exportarRpbaGnc = null;
 		        		}else {
 		        			exportarRpbaGnc = repruebaGncService.listarRepruebasGnc(filtroUnidadAux);

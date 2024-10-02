@@ -248,6 +248,7 @@
 								<option value="REPRUEBA CILINDRO GNV">Repruebas de Cilindros de GNV-C</option>
 								<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>
 								<option value="INSPECCIONES_TANQUE_GNL">Inspecciones de Tanques de GNL</option>
+								<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>
 								<!-- <c:forEach items="${compAlmaLst}" var="calma">
 									<option value='${calma.codigo}'>${calma.descripcion}</option>
 								</c:forEach> -->

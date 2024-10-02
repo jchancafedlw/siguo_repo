@@ -150,6 +150,7 @@ $(function() {
 									  + '<option value="REPRUEBA CILINDRO GNC">Repruebas de Cilindros de GNC</option>'
 									  + '<option value="PRUEBA TANQUE GLP">Inspecciones Tanques GLP</option>');
 				
+				 $("#cmbEstado").append( '<option value="0">-- Seleccione --</option>');	
 				if ($('#cmbEstado').val() != "0"){
 					
 					rutaSiguo  = "/filtrarTipoSolicitudXEstado2";
