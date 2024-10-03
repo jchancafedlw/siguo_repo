@@ -122,10 +122,10 @@ public class ExportarRepruebaGnvDAOImpl extends BaseDAOImpl implements ExportarR
 						else
 							query.setParameter("estado", "%");
 							
-						if(filtro.getFecha() != null && !filtro.getFecha().equals(""))
-							query.setParameter("fechaProximaReprueba",filtro.getFecha());
-						else
-							query.setParameter("fechaProximaReprueba", "%");
+					//	if(filtro.getFecha() != null && !filtro.getFecha().equals(""))
+					//		query.setParameter("fechaProximaReprueba",filtro.getFecha());
+					//	else
+					//		query.setParameter("fechaProximaReprueba", "%");
 									
 			}else
 						query = getEm().createNamedQuery("ExportarRepruebaGNV.findByExpAll");	

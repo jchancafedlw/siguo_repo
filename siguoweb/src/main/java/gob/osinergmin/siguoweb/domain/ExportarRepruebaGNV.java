@@ -23,7 +23,8 @@ import java.util.Date;
 																		 + "e.ruc LIKE :ruc and e.departamento LIKE :departamento and " 
 																		 + "e.provincia LIKE :provincia and e.distrito LIKE :distrito and " 
 																		 + "e.razonSocial LIKE :razonSocial and e.tipoPrueba LIKE :tipoPrueba and "
-																		 + "e.estado LIKE :estado and TO_DATE(e.fechaProximaReprueba,'DD/MM/YY') < :fechaProximaReprueba")
+																		// + "e.estado LIKE :estado and TO_DATE(e.fechaProximaReprueba,'DD/MM/YY') < :fechaProximaReprueba")
+																		+ "e.estado LIKE :estado")				
 })
 
 public class ExportarRepruebaGNV {
