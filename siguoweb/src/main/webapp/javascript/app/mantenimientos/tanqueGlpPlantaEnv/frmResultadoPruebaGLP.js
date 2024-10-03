@@ -876,7 +876,7 @@ function llenarDatosFrmResultado() {
 		$('#txtInsRea').val(txtInsRea);
 	}
 	
-	if (insp == "INSPEX" || insp == "INSPIN" || insp == "INSPACC" || insp == "RECAPER" || insp == "RECAREP" || insp == "RECAALT" || insp == "RECAREU") {
+	if (insp == "INSPEX" || insp == "INSPIN" || insp == "INSPACC" || insp == "RECAPER" || insp == "RECAREP" || insp == "RECAALT" || insp == "RECAREU" || insp == "PRUHID"  || insp == "PRUHERM" || insp == "MANTBOM" || insp == "MANTSIS" || insp == "REPACC") {
 		if (txtFechaInsPrev != null && txtFechaInsPrev != "" && txtFechaInsPrev != 0) {
 			$("#dInspPrev").show();
 			$("#dInspRea").show();

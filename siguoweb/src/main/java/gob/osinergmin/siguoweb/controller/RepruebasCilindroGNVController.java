@@ -81,30 +81,30 @@ public class RepruebasCilindroGNVController {
 	            listado = solicitudPruebaRpbaservice.listarSolicitudPruebaReprueba(filtro);
 	    
 
-	            // Map para almacenar el �ltimo registro por cilindro (clave de tipo Long)
-	            Map<Long, SolicitudPruebaRepruebaDTO> cilindrosMap = new HashMap<Long, SolicitudPruebaRepruebaDTO>();
-
-	            // Recorrer la lista de solicitudes
-	            for (SolicitudPruebaRepruebaDTO solicitud : listado) {
-	                Long idCilindro = solicitud.getCilindro();  // El identificador del cilindro ahora es de tipo Long
-	                Date fechaSolicitud = solicitud.getFechaSolicitud();  // Obtener la fecha de solicitud
-
-	                // Si el cilindro ya est� en el mapa, se compara la fecha de solicitud
-	                if (cilindrosMap.containsKey(idCilindro)) {
-	                    Date fechaActual = cilindrosMap.get(idCilindro).getFechaSolicitud();
-
-	                    // Si la nueva fecha es posterior, se actualiza el registro
-	                    if (fechaSolicitud.after(fechaActual)) {
-	                        cilindrosMap.put(idCilindro, solicitud);
-	                    }
-	                } else {
-	                    // Si no est� en el mapa, se agrega
-	                    cilindrosMap.put(idCilindro, solicitud);
-	                }
-	            }
-
-	            // Convertir el Map a List
-	            List<SolicitudPruebaRepruebaDTO> listadoFiltrado = new ArrayList<SolicitudPruebaRepruebaDTO>(cilindrosMap.values());
+//	            // Map para almacenar el �ltimo registro por cilindro (clave de tipo Long)
+//	            Map<Long, SolicitudPruebaRepruebaDTO> cilindrosMap = new HashMap<Long, SolicitudPruebaRepruebaDTO>();
+//
+//	            // Recorrer la lista de solicitudes
+//	            for (SolicitudPruebaRepruebaDTO solicitud : listado) {
+//	                Long idCilindro = solicitud.getCilindro();  // El identificador del cilindro ahora es de tipo Long
+//	                Date fechaSolicitud = solicitud.getFechaSolicitud();  // Obtener la fecha de solicitud
+//
+//	                // Si el cilindro ya est� en el mapa, se compara la fecha de solicitud
+//	                if (cilindrosMap.containsKey(idCilindro)) {
+//	                    Date fechaActual = cilindrosMap.get(idCilindro).getFechaSolicitud();
+//
+//	                    // Si la nueva fecha es posterior, se actualiza el registro
+//	                    if (fechaSolicitud.after(fechaActual)) {
+//	                        cilindrosMap.put(idCilindro, solicitud);
+//	                    }
+//	                } else {
+//	                    // Si no est� en el mapa, se agrega
+//	                    cilindrosMap.put(idCilindro, solicitud);
+//	                }
+//	            }
+//
+//	            // Convertir el Map a List
+//	            List<SolicitudPruebaRepruebaDTO> listadoFiltrado = new ArrayList<SolicitudPruebaRepruebaDTO>(cilindrosMap.values());
 
 	            // Paginaci�n
 	            Long contador = (long) listadoFiltrado.size();

@@ -288,6 +288,16 @@ jQuery.extend($.fn.fmatter, {
 			tex = "RECALIFICACIÓN POR ALTERACIÓN";
 		}else if (sel == "RECAREU") {
 			tex = "RECALIFICACIÓN POR REUBICACIÓN"; 
+		}else if (sel == "PRUHID") {
+			descripcion = "PRUEBA HIDROSTÁTICA"; 
+		}else if (sel == "PRUHERM") {
+			descripcion = "PRUEBA DE HERMETICIDAD (PRUEBA DE FUGAS)"; 
+		}else if (sel == "MANTBOM") {
+			descripcion = "MANTENIMIENTO DE LA BOMBA"; 
+		}else if (sel == "MANTSIS") {
+			descripcion = "MANTENIMIENTO DEL SISTEMA DE TUBERÍAS"; 
+		}else if (sel == "REPACC") {
+			descripcion = "REPARACIÓN DE ACCESORIOS"; 
 		//consumidor directo
 		}else if (sel == "INSPPAR") {
 			tex = "INSPECCIÓN PARCIAL";
