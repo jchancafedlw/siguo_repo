@@ -107,10 +107,10 @@ public class RepruebasCilindroGNVController {
 //	            List<SolicitudPruebaRepruebaDTO> listadoFiltrado = new ArrayList<SolicitudPruebaRepruebaDTO>(cilindrosMap.values());
 
 	            // Paginaci�n
-	            Long contador = (long) listadoFiltrado.size();
+	            Long contador = (long) listado.size();
 			int indiceInicial = (page - 1) * rows;
-	            int indiceFinal = Math.min(indiceInicial + rows, listadoFiltrado.size());
-	            List<SolicitudPruebaRepruebaDTO> listadoPaginado = listadoFiltrado.subList(indiceInicial, indiceFinal);
+	            int indiceFinal = Math.min(indiceInicial + rows, listado.size());
+	            List<SolicitudPruebaRepruebaDTO> listadoPaginado = listado.subList(indiceInicial, indiceFinal);
 
 			Long numeroFilas = (contador / rows);
 			if ((contador % rows) > 0) {
