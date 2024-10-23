@@ -774,7 +774,7 @@ function listarSolicitudesAtendidasPruebaHermeticidad(flg_load) {
 			flg_load: flg_load,
 			idTipoPrueba: '2504',
 			estado: 'F',
-			nroSolicitudUnidadSupervisa: $("#codigoOsinergmin").val(),
+			//nroSolicitudUnidadSupervisa: $("#codigoOsinergmin").val(),
 			empresaAcreditada: OrgInspSTE.toUpperCase(),
 			empresaUOTanque: buscaEmpresaA
 		},
