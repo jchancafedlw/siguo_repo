@@ -81,25 +81,28 @@
 				<div class="row">
 			    	<div class="col-4">
 				  		<div class="form-group">
-				    		<label for="fechaInstalacion">Fecha de Instalaci&oacute;n</label>
+				    		<label for="fechaInstalacion">Fecha de Instalaci&oacute;n (*)</label>
 						    <input 
 						    	type="text"  
 						    	id="fechaInstalacion" 
 						    	name="fechaInstalacion"
 		  					   	class="form-control"
+		  					   	maxlength=10
+		  					   	placeholder="dd/MM/yyyy"
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaInstalacion}" />"/>
 						  </div>
 			    	</div>
 			    	<div class="col-4">
 				  		<div class="form-group">
-				    		<label for="fechaCertificacionFabricacion">Fecha de certificaci&oacute;n de fabricaci&oacute;n</label>
+				    		<label for="fechaCertificacionFabricacion">Fecha de certificaci&oacute;n de fabricaci&oacute;n (*)</label>
 						    <input 
 						    	type="text"  
 						    	id="fechaCertificacionFabricacion"
 						    	name="fechaCertificacionFabricacion"
 						    	onchange="mantenimientoCilindroGnv.establecerFechaProximaReprueba(null, this.value)"
 		  					   	class="form-control"
-								maxlength=4
+								maxlength=10
+								placeholder="dd/MM/yyyy"
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaCertificacionFabricacion}" />">
 						  </div>
 			    	</div>
@@ -170,8 +173,8 @@
 						    	type="text"  
 						    	id="capacidad"
 						    	name="capacidad"
+						    	validate="[O]"
 		  					   	class="form-control two-digits"
-		  					   	validate="[O]"
 		  					   	value="${cilindroGnvDto.capacidad}">
 						  </div>
 			    	</div>
@@ -228,7 +231,7 @@
 			    	</div>
 			    	<div class="col-2" style="padding-left: 10px;">
 			    		<div class="form-group">
-			    			<label for="idUMPresionTrabajo">&nbsp;</label>
+			    			<label for="idUMPresionTrabajo">&nbsp;</label> 
 			    			<select id="idUMPresionTrabajo" name="idUMPresionTrabajo" class="form-control">
 								<option value="">Seleccione</option>
 								<c:forEach items="${listadoUMPresionReprueba}" var="ml">
@@ -247,8 +250,10 @@
 						    	type="text"  
 						    	id="fechaReprueba"
 						    	name="fechaReprueba"
+						    	maxlength=10
 						    	onchange="mantenimientoCilindroGnv.establecerFechaProximaReprueba(this.value, null)"
 		  					   	class="form-control"
+		  					   	placeholder="dd/MM/yyyy"
 								value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaReprueba}"/>" />
 						  </div>
 			    	</div>
@@ -299,6 +304,8 @@
 						    	id="fechaProximaReprueba"
 						    	name="fechaProximaReprueba"
 		  					   	class="form-control"
+		  					   	maxlength=10
+		  					   	placeholder="dd/MM/yyyy"
 		  					   	value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${cilindroGnvDto.fechaProximaReprueba}"/>">
 						  </div>
 			    	</div>
@@ -357,4 +364,33 @@
 			</div>
 		</form>
     </body>
+    <script>
+    // Seleccionar los elementos
+    const selectUM = document.querySelector('#idUMPresionTrabajo');
+    const inputPresion = document.querySelector('#presionTrabajo');
+
+    // Añadir evento de cambio
+    selectUM.addEventListener('change', function() {
+        // Verificar si se ha seleccionado un valor
+        if (this.value) {
+            // Agregar el atributo validate="[O]" al input
+            inputPresion.setAttribute('validate', '[O]');
+        } else {
+            // Remover el atributo si no hay selección
+            inputPresion.removeAttribute('validate');
+        }
+    });
+    
+    const selectUMReprueba = document.querySelector('#idUMPresionReprueba');
+    const inputPresionReprueba = document.querySelector('#presionReprueba');
+
+    // Añadir evento de cambio
+    selectUMReprueba.addEventListener('change', function() {
+        if (this.value) {
+            inputPresionReprueba.setAttribute('validate', '[O]');
+        } else {
+            inputPresionReprueba.removeAttribute('validate');
+        }
+    });
+</script>
 </html>

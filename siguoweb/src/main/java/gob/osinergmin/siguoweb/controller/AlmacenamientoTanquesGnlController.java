@@ -1,12 +1,16 @@
 package gob.osinergmin.siguoweb.controller;
 
+import gob.osinergmin.mdicommon.domain.dto.CilindroGnvModuloDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.CilindroGnvDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGnlDTO;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.service.TanqueGnlService;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
 
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -67,6 +71,19 @@ public class AlmacenamientoTanquesGnlController extends GenericController {
 		    
 		    List<TanqueGnlDTO> tanquesGnlPaginado = tanquesGnl.subList( indiceInicial, indiceFinal > tanquesGnl.size() ? tanquesGnl.size() : indiceFinal );
 	    	
+            Collections.sort(tanquesGnlPaginado, new Comparator<TanqueGnlDTO>() {
+                @Override
+                public int compare(TanqueGnlDTO o1, TanqueGnlDTO o2) {
+                    int numeroTanque = o1.getNumero().compareTo(o2.getNumero());
+                    
+                    if (numeroTanque != 0) {
+                        return numeroTanque;
+                    } else {
+                        return o1.getNumeroSerie().compareTo(o2.getNumeroSerie());
+                    }
+                }
+            });
+            
 		    result.put("total", numeroFilas);
 		    result.put("pagina", page);
 		    result.put("registros", contador);

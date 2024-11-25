@@ -8,6 +8,53 @@
 		<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/tanqueGnl/mantenimientoTanqueEstacionarioGnl.js" charset="utf-8"></script>
 		<link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/bootstrap/bootstrap.min.css"  />
     </head>
+    
+<style>
+  /* Estilo para el ícono */
+  .info-icon {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+    color: #0000; /* Azul para el ícono */
+    font-size: 18px; /* Tamaño del ícono */
+  }
+
+  /* Tooltip oculto por defecto */
+  .info-icon .tooltip-text {
+    visibility: hidden;
+    width: 250px; /* Ancho del tooltip */
+    background-color: #333; /* Fondo negro */
+    color: #fff; /* Texto blanco */
+    text-align: center;
+    border-radius: 5px;
+    padding: 5px;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* Posición arriba del ícono */
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Flecha del tooltip */
+  .info-icon .tooltip-text::after {
+    content: '';
+    position: absolute;
+    top: 100%; /* Flecha en la parte inferior del tooltip */
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+  }
+
+  /* Mostrar el tooltip al pasar el mouse */
+  .info-icon:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
+</style>
     <body>
     	<form 
     		id="formMantTanqueEstacionarioGnl"
@@ -510,7 +557,12 @@
 			  <div class="row">
   			  	<div class="col-4">
 		  	 		<div class="form-group">
-				    	<label for="nroExpedienteIngreso">N	&#176; de expediente de ingreso</label>
+				    	<label for="nroExpedienteIngreso">N&#176; de expediente</label>
+				    	<span class="info-icon" id="icon-info">
+							    <i class="fa fa-info-circle" aria-hidden="true">i</i>
+							    <span class="tooltip-text">N&#176; Expediente del Certificado de Supervisi&oacute;n o Informe T&eacute;cnico Favorable de Fin de Construcci&oacute;n</span>
+							</span>                    
+							<br>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
@@ -567,5 +619,24 @@
 			  </div>			  
 			</div>
 		</form>
+		<script type="text/javascript">
+
+//obtener el codigo actividad
+const spanTexto = document.getElementById("spanTituloGeneral").innerText;
+const partes = spanTexto.split("-").map(parte => parte.trim());
+const resul = partes[3];
+
+const icon = document.getElementById('icon-info');
+const tooltip = icon.querySelector('.tooltip-text');
+
+
+	  if (resul =='102' || resul == '106' || resul =='107' || resul == '320' || resul =='190' || resul == '101' || resul =='613' || resul == '624' || resul == '651'  ) {
+    	   tooltip.innerHTML = 'N&#176; Expediente del Certificado de Supervisi&oacute;n o Informe T&eacute;cnico de Funcionamiento';
+       } else {
+    	   tooltip.innerHTML = 'N&#176; Expediente del Certificado de Supervisi&oacute;n o Informe T&eacute;cnico Favorable de Fin de Construcci&oacute;n';
+       }
+       
+
+   </script>
     </body>
 </html>

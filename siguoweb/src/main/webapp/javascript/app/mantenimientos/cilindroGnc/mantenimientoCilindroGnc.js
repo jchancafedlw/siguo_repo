@@ -12,7 +12,9 @@
  *
  */
 var cantidadAniosSumarFechaProximaReprueba = null;
-
+var cantidadAniosAntiguedad = 1;
+var fechaCertificacionFabri = null;
+var diferenciaAniosCertificacion = 0;
 var mantenimientoCilindroGnc = {
     tipoMaterial: function(codigo) {
         var data = {
@@ -32,7 +34,98 @@ var mantenimientoCilindroGnc = {
     validaGuardarMantenimiento: function(accion) {
         var validar = $('#formMantenimientoCilindroGnc').validateAllForm("#validaMsjMantenimientoCilindroGnc");
         var pregunta = "";
+        var q = false;
 
+        
+        var fechaActual = new Date();
+        if(fechaCertificacionFabri!=null){
+        	
+
+            var fechaCertificacionFabricacionDate = new Date(convertirFecha(fechaCertificacionFabri));
+            diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
+
+        	const select = document.getElementById('idTipoCilindro');
+        	const opcionSeleccionada = select.options[select.selectedIndex];
+        	const descripcion = opcionSeleccionada.text;
+        	
+        	if(descripcion == 'Tipo 1' && diferenciaAniosCertificacion>=5){
+        		if($.trim($('#fechaReprueba').val())==''){
+        			 $('#fechaReprueba').addClass("error");
+        			 q=true;
+        		}
+        		if($.trim($('#fechaProximaReprueba').val())==''){
+        			$('#fechaProximaReprueba').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#idTipoResultado').val())==''){
+        			$('#idTipoResultado').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#presionReprueba').val())==''){
+        			$('#presionReprueba').addClass("error");
+       			 q=true;
+        		}
+        	}
+        	
+        	if(descripcion == 'Tipo 2' && diferenciaAniosCertificacion>=4){
+        		if($.trim($('#fechaReprueba').val())==''){
+        			 $('#fechaReprueba').addClass("error");
+        			 q=true;
+        		}
+        		if($.trim($('#fechaProximaReprueba').val())==''){
+        			$('#fechaProximaReprueba').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#idTipoResultado').val())==''){
+        			$('#idTipoResultado').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#presionReprueba').val())==''){
+        			$('#presionReprueba').addClass("error");
+       			 q=true;
+        		}
+        	}
+        	if(descripcion == 'Tipo 4' && diferenciaAniosCertificacion>=4){
+        		if($.trim($('#fechaReprueba').val())==''){
+        			 $('#fechaReprueba').addClass("error");
+        			 q=true;
+        		}
+        		if($.trim($('#fechaProximaReprueba').val())==''){
+        			$('#fechaProximaReprueba').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#idTipoResultado').val())==''){
+        			$('#idTipoResultado').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#presionReprueba').val())==''){
+        			$('#presionReprueba').addClass("error");
+       			 q=true;
+        		}
+        	}
+        	if(descripcion == 'Tipo 3'  && diferenciaAniosCertificacion>=4){
+        		if($.trim($('#fechaReprueba').val())==''){
+        			 $('#fechaReprueba').addClass("error");
+        			 q=true;
+        		}
+        		if($.trim($('#fechaProximaReprueba').val())==''){
+        			$('#fechaProximaReprueba').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#idTipoResultado').val())==''){
+        			$('#idTipoResultado').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#presionReprueba').val())==''){
+        			$('#presionReprueba').addClass("error");
+       			 q=true;
+        		}
+        	}
+        	
+        	if (q) return;
+        }
+        
+        
         switch (accion) {
             case constant.accion.insertar:
                 pregunta = constant.preguntaConfirmacion.save;
@@ -109,26 +202,118 @@ var mantenimientoCilindroGnc = {
             error:errorAjax
         });
     },
-    establecerFechaProximaReprueba: function(fechaReprueba, fechaCertificacionFabricacion){
-    	if(fechaReprueba == '' || fechaReprueba == null){
-    		fechaReprueba = $("#fechaReprueba").val();
-    	}
+    
+	establecerFechaProximaReprueba: function(fechaCertificacionFabricacion ,fechaReprueba){
+		var fechaActual = new Date();
+		
+		const select = document.getElementById('idTipoCilindro');
+		const opcionSeleccionada = select.options[select.selectedIndex];
+		const descripcion = opcionSeleccionada.text;
+    
     	if(fechaCertificacionFabricacion == '' || fechaCertificacionFabricacion == null){
+    		fechaReprueba = $("#fechaReprueba").val();
+    		cantidadAniosAntiguedad = 1;
+
+    	}
+    	
+    	if(fechaReprueba == '' || fechaReprueba == null){
     		fechaCertificacionFabricacion = $("#fechaCertificacionFabricacion").val();
+            var fechaCertificacionFabricacionDate = new Date(convertirFecha(fechaCertificacionFabricacion));
+            
+            if (isNaN(fechaCertificacionFabricacionDate.getTime())) {
+                console.log("Fecha de certificación de fabricación no válida");
+                return;
+            }
+            
+	  	 	if (descripcion == 'Tipo 1') {
+		  	 	
+	  	 		var	diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
+	 	 		
+	         
+			         if (diferenciaAniosCertificacion >= 5) {
+			            cantidadAniosAntiguedad = 0;
+			         } else {
+			         	cantidadAniosAntiguedad = 1;
+			         }
+	  	 	} else if (descripcion == 'Tipo 2' || descripcion == 'Tipo 3' || descripcion == 'Tipo 4') {
+			 		diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
+
+			         if (diferenciaAniosCertificacion >= 4) {
+			            cantidadAniosAntiguedad = 0;
+			         } else {
+			         	cantidadAniosAntiguedad = 1;
+			         }
+	  	 	}
+
+    	}
+
+    	if (descripcion == 'Tipo 1') {
+    		cantidadAniosSumarFechaProximaReprueba = 5; 
+    	} else if (descripcion == 'Tipo 2' || descripcion == 'Tipo 3' || descripcion == 'Tipo 4') {
+    		cantidadAniosSumarFechaProximaReprueba = 4; 
     	}
     	if(cantidadAniosSumarFechaProximaReprueba != null && cantidadAniosSumarFechaProximaReprueba != ''){
     		var fechaProximaReprueba = null;
     		if(fechaReprueba != '' && fechaReprueba != null){
     			fechaProximaReprueba =  fechaReprueba.substring(0, 6) + (new Number(fechaReprueba.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+        		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+
     		}else if(fechaCertificacionFabricacion != '' && fechaCertificacionFabricacion != null){
+    			if(cantidadAniosAntiguedad == 1){
     			fechaProximaReprueba =  fechaCertificacionFabricacion.substring(0, 6) + (new Number(fechaCertificacionFabricacion.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+        		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+    			}else{
+    			$("#fechaProximaReprueba").val('');	
+    			}
     		}
-    		$("#fechaProximaReprueba").val(fechaProximaReprueba);
     	}else{
     		mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
     	}
     }
 }
+
+//reglas de fecha reprueba prox
+$('#fechaCertificacionFabricacion').change(function() {
+	 	
+	fechaCertificacionFabricacion = ($(this).val());
+ 	fechaCertificacionFabri = ($(this).val());
+
+	if($.trim($('#idModulo').val())==''){
+		alert("Debe seleccionar un módulo");
+		$('#fechaCertificacionFabricacion').val('');
+		return;
+	}
+	if(cantidadAniosAntiguedad == 1){
+		mantenimientoCilindroGnc.establecerFechaProximaReprueba(fechaCertificacionFabricacion,null);
+	}
+});
+$('#fechaReprueba').change(function() {
+	
+	fechaReprueba = ($(this).val());
+	
+	if($.trim($('#idModulo').val())==''){
+		alert("Debe seleccionar un módulo");
+		$('#fechaReprueba').val('');
+		return;
+	}
+	if(cantidadAniosAntiguedad == 0){
+		mantenimientoCilindroGnc.establecerFechaProximaReprueba(null,fechaReprueba);
+	}
+	
+});
+
+function calcularDiferenciaAnios(fechaInicio, fechaFin) {
+    var diferenciaAnios = fechaFin.getFullYear() - fechaInicio.getFullYear();
+    
+    if (
+        fechaFin.getMonth() < fechaInicio.getMonth() || 
+        (fechaFin.getMonth() == fechaInicio.getMonth() && fechaFin.getDate() < fechaInicio.getDate())
+    ) {
+        diferenciaAnios--;
+    }
+    return diferenciaAnios;
+}
+
 $(function(){
     $('#btnGuardarMantenimiento').click(function(){
         mantenimientoCilindroGnc.validaGuardarMantenimiento(constant.accion.insertar);
@@ -217,3 +402,7 @@ $(function(){
     twoDigits();
     confirmer.start();
 });
+function convertirFecha(fecha) {
+    var partes = fecha.split('/'); 
+    return partes[2] + '-' + partes[1] + '-' + partes[0]; 
+}

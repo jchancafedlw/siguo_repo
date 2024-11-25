@@ -13,6 +13,8 @@
  */
 
 var cantidadAniosSumarFechaProximaReprueba = null;
+var cantidadAniosAntiguedad = 1;
+var fechaCertificacionFabri = null;
 
 var mantenimientoCilindroGnv = {
     tipoMaterial: function(codigo) {
@@ -33,38 +35,41 @@ var mantenimientoCilindroGnv = {
     validaGuardarMantenimiento: function(accion) {
         var validar = $('#formMantenimientoCilindroGnv').validateAllForm("#validaMsjMantenimientoCilindroGnv");
         var pregunta = "";
+        var q = false;
         
-        
-        const fechaInstalacion = document.getElementById('fechaInstalacion').value;
-        const fechaCertificacionFabricacion = document.getElementById('fechaCertificacionFabricacion').value;
-        const fechaReprueba = document.getElementById('fechaReprueba').value;
-        const fechaProximaReprueba = document.getElementById('fechaProximaReprueba').value;
+        var fechaActual = new Date();
+        if(fechaCertificacionFabri!=null){
+        	
 
-        if (!validarFecha(fechaInstalacion)||fechaInstalacion == null) {
-            alert('Por favor, ingrese una Fecha de Instalación válida en el formato dd/MM/yyyy.');
-            return; 
+            var fechaCertificacionFabricacionDate = new Date(convertirFecha(fechaCertificacionFabri));
+            var diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
+
+        	const select = document.getElementById('idTipoCilindro');
+        	const opcionSeleccionada = select.options[select.selectedIndex];
+        	const descripcion = opcionSeleccionada.text;
+        	if(descripcion == 'Tipo 1' && diferenciaAniosCertificacion>=5){
+        		if($.trim($('#fechaReprueba').val())==''){
+        			 $('#fechaReprueba').addClass("error");
+        			 q=true;
+        		}
+        		if($.trim($('#fechaProximaReprueba').val())==''){
+        			$('#fechaProximaReprueba').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#idTipoResultado').val())==''){
+        			$('#idTipoResultado').addClass("error");
+       			 q=true;
+        		}
+        		if($.trim($('#presionReprueba').val())==''){
+        			$('#presionReprueba').addClass("error");
+       			 q=true;
+        		}
+        	}
+        	
+        	if (q) return;
         }
         
-        if (!validarFecha(fechaCertificacionFabricacion)||fechaCertificacionFabricacion == null) {
-            alert('Por favor, ingrese una Fecha de certificación de fabricación válida en el formato dd/MM/yyyy.');
-            return; 
-        }
-        
-        if(fechaReprueba !=''){
-        	 if (!validarFecha(fechaReprueba)) {
-                 alert('Por favor, ingrese una Fecha de proxima reprueba válida en el formato dd/MM/yyyy.');
-                 return; 
-             }
-        }
-       
-        if(fechaInstalacion != ''){
-	        if (!validarFecha(fechaProximaReprueba)) {
-	            alert('Por favor, ingrese una Fecha de reprueba válida en el formato dd/MM/yyyy.');
-	            return; 
-	        }
-        }
-        
-        
+
         switch (accion) {
             case constant.accion.insertar:
                 pregunta = constant.preguntaConfirmacion.save;
@@ -73,6 +78,7 @@ var mantenimientoCilindroGnv = {
                 pregunta = constant.preguntaConfirmacion.edit;
                 break;
         }
+        
         if (validar) {
             confirmer.open(pregunta,"mantenimientoCilindroGnv.guardarMantenimiento('"+accion+"')");
         }
@@ -140,26 +146,110 @@ var mantenimientoCilindroGnv = {
             error:errorAjax
         });
     },
-    establecerFechaProximaReprueba: function(fechaReprueba, fechaCertificacionFabricacion){
-    	if(fechaReprueba == '' || fechaReprueba == null){
-    		fechaReprueba = $("#fechaReprueba").val();
-    	}
+    establecerFechaProximaReprueba: function(fechaCertificacionFabricacion, fechaReprueba){
+    	
+        var fechaActual = new Date();
+
+        
     	if(fechaCertificacionFabricacion == '' || fechaCertificacionFabricacion == null){
-    		fechaCertificacionFabricacion = $("#fechaCertificacionFabricacion").val();
+    		fechaReprueba = $("#fechaReprueba").val();
+    		cantidadAniosAntiguedad = 1;
+
     	}
+    	
+    	if(fechaReprueba == '' || fechaReprueba == null){
+    		fechaCertificacionFabricacion = $("#fechaCertificacionFabricacion").val();
+            var fechaCertificacionFabricacionDate = new Date(convertirFecha(fechaCertificacionFabricacion));
+            
+            if (isNaN(fechaCertificacionFabricacionDate.getTime())) {
+                console.log("Fecha de certificación de fabricación no válida");
+                return;
+            }
+            var diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
+            if (diferenciaAniosCertificacion >= 5) {
+               cantidadAniosAntiguedad = 0;
+            } else {
+            	cantidadAniosAntiguedad = 1;
+            }
+
+    	}
+    	
+    	const select = document.getElementById('idTipoCilindro');
+    	const opcionSeleccionada = select.options[select.selectedIndex];
+    	const descripcion = opcionSeleccionada.text;
+
+    	if (descripcion == 'Tipo 1') {
+    		cantidadAniosSumarFechaProximaReprueba  = 5; 
+    	} else if (descripcion == 'Tipo 2' || descripcion == 'Tipo 3' || descripcion == 'Tipo 4') {
+    		cantidadAniosSumarFechaProximaReprueba  = 4; 
+    	}
+   
+    	
+    	
     	if(cantidadAniosSumarFechaProximaReprueba != null && cantidadAniosSumarFechaProximaReprueba != ''){
     		var fechaProximaReprueba = null;
     		if(fechaReprueba != '' && fechaReprueba != null){
+    			console.log('entro');
     			fechaProximaReprueba =  fechaReprueba.substring(0, 6) + (new Number(fechaReprueba.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+        		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+
     		}else if(fechaCertificacionFabricacion != '' && fechaCertificacionFabricacion != null){
+    			if(cantidadAniosAntiguedad == 1){
     			fechaProximaReprueba =  fechaCertificacionFabricacion.substring(0, 6) + (new Number(fechaCertificacionFabricacion.substring(6, 10)) + new Number(cantidadAniosSumarFechaProximaReprueba));
+        		$("#fechaProximaReprueba").val(fechaProximaReprueba);
+    			}else{
+    			$("#fechaProximaReprueba").val('');	
+    			}
     		}
-    		$("#fechaProximaReprueba").val(fechaProximaReprueba);
     	}else{
     		mensajeGrowl("error", "No se pudo obtener la cantidad de años a sumar para establecer la fecha de próxima reprueba", "");
     	}
     }
 }
+
+//reglas de fecha reprueba prox
+$('#fechaCertificacionFabricacion').change(function() {
+	 	
+	fechaCertificacionFabricacion = ($(this).val());
+ 	fechaCertificacionFabri = ($(this).val());
+
+	if($.trim($('#idModulo').val())==''){
+		alert("Debe seleccionar un módulo");
+		$('#fechaCertificacionFabricacion').val('');
+		return;
+	}
+	if(cantidadAniosAntiguedad == 1){
+		mantenimientoCilindroGnv.establecerFechaProximaReprueba(fechaCertificacionFabricacion,null);
+	}
+});
+$('#fechaReprueba').change(function() {
+	
+	fechaReprueba = ($(this).val());
+	
+	if($.trim($('#idModulo').val())==''){
+		alert("Debe seleccionar un módulo");
+		$('#fechaReprueba').val('');
+		return;
+	}
+	console.log(cantidadAniosAntiguedad);
+	if(cantidadAniosAntiguedad == 0){
+		mantenimientoCilindroGnv.establecerFechaProximaReprueba(null,fechaReprueba);
+	}
+	
+});
+
+function calcularDiferenciaAnios(fechaInicio, fechaFin) {
+    var diferenciaAnios = fechaFin.getFullYear() - fechaInicio.getFullYear();
+    
+    if (
+        fechaFin.getMonth() < fechaInicio.getMonth() || 
+        (fechaFin.getMonth() == fechaInicio.getMonth() && fechaFin.getDate() < fechaInicio.getDate())
+    ) {
+        diferenciaAnios--;
+    }
+    return diferenciaAnios;
+}
+
 $(function(){
     $('#btnGuardarMantenimiento').click(function(){
         mantenimientoCilindroGnv.validaGuardarMantenimiento(constant.accion.insertar);
@@ -249,7 +339,8 @@ $(function(){
     confirmer.start();
 });
 
-function validarFecha(fecha) {
-    const regex = /^(0[1-9]|[12][0-9]|3[01])\/(0[1-9]|1[0-2])\/(\d{4})$/;
-    return regex.test(fecha);
+
+function convertirFecha(fecha) {
+    var partes = fecha.split('/'); 
+    return partes[2] + '-' + partes[1] + '-' + partes[0]; 
 }

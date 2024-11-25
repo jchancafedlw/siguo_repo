@@ -18,6 +18,8 @@ import java.math.BigInteger;
 import java.net.Inet4Address;
 import java.net.UnknownHostException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,7 +89,23 @@ public class AlmacenamientoCilindroGnvController {
 			cilindroGnvDtoPaginadoLst =
 					cilindroGnvDtoLst
 							.subList(indiceInicial, indiceFinal > cilindroGnvDtoLst.size() ? cilindroGnvDtoLst.size() : indiceFinal);
-
+			
+            // Ordenar la lista por el campo 'modulo' usando un Comparator
+            Collections.sort(cilindroGnvDtoPaginadoLst, new Comparator<CilindroGnvDTO>() {
+                @Override
+                public int compare(CilindroGnvDTO o1, CilindroGnvDTO o2) {
+                    // Primero comparamos por 'modulo'
+                    int moduloComparison = o1.getModuloFmt().compareTo(o2.getModuloFmt());
+                    
+                    // Si los valores de 'modulo' son iguales, comparamos por 'numeroSerie'
+                    if (moduloComparison != 0) {
+                        return moduloComparison;
+                    } else {
+                        return o1.getNumeroSerie().compareTo(o2.getNumeroSerie());
+                    }
+                }
+            });
+			
 			resultadoMap.put("total", numeroFilas);
 			resultadoMap.put("pagina", page);
 			resultadoMap.put("registros", contador);
@@ -145,6 +163,15 @@ public class AlmacenamientoCilindroGnvController {
 					cilindroGnvModuloDtoLst
 							.subList(indiceInicial, indiceFinal > cilindroGnvModuloDtoLst.size() ? cilindroGnvModuloDtoLst.size() : indiceFinal);
 
+            // Ordenar la lista por el campo 'modulo' usando un Comparator
+            Collections.sort(cilindroGnvModuloDtoPaginadoLst, new Comparator<CilindroGnvModuloDTO>() {
+                @Override
+                public int compare(CilindroGnvModuloDTO o1, CilindroGnvModuloDTO o2) {
+                    // Primero comparamos por 'modulo'
+                    return  o1.getNumeroFmt().compareTo(o2.getNumeroFmt());
+                }
+            });
+            
 			resultadoMap.put("total", numeroFilas);
 			resultadoMap.put("pagina", page);
 			resultadoMap.put("registros", contador);
@@ -216,6 +243,15 @@ public class AlmacenamientoCilindroGnvController {
 
 		List<CilindroGnvModuloDTO> cilindroGnvModuloLst =
 				cilindroGnvModuloService.getAll(cilindroGnvDto.getIdUnidadSupervisada().getIdUnidadSupervisada());
+        // Ordenar la lista por el campo 'modulo' usando un Comparator
+        Collections.sort(cilindroGnvModuloLst, new Comparator<CilindroGnvModuloDTO>() {
+            @Override
+            public int compare(CilindroGnvModuloDTO o1, CilindroGnvModuloDTO o2) {
+                // Primero comparamos por 'modulo'
+                return  o1.getNumeroFmt().compareTo(o2.getNumeroFmt());
+            }
+        });
+		
 		if (cilindroGnvModuloLst != null && cilindroGnvModuloLst.size() > 0)
 			model.addAttribute("cilindroGnvModuloLst", cilindroGnvModuloLst);
 

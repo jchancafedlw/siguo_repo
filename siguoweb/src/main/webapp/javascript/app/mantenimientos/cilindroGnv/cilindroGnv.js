@@ -18,20 +18,20 @@ var cilindroGnv = {
         $("link[href*='bootstrap.min.css']").remove();
 
         var colNames = [
-			"idCilindroGnv", "idModulo", "Nº de Módulo", "Nº de Cilindro", "Fecha de certificación de fabricación",
-			"Nº Serie", "Capacidad", "Estado"
+			"idCilindroGnv", "idModulo","Nº de Módulo", "Nº Serie", "Fecha de certificación de fabricación",
+			"Nº de Cilindro", "Capacidad", "Estado"
 		];
 		var colModel = [
 			{ name : "idCilindroGnv", width : 50, sortable : false, hidden: true, align : "center" },
 			{ name : "idModulo.idModulo", width : 50, sortable : false, hidden: true, align : "center" },
             { name : "moduloFmt", width : 120, sortable : false, hidden: false, align : "center" },
-			{ name : "numero", width : 70, sortable : false, hidden: false, align : "center" },
+			{ name : "numeroSerie", width : 70, sortable : false, hidden: false, align : "center" },
 			{ name : "fechaCertificacionFabricacion", width : 150, sortable : false, hidden: false, align : "center", formatter:'date', formatoptions:{srcformat:"Y-m-d",newformat:"d/m/Y"} },
-			{ name : "numeroSerie", width : 120, sortable : false, hidden: false, align : "center" },
+			{ name : "numero", width : 120, sortable : false, hidden: false, align : "center" },
 			{ name : "capacidadFmt", width : 80, sortable : false, hidden: false, align : "center" },
 			{ name : "idTipoEstado.descripcion", width : 120, sortable : false, hidden: false, align : "center" }
 		];
-		var url = baseURL + "pages/cilindroGnv/buscarCilindroGnv";
+		var url = baseURL + "pages/cilindroGnv/buscarCilindroGnv"; 
 		var postData = {
 			idUnidadSupervisada: $('#IdUnidadSupervisada').val()
 		};
