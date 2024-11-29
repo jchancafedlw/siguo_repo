@@ -228,6 +228,25 @@ public class AlmacenamientoTanquesController {
     	return map;
     }
     
+    
+    @RequestMapping(value = "/findMaestroByCodigo", method = RequestMethod.POST)
+    public @ResponseBody Map<String, Object> findAlmacenamientos(Long codigo, HttpSession sesion,HttpServletRequest request) {    		
+    	Map<String, Object> resultado = new HashMap<String, Object>();
+    		try {
+
+            	List<MaestroColumnaDTO> lstMaestro = maestroColumnaServiceNeg.findByIdMaestroColumna(codigo);
+
+    			
+    		resultado.put("lstMaestro",lstMaestro);
+
+    		} catch (Exception e) {
+    			log.error("Error en findMaestroByCodigo,",e);
+    		}
+    		return resultado;
+    	}
+    
+    
+    
     @RequestMapping(value = "/guardarAlmacenamiento", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarAlmacenamiento(
     		String accion, AlmacenamientoDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){

@@ -32,7 +32,6 @@ $(function() {
 
 //
 $('#idProductoExistenteMC').change(function() {
-	alert('change');
 	cargarComponenteAlmacenamiento(this.value);
 });
 

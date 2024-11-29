@@ -11,6 +11,25 @@
 * ---------------------------------------------------------------------------------------------------              
 *
 */
+var resultado = "";
+var fechaProximaPrueba;
+var anioHermeticidad;
+var mesFabricacion;
+var meses = {
+	    "ENERO": 1,
+	    "FEBRERO": 2,
+	    "MARZO": 3,
+	    "ABRIL": 4,
+	    "MAYO": 5,
+	    "JUNIO": 6,
+	    "JULIO": 7,
+	    "AGOSTO": 8,
+	    "SEPTIEMBRE": 9,
+	    "OCTUBRE": 10,
+	    "NOVIEMBRE": 11,
+	    "DICIEMBRE": 12
+	};
+
 
 var mantenimientoAlmacenamiento ={
 		procesarGridAlmacenamiento: function(nombreGrid){
@@ -184,6 +203,9 @@ var mantenimientoAlmacenamiento ={
 			var fechaInstalacionFormatted = $.datepicker.formatDate("dd/mm/yy", fechaInstalacionParse);
 		}
 		
+        anioHermeticidad = row.anioFabricacion;
+        mesFabricacion = row['idMesFabricacion.descripcion'];
+        
 		// BITMINDS - Fin
         $.ajax({
             url:baseURL + "pages/almacenamiento/abrirMantenimientoAlmacenamiento",
@@ -257,6 +279,7 @@ var mantenimientoAlmacenamiento ={
                 }else if(accion=='modificar'){
                 	$('#divNroTanque').show();
                 	$('#botonGuardarAlmacenamiento input').attr('style', 'display:none');
+                	
                 }else if(accion=='consultar'){
                 	mantenimientoAlmacenamiento.procesarGridConsultaProductosAlmacenamiento('ProductoAlmacenamiento',row.idAlmacenamiento,null,null);
                 	$('#formularioAlmacenamiento input, #formularioAlmacenamiento select').attr('disabled', true);
@@ -590,9 +613,91 @@ var mantenimientoCompartimiento ={
 	
 	abrirMantenimientoCompartimiento: function(accion, rowid, idGrid){
 		var row=$('#'+idGrid).jqGrid("getRowData",rowid);
+
 		var idAlmacenamiento;
 		var capacidadCompartimiento;
 		var capacidadTotal;
+		
+		var tipo = consultarCodigo(row.idPared);
+		tipo = resultado;
+		
+		var material = consultarCodigo(row.idMaterial);
+		material = resultado;
+		
+    	const mesHermeticidad = row['idMesFabricacion.descripcion'];
+    	
+        const fechaInstalacion = new Date(row.anioFabricacion, meses[mesHermeticidad]);
+        const actual = new Date();
+
+        const edadTanque = actual.getFullYear() - fechaInstalacion.getFullYear(); 
+        const mesActual = actual.getMonth();
+        const mesInstalacionFecha = fechaInstalacion.getMonth();
+        
+        if (mesActual < mesInstalacionFecha) {
+            edadTanque--;
+        }
+     // Calcular la edad en años
+        let proximaPrueba = null;
+
+        // Verificando las condiciones del tanque
+
+        // Si el tanque es de fibra de vidrio
+        if (material === "Fibra de Vídrio") {
+            if (edadTanque <= 20) {
+                proximaPrueba = 10;
+            } else {
+                proximaPrueba = 5;
+            }
+        }
+        // Si el tanque es metálico y tiene pared doble
+        else if (material === "Metálico" &&
+        		tipo === "Pared Doble") {
+            if (edadTanque <= 20) {
+                proximaPrueba = 10;
+            } else {
+                proximaPrueba = 5;
+            }
+        }
+        // Si el tanque es metálico sin pared doble
+        else if (material === "Metálico") {
+            // Si tiene protección catódica
+            if (row.proteccionCatodica === 1) {
+                if (edadTanque <= 14) {
+                    proximaPrueba = 7;
+                } else if (edadTanque > 14 && edadTanque <= 24) {
+                    proximaPrueba = 5;
+                } else {
+                    proximaPrueba = 3;
+                }
+            }
+            // Si tiene revestimiento asfáltico
+            else if (row.proteccionPintura === 1) {
+                if (edadTanque <= 15) {
+                    proximaPrueba = 5;
+                } else if (edadTanque > 15 && edadTanque <= 24) {
+                    proximaPrueba = 5;
+                } else if (edadTanque > 24 && edadTanque <= 30) {
+                    proximaPrueba = 3;
+                } else {
+                    proximaPrueba = 1;
+                }
+            }
+            // Si tiene protección de revestimiento
+            else if (row.proteccionRevestimiento === 1) {
+                if (edadTanque <= 14) {
+                    proximaPrueba = 7;
+                } else if (edadTanque > 14 && edadTanque <= 24) {
+                    proximaPrueba = 5;
+                } else {
+                    proximaPrueba = 3;
+                }
+            }
+        }
+        
+        fechaProximaPrueba = new Date(actual); 
+        fechaProximaPrueba.setFullYear(actual.getFullYear() + proximaPrueba);
+
+        
 		switch (accion){
 	        case 'insertar' :
 	            title="Agregar Compartimiento";break;
@@ -639,16 +744,38 @@ var mantenimientoCompartimiento ={
                         $(this).empty();
                     }
                 });
-                
+
                 if(accion=='insertar'){
                 	mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',row['idAlmacenamiento'],accion);
                 	$('#botonEditarCompartimiento input').attr('style', 'display:none');
                 	$('#divLblNroCompartimiento').hide();
                 	$('#divNroCompartimiento').hide();
+                    
+
+                   
+                	let mesLimiteNum = 1;  
+                    let mesFabricacionNum = meses[mesHermeticidad]; 
+
+                    
+                	 $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', false);
+                	 
+                	if (row.anioFabricacion >= 2022)
+                		{
+                			if (mesFabricacionNum > mesLimiteNum) {
+                	    $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', true);
+                        let fechaFormateada = formatDateToDDMMYYYY(fechaProximaPrueba);
+                        
+                        $("#idProximaPruebaHermeticidadCompartimiento").val(fechaFormateada);
+                	}
+                	}
+                	
+                	
                 }else if(accion=='modificar'){
                 	$('#botonGuardarCompartimiento input').attr('style', 'display:none');
                 	$('#divLblNroCompartimiento').show();
                 	$('#divNroCompartimiento').show();
+
+                	
                 }
                 
             },
@@ -717,6 +844,15 @@ var mantenimientoCompartimiento ={
                 	$('#xbotonGuardarCompartimiento input').attr('style', 'display:none');
                 	if($('#idUMCompartimientoHabilita').val()=='1'){
                 		$('#idUMCompartimiento').attr('disabled', true);
+                	}
+                	
+                    let mesFabricacionNum = meses[mesFabricacion]; 
+                	let mesLimiteNum = 1;  
+                	 $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', false);
+                	 
+                	if ((anioHermeticidad === 2022 && mesFabricacionNum > mesLimiteNum)) {
+                	    $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', true);
+                        
                 	}
                 }
                 
@@ -1362,4 +1498,32 @@ function nvl(value1, value2){
 
 function optionVacia(defaultText){
 	return '<option selected value="">' + defaultText + '</option>';
+}
+
+function consultarCodigo(codigoMaestro) {
+    var data = {
+        codigo: codigoMaestro
+    };
+    $.ajax({
+        url: baseURL + "pages/almacenamiento/findMaestroByCodigo",
+        type: 'post',
+        async: false,
+        data: data,
+        success:function(data){
+             resultado = (data['lstMaestro'][0].descripcion);
+        },
+        error:errorAjax
+    })
+}
+
+function formatDateToDDMMYYYY(date) {
+    let day = date.getDate();        // Obtener el día
+    let month = date.getMonth() + 1; // Obtener el mes (los meses comienzan desde 0)
+    let year = date.getFullYear();   // Obtener el año
+
+    // Asegurar que el día y el mes tengan 2 dígitos
+    day = (day < 10) ? '0' + day : day;
+    month = (month < 10) ? '0' + month : month;
+
+    return day + '/' + month + '/' + year;
 }

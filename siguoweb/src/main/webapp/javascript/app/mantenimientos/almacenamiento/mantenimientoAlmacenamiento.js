@@ -123,6 +123,20 @@ function validaGuardarAlmacenamiento(accion){
 	validarFechaFabricacion.html("");
 	var fechaFabricacion=$('#idAnioFabricacionAlmacenamiento').val();
 	
+ 
+    var isChecked = $('#idProteccionPinturaAlmacenamiento').prop('checked') || 
+                    $('#idProteccionCatodicaAlmacenamiento').prop('checked') || 
+                    $('#idRevestimientoAlmacenamiento').prop('checked');
+
+    
+    if (!isChecked) {
+        $('#proteccionGroup').addClass('error');  
+        return;
+    } else {
+        $('#proteccionGroup').removeClass('error');  
+
+    }
+    
 	var pregunta;
 	
     if(accion=='modificar'){

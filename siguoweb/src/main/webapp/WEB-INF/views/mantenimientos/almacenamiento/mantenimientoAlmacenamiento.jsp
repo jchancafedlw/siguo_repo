@@ -47,11 +47,19 @@
                 	<div class="filaForm" style="margin-bottom:10px;">
 	                    <div class="d-block" id="divNroTanque">
 	                    	<label>Tanque N°:</label>
-	                    	<input type="text" id="idNumeroTanqueAlmacenamiento" name="idNumeroTanqueAlmacenamiento" class="ipt-tnq-small margin-right" value="${almacenamiento.numero}" disabled/>
+	                    	<input type="text" id="idNumeroTanqueAlmacenamiento" 
+	                    	name="idNumeroTanqueAlmacenamiento" 
+	                    	class="ipt-tnq-small margin-right" 
+	                    	value="${almacenamiento.numero}" 
+	                    	disabled/>
 	                    </div>
 	                    <div class="d-block">
 	                    	<label>N° Serie: (*)</label>
-	                    	<input type="text" id="idNumeroSerieAlmacenamiento" name="idNumeroSerieAlmacenamiento" maxlength=30 class="ipt-tnq-small margin-right" value="${almacenamiento.numeroSerie}" validate="[O]"/>
+	                    	<input type="text" id="idNumeroSerieAlmacenamiento" 
+	                    	name="idNumeroSerieAlmacenamiento" 
+	                    	maxlength=30 class="ipt-tnq-small margin-right" 
+	                    	value="${almacenamiento.numeroSerie}" 
+	                    	validate="[O]"/>
 	                    </div>
 	                    <div class="d-block">
 	                    	<label>Fecha de Instalaci&oacute;n:</label>
@@ -61,13 +69,14 @@
 	                    		name="idFechaInstalacionAlmacenamiento" 
 	                    		maxlength=30 
 	                    		class="ipt-tnq-small" 	               
-	                    		value="<fmtj:formatDate pattern="dd/MM/yyyy" value="${almacenamiento.fechaInstalacion}" />"/>
+	                    		value="<fmtj:formatDate pattern="dd/MM/yyyy" 
+	                    		value="${almacenamiento.fechaInstalacion}" />"/>
 	                    </div>
                     </div>
 			        <div class="filaForm" style="margin-bottom:10px;">
 			        	<div class="d-block">
-			        		<label>Mes Fabricaci&oacute;n:</label>
-    		                <select id="idMesFabricacion" name="idMesFabricacion" class="slct-medium margin-right">
+			        		<label>Mes Fabricaci&oacute;n: (*)</label>
+    		                <select id="idMesFabricacion" name="idMesFabricacion" class="slct-medium margin-right" validate="[O]">
 	                            <option value="">--Seleccione--</option>
 	                            <c:forEach items="${listadoMesesFabricacion}" var="mf">
 	                                <option value='${mf.idMaestroColumna}' <c:if test="${almacenamiento.idMesFabricacion.idMaestroColumna==mf.idMaestroColumna}">selected</c:if>>${mf.descripcion}</option>
@@ -75,8 +84,13 @@
                         	</select>
 			        	</div>
     				    <div class="d-block">
-    				    	<label>Año Fabricaci&oacute;n:</label>
-    				    	<input type="text" id="idAnioFabricacionAlmacenamiento" name="idAnioFabricacionAlmacenamiento" maxlength=4 class="ipt-tnq-small" value="${almacenamiento.anioFabricacion}" />
+    				    	<label>Año Fabricaci&oacute;n: (*)</label>
+    				    	<input type="text" 
+    				    	id="idAnioFabricacionAlmacenamiento" 
+    				    	name="idAnioFabricacionAlmacenamiento" 
+    				    	maxlength=4 class="ipt-tnq-small" 
+    				    	value="${almacenamiento.anioFabricacion}"
+    				    	validate="[O]" />
 			        	</div>                      
                     </div> 
 	                <div class="filaForm" style="margin-bottom:10px;">
@@ -88,7 +102,10 @@
 	                <div class="filaForm" style="margin-bottom:10px; display: flex !important; ">
         			  	<div class="d-block" style="">
 			        		<label>Tipo de Tanque: (*)</label>
-    		                <select id="idTipoTanqueAlmacenamiento" name="idTipoTanqueAlmacenamiento" class="slct-medium margin-right" validate="[O]">
+    		                <select id="idTipoTanqueAlmacenamiento" 
+    		                name="idTipoTanqueAlmacenamiento" 
+    		                class="slct-medium margin-right" 
+    		                validate="[O]">
 	                            <option value="">--Seleccione--</option>
                       	        <c:forEach items="${listadoTipoTanqueCL}" var="mt">
 	                                <option value='${mt.idMaestroColumna}'  <c:if test="${(almacenamiento.idTipoTanque == mt.idMaestroColumna)}">selected</c:if>>${mt.descripcion}</option>
@@ -232,8 +249,11 @@
 	                </div>
 	                <div class="filaForm" style="margin-bottom:10px;">
 	                	<div class="d-block">
-         				   	<label>Material:</label>
-    		                <select id="idMaterialAlmacenamiento" name="idMaterialAlmacenamiento" class="slct-medium margin-right">
+         				   	<label>Material: (*)</label>
+    		                <select id="idMaterialAlmacenamiento" 
+    		                name="idMaterialAlmacenamiento" 
+    		                class="slct-medium margin-right"
+    		                validate="[O]">
 	                            <option value="">--Seleccione--</option>
 	                           	<c:forEach items="${listadoTipoMaterial}" var="tm">
 	                                <option value='${tm.idMaestroColumna}' <c:if test="${(almacenamiento.idMaterial == tm.idMaestroColumna)}">selected</c:if>>${tm.descripcion}</option>
@@ -252,8 +272,10 @@
                         	</select>
 			        	</div>
      		            <div class="d-block">
-         				   	<label>Pared:</label>
-    		                <select id="idParedAlmacenamiento" name="idParedAlmacenamiento" class="slct-medium">
+         				   	<label>Pared: (*)</label>
+    		                <select id="idParedAlmacenamiento" name="idParedAlmacenamiento" 
+    		                class="slct-medium"
+    		                validate="[O]">
 	                           	<option value="">--Seleccione--</option>
                       	        <c:forEach items="${listadoTipoPared}" var="tp">
 	                                <option value='${tp.idMaestroColumna}'  <c:if test="${(almacenamiento.idPared == tp.idMaestroColumna)}">selected</c:if>>${tp.descripcion}</option>
@@ -273,7 +295,7 @@
 				                        	</select>
 			               	</div>
 			               	<div class="d-block">
-						                   <label class="lbl-tit">Tubería Enterrada: </label>
+						                   <label class="lbl-tit">Tubería Enterrada: (*)</label>
 						                    <br>
 										   <select id=tuberiaEnterrada name="tuberiaEnterrada" class="slct-medium margin-right" validate="[O]">
 						                           <option value="">--SELECCIONE--</option>
@@ -287,8 +309,8 @@
 	               			</div>
                			</div>	
                			<div class="d-block">
-               				<label>Sistemas de Protección:</label>
-               				<div class="outline">
+               				<label>Sistemas de Protección: (*)</label>
+               				<div class="outline" id="proteccionGroup">
 	               				<div class="form-check">
 	               					<label class="form-check-label">
 	               						<input 
@@ -387,4 +409,11 @@
 				<div id="divContextMenuProductoAlmacenamiento"></div>
 			</c:if>
     </body>
+<style>
+.error {
+    border: 2px solid red;
+    padding: 10px;
+    border-radius: 5px;
+}
+</style>    
 </html>

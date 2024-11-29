@@ -228,8 +228,6 @@ var mantenimientoCilindroGnc = {
 	  	 	if (descripcion == 'Tipo 1') {
 		  	 	
 	  	 		var	diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
-	 	 		
-	         
 			         if (diferenciaAniosCertificacion >= 5) {
 			            cantidadAniosAntiguedad = 0;
 			         } else {
@@ -237,7 +235,6 @@ var mantenimientoCilindroGnc = {
 			         }
 	  	 	} else if (descripcion == 'Tipo 2' || descripcion == 'Tipo 3' || descripcion == 'Tipo 4') {
 			 		diferenciaAniosCertificacion = calcularDiferenciaAnios(fechaCertificacionFabricacionDate, fechaActual);
-
 			         if (diferenciaAniosCertificacion >= 4) {
 			            cantidadAniosAntiguedad = 0;
 			         } else {

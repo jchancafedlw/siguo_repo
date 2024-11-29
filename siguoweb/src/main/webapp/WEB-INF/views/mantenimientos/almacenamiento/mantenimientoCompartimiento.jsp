@@ -96,7 +96,7 @@
                 </div>
                 <c:if test="${visualizarFechaHermeticidad=='S'}">
 	                <div class="filaForm">
-	                    <div style="width:140px;"><label >Proxima prueba de hermeticidad(*):</label></div>
+	                    <div style="width:140px;"><label >Pr&oacute;xima prueba de hermeticidad(*):</label></div>
 	                    <div>
 	                    	<input type="text" id="idProximaPruebaHermeticidadCompartimiento" name="idProximaPruebaHermeticidadCompartimiento" class="ipt-tnq-small margin-right" maxlength=30 validate="[O]" value='<fmtj:formatDate pattern="dd/MM/yyyy" value="${compartimiento.fechaProxPruebHermeticidad}" />' />
 	                    </div>
