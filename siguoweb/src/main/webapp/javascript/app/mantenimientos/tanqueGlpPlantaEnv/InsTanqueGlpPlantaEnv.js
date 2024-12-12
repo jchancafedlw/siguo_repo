@@ -236,7 +236,7 @@ jQuery.extend($.fn.fmatter, {
 		} else {
 			if (sel == "F") {
 				tex = 'FINALIZADO ';
-				return tex + "<img src=\"" + baseURL + "/../images/info2.png\" class='InformeES' id='" + rowdata.idSolicitudPruebaReprueba + "%" + rowdata.estado + "'style=\"cursor: pointer; width: 16px;\" title=\"Informe de Estado\"/>";;
+				return tex + "<img src=\"" + baseURL + "/../images/info2.png\" class='InformeES' id='" + rowdata.idSolicitudPruebaReprueba + "%" + rowdata.estado + "'style=\"cursor: pointer; width: 16px;\" title=\"Informe de Estado\"/>";
 			}
 
 		}

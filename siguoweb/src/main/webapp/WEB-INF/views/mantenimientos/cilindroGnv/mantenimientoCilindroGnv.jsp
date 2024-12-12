@@ -378,6 +378,7 @@
 				    		<label for="nroExpedienteIngreso">N&#176; de expediente</label>
 					    		<span class="info-icon">
 									  <i class="fa fa-info-circle" aria-hidden="true">i</i>
+									  <img src="/siguoweb//../images/info2.png" class="InformeES" style="cursor: pointer; width: 16px;"/>
 									  <span class="tooltip-text">N&#176; Expediente del Certificado de Supervisi&oacute;n o Informe T&eacute;cnico Favorable de Fin de Construcci&oacute;n</span>
 								</span>		                    
 							<br>
