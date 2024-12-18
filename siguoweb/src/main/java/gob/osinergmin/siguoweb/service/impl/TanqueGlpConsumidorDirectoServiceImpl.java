@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.service.impl;
 
 import static gob.osinergmin.siguoweb.util.UtilComunes.isEmptyCollection;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.service.business.TanqueGlpConsumidorDirConfigBusiness;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.domain.PghDocumentoAdjunto;
 import gob.osinergmin.siguoweb.domain.PghTanqueAccesorio;
@@ -381,9 +382,11 @@ public class TanqueGlpConsumidorDirectoServiceImpl implements TanqueGlpConsumido
 				accesorio.setAccesorio(getDescripcionMaestroColumna(accesorio.getIdAccesorio()));
 				accesorio.setMesFabricacion(getDescripcionMaestroColumna(accesorio.getIdMesFabricacion()));
 				accesorio.setTanqueEquipamiento(equipamiento);
-				if( !TanqueGlpPlantaEnvConfigBusiness.hasCombinacion(equipamiento.getCodigoEquipamiento()) ){
-					accesorio.setAccesorio(null);
-				}
+				accesorio.getTanqueEquipamiento().setEquipamiento(findByCodigo(TanqueGlpConsumidorDirConfigBusiness.getCodigoPadreEquipamiento(maestroEquipamiento.getCodigo())).getDescripcion());
+
+//				if( !TanqueGlpPlantaEnvConfigBusiness.hasCombinacion(equipamiento.getCodigoEquipamiento()) ){
+//					accesorio.setAccesorio(null);
+//				}
 				
 				DocumentoAdjuntoDTO documentoAdjuntoDTO = accesorio.getDocumentoAdjunto();
 				if( documentoAdjuntoDTO != null && documentoAdjuntoDTO.getIdDocumentoAdjunto() != null ){
@@ -399,6 +402,17 @@ public class TanqueGlpConsumidorDirectoServiceImpl implements TanqueGlpConsumido
 		return result;
 	}
 	
+	public MdiMaestroColumna findByCodigo(String codigo) {
+		try {
+			MdiMaestroColumna maestroEquipamiento = crudService.getEm()
+					.createQuery("SELECT mc FROM MdiMaestroColumna mc WHERE mc.codigo = :codigo", MdiMaestroColumna.class)
+					.setParameter("codigo", codigo)
+					.getSingleResult();
+			return maestroEquipamiento;
+		} catch (Exception e) {
+			return null; // Manejo del caso donde no hay resultados
+		}
+	}
 	@Override
 	@Transactional(readOnly = true)
 	public DocumentoAdjuntoDTO obtenerDocumentoAdjuntoById(Long idDocumentoAdjunto) {

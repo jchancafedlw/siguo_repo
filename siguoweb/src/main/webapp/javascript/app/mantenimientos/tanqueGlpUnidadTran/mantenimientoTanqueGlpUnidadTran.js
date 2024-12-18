@@ -134,11 +134,14 @@ var mantTanqueGlpUnidadTran = {
  	   	var mesFabricacion = $form.find("#idMesFabricacion").val();
  	   var diametroExterior = $form.find('#diametroExterior').val();
  	   	
+
+ 	 	if(diametroExterior != ''){
  	   if (!esPositivo(diametroExterior)) {
 	    	 alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
 	 		 $form.find("#diametroExterior").focus();
 	 		 return false;
 	     }
+ 	 	}
  	   	
  	   	if( anioFabricacion == '' && mesFabricacion != '' ){
 	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');

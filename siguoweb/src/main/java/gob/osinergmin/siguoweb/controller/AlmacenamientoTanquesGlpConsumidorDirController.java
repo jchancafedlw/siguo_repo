@@ -152,11 +152,13 @@ public class AlmacenamientoTanquesGlpConsumidorDirController extends GenericCont
             		formaMontajeList= maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_FORMA_MONTAJE_TANQUE_GLP_CONSUMIDOR_DIR, Constantes.APLICACION_SIGUO);
 
             	}
-
+            	
+    			model.addAttribute("tipoTanque", tipoTanque);
 	        model.addAttribute("mesFabricacionList", maestroColumnaServiceNeg.findByDominioAplicacionIdOrder(Constantes.DOMINIO_MES_FABRICACION, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("estadoTanqueList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_ESTADO_TANQUE_GLP_CONSUMIDOR_DIR, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoTanqueList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_GLP_CONSUMIDOR_DIR, Constantes.APLICACION_SIGUO));
 	        model.addAttribute("tipoCabezalList", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_CABEZAL_TANQUE_GLP_CONSUMIDOR_DIR, Constantes.APLICACION_SIGUO));
+    	        model.addAttribute("propietarioTanque", maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_PROPIETARIO_TANQUE_GLP_CONSUMIDOR_DIR,Constantes.APLICACION_SIGUO));
     	        model.addAttribute("formaMontajeList", formaMontajeList);
 
 	        if(accion.equals(Constantes.ACCION_NUEVO)){
@@ -207,7 +209,8 @@ public class AlmacenamientoTanquesGlpConsumidorDirController extends GenericCont
             	listadoSu = unidadsupervisadaVService.ListarUnidadSupervisada(filter);
             	List<String> codigosGasocentros = Arrays.asList("071", "056", "320", "106", "107");
             	List<String> codigosUniTrans = Arrays.asList("038", "072");
-    	    	
+            	List<MaestroColumnaDTO> accesorioList = null;
+
             	
 
             	for (UnidadSupervisadaVDTO unidad : listadoSu) {
@@ -226,20 +229,24 @@ public class AlmacenamientoTanquesGlpConsumidorDirController extends GenericCont
             	}
             	
             	if (tipoTanque.equalsIgnoreCase("GASOCENTROS")) {
-            		
+            		accesorioList = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_ACCESORIO_TANQUE_GLP_GASOCENTRO,Constantes.APLICACION_SIGUO); 
+
             		equipamientoList = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO, Constantes.APLICACION_SIGUO);
             		//equipamientoList = maestroColumnaServiceNeg.buscarTodos("TIPO_INSPEC_GASOCEN");
             		//equipamientoList = obtenerMaestroColumna(Constantes.APLICACION_SIGUO, Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO);
                    // retorno.put("filas", listado);
             	}else {
             		equipamientoList = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_CONSUMIDOR_DIR, Constantes.APLICACION_SIGUO);
+            		accesorioList = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_ACCESORIO_TANQUE_GLP_CONSUMIDOR_DIR,Constantes.APLICACION_SIGUO);
+
                    // retorno.put("filas", listado);
             	}
     		assertNotNull(idTanqueGlpConsumidorDir, "El identificador del Tanque es requerido");
     		
 			TanqueGlpConsumidorDirectoDTO criteria = new TanqueGlpConsumidorDirectoDTO();
 			criteria.setIdTanqueGlpConsumidorDir(idTanqueGlpConsumidorDir);
-			
+			model.addAttribute("accesorioList", accesorioList);  
+
 			model.addAttribute("tanqueDTO", tanqueGlpService.obtenerTanqueById(criteria));
 	        model.addAttribute("equipamientoList",   equipamientoList);
 		} catch (Exception e) {
@@ -263,7 +270,7 @@ public class AlmacenamientoTanquesGlpConsumidorDirController extends GenericCont
 				configEquipamiento = tanqueGlpConsumidorDirConfigBusiness.getConfigByTipoEquipamientoForUpdate(idTanqueEquipamiento);
 			}
 
-			String gasocentro = configEquipamiento.getCodigoTipoEquipamiento().split("-")[0];
+			String gasocentro = configEquipamiento.getCodigoTipoEquipamiento().split("-")[0]; 
 			if(gasocentro.equalsIgnoreCase("EQUIPTAGLPGC")) {
 				tipoEquipamientoList = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_EQUIPAMIENTO_TANQUE_GLP_GASOCENTRO, Constantes.APLICACION_SIGUO);
 			}else {

@@ -53,6 +53,10 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private Integer vidaRemaneteCI;
     private String fechaInspeccionExternaCI;
     private String fechaInspeccionInternaCI;
+    private String flagDistanciaSeg; 
+
+	private Long idPropTanque;
+	private String propTanque;
     
 	public Long getIdTanqueGlpConsumidorDir() {
 		return idTanqueGlpConsumidorDir;
@@ -416,6 +420,30 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 
 	public void setFechaInspeccionInternaCI(String fechaInspeccionInternaCI) {
 		this.fechaInspeccionInternaCI = fechaInspeccionInternaCI;
+	}
+
+	public String getFlagDistanciaSeg() {
+		return flagDistanciaSeg;
+	}
+
+	public void setFlagDistanciaSeg(String flagDistanciaSeg) {
+		this.flagDistanciaSeg = flagDistanciaSeg;
+	}
+
+	public Long getIdPropTanque() {
+		return idPropTanque;
+	}
+
+	public void setIdPropTanque(Long idPropTanque) {
+		this.idPropTanque = idPropTanque;
+	}
+
+	public String getPropTanque() {
+		return propTanque;
+	}
+
+	public void setPropTanque(String propTanque) {
+		this.propTanque = propTanque;
 	}
 	
 	

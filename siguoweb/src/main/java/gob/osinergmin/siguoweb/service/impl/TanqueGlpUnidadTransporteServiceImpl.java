@@ -26,6 +26,7 @@ import gob.osinergmin.siguoweb.dto.TanqueGlpUnidadTransporteDTO;
 import gob.osinergmin.siguoweb.exception.BusinessException;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.TanqueGlpUnidadTransporteService;
+import gob.osinergmin.siguoweb.service.business.TanqueGlpConsumidorDirConfigBusiness;
 import gob.osinergmin.siguoweb.service.business.TanqueGlpUnidadTranConfigBusiness;
 import gob.osinergmin.siguoweb.util.Constantes;
 
@@ -449,10 +450,12 @@ public class TanqueGlpUnidadTransporteServiceImpl implements TanqueGlpUnidadTran
 				accesorio.setAccesorio(getDescripcionMaestroColumna(accesorio.getIdAccesorio()));
 				accesorio.setMesFabricacion(getDescripcionMaestroColumna(accesorio.getIdMesFabricacion()));
 				accesorio.setTanqueEquipamiento(equipamiento);
+				//accesorio.getTanqueEquipamiento().setEquipamiento(findByCodigo(TanqueGlpConsumidorDirConfigBusiness.getCodigoPadreEquipamiento(maestroEquipamiento.getCodigo())).getDescripcion());
+
 				if( !TanqueGlpUnidadTranConfigBusiness.hasCombinacion(equipamiento.getCodigoEquipamiento()) ){
 					accesorio.setAccesorio(null);
 				}
-				
+
 				DocumentoAdjuntoDTO documentoAdjuntoDTO = accesorio.getDocumentoAdjunto();
 				if( documentoAdjuntoDTO != null && documentoAdjuntoDTO.getIdDocumentoAdjunto() != null ){
 //					PghDocumentoAdjunto documentoDomain = crudService.find(documentoAdjuntoDTO.getIdDocumentoAdjunto(), PghDocumentoAdjunto.class);
@@ -467,6 +470,18 @@ public class TanqueGlpUnidadTransporteServiceImpl implements TanqueGlpUnidadTran
 		return result;
 	}
 	
+	
+	public MdiMaestroColumna findByCodigo(String codigo) {
+		try {
+			MdiMaestroColumna maestroEquipamiento = crudService.getEm()
+					.createQuery("SELECT mc FROM MdiMaestroColumna mc WHERE mc.codigo = :codigo", MdiMaestroColumna.class)
+					.setParameter("codigo", codigo)
+					.getSingleResult();
+			return maestroEquipamiento;
+		} catch (Exception e) {
+			return null; // Manejo del caso donde no hay resultados
+		}
+	}
 	private List<TanqueEquipamientoDTO> listarEquipamientosByTanque(Long idTanqueGlp){
 		List<TanqueEquipamientoDTO> result = new ArrayList<TanqueEquipamientoDTO>();
 		

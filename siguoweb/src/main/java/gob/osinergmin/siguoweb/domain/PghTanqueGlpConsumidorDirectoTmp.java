@@ -176,6 +176,12 @@ public class PghTanqueGlpConsumidorDirectoTmp extends GenericoDomain implements 
     @Column(name = "FECHA_PROX_INS_INTERNA_CI")
     @Temporal(TemporalType.DATE)
     private Date fechaInspeccionInternaCI;
+    
+	@Column(name = "ID_PROP_TANQUE")
+	private Long idPropTanque;
+
+    @Column(name = "FLAG_DISTANCIA_SEG")
+    private String flagDistanciaSeg;
     //afc
     
     
@@ -543,6 +549,23 @@ public class PghTanqueGlpConsumidorDirectoTmp extends GenericoDomain implements 
 
 	public void setFechaInspeccionInternaCI(Date fechaInspeccionInternaCI) {
 		this.fechaInspeccionInternaCI = fechaInspeccionInternaCI;
+	}
+
+	
+	public Long getIdPropTanque() {
+		return idPropTanque;
+	}
+
+	public void setIdPropTanque(Long idPropTanque) {
+		this.idPropTanque = idPropTanque;
+	}
+
+	public String getFlagDistanciaSeg() {
+		return flagDistanciaSeg;
+	}
+
+	public void setFlagDistanciaSeg(String flagDistanciaSeg) {
+		this.flagDistanciaSeg = flagDistanciaSeg;
 	}
 
 	//AFC

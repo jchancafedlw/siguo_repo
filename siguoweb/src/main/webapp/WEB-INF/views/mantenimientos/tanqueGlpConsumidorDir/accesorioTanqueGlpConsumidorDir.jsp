@@ -53,6 +53,17 @@
 			  	<br/><br/>
 			  
 			  	<div class="row">
+					<div class="col-sm-4">
+						  <div class="form-group">
+						    <label for="servicioIdTipoEquipamiento"><strong>Servicio:</strong></label>
+						    <select id="servicioIdTipoEquipamiento" name="servicioIdTipoEquipamiento" class="form-control">
+		                       <option value="">--Seleccione--</option>
+		                	       <c:forEach items="${accesorioList}" var="bean">
+		                           <option value='${bean.idMaestroColumna}' data-codigoColumna="${bean.codigo}">${bean.descripcion}</option>
+		                       </c:forEach>
+		                  	</select>
+						  </div>
+					    </div>
 				    <div class="col-5">
 					  <div class="form-group">
 					    <label for="accesorioIdEquipamiento">Accesorio:</label>
@@ -69,7 +80,7 @@
 				    	<div class="form-group">
 				  			<input 
 					  			type="button" 
-					  			id="btnNuevoAccesorioTanqueGlpConsumidorDir"
+					  			id="btnNuevoAccesorioTanqueGlpConsumidorDir" 
 					  			class="btn_a btn_small" 
 					  			title="Nuevo"
 					  			value="Nuevo"
@@ -114,4 +125,72 @@
 		</div>
 
     </body>
+    <script>
+    document.getElementById('servicioIdTipoEquipamiento').addEventListener('change', function() {
+
+        const servicioSeleccionado = this.options[this.selectedIndex].getAttribute('data-codigoColumna');
+        
+        console.log(servicioSeleccionado);
+        const comboAccesorio = document.getElementById('accesorioIdEquipamiento');
+        comboAccesorio.value = '';
+
+        const opcionesAccesorios = comboAccesorio.querySelectorAll('option');
+    	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").hide();
+
+        opcionesAccesorios.forEach(option => {
+          option.style.display = 'none'; 
+        });
+        if (servicioSeleccionado === 'ACCESGLPCD-01') {
+          comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-01"]').style.display = 'block';
+          comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-02"]').style.display = 'block';
+          comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-03"]').style.display = 'block';
+        } else if (servicioSeleccionado === 'ACCESGLPCD-02') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-08"]').style.display = 'block';
+        } else if (servicioSeleccionado === 'ACCESGLPCD-03') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-10"]').style.display = 'block';
+        } else if (servicioSeleccionado === 'ACCESGLPCD-04') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-06"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-06"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPCD-05') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-05"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-05"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPCD-06') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-07"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-07"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPCD-07') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-04"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPCD-04"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+            //gasocentros
+        } else if (servicioSeleccionado === 'ACCESGLPGC-01') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-01"]').style.display = 'block';
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-02"]').style.display = 'block';
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-03"]').style.display = 'block';
+        } else if (servicioSeleccionado === 'ACCESGLPGC-02') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-09"]').style.display = 'block';
+        } else if (servicioSeleccionado === 'ACCESGLPGC-03') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-08"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-08"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPGC-04') { 
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-05"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-05"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPGC-05') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-06"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-06"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        } else if (servicioSeleccionado === 'ACCESGLPGC-06') {
+            comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-07"]').style.display = 'block';
+            comboAccesorio.value = comboAccesorio.querySelector('option[data-codigocolumna="EQUIPTAGLPGC-07"]').value;
+        	$form.find("#btnNuevoAccesorioTanqueGlpConsumidorDir").show();
+        }
+        
+        // Reiniciar el valor seleccionado del combo accesorio
+       // comboAccesorio.value = ""; // Dejar la primera opción visible seleccionada
+      });
+    </script>
 </html>

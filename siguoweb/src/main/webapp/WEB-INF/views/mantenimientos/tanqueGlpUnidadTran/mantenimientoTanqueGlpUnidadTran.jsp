@@ -43,7 +43,7 @@
 			  <div class="row">
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="numero">Tanque N&#186;</label>
+				    <label for="numero">Tanque N&#186; (*)</label>
 				    <input 
 				    	type="text"
 				    	id="numero" 
@@ -85,8 +85,8 @@
 			  <div class="row">
 			  	<div class="col-4">
  					<div class="form-group">
-				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n</label>
-    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control">
+				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n (*)</label>
+    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control" validate="[O]">
                            <option value="">--Seleccione--</option>
                            <c:forEach items="${mesFabricacionList}" var="bean">
                                <option value='${bean.idMaestroColumna}' <c:if test="${tanqueDTO.idMesFabricacion == bean.idMaestroColumna}">selected</c:if>>${bean.descripcion}</option>
@@ -96,13 +96,14 @@
 			  	</div>
 			  	<div class="col-4">
  					<div class="form-group">
-				    	<label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n</label>
+				    	<label for="anioFabricacion">A&#241;o de Fabricaci&oacute;n (*)</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="anioFabricacion" 
 				    		name="anioFabricacion"
 				    		maxlength=4
+				    		validate="[O]"
 				    		value="${tanqueDTO.anioFabricacion}">
 				  </div>
 			  	</div>
@@ -126,13 +127,14 @@
 			      
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="fechaMontaje">Fecha de montaje</label>
+				    <label for="fechaMontaje">Fecha de montaje (*)</label>
 				    <input 
 				    	type="text" 
 				    	id="fechaMontaje" 
 				    	name="fechaMontaje"
 				    	class="form-control"
 				    	maxlength="10"
+				    	validate="[O]"
 				    	value="${tanqueDTO.fechaMontaje}">
 				  </div>
 			    </div>
@@ -140,7 +142,7 @@
 			    <div class="col-4">
 				  <div class="form-group">
 				    <label for="idFormaMontaje">Forma de Montaje</label>
-	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control" validate="[O]">
+	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control">
                        <option value="">--Seleccione--</option>
                	        <c:forEach items="${formaMontajeList}" var="bean">
                            <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idFormaMontaje == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
@@ -317,7 +319,7 @@
 				  	</div>
 		  	
 			  	</div>
-		  
+		  	<div id="seccionCertificadoConformidad">
 			  	<span class="ft">CERTIFICADO DE CONFORMIDAD</span>
 			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
   
@@ -363,7 +365,9 @@
 				  	</div>
 				  	
 			  	</div>
+			  	</div>
 			  	
+			  	<div id="seccionReporteDatos">
 			  	<span class="ft">REPORTE DE DATOS U-1 &oacute; U-1A</span>
 			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
   
@@ -429,6 +433,9 @@
 					  </div>
 				  	</div>
 			  </div>
+			  </div>
+			 
+			 <div id="seccionCertificadoInspeccion">
 			  <span class="ft">CERTIFICADO DE INSPECCI&Oacute;N:</span>
 			  	<hr class="col-xs-12 fs" style="padding: 0px !important;">
   
@@ -543,6 +550,7 @@
 					  </div>
 				  	</div>
 			  </div>
+			  </div>
 			  <div class="row form-group">
 				<div class="col-12">
 					<br/>
@@ -607,7 +615,76 @@
 	        }
 	    }
 
+      
+      function verificarSecciones() {
+	
+	   // Variables que representan las secciones
+	  var seccionCertificadoConformidad = $("#seccionCertificadoConformidad");
+	  var seccionReporteDatos = $("#seccionReporteDatos");
+	  var seccionCertificadoInspeccion = $("#seccionCertificadoInspeccion");
+
+	  // Obtener los valores de los campos en la sección de Certificado de Conformidad
+	  var certificadoConformidad = $("#certificadoConformidad").val();
+	  var empresaCertificacion = $("#empresaCertificacion").val();
+	  var fechaCertificacion = $("#fechaCertificacion").val();
+
+	  // Obtener los valores de los campos en la sección de Reporte de Datos U-1 ó U-1A
+	  var certificadoAutorizacion = $("#certificadorAutorizacionReporteDatos").val();
+	  var agenciaAutorizada = $("#agenciaAutorizadaNbReporteDatos").val();
+	  var inspectorAutorizado = $("#inspectorAuotorizadoReporteDatos").val();
+	   var inspectorReporteDatos = $("#fechaInspeccionReporteDatos").val();
+
+	  // Obtener los valores de los campos en la sección de Certificado de Inspección
+	  var certificadoInspeccion = $("#numeroCertificadoCI").val();
+	  var organismoInspeccion = $("#organismoInsperccionCI").val();
+	   var codigoInspeccion = $("#codigoInsperccionCI").val();
+	  var fechaCertificacionCI = $("#fechaCertificacionCI").val();
+	   var vidaRemanenteCI = $("#vidaRemaneteCI").val();
+	   var fechaExternaCI = $("#fechaInspeccionExternaCI").val();
+	   var fechaInternaCI = $("#fechaInspeccionInternaCI").val();
+	  
+	  // Si al menos un campo de la sección tiene un valor, mostrar la sección, si no, ocultarla
+	  if(certificadoConformidad != "" || empresaCertificacion != "" || fechaCertificacion != "") {
+		    seccionCertificadoConformidad.css('display', 'block');
+		  } else {
+		    seccionCertificadoConformidad.css('display', 'none');
+		  }
+
+	   if(certificadoAutorizacion != ""  || agenciaAutorizada != "" || inspectorAutorizado != "" || inspectorReporteDatos != ""  ) {
+		    seccionReporteDatos.css('display', 'block');
+		  } else {
+		    seccionReporteDatos.css('display', 'none');
+		  }
+
+	   if(certificadoInspeccion != ""  || organismoInspeccion  != ""  || codigoInspeccion  != ""  || fechaCertificacionCI != ""  ||
+		   vidaRemanenteCI != "" || fechaExternaCI  != "" || fechaInternaCI  != "") {
+		    seccionCertificadoInspeccion.css('display', 'block');
+		  } else {
+		    seccionCertificadoInspeccion.css('display', 'none');
+		  }
+
+	   // Verificar si todos los campos están vacíos
+	   if (
+		   certificadoConformidad === "" && empresaCertificacion === "" && fechaCertificacion === "" &&
+		   certificadoAutorizacion === "" && agenciaAutorizada === "" && inspectorAutorizado === "" && inspectorReporteDatos === "" &&
+		   certificadoInspeccion === "" && organismoInspeccion === "" && codigoInspeccion === "" &&
+		   fechaCertificacionCI === "" && vidaRemanenteCI === "" && fechaExternaCI === "" && fechaInternaCI === ""
+		   ) {
+			   seccionCertificadoConformidad.css('display', 'block');
+			   seccionReporteDatos.css('display', 'block');
+			   seccionCertificadoInspeccion.css('display', 'block');
+		   }
+      }
+	   verificarSecciones();
+
+	   // Agregar evento 'input' a todos los campos relevantes para verificar las secciones cuando el usuario escribe
+	   $("#certificadoConformidad, #empresaCertificacion").on("input", verificarSecciones);
+	   $("#fechaCertificacion").on("change", verificarSecciones);
+
+	   $("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos").on("input", verificarSecciones);
+	   $("#fechaInspeccionReporteDatos").on("change", verificarSecciones);
+
+	   $("#numeroCertificadoCI, #organismoInsperccionCI, #codigoInsperccionCI, #vidaRemaneteCI").on("input", verificarSecciones);
+	   $("#fechaCertificacionCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").on("change", verificarSecciones);
 </script>
 </html>
-
-

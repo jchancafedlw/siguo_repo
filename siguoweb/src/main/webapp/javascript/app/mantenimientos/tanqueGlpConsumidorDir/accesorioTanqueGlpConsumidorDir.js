@@ -81,11 +81,12 @@ var mainAccesorioTanqueGlpConsumidorDir = {
 
     gridAccesoriosTanqueGlpConsumidorDir: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', ' ',
+            'idTanqueEquipamiento', 'Servicio', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n', ' ',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
             { name : "tanqueEquipamiento.equipamiento", width : 150, sortable : false, hidden: false, align : "center", formatter: mainAccesorioTanqueGlpConsumidorDir.accesorioColumnFormatter},
+            { name : "accesorio", width : 150, sortable : false, hidden: false, align : "center"},
             { name : "marca", width : 120, sortable : false, hidden: false, align : "center" },
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
            // { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },

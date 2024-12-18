@@ -43,6 +43,19 @@ var mantTanqueGlpConsumidorDir = {
 	guardarTanque: function(accion){
 		$form = $('#formMantTanqueGlpConsumidorDir');
 
+		var flag = "";
+		
+		if ($('input[id=pSi]').is(':checked')) {
+		    	flag ="S";	    
+		 		  
+		  } 
+		
+		if ($('input[id=pNo]').is(':checked')) {
+		    	flag ="N";	         	      
+		  } 
+		
+		
+		
 		var data = {
 			idTanqueGlpConsumidorDir: $form.find("#idTanqueGlpConsumidorDir").val(),
 			idUnidadSupervisada: $("#IdUnidadSupervisada").val(),
@@ -65,6 +78,8 @@ var mantTanqueGlpConsumidorDir = {
 		    espesorCuerpo: $form.find("#espesorCuerpo").val(),
 		    presionDisenoCuerpo: $form.find("#presionDisenoCuerpo").val(),
 		    presionPruebaHidrostatica: $form.find("#presionPruebaHidrostatica").val(),
+		    flagDistanciaSeg: flag,
+			idPropTanque: $("#propetarioTanque").val(),
 		    
 		    certificadoConformidad: $form.find("#certificadoConformidad").val(),
 		    empresaCertificacion: $form.find("#empresaCertificacion").val(),
@@ -137,43 +152,44 @@ var mantTanqueGlpConsumidorDir = {
  	    var presionDisenoCuerpo = $form.find('#presionDisenoCuerpo').val();
  	    var capacidadTanque = $form.find('#capacidadTanque').val();
  	   
- 	
+ 	if(diametroExterior != ''){
  	    if (!esPositivo(diametroExterior)) {
 	    	 alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
 	 		 $form.find("#diametroExterior").focus();
 	 		 return false;
  	     }
- 	   
+ 	}
+ 	if(capacidadTanque != ''){
  	   if (!esPositivo(capacidadTanque)) {
 	    	 alert('Capacidad de tanque ingresado no es v\u00E1lido.');
 	 		 $form.find("#capacidadTanque").focus();
 	 		 return false;
 	     }
- 	   
-	    if( presionDisenoCuerpo.trim() == '' ){
-	    	alert('El MAWP ingresado no es v\u00E1lido.');
-	    	$form.find("#presionDisenoCuerpo").focus();
-	    	return false;
 	    }
+//	    if( presionDisenoCuerpo.trim() == '' ){
+//	    	alert('El MAWP ingresado no es v\u00E1lido.');
+//	    	$form.find("#presionDisenoCuerpo").focus();
+//	    	return false;
+//	    }
+// 	 
+//	  
+//		  if( diametroExterior.trim() == '' ){
+//	    	alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
+//	    	$form.find("#diametroExterior").focus();
+//	    	return false;
+//	    }
  	 
-	  
-		  if( diametroExterior.trim() == '' ){
-	    	alert('El Di\u00E1metro exterior ingresado no es v\u00E1lido.');
-	    	$form.find("#diametroExterior").focus();
-	    	return false;
-	    }
+// 	  if (esDecimal(presionPruebaHidrostatica)) {
+//	    	 alert('Presi\u00F3n de Prueba Hidrost\u00E1tica ingresada no es v\u00E1lido.');
+//	 		 $form.find("#presionPruebaHidrostatica").focus();
+//	 		 return false;
+//	    }
 	  
 // 	  if (esDecimal(presionPruebaHidrostatica)) {
 //	    	 alert('Presi\u00F3n de Prueba Hidrost\u00E1tica ingresada no es v\u00E1lido.');
 //	 		 $form.find("#presionPruebaHidrostatica").focus();
 //	 		 return false;
 //	    }
- 	   	
-		  if( presionPruebaHidrostatica.trim() == '' ){
-		    	alert('El PSI ingresado no es v\u00E1lido.');
-		    	$form.find("#presionPruebaHidrostatica").focus();
-		    	return false;
-		    }
  	   	
  	   	if( anioFabricacion == '' && mesFabricacion != '' ){
 	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
