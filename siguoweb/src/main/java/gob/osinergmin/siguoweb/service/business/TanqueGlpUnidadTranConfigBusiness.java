@@ -78,7 +78,7 @@ public class TanqueGlpUnidadTranConfigBusiness{
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_VALVULA_EXCESO_FLUJO, true, true, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_MANOMETRO, true, true, false));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_MEDIDOR_VOLUMEN, true, true, false));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_MEDIDOR_NIVEL_FIJO, true, true, false));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_MEDIDOR_NIVEL_FIJO, true, true, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_UNIDAD_TRAN_TERMOMETRO, true, true, false));
     };
     
