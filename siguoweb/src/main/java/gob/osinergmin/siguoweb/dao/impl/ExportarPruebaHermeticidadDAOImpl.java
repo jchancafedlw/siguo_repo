@@ -52,9 +52,12 @@ public class ExportarPruebaHermeticidadDAOImpl extends BaseDAOImpl implements Ex
 	    
 	    try{
 	    	
-	    	if(filtro.getCodigoOsinerg() != null || filtro.getRegistroHidrocarburos() != null || 
-	    	   filtro.getDireccionOperativa() != null || filtro.getDireccionOperativa() != null ||
-			   filtro.getRuc() != null || filtro.getProducto() != null || filtro.getNumeroSerie() != null) {
+	    	if (filtro.getCodigoOsinerg() != null && !filtro.getCodigoOsinerg().equals("") || 
+	    		    filtro.getRegistroHidrocarburos() != null && !filtro.getRegistroHidrocarburos().equals("") || 
+	    		    filtro.getDireccionOperativa() != null && !filtro.getDireccionOperativa().equals("") || 
+	    		    filtro.getRuc() != null && !filtro.getRuc().equals("") || 
+	    		    filtro.getProducto() != null && !filtro.getProducto().equals("") || 
+	    		    filtro.getNumeroSerie() != null && !filtro.getNumeroSerie().equals("")) {
 	    		LOG.info("BUSCARA DESDE EL FILTRO PBA HERMETICIDAD");
 						LOG.info("codigoOsinergmin: "  + filtro.getCodigoOsinerg());
 								

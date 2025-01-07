@@ -613,87 +613,111 @@ var mantenimientoCompartimiento ={
 	
 	abrirMantenimientoCompartimiento: function(accion, rowid, idGrid){
 		var row=$('#'+idGrid).jqGrid("getRowData",rowid);
-
-		var idAlmacenamiento;
-		var capacidadCompartimiento;
-		var capacidadTotal;
 		
-		var tipo = consultarCodigo(row.idPared);
-		tipo = resultado;
+		consultarCodigo(row.idPared);
+		var tipoHermeticidad = resultado;
 		
-		var material = consultarCodigo(row.idMaterial);
-		material = resultado;
+		consultarCodigo(row.idMaterial);
+		var materialHermeticidad = resultado;
 		
-    	const mesHermeticidad = row['idMesFabricacion.descripcion'];
-    	
-        const fechaInstalacion = new Date(row.anioFabricacion, meses[mesHermeticidad]);
-        const actual = new Date();
-
-        const edadTanque = actual.getFullYear() - fechaInstalacion.getFullYear(); 
-        const mesActual = actual.getMonth();
-        const mesInstalacionFecha = fechaInstalacion.getMonth();
+    	var mesHermeticidad = row['idMesFabricacion.descripcion'];
+    	var fechaInstalacion = new Date(row.anioFabricacion, meses[mesHermeticidad]);
+    	var actual = new Date();
+        var edadTanque = actual.getFullYear() - fechaInstalacion.getFullYear(); 
+        var mesActual = actual.getMonth() +1;
+        var mesInstalacionFecha = fechaInstalacion.getMonth();
+        var protCatodica = row.proteccionCatodica;
+        var protPintura = row.proteccionPintura;
+        var protRevestimiento = row.proteccionRevestimiento;
         
         if (mesActual < mesInstalacionFecha) {
             edadTanque--;
         }
      // Calcular la edad en años
-        let proximaPrueba = null;
+        var proximaPrueba = null;
 
         // Verificando las condiciones del tanque
 
         // Si el tanque es de fibra de vidrio
-        if (material === "Fibra de Vídrio") {
-            if (edadTanque <= 20) {
-                proximaPrueba = 10;
-            } else {
-                proximaPrueba = 5;
-            }
-        }
-        // Si el tanque es metálico y tiene pared doble
-        else if (material === "Metálico" &&
-        		tipo === "Pared Doble") {
-            if (edadTanque <= 20) {
-                proximaPrueba = 10;
-            } else {
-                proximaPrueba = 5;
-            }
-        }
-        // Si el tanque es metálico sin pared doble
-        else if (material === "Metálico") {
-            // Si tiene protección catódica
-            if (row.proteccionCatodica === 1) {
-                if (edadTanque <= 14) {
-                    proximaPrueba = 7;
-                } else if (edadTanque > 14 && edadTanque <= 24) {
-                    proximaPrueba = 5;
-                } else {
-                    proximaPrueba = 3;
-                }
-            }
-            // Si tiene revestimiento asfáltico
-            else if (row.proteccionPintura === 1) {
-                if (edadTanque <= 15) {
-                    proximaPrueba = 5;
-                } else if (edadTanque > 15 && edadTanque <= 24) {
-                    proximaPrueba = 5;
-                } else if (edadTanque > 24 && edadTanque <= 30) {
-                    proximaPrueba = 3;
-                } else {
-                    proximaPrueba = 1;
-                }
-            }
-            // Si tiene protección de revestimiento
-            else if (row.proteccionRevestimiento === 1) {
-                if (edadTanque <= 14) {
-                    proximaPrueba = 7;
-                } else if (edadTanque > 14 && edadTanque <= 24) {
-                    proximaPrueba = 5;
-                } else {
-                    proximaPrueba = 3;
-                }
-            }
-        }
-        
+           if (materialHermeticidad === "Fibra de Vídrio") {
+               if (edadTanque <= 20) {
+                   if (proximaPrueba === null) {
+                       proximaPrueba = 10;
+                   }
+               } else {
+                   if (proximaPrueba === null) {
+                       proximaPrueba = 5;
+                   }
+               }
+           }
+           // Si el tanque es metálico y tiene pared doble
+           else if (materialHermeticidad === "Metálico" && tipoHermeticidad === "Pared Doble") {
+               if (edadTanque <= 20) {
+                   if (proximaPrueba === null) {
+                       proximaPrueba = 10;
+                   }
+               } else {
+                   if (proximaPrueba === null) {
+                       proximaPrueba = 5;
+                   }
+               }
+           }
+           // Si el tanque es metálico sin pared doble
+           else if (materialHermeticidad === "Metálico") {
+               // Si tiene protección catódica
+               if (protCatodica === '1') {
+                   if (edadTanque <= 14) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 7;
+                       }
+                   } else if (edadTanque > 14 && edadTanque <= 24) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 5;
+                       }
+                   } else {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 3;
+                       }
+                   }
+               }
+               // Si tiene revestimiento asfáltico
+               else if (protPintura === '1') {
+                   if (edadTanque <= 15) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 5;
+                       }
+                   } else if (edadTanque > 15 && edadTanque <= 24) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 5;
+                       }
+                   } else if (edadTanque > 24 && edadTanque <= 30) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 3;
+                       }
+                   } else {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 1;
+                       }
+                   }
+               }
+               // Si tiene protección de revestimiento
+               else if (protRevestimiento === '1') {
+                   if (edadTanque <= 14) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 7;
+                       }
+                   } else if (edadTanque > 14 && edadTanque <= 24) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 5;
+                       }
+                   } else {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 3;
+                       }
+                   }
+               }
+           }
+
         fechaProximaPrueba = new Date(actual); 
         fechaProximaPrueba.setFullYear(actual.getFullYear() + proximaPrueba);
 
@@ -759,15 +783,14 @@ var mantenimientoCompartimiento ={
                     
                 	 $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', false);
                 	 
-                	if (row.anioFabricacion >= 2022)
-                		{
-                			if (mesFabricacionNum > mesLimiteNum) {
-                	    $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', true);
-                        let fechaFormateada = formatDateToDDMMYYYY(fechaProximaPrueba);
-                        
-                        $("#idProximaPruebaHermeticidadCompartimiento").val(fechaFormateada);
-                	}
-                	}
+                	 if (row.anioFabricacion >= 2022) {
+                		    if (mesFabricacionNum > mesLimiteNum || (mesFabricacionNum === mesLimiteNum && row.anioFabricacion > 2022)) {
+                		        // Si el mes es posterior al mes límite o el año es mayor y el mes es igual al límite
+                		        $("#idProximaPruebaHermeticidadCompartimiento").attr('disabled', true);
+                		        let fechaFormateada = formatDateToDDMMYYYY(fechaProximaPrueba);
+                		        $("#idProximaPruebaHermeticidadCompartimiento").val(fechaFormateada);
+                		    }
+                		}
                 	
                 	
                 }else if(accion=='modificar'){

@@ -1016,7 +1016,7 @@ public class UnidadSupervisadaController {
 		filtro.setDistrito(distrito);
 		filtro.setRuc(ruc);
 		filtro.setEstado(estado);
-		filtro.setFecha(fecha);
+		filtro.setFecha(date);
 		filtro.setProducto(producto);
 		
 		if (!idSector.equals("")) {
