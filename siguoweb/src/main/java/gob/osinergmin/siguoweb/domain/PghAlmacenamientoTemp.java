@@ -28,8 +28,12 @@ import javax.persistence.TemporalType;
 @NamedQueries({ 
 	@NamedQuery(name = "PghAlmacenamientoTemp.getNuevoItem", query = "SELECT nvl(max(p.idItem), 0) + 1 FROM PghAlmacenamientoTemp p "),
 	@NamedQuery(name = "PghAlmacenamientoTemp.findUltimoByIdAlmacenamiento", query = "select p from PghAlmacenamientoTemp p where p.idAlmacenamiento = :idAlmacenamiento and p.flagUltimaVersion = :flagUltimaVersion"),
+	@NamedQuery(name = PghAlmacenamientoTemp.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO, query = "SELECT p FROM PghAlmacenamientoTemp p "
+			+ "where p.idUnidadSupervisada=:idUnidadSupervisada and p.idAlmacenamiento is null "
+			+ "and p.estado=:estado order by p.numero ")
 })
 public class PghAlmacenamientoTemp extends Auditoria {
+	public static final String FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO = "PghAlmacenamientoTemp.findByUnidadSupervisadaEstado";
 
 	private static final long serialVersionUID = 1L;
 	

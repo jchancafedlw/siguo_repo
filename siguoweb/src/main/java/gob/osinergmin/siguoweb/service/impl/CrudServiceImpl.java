@@ -176,10 +176,11 @@ public class CrudServiceImpl implements CrudService {
 	}
 
 	@Override
-	public <T> void merge(T t) {
+	public <T> T merge(T t) {
         LOG.info("merging " + t.getClass().getName());
         
         this.em.merge(t);
         this.em.flush();
+		return t;
 	}
 }

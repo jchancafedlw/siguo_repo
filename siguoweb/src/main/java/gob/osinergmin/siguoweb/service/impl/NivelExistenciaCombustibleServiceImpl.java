@@ -8,6 +8,8 @@ import gob.osinergmin.siguoweb.domain.MdiUbigeo;
 import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghAlertaNivelExistenciaCombustible;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghCompartimientoHermTemp;
+import gob.osinergmin.siguoweb.domain.PghCompartimientoTemp;
 import gob.osinergmin.siguoweb.domain.PghDestinatarioAlertaNivelExistenciaCombustible;
 import gob.osinergmin.siguoweb.domain.PghNivelExistenciaCombustible;
 import gob.osinergmin.siguoweb.domain.PghZonaGeografica;
@@ -309,6 +311,35 @@ public class NivelExistenciaCombustibleServiceImpl implements NivelExistenciaCom
     	return compartimientos;
     }
 	
+	@SuppressWarnings("unchecked")
+	@Override
+	public List<GenericBeanDTO> listarCompartimientosUnidadSupervisadaProductoBean2Temp(Long idUnidadSupervisada, Long idProducto, Long idCompartimiento, boolean soloActivos) throws Exception{
+    	List<GenericBeanDTO> compartimientos = new ArrayList<GenericBeanDTO>();
+    	if(idUnidadSupervisada != null && idProducto != null){
+    		List<PghCompartimientoHermTemp> results = null;
+    		if(soloActivos){
+	    		results = (List<PghCompartimientoHermTemp>)crud.findByNamedQuery(PghCompartimientoHermTemp.GET_ACTIVE_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO,
+	        			QueryParameter.with("idUnidadSupervisada", idUnidadSupervisada)
+	        			.and("idProducto", idProducto)
+	        			.and("idCompartimiento", idCompartimiento)
+	        			.parameters(), 
+	        			null, null, null, null);
+    		}else{
+    			results = (List<PghCompartimientoHermTemp>)crud.findByNamedQuery(PghCompartimientoHermTemp.GET_ALL_BY_UNIDAD_SUPERVISADA_PRODUCTO_COMPARTIMIENTO,
+	        			QueryParameter.with("idUnidadSupervisada", idUnidadSupervisada)
+	        			.and("idProducto", idProducto)
+	        			.and("idCompartimiento", idCompartimiento)
+	        			.parameters(), 
+	        			null, null, null, null);
+    		}
+        	if(results != null && results.size() > 0){
+        		for(PghCompartimientoHermTemp pghCompartimiento : results){
+        			compartimientos.add(pghCompartimiento.getGenericBeanDTO());
+        		}
+        	}
+    	}
+    	return compartimientos;
+    }
 	@SuppressWarnings("unchecked")
 	public List<PghCompartimiento> listarCompartimientosUnidadSupervisadaProducto(Long idUnidadSupervisada, Long idProducto, boolean soloActivos) throws Exception{
 		List<PghCompartimiento> results = null;

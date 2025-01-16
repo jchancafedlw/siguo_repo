@@ -38,6 +38,7 @@
 			        <input type="hidden" id="longitudDiametroInicial" name="longitudDiametroInicial" value="${longitudDiametroInicial}">
 			        <input type="hidden" id="ubicacionInicial" name="ubicacionInicial" value="${ubicacionInicial}">
 					
+				    <input type="hidden" id="idItem" name="idItem" value="${idItem}">
 					
                 	<input type="hidden" id="idAlmacenamiento" name="idAlmacenamiento" value="${almacenamiento.idAlmacenamiento}">
                 	<input type="hidden" id="accionAlmacenamiento" name="accionAlmacenamiento" value="${accionAlmacenamiento}">
@@ -371,6 +372,11 @@
 	        		<seg:botonTag code="IN" value="Guardar" styleClass="btn_a btn_small" id="btnGuardarAlmacenamiento" title="Guardar" onclick=""/>
 	        		</div>
 				</div>
+				<div id="botonGuardarAlmacenamientoTemp" class="botones" style="display:inline-block;">
+	        		<div  >
+	        		<seg:botonTag code="MO" value="Migrar" styleClass="btn_a btn_small" id="btnGuardarAlmacenamientoTemp" title="Migra a SIGUO" onclick=""/>
+	        		</div>
+				</div>
 				<div id="botonEditarAlmacenamiento" class="botones" style="display:inline-block;">
 	        		<div  >
 	        		<seg:botonTag code="MO" value="Guardar" styleClass="btn_a btn_small" id="btnEditarAlmacenamiento" title="Guardar" onclick=""/>
@@ -394,12 +400,35 @@
 			            <seg:enlaceTag id="linkEditarCompartimientoAlmacenamiento" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 			            <span>Editar Compartimiento</span>
 			       	</div>
+			       	<div id="divEnlaceTagEditarCompartimientoAlmacenamientoTemp">
+			       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
+			            <seg:enlaceTag id="linkEditarCompartimientoAlmacenamientoTemp" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+			            <span>Editar Compartimiento</span>
+			       	</div>
 			       	<div id="divEnlaceTagEliminarCompartimientoAlmacenamiento">
 			       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
 			            <seg:enlaceTag id="linkEliminarCompartimientoAlmacenamiento" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 			            <span>Eliminar Compartimiento</span>
 					</div>
+					<div id="divEnlaceTagEliminarCompartimientoAlmacenamientoTemp">
+			       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
+			            <seg:enlaceTag id="linkEliminarCompartimientoAlmacenamientoTemp" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+			            <span>Eliminar Compartimiento</span>
+					</div>
+					<div id="divEnlaceTagEditarCompartimientoAlmacenamientoTemp2">
+			       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
+			            <seg:enlaceTag id="linkEditarCompartimientoAlmacenamientoTemp2" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+			            <span>Migrar Compartimiento</span>
+					</div>
 				</div>
+				
+			</c:if>	
+			<c:if test="${accionAlmacenamiento!='insertar'}">
+			
+				<p>&nbsp;</p>
+	            <div id='gridContenedorCompartimientoAlmacenamientoTemp' style="width:98%;"></div>
+				<div id="divContextMenuCompartimientoAlmacenamientoTemp"></div>
+
 			</c:if>	
             <c:if test="${accionAlmacenamiento=='consultar'}">
 				<p>&nbsp;</p>

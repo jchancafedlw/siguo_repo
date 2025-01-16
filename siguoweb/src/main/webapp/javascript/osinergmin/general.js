@@ -66,12 +66,14 @@ var constant = {
 	        'save':"Se registró satisfactoriamente.",
 	        'edit':"Se actualizó el registro satisfactoriamente.",
 	        'remove':"Se eliminó el registro satisfactoriamente.",
+	        'migrar':"Se migró el registro satisfactoriamente.",
 	        'anular':"Se anuló el registro satisfactoriamente."
 	    },
 	    preguntaConfirmacion:{
 	        'save':"¿Ud. est&aacute; seguro de registrar estos datos?",
 	        'edit':"¿Ud. est&aacute; seguro de registrar estos cambios?",
-	        'remove':"¿Ud. est&aacute; seguro de eliminar el registro seleccionado?"
+	        'remove':"¿Ud. est&aacute; seguro de eliminar el registro seleccionado?",
+	        'migrar':"¿Ud. est&aacute; seguro de migrar el registro seleccionado?"
 	    },
 	    tipoCertificador:{
 	        'empresaCertificacion':"TCERT-01",

@@ -239,6 +239,8 @@ public class ConstantesWeb {
         public static final String MSG_OPERATION_ERROR_LISTAR="Error al listar datos.";
         public static final String MSG_OPERATION_ERROR_CREATE="Error al insertar el registro.";
         public static final String MSG_OPERATION_ERROR_UPDATE="Error al modificar el registro.";
+        public static final String MSG_OPERATION_ERROR_UPDATE_NUMERO_COMPARTIMIENTO="Error al modificar el registro. Ya existe un registro con ese n&uacutemero de compartimiento.";
+
         public static final String MSG_OPERATION_ERROR_DELETE="Error al eliminar el registro.";
         public static final String MSG_OPERATION_ERROR_CAPACIDAD_CILINDROS="Error obtener las capacidades de los cilindros.";
         public static final String MSG_OPERATION_ERROR_SISTEMAS_ENVASADO="Error obtener los sistemas de envasado.";

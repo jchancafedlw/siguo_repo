@@ -20,7 +20,12 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
 import gob.osinergmin.mdicommon.domain.ui.ProductoFilter;
+import gob.osinergmin.siguoweb.dto.AlmacenamientoHerTempDTO;
+import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
+import gob.osinergmin.siguoweb.dto.CompartimientoTempDTO;
+import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
 import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+import gob.osinergmin.siguoweb.dto.ProductoXCompartimientoTempDTO;
 import gob.osinergmin.siguoweb.service.AlmacenamientoService;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
 import gob.osinergmin.siguoweb.service.NivelExistenciaCombustibleService;
@@ -42,9 +47,11 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import org.slf4j.Logger;
@@ -182,12 +189,92 @@ public class AlmacenamientoTanquesController {
 	    	model.addAttribute("longitudDiametroInicial", Constantes.UNIDAD_MEDIDA_POR_DEFECTO_DIAMETRO_LONGITUD);
 	    	model.addAttribute("ubicacionInicial", Constantes.UBICACION_POR_DEFECTO_ALMACENAMIENTO);
         }
+    	model.addAttribute("idItem", "");
+
+        return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_ALMACENAMIENTO;
+    }
+    
+    @RequestMapping(value = "/abrirMantenimientoAlmacenamientoTemp", method = RequestMethod.POST)
+    public String abrirMantenimientoAlmacenamientoTemp (String accion,AlmacenamientoHerTempDTO almacenamiento, HttpSession sesion, Model model ) throws UnidadMedidaException {	
+        log.info("abrirMantenimientoAlmacenamiento");
+        model.addAttribute("accionAlmacenamiento", accion);
+        model.addAttribute(Constantes.SESION_TIPO_ACCION, sesion.getAttribute(Constantes.SESION_TIPO_ACCION));
+
+        // Combo Mes de Fabricacion
+        List<MaestroColumnaDTO> listaMes = maestroColumnaServiceNeg.findByDominioAplicacionIdOrder(Constantes.DOMINIO_MES_FABRICACION,Constantes.APPLICACION);
+        if(listaMes!=null && listaMes.size()>0)
+        	model.addAttribute("listadoMesesFabricacion", listaMes);
+        
+        // Combo Ubicacion
+        List<MaestroColumnaDTO> listaUbicacion=maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_INSTALACION_TANQUE_CL,Constantes.APPLICACION);
+        if(listaUbicacion!=null && listaUbicacion.size()>0)
+        	model.addAttribute("listadoUbicacion", listaUbicacion);
+        
+        // Combo UM
+        String[] unidades = Constantes.UM_LONGITUD_DIAMETRO.split(",");
+        List<UnidadMedidaDTO> listaUM = new ArrayList <UnidadMedidaDTO>();
+        
+        for (int i = 0; i < unidades.length; i++) {
+        	List<UnidadMedidaDTO> unidadList=unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(unidades[i]);
+        	if(unidadList!=null && unidadList.size()!=0)
+        		listaUM.add(unidadList.get(0));
+        }
+        if(listaUM!=null && listaUM.size()>0){
+        	model.addAttribute("listadoUMLongitud", listaUM);
+            model.addAttribute("listadoUMDiametro", listaUM);
+        }
+                
+        // REQF-002 - BITMINDS - Inicio
+        List<MaestroColumnaDTO> listaTipoTanqueCL = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_TANQUE_TANCL,Constantes.APPLICACION);
+		if(listaTipoTanqueCL!=null && listaTipoTanqueCL.size()>0) {
+			for (MaestroColumnaDTO maestroColumnaDTO : listaTipoTanqueCL) {
+				if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_CILINDRICO)) {
+					model.addAttribute("tipoTanqueCilindrico", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_ELIPTICO)) {
+					model.addAttribute("tipoTanqueEliptico", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_RECTANGULAR)) {
+					model.addAttribute("tipoTanqueRectangular", maestroColumnaDTO);
+				} else if (maestroColumnaDTO.getCodigo().equals(Constantes.CODIGO_TIPO_TANQUE_TANCL_CUADRADO)) {
+					model.addAttribute("tipoTanqueCuadrado", maestroColumnaDTO);
+				}
+			}
+			model.addAttribute("listadoTipoTanqueCL", listaTipoTanqueCL);
+		}
+
+        List<MaestroColumnaDTO> listaTipoPared = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_PARED,Constantes.APPLICACION);
+        if(listaTipoPared!=null && listaTipoPared.size()>0)
+        	model.addAttribute("listadoTipoPared", listaTipoPared);
+        
+        List<MaestroColumnaDTO> listaTipoMaterial = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_MATERIAL_TANQUE_CL,Constantes.APPLICACION);
+        if(listaTipoMaterial!=null && listaTipoMaterial.size()>0)
+        	model.addAttribute("listadoTipoMaterial", listaTipoMaterial);            
+  
+        List<MaestroColumnaDTO> listaTipoEstado = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.DOMINIO_TIPO_ESTADO_TANCL,Constantes.APPLICACION);
+        if(listaTipoEstado!=null && listaTipoEstado.size()>0)
+        	model.addAttribute("listadoTipoEstado", listaTipoEstado);            
+
+        List<UnidadMedidaDTO> umTipoMaterialLST = unidadMedidaServiceNeg.listarUnidadPorIdentificador("TIPO_MATERIAL-TM");
+        model.addAttribute("umTipoMaterialLST", umTipoMaterialLST);
+        // REQF-002 - BITMINDS - Fin
+                                
+        if(accion.equals(Constantes.ACCION_MODIFICAR) || accion.equals(Constantes.ACCION_CONSULTAR)){
+        	model.addAttribute("almacenamiento", almacenamiento);
+        }
+        
+        if(accion.equals(Constantes.ACCION_NUEVO)){
+        	almacenamiento.setCapacidadTotal(new BigDecimal(0));
+        	model.addAttribute("almacenamiento", almacenamiento);
+	    	model.addAttribute("longitudDiametroInicial", Constantes.UNIDAD_MEDIDA_POR_DEFECTO_DIAMETRO_LONGITUD);
+	    	model.addAttribute("ubicacionInicial", Constantes.UBICACION_POR_DEFECTO_ALMACENAMIENTO);
+        }
+    	model.addAttribute("idItem", almacenamiento.getIdItem());
 
         return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_ALMACENAMIENTO;
     }
     
     @RequestMapping(value = "/findAlmacenamientos", method = RequestMethod.GET)
-    public @ResponseBody Map<String, Object> findAlmacenamientos(Long idUnidadSupervisada, int rows, int page, HttpSession sesion,HttpServletRequest request) {
+    public @ResponseBody Map<String, Object> findAlmacenamientos(
+            Long idUnidadSupervisada, int rows, int page, HttpSession sesion, HttpServletRequest request) {
     	log.info("-- findAlmacenamientos --");
     	Map<String, Object> map = new HashMap<String, Object>();
 
@@ -196,7 +283,7 @@ public class AlmacenamientoTanquesController {
 			
 			List<AlmacenamientoDTO> listaAlmacenamiento = new ArrayList<AlmacenamientoDTO>();
 			
-			if(idUnidadSupervisada != null){
+            if (idUnidadSupervisada != null) {
 				AlmacenamientoDTO almacenamientoDTO = new AlmacenamientoDTO();
 				almacenamientoDTO.setIdUnidadSupervisada(idUnidadSupervisada);
 				listaAlmacenamiento = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
@@ -204,16 +291,25 @@ public class AlmacenamientoTanquesController {
 
 			int indiceInicial = -1;
 			int indiceFinal = -1;
-			Long contador = (long)listaAlmacenamiento.size();
+            Long contador = (long) listaAlmacenamiento.size();
 			Long numeroFilas = (contador / rows);
-			if ((contador % rows) > 0) {numeroFilas = numeroFilas + 1L;}
+            if ((contador % rows) > 0) {
+                numeroFilas = numeroFilas + 1L;
+            }
 			
-			if(numeroFilas<page){page = numeroFilas.intValue();}
-            if(page == 0){rows = 0;}
+            if (numeroFilas < page) {
+                page = numeroFilas.intValue();
+            }
+            if (page == 0) {
+                rows = 0;
+            }
             indiceInicial = (page - 1) * rows;
             indiceFinal = indiceInicial + rows;
 			
-			List<AlmacenamientoDTO> listaAlmacenamientoPaginada = listaAlmacenamiento.subList(indiceInicial > listaAlmacenamiento.size() ? listaAlmacenamiento.size() : indiceInicial, indiceFinal > listaAlmacenamiento.size() ? listaAlmacenamiento.size() : indiceFinal);
+            List<AlmacenamientoDTO> listaAlmacenamientoPaginada = listaAlmacenamiento.subList(
+                    indiceInicial > listaAlmacenamiento.size() ? listaAlmacenamiento.size() : indiceInicial,
+                    indiceFinal > listaAlmacenamiento.size() ? listaAlmacenamiento.size() : indiceFinal
+            );
 	    	
 			map.put("total", numeroFilas);
 			map.put("pagina", page);
@@ -228,6 +324,79 @@ public class AlmacenamientoTanquesController {
     	return map;
     }
     
+//	List<GenericBeanDTO> result = null;
+//	Map<String,Object> resultado = new HashMap<String, Object>();
+//	CompartimientoDTO compartimientoDTO = null;
+//	try {
+//		resultado.put("resultado", ConstantesWeb.SUCCESS);
+//		compartimientoDTO = almacenamientoService.getCompartimientoById(idCompartimiento);
+//		result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoBean2(idUnidadSupervisada, idProducto, idCompartimiento, soloActivos.booleanValue());
+//	} catch (Exception ex) {
+//		resultado.put("resultado", ConstantesWeb.ERROR);
+//		log.error("Ocurró un error al procesar el RequestMapping /almacenamiento/procesarCompartimientosUnidadSupervisadaProducto", ex);
+//	}
+//	resultado.put("lista", result);
+//	resultado.put("compartimiento", compartimientoDTO);
+//	return resultado;
+//}
+    
+
+    @RequestMapping(value = "/findAlmacenamientosTemporales", method = RequestMethod.GET)
+    public @ResponseBody String findAlmacenamientosTemporales(
+            Long idUnidadSupervisadaTemp, int rows, int page, HttpServletResponse response) {
+        
+        log.info("-- findAlmacenamientosTemp --");
+        
+        List<AlmacenamientoHerTempDTO> listaAlmacenamientoTemp  = null;
+        Map<String, Object> mapTemp = new HashMap<String, Object>();
+        AlmacenamientoHerTempDTO almacenamientoTempDTO = new AlmacenamientoHerTempDTO();
+
+        try {
+            // Validación de parámetros y obtención de datos
+            if (idUnidadSupervisadaTemp != null) {
+                almacenamientoTempDTO.setIdUnidadSupervisadaTemp(idUnidadSupervisadaTemp);
+                listaAlmacenamientoTemp = almacenamientoService.listarAlmacenamientosTemp(almacenamientoTempDTO);
+                log.info("Lista de almacenamientos temporales: " + listaAlmacenamientoTemp);
+            }
+
+            for (AlmacenamientoHerTempDTO almacenamientoTemp : listaAlmacenamientoTemp) {
+            	if (almacenamientoTemp.getCapacidad() == null) {
+            		almacenamientoTemp.setCapacidadAlmacenamientoGrilla("0");
+            	}
+            }
+            // Lógica de paginación
+            int indiceInicial = (page - 1) * rows;
+            int indiceFinal = Math.min(indiceInicial + rows, listaAlmacenamientoTemp.size());
+
+            log.info("Cálculo de paginación - Indice inicial: " + indiceInicial + ", Indice final: " + indiceFinal);
+
+            List<AlmacenamientoHerTempDTO> listaAlmacenamientoPaginadaTemp = listaAlmacenamientoTemp.subList(indiceInicial, indiceFinal);
+            log.info("Lista de almacenamientos temporales paginada: " + listaAlmacenamientoPaginadaTemp);
+
+            // Construir la respuesta en formato Map
+            mapTemp.put("resultado", ConstantesWeb.SUCCESS);
+            mapTemp.put("total", (listaAlmacenamientoTemp.size() / rows) + 1);
+            mapTemp.put("pagina", page);
+            mapTemp.put("registros", listaAlmacenamientoTemp.size());
+            mapTemp.put("filas", listaAlmacenamientoPaginadaTemp);
+
+        } catch (Exception e) {
+            log.error("Error en findAlmacenamientosTemporales: " + e.getMessage(), e);
+            mapTemp.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+            mapTemp.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_LISTAR);
+        }
+
+        // Convertir el Map a JSON String utilizando ObjectMapper
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            return objectMapper.writeValueAsString(mapTemp);
+        } catch (Exception e) {
+            log.error("Error al convertir el Map a JSON: " + e.getMessage(), e);
+            return "{\"resultado\": \"error\", \"mensaje\": \"Error al procesar la respuesta\"}";
+        }
+    }
+    
+
     
     @RequestMapping(value = "/findMaestroByCodigo", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> findAlmacenamientos(Long codigo, HttpSession sesion,HttpServletRequest request) {    		
@@ -273,6 +442,49 @@ public class AlmacenamientoTanquesController {
         	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
         	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
             log.error("Error en guardarAlmacenamiento,",e);
+        }
+        return salida;
+    }
+    
+    @RequestMapping(value = "/guardarAlmacenamientoTemp", method = RequestMethod.POST)
+    public @ResponseBody Map<String, Object> guardarAlmacenamientoTemp(
+    		String accion, AlmacenamientoHerTempDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
+        log.info("procesando guardarAlmacenamientoTemp");
+        Map<String, Object> salida = new HashMap<String, Object>();
+
+        try {
+        	UsuarioDTO usuarioDTO = new UsuarioDTO();
+            usuarioDTO.setCodigo(Constantes.getUsuario(request));
+            usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+        	        	
+            if(accion.equals(Constantes.ACCION_MODIFICAR)){
+            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
+            	
+        		//salida=almacenamientoService.actualizarAlmacenamientoTanque(almacenamiento, usuarioDTO);
+            }else if(accion.equals(Constantes.ACCION_NUEVO)){
+            	
+    			CompartimientoTempDTO compartimiento = null;
+
+            	CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
+				//almacenamiento.setIdItem(almacenamiento.getIdItem());
+				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+				compartimiento = almacenamientoService.getCompartimientoByIdCompTemp(almacenamiento.getIdItem());        
+				List<ProductoXCompartimientoTempDTO> producto = null;
+
+				if (compartimiento != null) {
+				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
+				productoDTO.setCompartimiento(compartimiento);
+				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);    
+				}
+            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
+            	almacenamiento.setEstado(Constantes.CONSTANTE_ACTIVO);
+            	almacenamiento.setCapacidad(new BigDecimal(0));
+            	salida=almacenamientoService.guardarAlmacenamientoTanqueTemp(almacenamiento, compartimiento, producto ,usuarioDTO);
+            }
+        } catch (Exception e) {
+        	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+        	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+            log.error("Error en guardarAlmacenamientoTemp,",e);
         }
         return salida;
     }
@@ -331,16 +543,79 @@ public class AlmacenamientoTanquesController {
         }
         return retorno;
     }
+    
+    @RequestMapping(value = "/eliminarAlmacenamientoTemp", method = RequestMethod.POST)
+    public @ResponseBody  Map<String, Object> eliminarAlmacenamientoTemp(Long idItem, boolean eliminarCompartimiento, HttpServletRequest request){
+        log.info("procesando eliminarTanque");
+        Map<String,Object> retorno = new HashMap<String,Object>();
+        try{
+        	AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
+        	
+        	UsuarioDTO usuarioDTO = new UsuarioDTO();
+            usuarioDTO.setCodigo(Constantes.getUsuario(request));
+            usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+            
+            // Verifica existencia de Compartimientos.
+            CompartimientoTempDTO compartimiento = new CompartimientoTempDTO();
+            
+            AlmacenamientoHerTempDTO almacenamientoVerificacion = new AlmacenamientoHerTempDTO();
+            almacenamientoVerificacion.setIdItem(idItem);
+            compartimiento.setIdAlmacenamiento(almacenamientoVerificacion);
+            List<CompartimientoTempDTO> listaCompartimientos = almacenamientoService.listarCompartimientosTemp(compartimiento);   
+			
+            if(listaCompartimientos!=null && listaCompartimientos.size()>0 && !eliminarCompartimiento){
+            	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.RESTRICT);
+            	boolean existeProductos=false;
+            	for(CompartimientoTempDTO compartimientoDTO: listaCompartimientos){
+            		if(compartimientoDTO.getProductoXCompartimientoList()!=null && compartimientoDTO.getProductoXCompartimientoList().size()>0){
+            			existeProductos=true;
+            			break;
+            		}
+            	}
+            	
+            	if(existeProductos){
+            		retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_RESTRICT_COMPARTIMIENTO_PRODUCTO);
+            	}else{
+            		retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_RESTRICT_COMPARTIMIENTO);
+            	}
+            }else{
+	            
+            	almacenamiento = almacenamientoService.eliminarAlmacenamientoTanqueTemp(idItem, Constantes.CONSTANTE_INACTIVO, usuarioDTO,eliminarCompartimiento);
+	        	if(almacenamiento!=null){
+	        		retorno.put("Almacenamiento",almacenamiento);
+	            	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+	            	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
+	        	}else{
+	        		retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+	                retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+	        	}
+	        	
+            }
+        }catch(Exception ex){
+            retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+            retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+            log.error("Error en eliminarTanque: "+ex.getMessage());
+        }
+        return retorno;
+    }
+    
     List<CompartimientoDTO> listaActualizar=null;
+    List<CompartimientoTempDTO> listaActualizarTemp=null;
+
     @RequestMapping(value = "/abrirMantenimientoCompartimiento", method = RequestMethod.POST)
     public String abrirMantenimientoCompartimiento (String accion,CompartimientoDTO compartimiento, HttpSession sesion, Model model ) throws UnidadMedidaException {	
         log.info("abrirMantenimientoCompartimiento");
         
         model.addAttribute("accionCompartimiento", accion);
+        model.addAttribute("idItem", compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
         model.addAttribute("idAlmacenamientoCompartimiento", compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
         model.addAttribute("idNumeroTanqueCompartimiento", compartimiento.getIdAlmacenamiento().getNumero());
         model.addAttribute("idCapacidadAlmacenamiento", compartimiento.getIdAlmacenamiento().getCapacidad());
         
+        CompartimientoDTO a = almacenamientoService.getCompartimientoById(compartimiento.getIdCompartimiento());
+        
+        compartimiento.setIdCompartimientoSifonHacia(a.getIdCompartimientoSifonHacia());
+        compartimiento.setIdTipoEstado(a.getIdTipoEstado());
         String visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_NO;
         List<MaestroColumnaDTO> lstTipoInstalacionAplicaPruebaHermeticidad = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD, Constantes.APPLICACION);
         if (lstTipoInstalacionAplicaPruebaHermeticidad != null && lstTipoInstalacionAplicaPruebaHermeticidad.size() > 0){
@@ -388,6 +663,65 @@ public class AlmacenamientoTanquesController {
         
         return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_COMPARTIMIENTO;
     }
+    
+    @RequestMapping(value = "/abrirMantenimientoCompartimientoTemp", method = RequestMethod.POST)
+    public String abrirMantenimientoCompartimientoTemp (String accion,CompartimientoTempDTO compartimiento, HttpSession sesion, Model model ) throws UnidadMedidaException {	
+        log.info("abrirMantenimientoCompartimiento");
+        
+        model.addAttribute("accionCompartimiento", accion);
+        model.addAttribute("idItem", compartimiento.getIdItem());
+        model.addAttribute("idAlmacenamientoCompartimiento", compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
+        model.addAttribute("idNumeroTanqueCompartimiento", compartimiento.getIdAlmacenamiento().getNumero());
+        model.addAttribute("idCapacidadAlmacenamiento", compartimiento.getIdAlmacenamiento().getCapacidad());
+        
+        String visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_NO;
+        List<MaestroColumnaDTO> lstTipoInstalacionAplicaPruebaHermeticidad = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD, Constantes.APPLICACION);
+        if (lstTipoInstalacionAplicaPruebaHermeticidad != null && lstTipoInstalacionAplicaPruebaHermeticidad.size() > 0){
+        	List<MaestroColumnaDTO> lstUbicacionTanque = maestroColumnaServiceNeg.findByIdMaestroColumna(compartimiento.getIdAlmacenamiento().getIdUbicacionTanque());
+        	if (lstUbicacionTanque != null && lstUbicacionTanque.size() > 0){
+        		MaestroColumnaDTO ubicacionTanque = lstUbicacionTanque.get(0);
+        		for(MaestroColumnaDTO tipoInstalacion : lstTipoInstalacionAplicaPruebaHermeticidad){
+                	if(tipoInstalacion.getCodigo().equals(ubicacionTanque.getCodigo())){
+                		visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_SI;
+                		break;
+                	}
+                }
+        	}
+        }
+        model.addAttribute("visualizarFechaHermeticidad", visualizarFechaHermeticidad);
+        
+        if(accion.equals(Constantes.ACCION_MODIFICAR) || accion.equals(Constantes.ACCION_CONSULTAR)){
+        	CompartimientoTempDTO temp = almacenamientoService.getCompartimientoByIdTemp(compartimiento.getIdItem());
+        	compartimiento.setFechaProxPruebHermeticidad(temp.getFechaProxPruebHermeticidad());
+        	model.addAttribute("compartimiento", compartimiento);
+        }
+        
+        if(accion.equals(Constantes.ACCION_NUEVO)){
+        	// Unidades de Medida x Defecto Compartimiento
+        	List<UnidadMedidaDTO> listaUnidadesCompartimiento = unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(Constantes.UNIDAD_MEDIDA_POR_DEFECTO_UM_COMPARTIMIENTO);
+            	
+        	if(listaUnidadesCompartimiento!=null && listaUnidadesCompartimiento.size()>0){
+        		model.addAttribute("compartimientoUMInicial", listaUnidadesCompartimiento.get(0).getNombreCorto());
+        	}
+	    	
+        }
+        // Combo UM
+        String[] unidades = Constantes.UM_COMPARTIMIENTO.split(",");
+        List<UnidadMedidaDTO> listaUM = new ArrayList <UnidadMedidaDTO>();
+        
+        for (int i = 0; i < unidades.length; i++) {
+        	List<UnidadMedidaDTO> unidadList=unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(unidades[i]);
+        	if(unidadList!=null && unidadList.size()!=0){
+        		listaUM.add(unidadMedidaServiceNeg.buscarIdUnidadMedidaPorAbreviatura(unidades[i]).get(0));
+        	}
+        }
+        if(listaUM!=null && listaUM.size()>0){
+        	model.addAttribute("listadoUMCompartimiento", listaUM);
+        }
+        
+        return ConstantesWeb.Navegacion.PAGE_ABRIR_MANTENIMIENTO_COMPARTIMIENTO;
+    }
+    
     
     @RequestMapping(value = "/findCompartimientos", method = RequestMethod.GET)
     public @ResponseBody Map<String, Object> findCompartimientos(Long idAlmacenamiento, int rows, int page, HttpSession sesion,HttpServletRequest request) {
@@ -447,19 +781,106 @@ public class AlmacenamientoTanquesController {
     	return map;
     }
     
+    @RequestMapping(value = "/findCompartimientosTemp", method = RequestMethod.GET)
+    public @ResponseBody Map<String, Object> findCompartimientosTemp(Long idItem, String flag, int rows, int page, HttpSession sesion,HttpServletRequest request) {
+    	log.info("-- findCompartimientosTemp --");
+    	Map<String, Object> map = new HashMap<String, Object>();
+    	
+		try {
+			log.info("procesando GET para RequestMapping de /findCompartimientosTemp");
+			
+			List<CompartimientoTempDTO> listaCompartimiento = new ArrayList<CompartimientoTempDTO>();
+			CompartimientoTempDTO listaCompartimiento2 = new CompartimientoTempDTO();
+
+			CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
+			AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
+			if(idItem != null){
+			
+
+				if(flag.equals("0")) {
+				almacenamiento.setIdItem(idItem);
+					compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+				listaCompartimiento = almacenamientoService.listarCompartimientosTemp(compartimientoDTO);    
+				
+				 //AlmacenamientoHerTempDTO a = almacenamientoService.getAlmacenamientoByIdTemp(idItem);
+				
+					
+				}else {
+					almacenamiento.setIdAlmacenamiento(idItem);
+					compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+					listaCompartimiento = almacenamientoService.listarCompartimientosTempByIdAlmacen(compartimientoDTO);    
+				
+				}
+			}
+				if(listaCompartimiento!=null && listaCompartimiento.size()>0)
+					map.put("UMCompartimiento", listaCompartimiento.get(0).getIdUnidMediCompartimiento().getIdUnidadMedida());
+			listaActualizarTemp=new ArrayList<CompartimientoTempDTO>();
+			listaActualizarTemp.addAll(listaCompartimiento);
+			/********************************************************************************************/
+			/*Long numeroCompartimiento=0L;
+			for(CompartimientoDTO registro: listaCompartimiento){
+				numeroCompartimiento++;
+				registro.setNumero(BigInteger.valueOf(numeroCompartimiento.intValue()));
+			}*/
+			/********************************************************************************************/
+			int indiceInicial = -1;
+			int indiceFinal = -1;
+			Long contador = (long)listaCompartimiento.size();
+			Long numeroFilas = (contador / rows);
+			if ((contador % rows) > 0) {numeroFilas = numeroFilas + 1L;}
+			
+			if(numeroFilas<page){page = numeroFilas.intValue();}
+            if(page == 0){rows = 0;}
+            indiceInicial = (page - 1) * rows;
+            indiceFinal = indiceInicial + rows;
+			
+			List<CompartimientoTempDTO> listaCompartimientoPaginada = listaCompartimiento.subList(indiceInicial > listaCompartimiento.size() ? listaCompartimiento.size() : indiceInicial, indiceFinal > listaCompartimiento.size() ? listaCompartimiento.size() : indiceFinal);
+			
+			
+			map.put("total", numeroFilas);
+			map.put("pagina", page);
+			map.put("registros", contador);
+			map.put("filas", listaCompartimientoPaginada);
+
+		} catch (Exception e) {
+			map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			map.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_LISTAR);
+			log.error(e.getMessage(), e);
+		}
+    	return map;
+    }
+    
     @RequestMapping(value = "/guardarCompartimiento", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarCompartimiento(
     		String accion, BigDecimal capacidadAlmacenamiento,CompartimientoDTO compartimiento, Long idProductoXCompartimiento,
 			HttpServletRequest request, HttpSession session, Model model){
         log.info("procesando guardarCompartimiento");
         Map<String, Object> salida = new HashMap<String, Object>();
-        
+        boolean flagNumero = true;
         try {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
         	        	
-            if(accion.equals(Constantes.ACCION_MODIFICAR)){
+			CompartimientoDTO compartimientoDTO = new CompartimientoDTO();
+			AlmacenamientoDTO almacenamiento = new AlmacenamientoDTO();
+			almacenamiento.setIdAlmacenamiento(compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
+			compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+			List<CompartimientoDTO> listaCompartimiento = almacenamientoService.listarCompartimientos(compartimientoDTO); 
+            
+			for (CompartimientoDTO compartimientoFin : listaCompartimiento) {
+			    if (compartimientoFin.getNumero().equals(compartimiento.getNumero())) {
+			    	if (!compartimientoFin.getIdCompartimiento().equals(compartimiento.getIdCompartimiento())) {
+		            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE_NUMERO_COMPARTIMIENTO;
+				    	flagNumero = false;
+				    	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			        	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+			    	}
+
+				}
+			}
+            
+            if(accion.equals(Constantes.ACCION_MODIFICAR) && flagNumero){
             	BigDecimal nuevaCapacidad=new BigDecimal(0);
             	for(CompartimientoDTO compartimientoOriginal:listaActualizar){
             		if(compartimientoOriginal.getIdCompartimiento().longValue()!=compartimiento.getIdCompartimiento().longValue()){
@@ -511,6 +932,114 @@ public class AlmacenamientoTanquesController {
         return salida;
     }
     
+    @RequestMapping(value = "/guardarCompartimientoTemp", method = RequestMethod.POST)
+    public @ResponseBody Map<String, Object> guardarCompartimientoTemp(
+    		String accion, BigDecimal capacidadAlmacenamiento,CompartimientoTempDTO compartimiento, Long idProductoXCompartimiento,
+			HttpServletRequest request, HttpSession session, Model model){
+        log.info("procesando guardarCompartimiento");
+        Map<String, Object> salida = new HashMap<String, Object>();
+        boolean flagNumero = true;
+        try {
+        	UsuarioDTO usuarioDTO = new UsuarioDTO();
+            usuarioDTO.setCodigo(Constantes.getUsuario(request));
+            usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+        	
+            CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
+			AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
+			almacenamiento.setIdAlmacenamiento(compartimiento.getIdAlmacenamiento().getIdAlmacenamiento());
+			compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+			List<CompartimientoTempDTO> listaCompartimiento = almacenamientoService.listarCompartimientosTemp(compartimientoDTO); 
+			
+			for (CompartimientoTempDTO comp : listaCompartimiento) {
+				if (comp.getIdCompartimientoSifonHacia()!= null){
+					CompartimientoTempDTO listaCompartimiento2 = almacenamientoService.getCompartimientoByIdItemTemp(comp.getIdCompartimientoSifonHacia());
+					comp.setIdCompartimientoSifonHacia(listaCompartimiento2.getIdCompartimiento());
+					//idProductoXCompartimiento = comp.getIdCompartimientoSifonHacia();
+				}
+			}
+			
+			AlmacenamientoDTO listaAlmacenamiento = almacenamientoService.getAlmacenamientoById(compartimiento.getIdAlmacenamiento().getIdAlmacenamiento()); 
+			//List<AlmacenamientoHerTempDTO>  listaAlmacenamiento = almacenamientoService.listarAlmacenamientosTemp(almacenamiento); 
+
+			for (CompartimientoTempDTO compartimientoFin : listaCompartimiento) {
+			    if (compartimientoFin.getNumero().equals(compartimiento.getNumero())) {
+			    	if (!compartimientoFin.getIdCompartimiento().equals(compartimiento.getIdCompartimiento())) {
+		            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE_NUMERO_COMPARTIMIENTO;
+				    	flagNumero = false;
+				    	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			        	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+			    	}
+
+				}
+			    if(capacidadAlmacenamiento == null) {
+			    	capacidadAlmacenamiento = compartimientoFin.getIdAlmacenamiento().getCapacidad();
+			    }
+			    if(compartimiento.getIdItem() == null) {
+			    	compartimiento.setIdItem(compartimientoFin.getIdItem());
+			    	
+			    if(compartimiento.getIdUnidMediCompartimiento() == null) {
+			    	compartimiento.setIdUnidMediCompartimiento(compartimientoFin.getIdUnidMediCompartimiento());
+			    }
+			    }
+			}
+            
+            if(accion.equals(Constantes.ACCION_MODIFICAR) && flagNumero){
+            	BigDecimal nuevaCapacidad=new BigDecimal(0);
+            	for(CompartimientoDTO compartimientoOriginal:listaActualizar){
+            		if(compartimientoOriginal.getIdCompartimiento().longValue()!=compartimiento.getIdCompartimiento().longValue()){
+            			nuevaCapacidad=nuevaCapacidad.add(compartimientoOriginal.getCapacidad());
+            		}
+            	}
+            	nuevaCapacidad=nuevaCapacidad.add(compartimiento.getCapacidad());
+            	compartimiento.getIdAlmacenamiento().setCapacidad(nuevaCapacidad);
+            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
+            	
+        		//salida=almacenamientoService.actualizarCompartimientoTanque(compartimiento, usuarioDTO);
+				// REQF-002 - BITMINDS - Inicio
+        		if (idProductoXCompartimiento != null) {
+        			ProductoXCompartimientoDTO productoXCompartimientoDto = new ProductoXCompartimientoDTO();
+        			productoXCompartimientoDto.setIdProductoXCompartimiento(idProductoXCompartimiento);
+        			if (compartimiento.getIdTipoEstado() != null) {
+						productoXCompartimientoDto.setIdTipoEstado(compartimiento.getIdTipoEstado().getIdMaestroColumna());
+					} else {
+        				List<MaestroColumnaDTO> tipoEstadoProductoInoperativoLst =
+								maestroColumnaServiceNeg
+										.findByDominioAplicacionCodigo(
+												Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
+												Constantes.APPLICACION,
+												Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_INOPERATIVO);
+						productoXCompartimientoDto.setIdTipoEstado(
+								tipoEstadoProductoInoperativoLst.get(0).getIdMaestroColumna());
+					}
+        			//almacenamientoService.updateProductoXCompartimiento(compartimiento, usuarioDTO, productoXCompartimientoDto);
+        		}
+				// REQF-002 - BITMINDS - Fin
+            }else if(accion.equals(Constantes.ACCION_NUEVO)){
+            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
+            	
+            	// Actualizar Almacenamiento, capacidad.
+            	capacidadAlmacenamiento = capacidadAlmacenamiento.add(compartimiento.getCapacidad());
+            	
+            	listaCompartimiento.get(0).getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento);
+            	listaCompartimiento.get(0).setEstado(Constantes.CONSTANTE_ACTIVO);
+				List<ProductoXCompartimientoTempDTO> producto = null;
+				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
+				productoDTO.setCompartimiento(compartimiento);
+				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);  
+            	salida=almacenamientoService.guardarCompartimientoTanqueTemp(listaAlmacenamiento, producto,listaCompartimiento.get(0),usuarioDTO);
+            }
+            listaAlmacenamiento.setCapacidad(capacidadAlmacenamiento);
+            // REQF-002 - BITMINDS - Inicio
+			almacenamientoService.actualizarAlmacenamientoTanque(listaAlmacenamiento, usuarioDTO);
+            // REQF-002 - BITMINDS - Fin
+        } catch (Exception e) {
+        	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+        	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+            log.error("Error en guardarCompartimiento,",e);
+        }
+        return salida;
+    }
+    
     @RequestMapping(value = "/eliminarCompartimiento", method = RequestMethod.POST)
     public @ResponseBody  Map<String, Object> eliminarCompartimiento(BigDecimal capacidadAlmacenamiento,CompartimientoDTO compartimiento, boolean eliminarProducto, HttpServletRequest request){
         log.info("procesando eliminarCompartimiento");
@@ -537,6 +1066,50 @@ public class AlmacenamientoTanquesController {
 	        	almacenamiento = almacenamientoService.eliminarCompartimientoTanque(compartimiento, Constantes.CONSTANTE_INACTIVO, usuarioDTO, eliminarProducto);
 				// REQF-002 - BITMINDS - Inicio
 				almacenamientoService.updateTanqueClTipoEstado(compartimiento, null,usuarioDTO);
+				// REQF-002 - BITMINDS - Fin
+	        	if(almacenamiento!=null){
+	        		retorno.put("Compartimiento",almacenamiento);
+	            	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+	            	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_DELETE);
+	        	}else{
+	        		retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+	                retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+	        	}
+            }
+        }catch(Exception ex){
+            retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.VV_ERROR);
+            retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_DELETE);
+            log.error("Error en eliminarCompartimiento: "+ex.getMessage());
+        }
+        return retorno;
+    }
+    
+    @RequestMapping(value = "/eliminarCompartimientoTemp", method = RequestMethod.POST)
+    public @ResponseBody  Map<String, Object> eliminarCompartimientoTemp(BigDecimal capacidadAlmacenamiento,CompartimientoTempDTO compartimiento, boolean eliminarProducto, HttpServletRequest request){
+        log.info("procesando eliminarCompartimiento");
+        Map<String,Object> retorno = new HashMap<String,Object>();
+        try{
+        	CompartimientoTempDTO almacenamiento = new CompartimientoTempDTO();
+        	
+        	UsuarioDTO usuarioDTO = new UsuarioDTO();
+            usuarioDTO.setCodigo(Constantes.getUsuario(request));
+            usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+	        compartimiento.getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento.subtract(compartimiento.getCapacidad()));
+	        
+	        // Verifica existencia de Producto.
+	        List<ProductoXCompartimientoTempDTO> listaProductoXCompartimiento = new ArrayList<ProductoXCompartimientoTempDTO>();
+			
+			ProductoXCompartimientoTempDTO productoXCompartimientoDTO = new ProductoXCompartimientoTempDTO();
+			productoXCompartimientoDTO.setIdCompartimiento(compartimiento.getIdCompartimiento());
+			listaProductoXCompartimiento = almacenamientoService.listarProductosXCompartimientoTemp(productoXCompartimientoDTO);    
+						
+            if(listaProductoXCompartimiento!=null && listaProductoXCompartimiento.size()>0 && !eliminarProducto){
+            	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.RESTRICT);
+            	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_RESTRICT_PRODUCTO);
+            }else{
+	        	almacenamiento = almacenamientoService.eliminarCompartimientoTanqueTemp(compartimiento, Constantes.CONSTANTE_INACTIVO, usuarioDTO, eliminarProducto);
+				// REQF-002 - BITMINDS - Inicio
+				//almacenamientoService.updateTanqueClTipoEstado(compartimiento, null,usuarioDTO);
 				// REQF-002 - BITMINDS - Fin
 	        	if(almacenamiento!=null){
 	        		retorno.put("Compartimiento",almacenamiento);
@@ -608,6 +1181,64 @@ public class AlmacenamientoTanquesController {
             indiceFinal = indiceInicial + rows;
 			
 			List<ProductoXCompartimientoDTO> listaCompartimientoPaginada = listaProductoXCompartimiento.subList(indiceInicial > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceInicial, indiceFinal > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceFinal);
+			
+			map.put("total", numeroFilas);
+			map.put("pagina", page);
+			map.put("registros", contador);
+			map.put("filas", listaCompartimientoPaginada);
+			if(listaProductoXCompartimiento!=null && listaProductoXCompartimiento.size()>0){
+				map.put("idExistente", listaProductoXCompartimiento.get(0).getIdProductoXCompartimiento());
+				map.put("idProductoExistente", listaProductoXCompartimiento.get(0).getProducto().getIdProducto());
+			}
+			
+		} catch (Exception e) {
+			map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			map.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_LISTAR);
+			log.error(e.getMessage(), e);
+		}
+    	return map;
+    }
+    
+    @RequestMapping(value = "/findProductosTemp", method = RequestMethod.GET)
+    public @ResponseBody Map<String, Object> findProductosTemp(Long idItem, BigInteger numeroCompartimiento,int rows, int page, HttpSession sesion,HttpServletRequest request) {
+    	log.info("-- findProductos Temporales--");
+    	Map<String, Object> map = new HashMap<String, Object>();
+    	
+		try {
+			log.info("procesando GET para RequestMapping de /findProductosTemp");
+			
+			List<ProductoXCompartimientoTempDTO> listaProductoXCompartimiento = new ArrayList<ProductoXCompartimientoTempDTO>();
+			
+			if(idItem != null){
+				ProductoXCompartimientoTempDTO productoXCompartimientoTempDTO = new ProductoXCompartimientoTempDTO();
+				productoXCompartimientoTempDTO.setIdItem(idItem);
+				listaProductoXCompartimiento = almacenamientoService.listarProductosXCompartimientoTemp(productoXCompartimientoTempDTO);    
+			}
+			
+			Long numeroProducto=0L;
+			for(ProductoXCompartimientoTempDTO registro: listaProductoXCompartimiento){
+				numeroProducto++;
+				registro.setNumeroProducto(BigInteger.valueOf(numeroProducto.intValue()));
+				registro.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
+				
+			}
+			
+			if(numeroCompartimiento!=null && listaProductoXCompartimiento!=null && listaProductoXCompartimiento.size()>0){
+				listaProductoXCompartimiento.get(0).setNumeroCompartimiento(numeroCompartimiento);
+			}
+			
+			int indiceInicial = -1;
+			int indiceFinal = -1;
+			Long contador = (long)listaProductoXCompartimiento.size();
+			Long numeroFilas = (contador / rows);
+			if ((contador % rows) > 0) {numeroFilas = numeroFilas + 1L;}
+			
+			if(numeroFilas<page){page = numeroFilas.intValue();}
+            if(page == 0){rows = 0;}
+            indiceInicial = (page - 1) * rows;
+            indiceFinal = indiceInicial + rows;
+			
+			List<ProductoXCompartimientoTempDTO> listaCompartimientoPaginada = listaProductoXCompartimiento.subList(indiceInicial > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceInicial, indiceFinal > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceFinal);
 			
 			map.put("total", numeroFilas);
 			map.put("pagina", page);
@@ -785,6 +1416,86 @@ public class AlmacenamientoTanquesController {
     	return map;
     }
     
+    @RequestMapping(value = "/findProductosConsultaAlmacenamientoTemp", method = RequestMethod.GET)
+    public @ResponseBody Map<String, Object> findProductosConsultaAlmacenamientoTemp(Long idItem, Long idCompartimiento, 
+    		BigInteger numeroCompartimiento, int rows, int page, HttpSession sesion,HttpServletRequest request) {
+    	log.info("-- findProductosConsultaAlmacenamiento --");
+    	Map<String, Object> map = new HashMap<String, Object>();
+    	
+		try {
+			log.info("procesando GET para RequestMapping de /findProductosConsultaAlmacenamiento");
+			
+			List<CompartimientoTempDTO> listaCompartimiento = new ArrayList<CompartimientoTempDTO>();
+			
+			if(idItem != null){
+				CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
+				AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
+				almacenamiento.setIdItem(idItem);
+				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
+				listaCompartimiento = almacenamientoService.listarCompartimientosTemp(compartimientoDTO);    
+			}
+			
+			List<ProductoXCompartimientoTempDTO> listaProductoXCompartimiento = new ArrayList<ProductoXCompartimientoTempDTO>();
+			if(idItem!=null){
+				for(CompartimientoTempDTO compartimiento : listaCompartimiento){
+					for(ProductoXCompartimientoTempDTO productoXCompartimiento : compartimiento.getProductoXCompartimientoList()){
+						if(productoXCompartimiento.getEstado().equals(Constantes.ESTADO_ACTIVO)){
+							
+							productoXCompartimiento.setNumeroCompartimiento(numeroCompartimiento);
+							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
+							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
+							// REQF-002 - BITMINDS - Inicio
+							productoXCompartimiento.setIdTipoEstado(productoXCompartimiento.getIdTipoEstado());
+							// REQF-002 - BITMINDS - Fin
+							listaProductoXCompartimiento.add(productoXCompartimiento);
+						}
+					}
+				}
+			}else{
+				int numero=0;
+				for(CompartimientoTempDTO compartimiento : listaCompartimiento){
+					numero++;
+					for(ProductoXCompartimientoTempDTO productoXCompartimiento : compartimiento.getProductoXCompartimientoList()){
+						if(productoXCompartimiento.getEstado().equals(Constantes.ESTADO_ACTIVO)){
+							productoXCompartimiento.setNumeroCompartimiento(BigInteger.valueOf(numero));
+							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
+							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
+							// REQF-002 - BITMINDS - Inicio
+							productoXCompartimiento.setIdTipoEstado(productoXCompartimiento.getIdTipoEstado());
+							// REQF-002 - BITMINDS - Fin
+							listaProductoXCompartimiento.add(productoXCompartimiento);
+						}
+					}
+				}
+			}
+			
+			int indiceInicial = -1;
+			int indiceFinal = -1;
+			Long contador = (long)listaProductoXCompartimiento.size();
+			Long numeroFilas = (contador / rows);
+			if ((contador % rows) > 0) {numeroFilas = numeroFilas + 1L;}
+			
+			if(numeroFilas<page){page = numeroFilas.intValue();}
+            if(page == 0){rows = 0;}
+            indiceInicial = (page - 1) * rows;
+            indiceFinal = indiceInicial + rows;
+			
+			List<ProductoXCompartimientoTempDTO> listaProductoXCompartimientoPaginada = listaProductoXCompartimiento.subList(indiceInicial > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceInicial, indiceFinal > listaProductoXCompartimiento.size() ? listaProductoXCompartimiento.size() : indiceFinal);
+			
+			
+			map.put("total", numeroFilas);
+			map.put("pagina", page);
+			map.put("registros", contador);
+			map.put("filas", listaProductoXCompartimientoPaginada);
+
+		} catch (Exception e) {
+			map.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+			map.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_ERROR_LISTAR);
+			log.error(e.getMessage(), e);
+		}
+    	return map;
+    }
+    
     @RequestMapping(value = "/eliminarProductoXCompartimiento", method = RequestMethod.POST)
     public @ResponseBody  Map<String, Object> eliminarProductoXCompartimiento(ProductoXCompartimientoDTO productoXCompartimiento, HttpServletRequest request){
         log.info("procesando eliminarProductoXCompartimiento");
@@ -855,6 +1566,24 @@ public class AlmacenamientoTanquesController {
     		resultado.put("resultado", ConstantesWeb.SUCCESS);
     		compartimientoDTO = almacenamientoService.getCompartimientoById(idCompartimiento);
 			result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoBean2(idUnidadSupervisada, idProducto, idCompartimiento, soloActivos.booleanValue());
+		} catch (Exception ex) {
+			resultado.put("resultado", ConstantesWeb.ERROR);
+			log.error("Ocurró un error al procesar el RequestMapping /almacenamiento/procesarCompartimientosUnidadSupervisadaProducto", ex);
+		}
+    	resultado.put("lista", result);
+    	resultado.put("compartimiento", compartimientoDTO);
+    	return resultado;
+    }
+    
+    @RequestMapping(value = "/procesarCompartimientosUnidadSupervisadaProductoTemp", method = RequestMethod.POST)
+    public @ResponseBody  Map<String, Object> procesarCompartimientosProductoUnidadSupervisadaTemp(Long idUnidadSupervisada, Long idProducto, Long idCompartimiento, Boolean soloActivos){
+    	List<GenericBeanDTO> result = null;
+    	Map<String,Object> resultado = new HashMap<String, Object>();
+    	CompartimientoTempDTO compartimientoDTO = null;
+    	try {
+    		resultado.put("resultado", ConstantesWeb.SUCCESS);
+    		compartimientoDTO = almacenamientoService.getCompartimientoByIdTemp(idCompartimiento);
+			result = nivelExistenciaCombustibleService.listarCompartimientosUnidadSupervisadaProductoBean2Temp(idUnidadSupervisada, idProducto, idCompartimiento, soloActivos.booleanValue());
 		} catch (Exception ex) {
 			resultado.put("resultado", ConstantesWeb.ERROR);
 			log.error("Ocurró un error al procesar el RequestMapping /almacenamiento/procesarCompartimientosUnidadSupervisadaProducto", ex);

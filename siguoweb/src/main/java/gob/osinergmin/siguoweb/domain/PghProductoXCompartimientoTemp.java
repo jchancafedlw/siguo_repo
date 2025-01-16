@@ -1,5 +1,7 @@
 package gob.osinergmin.siguoweb.domain;
 
+import java.math.BigDecimal;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -9,12 +11,16 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import gob.osinergmin.siguoweb.util.Constantes;
 
 @Entity
 @Table(name = "PGH_PRODUCTO_COMPAR_TEMP")
 @NamedQueries({
 	@NamedQuery(name = "PghProductoXCompartimientoTemp.getNuevoItem", query = "SELECT nvl(max(p.idItem), 0) + 1 FROM PghProductoXCompartimientoTemp p "),
 	@NamedQuery(name = "PghProductoXCompartimientoTemp.findUltimoByIdProductoCompartimiento", query = "select p from PghProductoXCompartimientoTemp p where p.idProductoXCompartimiento = :idProductoXCompartimiento and p.flagUltimaVersion = :flagUltimaVersion"),
+	@NamedQuery(name = "PghProductoXCompartimientoTemp.findUltimoByIdCompartimientoItem", query = "select a from PghProductoXCompartimientoTemp a where a.idCompartimientoItem = :idCompartimientoItem and a.estado = '" + Constantes.CONSTANTE_ESTADO_ACTIVO + "' and a.flagUltimaVersion = '" + Constantes.FLAG_ULTIMA_VERSION + "'"),
+	@NamedQuery(name = "PghProductoXCompartimientoTemp.findByCompartimientoProducto", query = "SELECT p FROM PghProductoXCompartimientoTemp p where p.idCompartimientoItem.idItem =:idCompartimientoItem and p.estado = '1' "),
+
 })
 public class PghProductoXCompartimientoTemp extends Auditoria {
 	
@@ -28,7 +34,7 @@ public class PghProductoXCompartimientoTemp extends Auditoria {
     private Long idProductoXCompartimiento;
 	
 	@Column(name = "CAPACIDAD")
-    private Integer capacidad;
+    private BigDecimal capacidad;
 
     @Column(name = "ESTADO")
     private String estado;
@@ -59,11 +65,11 @@ public class PghProductoXCompartimientoTemp extends Auditoria {
     @Column(name = "FL_SINCRONIZADO")
     private String flagSincronizado;  
     
-    public Integer getCapacidad() {
+    public BigDecimal getCapacidad() {
         return capacidad;
     }
 
-    public void setCapacidad(Integer capacidad) {
+    public void setCapacidad(BigDecimal capacidad) {
         this.capacidad = capacidad;
     }
 
@@ -119,8 +125,8 @@ public class PghProductoXCompartimientoTemp extends Auditoria {
 		return idCompartimientoItem;
 	}
 
-	public void setIdCompartimientoItem(Long idCompartimientoItem) {
-		this.idCompartimientoItem = idCompartimientoItem;
+	public void setIdCompartimientoItem(Long pghCompartimientoHermTemp) {
+		this.idCompartimientoItem = pghCompartimientoHermTemp;
 	}
 
 	public Long getIdEvento() {

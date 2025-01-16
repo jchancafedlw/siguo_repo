@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.domain;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -9,6 +10,8 @@ import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -18,14 +21,27 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
+
+import gob.osinergmin.siguoweb.dto.GenericBeanDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
+
 
 @Entity
 @Table(name = "PGH_COMPARTIMIENTO_TEMP")
 @NamedQueries({
 	@NamedQuery(name = "PghCompartimientoTemp.getNuevoItem", query = "SELECT nvl(max(p.idItem), 0) + 1 FROM PghCompartimientoTemp p "),
 	@NamedQuery(name = "PghCompartimientoTemp.findUltimoByIdCompartimiento", query = "select p from PghCompartimientoTemp p where p.idCompartimiento = :idCompartimiento and p.flagUltimaVersion = :flagUltimaVersion"),
+	@NamedQuery(name = PghCompartimientoTemp.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO, query = "SELECT p FROM PghCompartimientoTemp p " +
+			" where " +
+			" p.idAlmacenamientoItem=:idAlmacenamientoItem " +
+			" and p.estado=:estado" +
+			" order by p.numero"),
+	@NamedQuery(name = "PghCompartimientoTemp.findByIdItem", query = "select p from PghCompartimientoTemp p where p.idItem = :idItem"),
+
 })
 public class PghCompartimientoTemp extends Auditoria {
+	public static final String FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO = "PghCompartimientoTemp.findByUnidadSupervisadaEstado";
 
 	private static final long serialVersionUID = 1L;
 	
@@ -226,6 +242,17 @@ public class PghCompartimientoTemp extends Auditoria {
         hash += (idItem != null ? idItem.hashCode() : 0);
         return hash;
     }
+    
+    public GenericBeanDTO getGenericBeanDTO(){
+    	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
+    	genericBeanDTO.setValue(idCompartimiento.toString());
+    	String numeroTanque = idAlmacenamiento.getNumero()!=null?idAlmacenamiento.getNumero().toString():" ";
+    	String numeroCompartimiento = numero!=null?numero.toString():" ";
+    	String nombreCompartimiento = "Tanque Nro. " +  numeroTanque + " Compartimiento Nro. " + numeroCompartimiento + " (" + capacidad.toString() + " " + idUnidMediCompartimiento.getAbreviatura() + ")";
+    	genericBeanDTO.setLabel(nombreCompartimiento.toUpperCase());
+    	return genericBeanDTO;
+    }
+    
     
 	@Override
     public boolean equals(Object object) {

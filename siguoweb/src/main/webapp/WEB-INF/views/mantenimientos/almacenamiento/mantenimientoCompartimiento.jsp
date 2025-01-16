@@ -25,6 +25,7 @@
 		<div id="formularioCompartimiento" class="form">
             <form id="formMantCompartimiento" action="/siguoweb/pages/almacenamiento/guardarCompartimiento" method="post" enctype="multipart/form-data" encoding="multipart/form-data">
                 <div id="divMensajeValidaFormMantCompartimiento" class="errorMensaje" style="display: none"></div>
+					<input type="hidden" id="idItem" name="idItem" value="${idItem}"> 
 					
 					<input type="hidden" id="idAlmacenamientoCompartimiento" name="idAlmacenamientoCompartimiento" value="${idAlmacenamientoCompartimiento}">
 			        <input type="hidden" id="compartimientoUMInicial" name="compartimientoUMInicial" value="${compartimientoUMInicial}">
@@ -60,7 +61,7 @@
                     
                     <div style="width:140px;" id="divLblNroCompartimiento"><label>Compartimiento N°:</label></div>
                     <div id="divNroCompartimiento">
-                        <input type="text" id="idNumeroCompartimiento" name="idNumeroCompartimiento" class="ipt-tnq-small" value="${compartimiento.numero}" disabled />
+                        <input type="text" id="idNumeroCompartimiento" name="idNumeroCompartimiento" class="ipt-tnq-small" value="${compartimiento.numero}" />
                     </div>
                 </div> 
 			

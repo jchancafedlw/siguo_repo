@@ -28,7 +28,10 @@
         		<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>
         	</div>
 			<table id='gridContenedorAlmacenamiento' style="width:98%;"></table>
+			<table id='gridContenedorAlmacenamientoTemp' style="width:98%;margin-top:10px"></table>
+			
 			<div id="divContextMenuAlmacenamiento"></div>
+			<div id="divContextMenuAlmacenamientoTemp"></div>
 			
 			<div id="divTagEnlacesAlmacenamiento" style="display:none;">
 				<div id="divEnlaceTagEditarAlmacenamiento">
@@ -49,6 +52,31 @@
 				<div id="divEnlaceTagAgregarCompartimiento">					
 						<span class="pui-menuitem-icon ui-icon ui-icon-plus"></span>
 		            <seg:enlaceTag id="linkAgregarCompartimiento" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Agregar Compartimiento</span>
+				</div>
+			</div>
+		
+		<!-- Division Temporales -->
+		
+		<div id="divTagEnlacesAlmacenamientoTemp" style="display:none;">
+				<div id="divEnlaceTagEditarAlmacenamientoTemp">
+					<span class="pui-menuitem-icon ui-icon ui-icon-plus"></span>
+		            <seg:enlaceTag id="linkEditarAlmacenamientoTemp" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Migrar a SIGUO</span>
+		       	</div>
+				<div id="divEnlaceTagConsultarAlmacenamientoTemp">
+					<span class="pui-menuitem-icon ui-icon ui-icon-search"></span>
+		            <seg:enlaceTag id="linkConsultarAlmacenamientoTemp" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Consultar Tanque</span>
+				</div>
+		       	<div id="divEnlaceTagEliminarAlmacenamientoTemp">
+		       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
+		            <seg:enlaceTag id="linkEliminarAlmacenamientoTemp" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Eliminar Tanque</span>
+				</div>
+				<div id="divEnlaceTagAgregarCompartimientoTemp">					
+						<span class="pui-menuitem-icon ui-icon ui-icon-plus"></span>
+		            <seg:enlaceTag id="linkAgregarCompartimientoTemp" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Agregar Compartimiento</span>
 				</div>
 			</div>

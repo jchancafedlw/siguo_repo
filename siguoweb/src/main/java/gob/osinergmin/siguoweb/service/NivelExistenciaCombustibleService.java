@@ -33,5 +33,7 @@ public interface NivelExistenciaCombustibleService {
 	public File generarListadoNivelesExistenciaCombustiblesParaDescarga(FiltroNivelExistenciaCombustibleDTO filtroNivelExistenciaCombustibleDTO) throws Exception;
 
 	public List<GenericBeanDTO> listarCompartimientosUnidadSupervisadaProductoMangueraBean(Long idUnidadSupervisada, Long idProducto) throws Exception;
+
+	public List<GenericBeanDTO> listarCompartimientosUnidadSupervisadaProductoBean2Temp(Long idUnidadSupervisada, Long idProducto, Long idCompartimiento, boolean booleanValue) throws Exception;
 	
 }

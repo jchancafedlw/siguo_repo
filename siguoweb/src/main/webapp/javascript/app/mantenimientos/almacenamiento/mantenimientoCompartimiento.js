@@ -107,7 +107,8 @@ function guardarCompartimiento(accion) {
         	idProductoXCompartimiento					: $('#idProductoXCompartimiento').val(),
         	'idTipoEstado.idMaestroColumna'				: $('#idTipoEstado').val(),
         	fechaProxPruebHermeticidad					: $('#idProximaPruebaHermeticidadCompartimiento').val(),
-        	idCompartimientoSifonHacia					: idCompartimientoSifonHacia
+        	idCompartimientoSifonHacia					: idCompartimientoSifonHacia,
+        	numero										: $('#idNumeroCompartimiento').val(),
         },
         beforeSend:muestraLoading,
         success:function(data){

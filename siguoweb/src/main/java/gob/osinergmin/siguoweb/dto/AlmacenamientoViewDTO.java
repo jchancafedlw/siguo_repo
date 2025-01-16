@@ -8,6 +8,7 @@ import java.util.List;
 import org.springframework.util.CollectionUtils;
 
 public class AlmacenamientoViewDTO {
+    private Long idItem;
     private Long idAlmacenamiento;
     private BigDecimal capacidadTotal;
     private BigInteger numero; //nuevo
@@ -219,6 +220,15 @@ public class AlmacenamientoViewDTO {
     public void setFechaCreacion(Date fechaCreacion) {
 	this.fechaCreacion = fechaCreacion;
     }
+
+	public Long getIdItem() {
+		return idItem;
+	}
+
+	public void setIdItem(Long idItem) {
+		this.idItem = idItem;
+	}
+    
     
 //    private Date fechaFabricacion;
     

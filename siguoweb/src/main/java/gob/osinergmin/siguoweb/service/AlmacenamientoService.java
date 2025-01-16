@@ -4,8 +4,11 @@ import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.dto.AlmacenamientoHerTempDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
+import gob.osinergmin.siguoweb.dto.CompartimientoTempDTO;
 import gob.osinergmin.siguoweb.dto.CompartimientoViewDTO;
+import gob.osinergmin.siguoweb.dto.ProductoXCompartimientoTempDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.exception.AlmacenamientoException;
 
@@ -110,5 +113,40 @@ public interface AlmacenamientoService {
 	public AlmacenamientoDTO getAlmacenamientoById(Long idAlmacenamiento);
 
 	public Set<String> getSetAplicaPruebaHermeticidad();
+
+	public List<AlmacenamientoHerTempDTO> listarAlmacenamientosTemp(AlmacenamientoHerTempDTO almacenamientoTempDTO);
+
+	public List<CompartimientoTempDTO> listarCompartimientosTemp(CompartimientoTempDTO compartimientoDTO);
+
+	public AlmacenamientoHerTempDTO getAlmacenamientoByIdTemp(Long idAlmacenamiento);
+
+	public AlmacenamientoHerTempDTO eliminarAlmacenamientoTanqueTemp(Long idItem, String constanteInactivo, UsuarioDTO usuarioDTO, boolean eliminarCompartimiento);
+
+	public CompartimientoTempDTO getCompartimientoByIdTemp(Long idCompartimiento);
+
+	public List<ProductoXCompartimientoTempDTO> listarProductosXCompartimientoTemp(ProductoXCompartimientoTempDTO productoXCompartimientoTempDTO);
+
+	public Map<String, Object> guardarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, CompartimientoTempDTO compartimiento, List<ProductoXCompartimientoTempDTO> producto,
+			UsuarioDTO usuarioDTO);
+
+	public CompartimientoTempDTO getCompartimientoByIdCompTemp(Long idItem);
+
+	public CompartimientoTempDTO getCompartimientoByIdItemTemp(Long idItem);
+
+
+	public CompartimientoViewDTO guardarCompartimientoTemp(CompartimientoTempDTO compartimiento, UsuarioViewDTO usuario)
+			throws AlmacenamientoException;
+
+	public ProductoXCompartimientoTempDTO getProductosXCompartimientoTemp(ProductoXCompartimientoTempDTO productoDTO);
+
+	public List<CompartimientoTempDTO> listarCompartimientosTempByIdAlmacen(CompartimientoTempDTO compartimientoDTO);
+
+	public Map<String, Object> guardarCompartimientoTanqueTemp(AlmacenamientoDTO listaAlmacenamiento, List<ProductoXCompartimientoTempDTO> producto, CompartimientoTempDTO compartimiento	, UsuarioDTO usuarioDTO);
+
+	public CompartimientoTempDTO eliminarCompartimientoTanqueTemp(CompartimientoTempDTO compartimiento,
+			String constanteInactivo, UsuarioDTO usuarioDTO, boolean eliminarProducto);
+
+	public Map<String, Object> actualizarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, UsuarioDTO usuario);
+
 
 }

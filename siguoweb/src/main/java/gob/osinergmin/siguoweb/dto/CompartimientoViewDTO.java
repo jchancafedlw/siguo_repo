@@ -1,5 +1,7 @@
 package gob.osinergmin.siguoweb.dto;
 
+import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
+import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.siguoweb.util.UtilComunes;
 
 import java.math.BigDecimal;
@@ -10,6 +12,7 @@ import java.util.List;
 
 public class CompartimientoViewDTO {
 
+	private Long idItem;  
     private Long idCompartimiento;
     private BigInteger numero;
     private String exclusivo;
@@ -30,11 +33,14 @@ public class CompartimientoViewDTO {
     private String usuarioCreacion;
     private Long numTrazabilidad;
     //private String descripcionCapacidad;        
-
+    private Long idCompartimientoSifonHacia;
+    private String componenteAlmacenamientoSifon;
+    private String formattedDate;
 	private Integer index;   
 	private Integer indexAlmacenamiento;
 	private Date fechaProxPruebHermeticidad;
 	
+	private MaestroColumnaDTO IdTipoEstado;
 	public CompartimientoViewDTO(){    	
     }
 	
@@ -233,6 +239,57 @@ public class CompartimientoViewDTO {
 	public void setFechaProxPruebHermeticidad(Date fechaProxPruebHermeticidad) {
 		this.fechaProxPruebHermeticidad = fechaProxPruebHermeticidad;
 	}
+
+	public Long getIdItem() {
+		return idItem;
+	}
+
+	public void setIdItem(Long idItem) {
+		this.idItem = idItem;
+	}
+
+	public Long getIdCompartimientoSifonHacia() {
+		return idCompartimientoSifonHacia;
+	}
+
+	public void setIdCompartimientoSifonHacia(Long idCompartimientoSifonHacia) {
+		this.idCompartimientoSifonHacia = idCompartimientoSifonHacia;
+	}
+
+	public String getFormattedDate() {
+		return formattedDate;
+	}
+
+	public void setFormattedDate(String formattedDate) {
+		this.formattedDate = formattedDate;
+	}
+
+	public MaestroColumnaDTO getIdTipoEstado() {
+		return IdTipoEstado;
+	}
+
+	public void setIdTipoEstado(MaestroColumnaDTO idTipoEstado) {
+		IdTipoEstado = idTipoEstado;
+	}
+
+	public String getComponenteAlmacenamientoSifon() {
+		return componenteAlmacenamientoSifon;
+	}
+
+	public void setComponenteAlmacenamientoSifon(String componenteAlmacenamientoSifon) {
+		this.componenteAlmacenamientoSifon = componenteAlmacenamientoSifon;
+	}
+
+	public AlmacenamientoDTO getIdUnidMediCompartimiento() {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+
+
+
+
 	
 //    private Long idAlmacenamiento;
 //    private Integer capacidad;

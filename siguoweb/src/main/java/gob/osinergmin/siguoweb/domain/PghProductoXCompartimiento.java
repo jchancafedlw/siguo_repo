@@ -31,7 +31,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 	@NamedQuery(name = "PghProductoXCompartimiento.findAll", query = "SELECT p FROM PghProductoXCompartimiento p"),
 	//@NamedQuery(name = "PghProductoXCompartimiento.findByCompartimiento", query = "SELECT p FROM PghProductoXCompartimiento p where p.pghCompartimiento.idCompartimiento=:idCompartimiento and p.estado=:estado "),
 	//@NamedQuery(name = "PghProductoXCompartimiento.deleteByCompartimiento", query = "DELETE FROM PghProductoXCompartimiento p where p.pghCompartimiento.idCompartimiento=:idCompartimiento "),
-	@NamedQuery(name = "PghProductoXCompartimiento.findByCompartimientoProducto", query = "SELECT p FROM PghProductoXCompartimiento p where p.idCompartimiento.idCompartimiento=:idCompartimiento and p.estado = '1' ")})
+	@NamedQuery(name = "PghProductoXCompartimiento.findByCompartimientoProducto", query = "SELECT p FROM PghProductoXCompartimiento p where p.idCompartimiento.idCompartimiento=:idCompartimiento and p.estado = '1' and p.idTipoEstado is not null")})
 public class PghProductoXCompartimiento extends Auditoria {
 	
 	private static final long serialVersionUID = 1L;

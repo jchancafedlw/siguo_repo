@@ -2,6 +2,7 @@ package gob.osinergmin.siguoweb.dto;
 
 public class ProductoViewDTO {
 
+	private Long idItem;
     private Long idProducto;
     private String dedicado;
     private String nombreLargo;
@@ -76,4 +77,12 @@ public class ProductoViewDTO {
 	this.estado = estado;
     }
 
+	public Long getIdItem() {
+		return idItem;
+	}
+
+	public void setIdItem(Long idItem) {
+		this.idItem = idItem;
+	}
+    
 }

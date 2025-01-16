@@ -18,7 +18,12 @@ import gob.osinergmin.mdicommon.domain.dto.ProductoDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.siguoweb.domain.MdiProducto;
 import gob.osinergmin.siguoweb.domain.PghCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghCompartimientoHermTemp;
 import gob.osinergmin.siguoweb.domain.PghProductoXCompartimiento;
+import gob.osinergmin.siguoweb.domain.PghProductoXCompartimientoTemp;
+import gob.osinergmin.siguoweb.dto.CompartimientoTempDTO;
+import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
+import gob.osinergmin.siguoweb.dto.ProductoXCompartimientoTempDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,6 +40,28 @@ public class ProductoXCompartimientoBuilder {
             }
 	    }
 	    return retorno;
+	}
+	
+	public static List<ProductoXCompartimientoTempDTO> toListProductosXCompartimientoDtoTemp(List<PghProductoXCompartimientoTemp> listaProductoXCompartimiento){
+		ProductoXCompartimientoTempDTO productoXCompartimientoDTODTO;
+		List<ProductoXCompartimientoTempDTO> retorno = new ArrayList<ProductoXCompartimientoTempDTO>();
+	    if(listaProductoXCompartimiento != null){
+	    	for (PghProductoXCompartimientoTemp maestro : listaProductoXCompartimiento) {
+	    		productoXCompartimientoDTODTO = toProductoXCompartimientoDtoTemp(maestro);
+                retorno.add(productoXCompartimientoDTODTO);
+            }
+	    }
+	    return retorno;
+	}
+	
+	public static ProductoXCompartimientoTempDTO toListProductosXCompartimientoUptDtoTemp(PghProductoXCompartimientoTemp listaProductoXCompartimiento){
+		ProductoXCompartimientoTempDTO productoXCompartimientoDTODTO = null;
+	    if(listaProductoXCompartimiento != null){
+	    	//for (PghProductoXCompartimientoTemp maestro : listaProductoXCompartimiento) {
+	    		productoXCompartimientoDTODTO = toProductoXCompartimientoDtoTemp(listaProductoXCompartimiento);
+           // }
+	    }
+	    return productoXCompartimientoDTODTO;
 	}
 	
 	public static ProductoXCompartimientoDTO toProductoXCompartimientoDto(PghProductoXCompartimiento pghProductoXCompartimientoPgh){
@@ -65,23 +92,53 @@ public class ProductoXCompartimientoBuilder {
 		return pghProductoXCompartimientoDTO;
 	}
 	
-	public static PghProductoXCompartimiento getPghProductoXCompartimiento(ProductoXCompartimientoDTO productoXCompartimientoDTO){
-		PghProductoXCompartimiento productoXCompartimientoPgh = null;
-		if(productoXCompartimientoDTO!=null){
-			productoXCompartimientoPgh=new PghProductoXCompartimiento();
-			productoXCompartimientoPgh.setIdProductoXCompartimiento(productoXCompartimientoDTO.getIdProductoXCompartimiento());
+	
+	public static ProductoXCompartimientoTempDTO toProductoXCompartimientoDtoTemp(PghProductoXCompartimientoTemp pghProductoXCompartimientoPgh){
+		ProductoXCompartimientoTempDTO pghProductoXCompartimientoDTO = null;
+		if(pghProductoXCompartimientoPgh!=null){
+			pghProductoXCompartimientoDTO=new ProductoXCompartimientoTempDTO();
+			pghProductoXCompartimientoDTO.setIdProductoXCompartimiento(pghProductoXCompartimientoPgh.getIdProductoXCompartimiento());
+			if(pghProductoXCompartimientoPgh.getIdCompartimientoItem()!=null){
+				CompartimientoTempDTO compartimiento = new CompartimientoTempDTO();
+				compartimiento.setIdItem(pghProductoXCompartimientoPgh.getIdCompartimientoItem());
+				pghProductoXCompartimientoDTO.setCompartimiento(compartimiento);
+			}
 			
-			if(productoXCompartimientoDTO.getIdCompartimiento()!=null){
+			if(pghProductoXCompartimientoPgh.getIdProducto()!=null){
+				ProductoViewDTO producto = new ProductoViewDTO();
+				producto.setIdProducto(pghProductoXCompartimientoPgh.getIdProducto().getIdProducto());
+				producto.setCodigo(pghProductoXCompartimientoPgh.getIdProducto().getCodigo());
+				producto.setNombreCorto(pghProductoXCompartimientoPgh.getIdProducto().getNombreCorto());
+				producto.setNombreLargo(pghProductoXCompartimientoPgh.getIdProducto().getNombreLargo());
+				pghProductoXCompartimientoDTO.setProducto(producto);
+			}
+			// REQF-002 - BITMINDS - Inicio
+			pghProductoXCompartimientoDTO.setIdItem(pghProductoXCompartimientoPgh.getIdItem());
+			pghProductoXCompartimientoDTO.setIdTipoEstado(pghProductoXCompartimientoPgh.getIdTipoEstado());
+			// REQF-002 - BITMINDS - Fin
+			
+		}
+		
+		return pghProductoXCompartimientoDTO;
+	}
+	
+	public static PghProductoXCompartimiento getPghProductoXCompartimiento(ProductoXCompartimientoDTO productoXCompartimiento){
+		PghProductoXCompartimiento productoXCompartimientoPgh = null;
+		if(productoXCompartimiento!=null){
+			productoXCompartimientoPgh=new PghProductoXCompartimiento();
+			productoXCompartimientoPgh.setIdProductoXCompartimiento(productoXCompartimiento.getIdProductoXCompartimiento());
+			
+			if(productoXCompartimiento.getIdCompartimiento()!=null){
 				PghCompartimiento compartimientoPgh = new PghCompartimiento();
 				
-				compartimientoPgh.setIdCompartimiento(productoXCompartimientoDTO.getIdCompartimiento());
+				compartimientoPgh.setIdCompartimiento(productoXCompartimiento.getIdCompartimiento());
 				productoXCompartimientoPgh.setIdCompartimiento(compartimientoPgh);
 			}
 			
-			if(productoXCompartimientoDTO.getIdProducto()!=null){
+			if(productoXCompartimiento.getIdProducto()!=null){
 				MdiProducto productoMdi = new MdiProducto();
 				
-				productoMdi.setIdProducto(productoXCompartimientoDTO.getIdProducto());
+				productoMdi.setIdProducto(productoXCompartimiento.getIdProducto());
 				productoXCompartimientoPgh.setIdProducto(productoMdi);
 			}
 			
