@@ -463,23 +463,44 @@ public class AlmacenamientoTanquesController {
         		//salida=almacenamientoService.actualizarAlmacenamientoTanque(almacenamiento, usuarioDTO);
             }else if(accion.equals(Constantes.ACCION_NUEVO)){
             	
-    			CompartimientoTempDTO compartimiento = null;
+            	
+            	
+            	
+            	
+            	AlmacenamientoHerTempDTO listaAlmacenamiento= null;
+            
+            	listaAlmacenamiento = almacenamientoService.getAlmacenamientoByIdTemp(almacenamiento.getIdItem());    
+            	listaAlmacenamiento.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
+            	List<CompartimientoTempDTO> listaCompartimiento = null;
 
             	CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
 				//almacenamiento.setIdItem(almacenamiento.getIdItem());
-				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
-				compartimiento = almacenamientoService.getCompartimientoByIdCompTemp(almacenamiento.getIdItem());        
-				List<ProductoXCompartimientoTempDTO> producto = null;
+				compartimientoDTO.setIdAlmacenamiento(listaAlmacenamiento);
+				
+				listaCompartimiento = almacenamientoService.listarCompartimientosTemp(compartimientoDTO);    
+				for (CompartimientoTempDTO comp : listaCompartimiento) {
+					if (comp.getIdCompartimientoSifonHacia()!= null){
+						CompartimientoTempDTO listaCompartimiento2 = almacenamientoService.getCompartimientoByIdItemTemp(comp.getIdCompartimientoSifonHacia());
+						comp.setIdCompartimientoSifonHacia(listaCompartimiento2.getIdCompartimiento());
+						//idProductoXCompartimiento = comp.getIdCompartimientoSifonHacia();
+					}
+				}
+				List<ProductoXCompartimientoTempDTO> producto = new ArrayList<ProductoXCompartimientoTempDTO>();
+				List<ProductoXCompartimientoTempDTO> Listaproducto = new ArrayList<ProductoXCompartimientoTempDTO>();
 
+				for (CompartimientoTempDTO compartimiento : listaCompartimiento) {
 				if (compartimiento != null) {
 				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
 				productoDTO.setCompartimiento(compartimiento);
 				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);    
+						Listaproducto.addAll(producto);
+					}
 				}
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
             	almacenamiento.setEstado(Constantes.CONSTANTE_ACTIVO);
+            	almacenamiento.setIdTipoEstado(Long.parseLong(Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO));
             	almacenamiento.setCapacidad(new BigDecimal(0));
-            	salida=almacenamientoService.guardarAlmacenamientoTanqueTemp(almacenamiento, compartimiento, producto ,usuarioDTO);
+            	salida=almacenamientoService.guardarAlmacenamientoTanqueTemp(listaAlmacenamiento, listaCompartimiento, Listaproducto ,usuarioDTO);
             }
         } catch (Exception e) {
         	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
@@ -612,10 +633,7 @@ public class AlmacenamientoTanquesController {
         model.addAttribute("idNumeroTanqueCompartimiento", compartimiento.getIdAlmacenamiento().getNumero());
         model.addAttribute("idCapacidadAlmacenamiento", compartimiento.getIdAlmacenamiento().getCapacidad());
         
-        CompartimientoDTO a = almacenamientoService.getCompartimientoById(compartimiento.getIdCompartimiento());
         
-        compartimiento.setIdCompartimientoSifonHacia(a.getIdCompartimientoSifonHacia());
-        compartimiento.setIdTipoEstado(a.getIdTipoEstado());
         String visualizarFechaHermeticidad = Constantes.PARAMETRO_APLICA_FECHA_HERMETICIDAD_NO;
         List<MaestroColumnaDTO> lstTipoInstalacionAplicaPruebaHermeticidad = maestroColumnaServiceNeg.findByDominioAplicacion(Constantes.TIPO_INSTALACION_APLICA_PRUEBA_HERMETICIDAD, Constantes.APPLICACION);
         if (lstTipoInstalacionAplicaPruebaHermeticidad != null && lstTipoInstalacionAplicaPruebaHermeticidad.size() > 0){
@@ -790,7 +808,7 @@ public class AlmacenamientoTanquesController {
 			log.info("procesando GET para RequestMapping de /findCompartimientosTemp");
 			
 			List<CompartimientoTempDTO> listaCompartimiento = new ArrayList<CompartimientoTempDTO>();
-			CompartimientoTempDTO listaCompartimiento2 = new CompartimientoTempDTO();
+			//CompartimientoTempDTO listaCompartimiento2 = new CompartimientoTempDTO();
 
 			CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
 			AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
@@ -1028,9 +1046,9 @@ public class AlmacenamientoTanquesController {
 				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);  
             	salida=almacenamientoService.guardarCompartimientoTanqueTemp(listaAlmacenamiento, producto,listaCompartimiento.get(0),usuarioDTO);
             }
-            listaAlmacenamiento.setCapacidad(capacidadAlmacenamiento);
+           // listaAlmacenamiento.setCapacidad(capacidadAlmacenamiento);
             // REQF-002 - BITMINDS - Inicio
-			almacenamientoService.actualizarAlmacenamientoTanque(listaAlmacenamiento, usuarioDTO);
+			//almacenamientoService.actualizarAlmacenamientoTanque(listaAlmacenamiento, usuarioDTO);
             // REQF-002 - BITMINDS - Fin
         } catch (Exception e) {
         	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
@@ -1100,14 +1118,19 @@ public class AlmacenamientoTanquesController {
 	        List<ProductoXCompartimientoTempDTO> listaProductoXCompartimiento = new ArrayList<ProductoXCompartimientoTempDTO>();
 			
 			ProductoXCompartimientoTempDTO productoXCompartimientoDTO = new ProductoXCompartimientoTempDTO();
-			productoXCompartimientoDTO.setIdCompartimiento(compartimiento.getIdCompartimiento());
+			productoXCompartimientoDTO.setIdItem(compartimiento.getIdItem());
 			listaProductoXCompartimiento = almacenamientoService.listarProductosXCompartimientoTemp(productoXCompartimientoDTO);    
 						
             if(listaProductoXCompartimiento!=null && listaProductoXCompartimiento.size()>0 && !eliminarProducto){
             	retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.RESTRICT);
             	retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_RESTRICT_PRODUCTO);
             }else{
-	        	almacenamiento = almacenamientoService.eliminarCompartimientoTanqueTemp(compartimiento, Constantes.CONSTANTE_INACTIVO, usuarioDTO, eliminarProducto);
+            	
+				CompartimientoTempDTO listaCompartimiento2 = almacenamientoService.getCompartimientoByIdItemTemp(compartimiento.getIdItem());
+				//CompartimientoTempDTO listaCompartimiento2 = almacenamientoService.getAlm(compartimiento.getIdItem());
+
+	        	almacenamiento = almacenamientoService.eliminarCompartimientoTanqueTemp(listaCompartimiento2, Constantes.CONSTANTE_INACTIVO, usuarioDTO, eliminarProducto);
+	        	
 				// REQF-002 - BITMINDS - Inicio
 				//almacenamientoService.updateTanqueClTipoEstado(compartimiento, null,usuarioDTO);
 				// REQF-002 - BITMINDS - Fin
@@ -1441,7 +1464,7 @@ public class AlmacenamientoTanquesController {
 					for(ProductoXCompartimientoTempDTO productoXCompartimiento : compartimiento.getProductoXCompartimientoList()){
 						if(productoXCompartimiento.getEstado().equals(Constantes.ESTADO_ACTIVO)){
 							
-							productoXCompartimiento.setNumeroCompartimiento(numeroCompartimiento);
+							productoXCompartimiento.setNumeroCompartimiento(compartimiento.getNumero());
 							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
 							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
 							// REQF-002 - BITMINDS - Inicio

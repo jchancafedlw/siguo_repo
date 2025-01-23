@@ -223,7 +223,7 @@ public class AlmacenamientoBuilder {
                 almacenamiento.setMesFabricacion(almacenamiento.getIdMesFabricacion().getCodigo() + " - " + almacenamiento.getAnioFabricacion());
             }
             if (almacenamientoPgh.getIdTipoEstado() != null) {
-				MaestroColumnaDTO maestroColumnaDto01 = new MaestroColumnaDTO();
+				MdiMaestroColumna maestroColumnaDto01 = new MdiMaestroColumna();
 				maestroColumnaDto01.setIdMaestroColumna(almacenamientoPgh.getIdTipoEstado().getIdMaestroColumna());
 				maestroColumnaDto01.setCodigo(almacenamientoPgh.getIdTipoEstado().getCodigo());
 				maestroColumnaDto01.setDescripcion(almacenamientoPgh.getIdTipoEstado().getDescripcion());
@@ -285,7 +285,9 @@ public class AlmacenamientoBuilder {
 				almacenamiento.setIdUbicacionTanque(almacenamientoDTO.getIdUbicacionTanque());
 			}
 			// REQF-002 - BITMINDS - Inicio
-			almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie().toUpperCase());
+			if (almacenamientoDTO.getNumeroSerie() != null) {
+				almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie());
+			}
 			if (almacenamientoDTO.getFechaInstalacion() != null) {
 				almacenamiento.setFechaInstalacion(almacenamientoDTO.getFechaInstalacion());
 			}
@@ -355,6 +357,18 @@ public class AlmacenamientoBuilder {
 				almacenamiento.setTuberiaEnterrada(almacenamientoDTO.getTuberiaEnterrada());
 			}
 			
+            if (almacenamientoDTO.getIdTipoEstado() != null) {
+				almacenamiento.setIdTipoEstado(almacenamientoDTO.getTipoEstado());
+
+			}
+            if (almacenamientoDTO.getTipoEstado() != null) {
+				MdiMaestroColumna maestroColumnaDto01 = new MdiMaestroColumna();
+				maestroColumnaDto01.setIdMaestroColumna(almacenamientoDTO.getTipoEstado().getIdMaestroColumna());
+				maestroColumnaDto01.setCodigo(almacenamientoDTO.getTipoEstado().getCodigo());
+				maestroColumnaDto01.setDescripcion(almacenamientoDTO.getTipoEstado().getDescripcion());
+				maestroColumnaDto01.setDominio(almacenamientoDTO.getTipoEstado().getDominio());
+				almacenamiento.setIdTipoEstado(maestroColumnaDto01);
+			}
 			// REQF-002 - BITMINDS - Fin
 		}
 		return almacenamiento;
@@ -536,7 +550,9 @@ public class AlmacenamientoBuilder {
 				almacenamiento.setIdUbicacionTanque(almacenamientoDTO.getIdUbicacionTanque());
 			}
 			// REQF-002 - BITMINDS - Inicio
-			almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie().toUpperCase());
+			if (almacenamientoDTO.getNumeroSerie() != null) {
+				almacenamiento.setNumeroSerie(almacenamientoDTO.getNumeroSerie());
+			}
 			if (almacenamientoDTO.getFechaInstalacion() != null) {
 				almacenamiento.setFechaInstalacion(almacenamientoDTO.getFechaInstalacion());
 			}

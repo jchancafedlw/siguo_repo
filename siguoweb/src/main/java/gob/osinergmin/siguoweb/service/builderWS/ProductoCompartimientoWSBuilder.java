@@ -1,7 +1,9 @@
 package gob.osinergmin.siguoweb.service.builderWS;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import org.springframework.util.CollectionUtils;
 
@@ -107,10 +109,10 @@ public class ProductoCompartimientoWSBuilder {
 			prodComp.setEstado(prodComView.getEstado());
 			prodComp.setCapacidad(prodComView.getCapacidad());
 			
-			if(prodComView.getIdCompartimiento()!=null){
-				PghCompartimiento compartimiento = new PghCompartimiento();
-				compartimiento.setIdCompartimiento(prodComView.getIdCompartimiento());
-			}
+//			if(prodComView.getIdCompartimiento()!=null){
+//				PghCompartimiento compartimiento = new PghCompartimiento();
+//				compartimiento.setIdCompartimiento(prodComView.getIdCompartimiento());
+//			}
 		}
 		return prodComp;
 	}
@@ -136,8 +138,14 @@ public class ProductoCompartimientoWSBuilder {
 		List<PghProductoXCompartimiento> listaPghProdCom = null;
 		if(!CollectionUtils.isEmpty(list)){
 			listaPghProdCom = new ArrayList<PghProductoXCompartimiento>();
-			for(ProductoXCompartimientoTempDTO proComViewItem : list){
+			Set<Object> idsProcesados = new HashSet<Object>();
+			for (ProductoXCompartimientoTempDTO proComViewItem : list) {
+			    if (idsProcesados.add(proComViewItem.getIdProductoXCompartimiento())) {
 				listaPghProdCom.add(getPghProductoXCompartimientoTemp(proComViewItem));
+			    } else {
+			        //LOG.warn("Ignorando duplicado: " + 
+			    	Long var = proComViewItem.getIdProductoXCompartimiento();
+			    }
 			}
 		}
 		return listaPghProdCom;

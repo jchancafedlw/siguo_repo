@@ -283,33 +283,33 @@ var mantenimientoAlmacenamiento ={
                 $('#linkEliminarAlmacenamientoTemp').attr('onClick', 'mantenimientoAlmacenamiento.validarEliminarAlmacenamientoTemp("' + rowid +'")');
                 //$('#linkAgregarCompartimientoTemp').attr('onClick', 'mantenimientoCompartimiento.abrirMantenimientoCompartimiento("insertar","'+rowid +'","gridAlmacenamientoTemp")');
                 
-                if($('#divEnlaceTagConsultarAlmacenamientoTemp input').html()!=null){
+                
                     $('#contextMenuAlmacenamientoTemp li a[value="CO-ALMACENAMIENTO"]').html($('#divEnlaceTagConsultarAlmacenamientoTemp').html());
-                } else {  
-                    $('#contextMenuAlmacenamientoTemp li a[value="CO-ALMACENAMIENTO"]').remove();
-                }
+               // } else {  
+               // 	console.log("2ew")
+               //     $('#contextMenuAlmacenamientoTemp li a[value="CO-ALMACENAMIENTO"]').remove();
                 
-                if($('#divEnlaceTagEditarAlmacenamientoTemp input').html()!=null){
+              //  if($('#divEnlaceTagEditarAlmacenamientoTemp input').html()!=null){
                     $('#contextMenuAlmacenamientoTemp li a[value="MO-ALMACENAMIENTO"]').html($('#divEnlaceTagEditarAlmacenamientoTemp').html());
-                } else {  
-                    $('#contextMenuAlmacenamientoTemp li a[value="MO-ALMACENAMIENTO"]').remove();
-                }
+              //  } else {  
+              //      $('#contextMenuAlmacenamientoTemp li a[value="MO-ALMACENAMIENTO"]').remove();
+              //  }
                 
-                if($('#divEnlaceTagEliminarAlmacenamientoTemp input').html()!=null){
+              //  if($('#divEnlaceTagEliminarAlmacenamientoTemp input').html()!=null){
                     $('#contextMenuAlmacenamientoTemp li a[value="EL-ALMACENAMIENTO"]').html($('#divEnlaceTagEliminarAlmacenamientoTemp').html());
-                } else {  
-                    $('#contextMenuAlmacenamientoTemp li a[value="EL-ALMACENAMIENTO"]').remove();
-                }
+               // } else {  
+               //     $('#contextMenuAlmacenamientoTemp li a[value="EL-ALMACENAMIENTO"]').remove();
+              //  }
                 
-                if($('#divEnlaceTagAgregarCompartimientoTemp input').html()!=null){
+              //  if($('#divEnlaceTagAgregarCompartimientoTemp input').html()!=null){
                     $('#contextMenuAlmacenamientoTemp li a[value="IN-COMPARTIMIENTO"]').html($('#divEnlaceTagAgregarCompartimientoTemp').html());
-                } else {  
-                    $('#contextMenuAlmacenamientoTemp li a[value="IN-COMPARTIMIENTO"]').remove();
-                }
+              //  } else {  
+              //      $('#contextMenuAlmacenamientoTemp li a[value="IN-COMPARTIMIENTO"]').remove();
+              //  }
             },
             loadComplete: function(data){
-            	$('#contextMenuAlmacenamientoTemp').parent().css('opacity',1);
-            	$('#contextMenuAlmacenamientoTemp').parent().remove();
+            	
+            	//$('#contextMenuAlmacenamientoTemp').parent().css('opacity',1);
             	if($('#tipo').val()!='CO'){
 	                $('#divContextMenuAlmacenamientoTemp').html("<ul id='contextMenuAlmacenamientoTemp'>"
 	                		+"<li> <a value='CO-ALMACENAMIENTO'></a></li>"
@@ -537,7 +537,7 @@ var mantenimientoAlmacenamiento ={
                     }
                 });
                 mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp('CompartimientoAlmacenamiento',row.idItem,accion,0);
-                mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamiento',row.idItem,accion,0);
+                //mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamiento',row.idItem,accion,0);
 
                 if(accion=='insertar'){
                 	$('#botonEditarAlmacenamiento input').attr('style', 'display:none');
@@ -623,7 +623,6 @@ var mantenimientoAlmacenamiento ={
 	    });
 	},
 	procesarGridCompartimientoAlmacenamiento: function(nombreGrid, idAlmacenamiento,accion){
-		console.log(idAlmacenamiento);
 	    var nombres = ['idCompartimiento','idAlmacenamiento','Compartimiento N°'
 	                    ,'Exclusivo','Sistema de Recuperaci&oacute;n de vapor','Capacidad','capacidad','Tiene Sif&oacute;n Hacia','Fecha de pr&oacute;xima hermeticidad','estado','estado','idUnidMediCompartimiento', '']; // REQF-002 - BITMINDS
 	    var columnas = [
@@ -790,20 +789,22 @@ var mantenimientoAlmacenamiento ={
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
             	if(accion!='consultar'){
-	            	$('#linkEditarCompartimientoAlmacenamientoTemp').attr('onClick', 'mantenimientoCompartimiento.abrirMantenimientoCompartimientoAlmacenamientoTemp("modificar","'+rowid +'","gridCompartimientoAlmacenamiento")');
+	            	//$('#linkEditarCompartimientoAlmacenamientoTemp').attr('onClick', 'mantenimientoCompartimiento.abrirMantenimientoCompartimientoAlmacenamientoTemp("modificar","'+rowid +'","gridCompartimientoAlmacenamiento")');
 	                //$('#linkEliminarCompartimientoAlmacenamiento').attr('onClick', 'mantenimientoCompartimiento.validarEliminarCompartimiento("' + rowid +'","editarTanque")');
 	
-	                if($('#divEnlaceTagEditarCompartimientoAlmacenamientoTemp input').html()!=null){
-	                    $('#contextMenuCompartimientoAlmacenamiento li a[value="MO-COMPARTIMIENTO"]').html($('#divEnlaceTagEditarCompartimientoAlmacenamientoTemp').html());
-	                } else {
+	              //  if($('#divEnlaceTagEditarCompartimientoAlmacenamientoTemp input').html()!=null){
+	             //       $('#contextMenuCompartimientoAlmacenamiento li a[value="MO-COMPARTIMIENTO"]').html($('#divEnlaceTagEditarCompartimientoAlmacenamientoTemp').html());
+	              //  } else {
 	                    $('#contextMenuCompartimientoAlmacenamiento li a[value="MO-COMPARTIMIENTO"]').remove();
-	                }
+	              //  }
 	                
 	               // if($('#divEnlaceTagEliminarCompartimientoAlmacenamiento input').html()!=null){
 	               //    $('#contextMenuCompartimientoAlmacenamiento li a[value="EL-COMPARTIMIENTO"]').html($('#divEnlaceTagEliminarCompartimientoAlmacenamiento').html());
 	               // } else {
 	                    $('#contextMenuCompartimientoAlmacenamiento li a[value="EL-COMPARTIMIENTO"]').remove();
 	               // }
+	                    $('#contextMenuCompartimientoAlmacenamiento').parent().css('opacity',1);
+		            	$('#contextMenuCompartimientoAlmacenamiento').parent().remove();
             	}
             },
             loadComplete: function(data){
@@ -901,10 +902,6 @@ var mantenimientoAlmacenamiento ={
             	if(accion!='consultar'){
 	                $('#linkEliminarCompartimientoAlmacenamientoTemp').attr('onClick', 'mantenimientoCompartimiento.validarEliminarCompartimientoTemp("' + rowid +'","editarTanque")');
 	                $('#linkEditarCompartimientoAlmacenamientoTemp2').attr('onClick', 'mantenimientoCompartimiento.validarMigrarCompartimiento("' + rowid +'","agregarCompartimiento")');
-                    $('#contextMenuCompartimientoAlmacenamiento li a[value="EL-COMPARTIMIENTO"]').remove();
-                    $('#contextMenuCompartimientoAlmacenamiento').remove();
-
-                    $('#contextMenuCompartimientoAlmacenamiento li a[value="MO-COMPARTIMIENTO"]').remove();
 	                
 	                if($('#divEnlaceTagEliminarCompartimientoAlmacenamientoTemp input').html()!=null){
 	                    $('#contextMenuCompartimientoAlmacenamientoTemp li a[value="EL-COMPARTIMIENTO"]').html($('#divEnlaceTagEliminarCompartimientoAlmacenamientoTemp').html());
@@ -1087,7 +1084,7 @@ var mantenimientoAlmacenamiento ={
             postData: {  
             	idItem	: idItem,
             	idCompartimiento	: idItem,
-            	numeroCompartimiento: 1
+            	numeroCompartimiento: numeroCompartimiento
             },
             hidegrid: false,
             rowNum: 5,
@@ -1110,10 +1107,6 @@ var mantenimientoAlmacenamiento ={
                 id: "idProductoXCompartimiento"
             },
             onSelectRow: function(rowid, status) {
-
-            },
-            onRightClickRow: function(rowid, iRow, iCol, e) {
-            	
             },
             loadComplete: function(data){
             }
@@ -1614,13 +1607,17 @@ var mantenimientoCompartimiento ={
 	                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
                     mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento',idAlmacenamiento,'editar');
 	                mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
-
+	                console.log(tipoMenu);
 	                if(tipoMenu=='agregarCompartimiento'){
 	                	
 	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
+		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
+
 		            	$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }else if(tipoMenu=='editarTanque'){
 	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento',row.idAlmacenamiento,accion);
+	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
+
 		            	$('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }
 	            }else if(data.resultado=="RESTRICT"){
@@ -1647,8 +1644,9 @@ var mantenimientoCompartimiento ={
 			capacidadAlmacenamiento=$('#idCapacidadAlmacenamiento').val();
         }else if(tipoMenu=='editarTanque'){
         	row = $('#gridCompartimientoAlmacenamientoTemp').jqGrid('getRowData', rowid);
-        	console.log(row);
         	idAlmacenamiento=$('#idItem').val();
+			idAlmacenamiento2=$('#idAlmacenamientoCompartimiento').val();
+
         	capacidadAlmacenamiento=$('#idCapacidadTotalAlmacenamiento').val();
         }
 		
@@ -1666,24 +1664,36 @@ var mantenimientoCompartimiento ={
             	eliminarProducto					: eliminarProducto
 	        },
 	        beforeSend:muestraLoading,
-	        success:function(data){
+	        success: function(data) {
 	            ocultaLoading();
-	            if(data.resultado=="SUCCESS"){
-	                mensajeGrowl("success", data.mensaje, "");
+	            console.log(data.restultado)
+	            if (data.resultado == "SUCCESS") {
+	            	console.log(tipoMenu);
+                	console.log(idAlmacenamiento);
+                	console.log(idAlmacenamiento2);
+                	console.log(row);
 	                
 	                mantenimientoAlmacenamiento.procesarGridAlmacenamientoTemp('AlmacenamientoTemp');
 	                mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
+	                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
+                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento, 'editar');
 
-	                if(tipoMenu=='agregarCompartimiento'){
-		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
+	                if (tipoMenu == 'agregarCompartimiento') {
+	                	console.log(idAlmacenamiento);
+	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento, 'editar');
+		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
+
 		            	$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
-	                }else if(tipoMenu=='editarTanque'){
-	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento',idAlmacenamiento,'editar');
+	                } else if (tipoMenu == 'editarTanque') {
+	                	console.log(idAlmacenamiento2);
+	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento', idAlmacenamiento2, 'editar');
+		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
+
 		            	$('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }
-	            }else if(data.resultado=="RESTRICT"){
-	            	confirmer.open(data.mensaje,"mantenimientoCompartimiento.procesarEliminarCompartimiento('"+rowid+"','"+tipoMenu+"','"+true+"')");
-	            }else{
+	            } else if (data.resultado == "RESTRICT") {
+	                confirmer.open(data.mensaje, "mantenimientoCompartimiento.procesarEliminarCompartimientoTemp('" + row.idItem + "','" + tipoMenu + "','" + true + "')");
+	            } else {
 	                mensajeGrowl("error", data.mensaje, "");
 	            }
 	        },
@@ -1727,6 +1737,8 @@ var mantenimientoCompartimiento ={
 	                mensajeGrowl("success", data.mensaje, "");
 	                
 	                mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
+	                console.log(tipoMenu);
+
 	                if(tipoMenu=='agregarCompartimiento'){
 		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
 		            	$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
@@ -1862,6 +1874,7 @@ var mantenimientoCompartimiento ={
 		var row;
 		var idAlmacenamiento;
 		var capacidadAlmacenamiento;
+        console.log(tipoMenu);
 		
 		if(tipoMenu=='agregarCompartimiento'){
 			row = $('#gridCompartimiento').jqGrid('getRowData', rowid);

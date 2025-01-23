@@ -55,12 +55,12 @@
 	                    	disabled/>
 	                    </div>
 	                    <div class="d-block">
-	                    	<label>N° Serie: (*)</label>
+	                    	<label>N° Serie: </label>
 	                    	<input type="text" id="idNumeroSerieAlmacenamiento" 
 	                    	name="idNumeroSerieAlmacenamiento" 
 	                    	maxlength=30 class="ipt-tnq-small margin-right" 
 	                    	value="${almacenamiento.numeroSerie}" 
-	                    	validate="[O]"/>
+	                    	/>
 	                    </div>
 	                    <div class="d-block">
 	                    	<label>Fecha de Instalaci&oacute;n:</label>
@@ -416,7 +416,7 @@
 			            <span>Eliminar Compartimiento</span>
 					</div>
 					<div id="divEnlaceTagEditarCompartimientoAlmacenamientoTemp2">
-			       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
+			       		<span class="pui-menuitem-icon ui-icon ui-icon-plus"></span>
 			            <seg:enlaceTag id="linkEditarCompartimientoAlmacenamientoTemp2" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 			            <span>Migrar Compartimiento</span>
 					</div>

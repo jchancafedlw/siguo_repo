@@ -4,6 +4,7 @@ import gob.osinergmin.mdicommon.domain.dto.AlmacenamientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.CompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoHerTempDTO;
 import gob.osinergmin.siguoweb.dto.AlmacenamientoViewDTO;
 import gob.osinergmin.siguoweb.dto.CompartimientoTempDTO;
@@ -126,7 +127,7 @@ public interface AlmacenamientoService {
 
 	public List<ProductoXCompartimientoTempDTO> listarProductosXCompartimientoTemp(ProductoXCompartimientoTempDTO productoXCompartimientoTempDTO);
 
-	public Map<String, Object> guardarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, CompartimientoTempDTO compartimiento, List<ProductoXCompartimientoTempDTO> producto,
+	public Map<String, Object> guardarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, List<CompartimientoTempDTO> listaCompartimiento, List<ProductoXCompartimientoTempDTO> producto,
 			UsuarioDTO usuarioDTO);
 
 	public CompartimientoTempDTO getCompartimientoByIdCompTemp(Long idItem);
@@ -147,6 +148,10 @@ public interface AlmacenamientoService {
 			String constanteInactivo, UsuarioDTO usuarioDTO, boolean eliminarProducto);
 
 	public Map<String, Object> actualizarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, UsuarioDTO usuario);
+
+	Map<String, Object> guardarCompartimientoTanqueTemp2(PghAlmacenamiento registro2,
+			List<ProductoXCompartimientoTempDTO> producto, List<CompartimientoTempDTO> listaCompartimiento,
+			UsuarioDTO usuario);
 
 
 }

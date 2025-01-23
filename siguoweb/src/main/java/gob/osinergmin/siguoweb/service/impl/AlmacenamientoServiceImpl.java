@@ -15,6 +15,7 @@ import gob.osinergmin.mdicommon.remote.ProductoEndpoint;
 import gob.osinergmin.siguoweb.domain.AudCompartimiento;
 import gob.osinergmin.siguoweb.domain.AudTrazabilidad;
 import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
+import gob.osinergmin.siguoweb.domain.MdiProducto;
 import gob.osinergmin.siguoweb.domain.MdiUnidadMedida;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamiento;
 import gob.osinergmin.siguoweb.domain.PghAlmacenamientoHermTemp;
@@ -185,7 +186,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 
 	@Transactional
 	public Map<String, Object> guardarAlmacenamientoTanqueTemp(AlmacenamientoHerTempDTO almacenamiento, 
-			CompartimientoTempDTO compartimiento,List<ProductoXCompartimientoTempDTO> producto, UsuarioDTO usuario){
+			List<CompartimientoTempDTO> compartimiento,List<ProductoXCompartimientoTempDTO> producto, UsuarioDTO usuario){
 		LOG.info("Neg guardarAlmacenamientoTanque");
 
 		Map<String, Object> retorno = new HashMap<String, Object>();
@@ -193,15 +194,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			PghAlmacenamiento registro = AlmacenamientoBuilder.getPghAlmacenamientoUptTemp(almacenamiento);
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
-        	// Guardar Almacenamiento
-			List<MaestroColumnaDTO> tipoEstadoInoperativoLst =
-					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
-							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_TANCL,
-							gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
-							gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_TANCL_INOPERATIVO);
-        	registro.setIdTipoEstado(
-        			new MdiMaestroColumna(tipoEstadoInoperativoLst.get(0).getIdMaestroColumna()));
-			// REQF-002 - BITMINDS - Fin
         	synchronized (this) {
         		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
         		registro.setNumero(bigIntegerNumero);
@@ -266,68 +258,50 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		return retorno;
 	}
 	
+	@Override
 	@Transactional
-	public Map<String, Object> guardarCompartimientoTanqueTemp2(PghAlmacenamiento registro2,List<ProductoXCompartimientoTempDTO> producto, CompartimientoTempDTO compartimiento, UsuarioDTO usuario){
+	public Map<String, Object> guardarCompartimientoTanqueTemp2(PghAlmacenamiento registro2,List<ProductoXCompartimientoTempDTO> producto, List<CompartimientoTempDTO> listaCompartimiento, UsuarioDTO usuario){
 		LOG.info("Neg guardarAlmacenamientoTanque");
 
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
+			PghCompartimiento mdiCompartimiento = new PghCompartimiento();
+			BigDecimal capacidad = new BigDecimal("0");
 
 			// REQF-002 - BITMINDS - Fin
 			synchronized (this) {
         		
         	//Guardar Compartimiento
-
-    			PghCompartimiento mdiCompartimiento = CompartimientoBuilder.getPghCompartimientoTemp(compartimiento);
+				for (CompartimientoTempDTO compartimiento : listaCompartimiento) {
+					mdiCompartimiento = CompartimientoBuilder.getPghCompartimientoTemp(compartimiento);
 	    			mdiCompartimiento.setIdTipoEstado(compartimiento.getIdTipoEstado());
     			mdiCompartimiento.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
     			mdiCompartimiento.setDatosAuditoria(usuario);			
 	    			mdiCompartimiento.setIdAlmacenamiento(registro2);
-    			mdiCompartimiento = crudService.create(mdiCompartimiento);			
-    				
-    			//actualizamos la capacidad del almacenamiento
-    			BigDecimal capacidad = new BigDecimal("0");
-    			PghAlmacenamiento almStored = mdiCompartimiento.getIdAlmacenamiento();
-    			for(PghCompartimiento pghCompStored : almStored.getPghCompartimientoList()){
-    				if("1".equals(pghCompStored.getEstado())){
-    					capacidad = capacidad.add(pghCompStored.getCapacidad());					
-    				}
-    			}
-    			almStored.setCapacidad(mdiCompartimiento.getCapacidad());
-    			almStored.setDatosAuditoria(usuario);
-    			crudService.merge(almStored);			
-        		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
 
-	        		
-	    			if(!CollectionUtils.isEmpty(compartimiento.getProductoXCompartimientoList())){
-	    				compartimiento.setIdCompartimiento(mdiCompartimiento.getIdCompartimiento());
-	        	        	// REQF-002 - BITMINDS - Inicio
 	        				List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
 	        						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
 	        								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
 	        								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
 	        								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO);
-	        				List<PghProductoXCompartimiento> listaProdComp = ProductoCompartimientoWSBuilder.getListaPghProductoXCompartimientoTemp(compartimiento.getProductoXCompartimientoList());
-	        				for(PghProductoXCompartimiento pghProdItem : listaProdComp){
-//	        					
-	        					pghProdItem.setIdCompartimiento(mdiCompartimiento);
-	        					//pghProdItem.setIdProducto(producto);
-	        					pghProdItem.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
-	        					pghProdItem.setDatosAuditoria(usuario);
-	        					pghProdItem.setIdTipoEstado(tipoEstadoProductoOperativoLst.get(0).getIdMaestroColumna());
-	        					pghProdItem = crudService.create(pghProdItem);
+	    			mdiCompartimiento = crudService.create(mdiCompartimiento);
 	            	        	//crudService.create(pro);
 
-	        					syncProductoXCompartimientoUpdateTemp(pghProdItem,compartimiento, usuario);
+	        		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
+	        		for (ProductoXCompartimientoTempDTO prod : producto){
+	        			if(prod.getCompartimiento().getIdItem() == compartimiento.getIdItem()) {
+							guardarProductoXCompartimientoTemp(prod, null, usuario, mdiCompartimiento, compartimiento);
 
 	        				}
  				
         		}
             	
             	
+				}
+
 				retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(mdiCompartimiento));
 
-    			//retorno.put("Almacenamiento", AlmacenamientoBuilder.toAlmacenamientoTempDto(registro));
+
 			}
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
 			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
@@ -345,6 +319,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
+			BigDecimal capacidad = new BigDecimal("0");
 
 			// REQF-002 - BITMINDS - Fin
         	synchronized (this) {
@@ -360,7 +335,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
     			mdiCompartimiento = crudService.create(mdiCompartimiento);			
 
     			//actualizamos la capacidad del almacenamiento
-    			BigDecimal capacidad = new BigDecimal("0");
     			PghAlmacenamiento almStored = mdiCompartimiento.getIdAlmacenamiento();
     			for(PghCompartimiento pghCompStored : almStored.getPghCompartimientoList()){
     				if("1".equals(pghCompStored.getEstado())){
@@ -368,7 +342,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
     				}
     			}
     			
-    			almStored.setCapacidad(mdiCompartimiento.getCapacidad());
+    			almStored.setCapacidad(capacidad);
     			almStored.setDatosAuditoria(usuario);
     			crudService.merge(almStored);			
         		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
@@ -448,7 +422,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		LOG.info("Neg actualizarAlmacenamientoTanque");
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
-			PghAlmacenamientoHermTemp registro = crudService.find(almacenamiento.getIdAlmacenamiento(), PghAlmacenamientoHermTemp.class);
+			PghAlmacenamientoHermTemp registro = crudService.find(almacenamiento.getIdItem(), PghAlmacenamientoHermTemp.class);
         	registro.setDatosAuditoria(usuario);
         	
         	if(almacenamiento.getCapacidad()!=null){
@@ -579,7 +553,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            registro.setTuberiaEnterrada(almacenamiento.getTuberiaEnterrada());
 				// REQF-002 - BITMINDS - Fin
         	}
-        	List<PghCompartimientoHermTemp> lista = listarPghCompartimientoTemp(almacenamiento);
+        	List<PghCompartimientoHermTemp> lista = listarPghCompartimientoTemp(almacenamiento.getIdItem());
         	if(registro.getIdUbicacionTanque() != null){
         		List<MaestroColumnaDTO> lstUbicacionTanqueEnSuperficie = maestroColumnaServiceNeg.findByIdMaestroColumna(registro.getIdUbicacionTanque());
         		Set<String> setApliPruebaHermeticidad = getSetAplicaPruebaHermeticidad();
@@ -1328,6 +1302,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		
 			result = CompartimientoBuilder.refreshPghCompartimientoUpdateTemp(temporales.get(0), registro);
 			result.setIdTipoEstado(temporales.get(0).getIdTipoEstado());
+			result.setIdAlmacenamiento(registro.getIdAlmacenamiento());
 	        result.setFlagFinalizado(Constantes.FLAG_REGISTRO_FINALIZADO.toString());
 	        result.setFlagUltimaVersion(Constantes.FLAG_ULTIMA_VERSION);
 	        result.setFlagSincronizado(Constantes.FLAG_SINCRONIZADO_SI); 
@@ -1426,7 +1401,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             registro.setEstado(estado);
             registro.setDatosAuditoria(usuario);
             registro.setIdCompartimientoSifonHacia(null);
-            crudService.update(registro);
+            crudService.merge(registro);
             //syncCompartimientoTemp(registro, usuario);
             
             retorno = CompartimientoBuilder.toCompartimientoDtoTemp(registro);
@@ -1580,17 +1555,28 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	}
 	
 	@Transactional
-	public Map<String, Object> guardarProductoXCompartimientoTemp(ProductoXCompartimientoDTO productoXCompartimiento, 
-			Long idProductoXCompartimientoExistente, UsuarioDTO usuario) {
+	public Map<String, Object> guardarProductoXCompartimientoTemp(ProductoXCompartimientoTempDTO prod, 
+			Long idProductoXCompartimientoExistente, UsuarioDTO usuario, PghCompartimiento mdiCompartimiento, CompartimientoTempDTO compartimiento) {
 		LOG.info("Neg guardarProductoXCompartimiento");
 		Map<String, Object> retorno = new HashMap<String, Object>();
 		try{
 			if(idProductoXCompartimientoExistente!=null){
 				eliminarProductoXCompartimiento(idProductoXCompartimientoExistente, ConstantesWeb.CONSTANTE_INACTIVO, usuario);
 			}
-			PghProductoXCompartimiento registro = ProductoXCompartimientoBuilder.getPghProductoXCompartimiento(productoXCompartimiento);
+			MdiProducto productoMdi = new MdiProducto();
+			if (prod.getProducto() != null) {
+				productoMdi.setIdProducto(prod.getProducto().getIdProducto());
+				productoMdi.setCodigo(prod.getProducto().getCodigo());
+
+			}
+			
+			PghProductoXCompartimiento registro = ProductoXCompartimientoBuilder.getPghProductoXCompartimientoTemp(prod);
+			PghCompartimiento compa = new PghCompartimiento();
+			compa.setIdCompartimiento(mdiCompartimiento.getIdCompartimiento());
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
+        	registro.setIdCompartimiento(compa);
+        	registro.setIdProducto(productoMdi);
         	// REQF-002 - BITMINDS - Inicio
 			List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
 					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
@@ -1601,7 +1587,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             // REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
         	
-        	syncProductoXCompartimientoTemp(registro, usuario);
+        	syncProductoXCompartimientoUpdateTemp(registro,compartimiento, usuario);
         		
 			retorno.put("ProductoXCompartimiento",ProductoXCompartimientoBuilder.toProductoXCompartimientoDto(registro));
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -1683,7 +1669,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 			temporal.setFlagFinalizado(Constantes.FLAG_REGISTRO_FINALIZADO.toString());
 			temporal.setFlagUltimaVersion(Constantes.FLAG_ULTIMA_VERSION);
 			temporal.setFlagSincronizado(Constantes.FLAG_SINCRONIZADO_SI);
-			crudService.update(temporal);
+			crudService.merge(temporal);
 		
 	}
 	
@@ -2405,11 +2391,11 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	
 	@SuppressWarnings("unchecked")
 	@Transactional
-	private List<PghCompartimientoHermTemp> listarPghCompartimientoTemp(AlmacenamientoHerTempDTO almacenamientoDTO) {
+	private List<PghCompartimientoHermTemp> listarPghCompartimientoTemp(Long idItem) {
 		LOG.info("listarCompartimientos");
         List<PghCompartimientoHermTemp> listado = null;
         try{
-        	Query query = getFindQueryCompartimientoAlmacenamientoTemp(almacenamientoDTO);
+        	Query query = getFindQueryCompartimientoAlmacenamientoTemp(idItem);
         	listado= query.getResultList();
         }catch(Exception e){
             LOG.error("error en listarCompartimientos",e);
@@ -2417,18 +2403,18 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         return listado;
 	}
 	
-	private Query getFindQueryCompartimientoAlmacenamientoTemp(AlmacenamientoHerTempDTO almacenamientoDTO) {
+	private Query getFindQueryCompartimientoAlmacenamientoTemp(Long idItem) {
 		LOG.info("getFindQueryCompartimiento");
         Query query=null;
         
 		try{
-			if(almacenamientoDTO.getIdAlmacenamiento()!=null && !almacenamientoDTO.getIdAlmacenamiento().equals("")){
-                query = crudService.getEm().createNamedQuery("PghCompartimientoHer.findByUnidad");
+			if(idItem!=null && !idItem.equals("")){
+                query = crudService.getEm().createNamedQuery("PghCompartimientoHermTemp.findByIdItem");
             }
 			
-			if(almacenamientoDTO.getIdAlmacenamiento() != null && !almacenamientoDTO.getIdAlmacenamiento().equals("")){
-				query.setParameter("estado", "1");
-	        	query.setParameter("idAlmacenamiento",almacenamientoDTO.getIdAlmacenamiento());
+			if(idItem != null && !idItem.equals("")){
+				//query.setParameter("estado", "1");
+	        	query.setParameter("idItem",idItem);
 	        }
 		}catch(Exception e){
 			LOG.error("Error getFindQueryCompartimientoAlmacenamiento: "+e.getMessage());

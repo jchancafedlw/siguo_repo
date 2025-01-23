@@ -158,6 +158,8 @@ public class CompartimientoBuilder {
 			compartimientoDTO.setSistemaRecVapores(compartimientoPgh.getSistemaRecVapores());
 			compartimientoDTO.setCapacidad(compartimientoPgh.getCapacidad());
 			compartimientoDTO.setEstado(compartimientoPgh.getEstado());
+			compartimientoDTO.setIdAlmacenamientoItem(compartimientoPgh.getIdAlmacenamientoItem());
+
 			compartimientoDTO.setFechaProxPruebHermeticidad(compartimientoPgh.getFechaProxPruebHermeticidad());
 			compartimientoDTO.setIdCompartimientoSifonHacia(compartimientoPgh.getIdCompartimientoSifonHacia());
 			if(compartimientoPgh.getFechaProxPruebHermeticidad() != null){
@@ -177,6 +179,7 @@ public class CompartimientoBuilder {
 				AlmacenamientoHerTempDTO almacenamiento = new AlmacenamientoHerTempDTO();
 				almacenamiento.setIdAlmacenamiento(compartimientoPgh.getIdAlmacenamiento().getIdAlmacenamiento());
 				almacenamiento.setCapacidad(compartimientoPgh.getIdAlmacenamiento().getCapacidad());
+				almacenamiento.setIdItem(compartimientoPgh.getIdAlmacenamientoItem());
 				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
 			}
 			
@@ -411,7 +414,6 @@ public class CompartimientoBuilder {
         }
 
         // Asignar la lista convertida al objeto domain
-        domain.setPghProductoXCompartimientoList(tempList);
 
         pghCompartimientoHermTemp.setIdCompartimientoSifonHacia(domain.getIdCompartimientoSifonHacia());
 

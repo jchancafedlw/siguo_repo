@@ -1,5 +1,6 @@
 package gob.osinergmin.siguoweb.dto;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 import gob.osinergmin.siguoweb.util.UtilComunes;
 
 import java.io.Serializable;
@@ -62,7 +63,7 @@ public class AlmacenamientoHerTempDTO implements Serializable {
     //private String proximaPruebaHermaticidad;
     private String estado;
     private Long idTipoEstado;
-    private MaestroColumnaDTO tipoEstado;
+    private MdiMaestroColumna tipoEstado;
     
     private BigDecimal profundidad;
     private Long idUnidadProfundidad;
@@ -440,11 +441,11 @@ public class AlmacenamientoHerTempDTO implements Serializable {
 		this.idTipoEstado = idTipoEstado;
 	}
 
-	public MaestroColumnaDTO getTipoEstado() {
+	public MdiMaestroColumna getTipoEstado() {
 		return tipoEstado;
 	}
 
-	public void setTipoEstado(MaestroColumnaDTO tipoEstado) {
+	public void setTipoEstado(MdiMaestroColumna tipoEstado) {
 		this.tipoEstado = tipoEstado;
 	}
 

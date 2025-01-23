@@ -146,4 +146,31 @@ public class ProductoXCompartimientoBuilder {
 		
 		return productoXCompartimientoPgh;
 	}
+
+	public static PghProductoXCompartimiento getPghProductoXCompartimientoTemp(ProductoXCompartimientoTempDTO prod){
+		PghProductoXCompartimiento productoXCompartimientoPgh = null;
+		if(prod!=null){
+			productoXCompartimientoPgh=new PghProductoXCompartimiento();
+			productoXCompartimientoPgh.setIdProductoXCompartimiento(prod.getIdProductoXCompartimiento());
+			
+			if(prod.getIdCompartimiento()!=null){
+				PghCompartimiento compartimientoPgh = new PghCompartimiento();
+				
+				compartimientoPgh.setIdCompartimiento(prod.getIdCompartimiento());
+				productoXCompartimientoPgh.setIdCompartimiento(compartimientoPgh);
+			}
+			
+			if(prod.getIdProducto()!=null){
+				MdiProducto productoMdi = new MdiProducto();
+				
+				productoMdi.setIdProducto(prod.getIdProducto());
+				productoXCompartimientoPgh.setIdProducto(productoMdi);
+			}
+			
+		}
+		
+		return productoXCompartimientoPgh;
+	}
+	
+
 }

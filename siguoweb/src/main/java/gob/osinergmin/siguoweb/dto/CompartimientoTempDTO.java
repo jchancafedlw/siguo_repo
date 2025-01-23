@@ -22,12 +22,24 @@ public class CompartimientoTempDTO {
    private MdiMaestroColumna idTipoEstado;
    private Long posicion;
    private AlmacenamientoHerTempDTO idAlmacenamiento;
+   private Long idAlmacenamientoItem;
+
    private List<ProductoXCompartimientoTempDTO> productoXCompartimientoList;
    private UnidadMedidaDTO idUnidMediCompartimiento;
    private Date fechaProxPruebHermeticidad;
    private String fechaProxPruebHermeticidadDDMMYYYY;
    private Long idCompartimientoSifonHacia;
    private String componenteAlmacenamientoSifon;
+
+   
+   
+	public Long getIdAlmacenamientoItem() {
+		return idAlmacenamientoItem;
+	}
+	
+	public void setIdAlmacenamientoItem(Long idAlmacenamientoItem) {
+		this.idAlmacenamientoItem = idAlmacenamientoItem;
+	}
 
    public UnidadMedidaDTO getIdUnidMediCompartimiento() {
       return this.idUnidMediCompartimiento;

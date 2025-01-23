@@ -245,8 +245,8 @@ public class PghCompartimientoTemp extends Auditoria {
     
     public GenericBeanDTO getGenericBeanDTO(){
     	GenericBeanDTO genericBeanDTO = new GenericBeanDTO();
-    	genericBeanDTO.setValue(idCompartimiento.toString());
-    	String numeroTanque = idAlmacenamiento.getNumero()!=null?idAlmacenamiento.getNumero().toString():" ";
+    	genericBeanDTO.setValue(idItem.toString());
+    	String numeroTanque = idAlmacenamientoItem!=null?idAlmacenamientoItem.toString():" ";
     	String numeroCompartimiento = numero!=null?numero.toString():" ";
     	String nombreCompartimiento = "Tanque Nro. " +  numeroTanque + " Compartimiento Nro. " + numeroCompartimiento + " (" + capacidad.toString() + " " + idUnidMediCompartimiento.getAbreviatura() + ")";
     	genericBeanDTO.setLabel(nombreCompartimiento.toUpperCase());

@@ -10,7 +10,7 @@
 	
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<nexus.url>http://developer.osinerg.gob.pe/nexus/content/groups/public</nexus.url>
+		<nexus.url>http://developer.osinergmin.gob.pe/nexus/content/groups/public</nexus.url>
 		<java.source.version>1.6</java.source.version>
 		<maven.compiler.plugin.version>2.3.2</maven.compiler.plugin.version>
 		<spring.version>3.1.0.RELEASE</spring.version>
