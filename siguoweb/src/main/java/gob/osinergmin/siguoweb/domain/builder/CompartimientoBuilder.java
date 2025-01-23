@@ -463,7 +463,7 @@ public class CompartimientoBuilder {
     	        target.setIdProducto(domain.getIdProducto());
     	    }
 
-    	    // Asignar valores de auditoría (campos de la clase Auditoria)
+    	    // Asignar valores de auditoria (campos de la clase Auditoria)
     	    if (domain.getUsuarioCreacion() != null) {
     	        target.setUsuarioCreacion(domain.getUsuarioCreacion());
     	    }
