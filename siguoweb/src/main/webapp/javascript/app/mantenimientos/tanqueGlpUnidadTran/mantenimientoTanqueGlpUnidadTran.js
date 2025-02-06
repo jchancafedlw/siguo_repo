@@ -143,15 +143,15 @@ var mantTanqueGlpUnidadTran = {
 	     }
  	 	}
  	   	
- 	   	if( anioFabricacion == '' && mesFabricacion != '' ){
-	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#anioFabricacion").focus();
-	    	return false;
- 	   	}else if( anioFabricacion != '' && mesFabricacion == '' ){
-	    	alert('El Mes de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#idMesFabricacion").focus();
-	    	return false;
- 	   	}
+// 	   	if( anioFabricacion == '' && mesFabricacion != '' ){
+//	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
+//	    	$form.find("#anioFabricacion").focus();
+//	    	return false;
+// 	   	}else if( anioFabricacion != '' && mesFabricacion == '' ){
+//	    	alert('El Mes de Fabricaci\u00F3n no es v\u00E1lido.');
+//	    	$form.find("#idMesFabricacion").focus();
+//	    	return false;
+// 	   	}
  	   	
 	    if( anioFabricacion != '' ){
 		    if( anioFabricacion.trim().length != 4 ){

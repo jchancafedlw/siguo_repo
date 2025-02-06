@@ -42,7 +42,7 @@
 				  		<td align="center">N&#186; SERIE</td>
 					  	</c:if>
 				  		<c:if test="${configEquipamiento.mesAnioRequerido}">
-				  		<td align="center" colspan="2">MES - AÑO DE FABRICACI&Oacute;N</td>
+				  		<td align="center" colspan="2">MES - A&Ntilde;O DE FABRICACI&Oacute;N</td>
 				    </c:if>
 				  		<c:if test="${configEquipamiento.adjuntoRequerido}">
 				  		<td align="center">ADJUNTO</td>

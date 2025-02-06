@@ -87,5 +87,6 @@
 		<div id="dialogMantenimientoProductoCompartimiento" class="dialog" style="display:none;"></div>
 		<div id="dialogBuscarProductosCompartimiento" class="dialog" style="display:none;"></div>
 		<div id="dialogBuscarProductosCompartimientoMC" class="dialog" style="display:none;"></div>
+		
     </body>
 </html>

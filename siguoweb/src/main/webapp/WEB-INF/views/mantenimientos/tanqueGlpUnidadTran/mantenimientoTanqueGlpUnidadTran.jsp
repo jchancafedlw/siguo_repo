@@ -85,8 +85,8 @@
 			  <div class="row">
 			  	<div class="col-4">
  					<div class="form-group">
-				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n (*)</label>
-    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control" validate="[O]">
+				    	<label for="idMesFabricacion">Mes de Fabricaci&oacute;n </label>
+    		            <select id="idMesFabricacion" name="idMesFabricacion" class="form-control">
                            <option value="">--Seleccione--</option>
                            <c:forEach items="${mesFabricacionList}" var="bean">
                                <option value='${bean.idMaestroColumna}' <c:if test="${tanqueDTO.idMesFabricacion == bean.idMaestroColumna}">selected</c:if>>${bean.descripcion}</option>
@@ -109,13 +109,14 @@
 			  	</div>
 			  	<div class="col-4">
  					<div class="form-group">
-				    	<label for="nombreFabricante">Nombre del Fabricante</label>
+				    	<label for="nombreFabricante">Nombre del Fabricante (*)</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="nombreFabricante" 
 				    		name="nombreFabricante"
 				    		maxlength=100
+				    		validate="[O]"
 				    		value="${tanqueDTO.nombreFabricante}"
 				    		onkeydown="eliminarEspacioInicial(event)">
 				  </div>
@@ -127,22 +128,21 @@
 			      
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="fechaMontaje">Fecha de montaje (*)</label>
+				    <label for="fechaMontaje">Fecha de montaje </label>
 				    <input 
 				    	type="text" 
 				    	id="fechaMontaje" 
 				    	name="fechaMontaje"
 				    	class="form-control"
 				    	maxlength="10"
-				    	validate="[O]"
 				    	value="${tanqueDTO.fechaMontaje}">
 				  </div>
 			    </div>
 			    
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="idFormaMontaje">Forma de Montaje</label>
-	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control">
+				    <label for="idFormaMontaje">Forma de Montaje (*)</label>
+	                <select id="idFormaMontaje" name="idFormaMontaje" class="form-control" validate="[O]">
                        <option value="">--Seleccione--</option>
                	        <c:forEach items="${formaMontajeList}" var="bean">
                            <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idFormaMontaje == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
@@ -160,34 +160,36 @@
 			      
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="codigoFabricacion">C&oacute;digo de Fabricaci&oacute;n</label>
+				    <label for="codigoFabricacion">C&oacute;digo de Fabricaci&oacute;n (*)</label>
 				    <input 
 				    	type="text" 
 				    	id="codigoFabricacion" 
 				    	name="codigoFabricacion"
 				    	class="form-control"
 				    	maxlength="50"
+				    	validate="[O]"
 				    	value="${tanqueDTO.codigoFabricacion}">
 				  </div>
 			    </div>
 			      
 			    <div class="col-4">
 				  <div class="form-group">
-				    <label for="capacidadTanque">Capacidad del Tanque (GL)</label>
+				    <label for="capacidadTanque">Capacidad del Tanque (GL) (*)</label>
 				    <input 
 				    	type="text" 
 				    	id="capacidadTanque" 
 				    	name="capacidadTanque"
 				    	class="form-control"
 				    	maxlength="10"
+				    	validate="[O]"
 				    	value="${tanqueDTO.capacidadTanque}">
 				  </div>
 			    </div>
 			    
 			  	<div class="col-4">
 		  	 	  <div class="form-group">
-		    		<label for="idTipoTanque">Tipo de Tanque</label>
-	                <select id="idTipoTanque" name="idTipoTanque" class="form-control">
+		    		<label for="idTipoTanque">Tipo de Tanque (*)</label>
+	                <select id="idTipoTanque" name="idTipoTanque" class="form-control" validate="[O]">
                         <option value="">--Seleccione--</option>
                 	        <c:forEach items="${tipoTanqueList}" var="bean">
                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idTipoTanque == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
@@ -197,8 +199,8 @@
 			  	</div>				  		  	
 			  	<div class="col-4">
 			  	  <div class="form-group">
-				    	<label for="idUbicacionMonholeCuerpo">Ubicaci&oacute;n del manhole</label>
-   		                <select id="idUbicacionMonholeCuerpo" name="idUbicacionMonholeCuerpo" class="form-control">
+				    	<label for="idUbicacionMonholeCuerpo">Ubicaci&oacute;n del manhole (*)</label>
+   		                <select id="idUbicacionMonholeCuerpo" validate="[O]" name="idUbicacionMonholeCuerpo" class="form-control">
                          <option value="">--Seleccione--</option>
                   	        <c:forEach items="${ubicacionManholeList}" var="bean">
                              <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idUbicacionMonholeCuerpo == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
@@ -209,17 +211,18 @@
 	  	
 			  	<div class="col-4">
 			  	  <div class="form-group">
-				    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n del Tanque</label>
+				    	<label for="certificadoTanqueCuerpo">Fecha de &Uacute;ltima Certificaci&oacute;n del Tanque (*)</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="fechaUltimaCertificacionCuerpo" 
 				    		name="fechaUltimaCertificacionCuerpo"
 				    		maxlength=100
+				    		validate="[O]"
 				    		value="${tanqueDTO.fechaUltimaCertificacionCuerpo}">
 				  </div>
 			  	</div>
-				  	
+				  		
 			  </div>
 			  
 			  <!-- <div class="row">
@@ -238,82 +241,88 @@
 			  	
 			  	<span class="ft mb-3">Cabezal:</span>
 			  	<div class="row">
-				  	<div class="col-4">
+			  		<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="materialCuerpo">Material</label>
+					    	<label for="materialCuerpo">Material (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="materialCabezal" 
 					    		name="materialCabezal"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.materialCabezal}">
 					  </div>
 				  	</div>
 			  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="espesorNominalCabezal">Espesor m&iacute;nimo(mm)</label>
+					    	<label for="espesorNominalCabezal">Espesor m&iacute;nimo(mm) (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="espesorNominalCabezal" 
 					    		name="espesorNominalCabezal"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.espesorNominalCabezal}">
 					  </div>
 				  	</div>
 				</div>  	
-				  	 	
+				
 				<span class="ft mb-3">Cuerpo:</span>
 			  	<div class="row">
-				  	
-				  	<div class="col-4">
+			  	
+			  		<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for=materialCuerpo>Material</label>
+					    	<label for=materialCuerpo>Material (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="materialCuerpo" 
 					    		name="materialCuerpo"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.materialCuerpo}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="espesorCuerpo">Espesor nomimal (mm)</label>
+					    	<label for="espesorCuerpo">Espesor nomimal (mm) (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="espesorCuerpo" 
 					    		name="espesorCuerpo"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.espesorCuerpo}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
-				  	  <div class="form-group">
-					    	<label for="longitudTotalCuerpo">Longitud total (m)</label>
+				  	 	<div class="form-group">
+					    	<label for="longitudTotalCuerpo">Longitud total (m) (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="longitudTotalCuerpo" 
 					    		name="longitudTotalCuerpo"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.longitudTotalCuerpo}">
 					  </div>
 				  	</div>
-		  	
+				  	
 				  	<div class="col-4">
-				  	  <div class="form-group">
-					    	<label for="diametroExterior">Di&aacute;metro interior (m)</label>
+				  	 	<div class="form-group">
+					    	<label for="diametroExterior">Di&aacute;metro interior (m) (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control decimal_positivo_2" 
 					    		id="diametroExterior" 
 					    		name="diametroExterior"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.diametroExterior}">
 					  </div>
 				  	</div>
@@ -327,39 +336,42 @@
 			  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="certificadoConformidad">N&uacute;mero de Certificado</label>
+					    	<label for="certificadoConformidad">N&uacute;mero de Certificado (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="certificadoConformidad" 
 					    		name="certificadoConformidad"
 					    		maxlength=30
+					    		validate="[O]"
 					    		value="${tanqueDTO.certificadoConformidad}">
 					  </div>
 				  	</div>
 			  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="empresaCertificacion">Empresa de certificaci&oacute;n</label>
+					    	<label for="empresaCertificacion">Empresa de certificaci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="empresaCertificacion" 
 					    		name="empresaCertificacion"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.empresaCertificacion}">
 					  </div>
 				  	</div>
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n</label>
+					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaCertificacion" 
 					    		name="fechaCertificacion"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaCertificacion}">
 					  </div>
 				  	</div>
@@ -374,13 +386,14 @@
 			 	<div class="row">
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="certificadorAutorizacionReporteDatos">N&#186; del Cert. de Autorizaci&oacute;n del Fabricante</label>
+					    	<label for="certificadorAutorizacionReporteDatos">N&#186; del Cert. de Autorizaci&oacute;n del Fabricante (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="certificadorAutorizacionReporteDatos" 
 					    		name="certificadorAutorizacionReporteDatos"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.certificadorAutorizacionReporteDatos}">
 					  </div>
 				  	</div>
@@ -398,37 +411,40 @@
 				  	</div> -->
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="agenciaAutorizadaNbReporteDatos">Agencia autorizada de la National Board</label>
+					    	<label for="agenciaAutorizadaNbReporteDatos">Agencia autorizada de la National Board (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="agenciaAutorizadaNbReporteDatos" 
 					    		name="agenciaAutorizadaNbReporteDatos"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.agenciaAutorizadaNbReporteDatos}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="inspectorAuotorizadoReporteDatos">Inspector autorizado</label>
+					    	<label for="inspectorAuotorizadoReporteDatos">Inspector autorizado (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="inspectorAuotorizadoReporteDatos" 
 					    		name="inspectorAuotorizadoReporteDatos"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.inspectorAuotorizadoReporteDatos}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaInspeccionReporteDatos">Fecha de Inspecci&oacute;n</label>
+					    	<label for="fechaInspeccionReporteDatos">Fecha de Inspecci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaInspeccionReporteDatos" 
 					    		name="fechaInspeccionReporteDatos"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaInspeccionReporteDatos}">
 					  </div>
 				  	</div>
@@ -442,62 +458,67 @@
 			 	<div class="row">
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="numeroCertificadoCI">N&#186; de Certificado</label>
+					    	<label for="numeroCertificadoCI">N&#186; de Certificado (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="numeroCertificadoCI" 
 					    		name=numeroCertificadoCI
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.numeroCertificadoCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="organismoInsperccionCI">Organismo de Inspecci&oacute;n</label>
+					    	<label for="organismoInsperccionCI">Organismo de Inspecci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="organismoInsperccionCI" 
 					    		name="organismoInsperccionCI"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.organismoInsperccionCI}"
 					    		onkeydown="eliminarEspacioInicial(event)">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="codigoInsperccionCI">C&oacute;digo de Inspecci&oacute;n</label>
+					    	<label for="codigoInsperccionCI">C&oacute;digo de Inspecci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="codigoInsperccionCI" 
 					    		name="codigoInsperccionCI"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.codigoInsperccionCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaCertificacionCI">Fecha de Certificaci&oacute;n</label>
+					    	<label for="fechaCertificacionCI">Fecha de Certificaci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaCertificacionCI" 
 					    		name="fechaCertificacionCI"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaCertificacionCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="anioCertificacionCI">A&#241;o de Fabricaci&oacute;n</label>
+					    	<label for="anioCertificacionCI">A&#241;o de Fabricaci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="anioCertificacionCI" 
 					    		name="anioCertificacionCI"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.anioCertificacionCI}">
 					  </div>
 				  	</div>
@@ -510,42 +531,46 @@
 					    		id="fabricacionCI" 
 					    		name="fabricacionCI"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fabricacionCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="vidaRemaneteCI">Vida remanente del recipiente (a&#241;os)</label>
+					    	<label for="vidaRemaneteCI">Vida remanente del recipiente (a&#241;os) (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="vidaRemaneteCI" 
 					    		name="vidaRemaneteCI"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.vidaRemaneteCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaInspeccionExternaCI">Fecha pr&oacute;xima inspecci&oacute;n externa</label>
+					    	<label for="fechaInspeccionExternaCI">Fecha pr&oacute;xima inspecci&oacute;n externa (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaInspeccionExternaCI" 
 					    		name="fechaInspeccionExternaCI"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaInspeccionExternaCI}">
 					  </div>
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaInspeccionInternaCI">Fecha pr&oacute;xima inspecci&oacute;n interna</label>
+					    	<label for="fechaInspeccionInternaCI">Fecha pr&oacute;xima inspecci&oacute;n interna (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaInspeccionInternaCI" 
 					    		name="fechaInspeccionInternaCI"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaInspeccionInternaCI}">
 					  </div>
 				  	</div>
@@ -617,74 +642,100 @@
 
       
       function verificarSecciones() {
-	
-	   // Variables que representan las secciones
-	  var seccionCertificadoConformidad = $("#seccionCertificadoConformidad");
-	  var seccionReporteDatos = $("#seccionReporteDatos");
-	  var seccionCertificadoInspeccion = $("#seccionCertificadoInspeccion");
+  	    // Variables que representan las secciones
+  	    var seccionCertificadoConformidad = $("#seccionCertificadoConformidad");
+  	    var seccionReporteDatos = $("#seccionReporteDatos");
+  	    var seccionCertificadoInspeccion = $("#seccionCertificadoInspeccion");
 
-	  // Obtener los valores de los campos en la sección de Certificado de Conformidad
-	  var certificadoConformidad = $("#certificadoConformidad").val();
-	  var empresaCertificacion = $("#empresaCertificacion").val();
-	  var fechaCertificacion = $("#fechaCertificacion").val();
+  	    // Obtener los valores de los campos en las secciones
+  	    var certificadoConformidad = $("#certificadoConformidad").val();
+  	    var empresaCertificacion = $("#empresaCertificacion").val();
+  	    var fechaCertificacion = $("#fechaCertificacion").val();
 
-	  // Obtener los valores de los campos en la sección de Reporte de Datos U-1 ó U-1A
-	  var certificadoAutorizacion = $("#certificadorAutorizacionReporteDatos").val();
-	  var agenciaAutorizada = $("#agenciaAutorizadaNbReporteDatos").val();
-	  var inspectorAutorizado = $("#inspectorAuotorizadoReporteDatos").val();
-	   var inspectorReporteDatos = $("#fechaInspeccionReporteDatos").val();
+  	    var certificadoAutorizacion = $("#certificadorAutorizacionReporteDatos").val();
+  	    var agenciaAutorizada = $("#agenciaAutorizadaNbReporteDatos").val();
+  	    var inspectorAutorizado = $("#inspectorAuotorizadoReporteDatos").val();
+  	    var inspectorReporteDatos = $("#fechaInspeccionReporteDatos").val();
 
-	  // Obtener los valores de los campos en la sección de Certificado de Inspección
-	  var certificadoInspeccion = $("#numeroCertificadoCI").val();
-	  var organismoInspeccion = $("#organismoInsperccionCI").val();
-	   var codigoInspeccion = $("#codigoInsperccionCI").val();
-	  var fechaCertificacionCI = $("#fechaCertificacionCI").val();
-	   var vidaRemanenteCI = $("#vidaRemaneteCI").val();
-	   var fechaExternaCI = $("#fechaInspeccionExternaCI").val();
-	   var fechaInternaCI = $("#fechaInspeccionInternaCI").val();
-	  
-	  // Si al menos un campo de la sección tiene un valor, mostrar la sección, si no, ocultarla
-	  if(certificadoConformidad != "" || empresaCertificacion != "" || fechaCertificacion != "") {
-		    seccionCertificadoConformidad.css('display', 'block');
-		  } else {
-		    seccionCertificadoConformidad.css('display', 'none');
-		  }
+  	    var certificadoInspeccion = $("#numeroCertificadoCI").val();
+  	    var organismoInspeccion = $("#organismoInsperccionCI").val();
+  	    var codigoInspeccion = $("#codigoInsperccionCI").val();
+  	    var fechaCertificacionCI = $("#fechaCertificacionCI").val();
+  	    var vidaRemanenteCI = $("#vidaRemaneteCI").val();
+  	    var fechaExternaCI = $("#fechaInspeccionExternaCI").val();
+  	    var fechaInternaCI = $("#fechaInspeccionInternaCI").val();
+			debugger
+  	    // Sección Certificado de Conformidad
+  	    if(certificadoConformidad !== "" || empresaCertificacion !== "" || fechaCertificacion !== "") {
+  	        seccionCertificadoConformidad.css('display', 'block');
+  	    } else {
+  	        seccionCertificadoConformidad.css('display', 'none');
+  	    }
 
-	   if(certificadoAutorizacion != ""  || agenciaAutorizada != "" || inspectorAutorizado != "" || inspectorReporteDatos != ""  ) {
-		    seccionReporteDatos.css('display', 'block');
-		  } else {
-		    seccionReporteDatos.css('display', 'none');
-		  }
+  	    // Sección Reporte de Datos
+  	    if(certificadoAutorizacion !== "" || agenciaAutorizada !== "" || inspectorAutorizado !== "" || inspectorReporteDatos !== "") {
+  	        seccionReporteDatos.css('display', 'block');
+  	    } else {
+  	        seccionReporteDatos.css('display', 'none');
+  	    }
 
-	   if(certificadoInspeccion != ""  || organismoInspeccion  != ""  || codigoInspeccion  != ""  || fechaCertificacionCI != ""  ||
-		   vidaRemanenteCI != "" || fechaExternaCI  != "" || fechaInternaCI  != "") {
-		    seccionCertificadoInspeccion.css('display', 'block');
-		  } else {
-		    seccionCertificadoInspeccion.css('display', 'none');
-		  }
+  	    // Sección Certificado de Inspección
+  	    if(certificadoInspeccion !== "" || organismoInspeccion !== "" || codigoInspeccion !== "" || fechaCertificacionCI !== "" || vidaRemanenteCI !== "" || fechaExternaCI !== "" || fechaInternaCI !== "") {
+  	        seccionCertificadoInspeccion.css('display', 'block');
+  	    } else {
+  	        seccionCertificadoInspeccion.css('display', 'none');
+  	    }
 
-	   // Verificar si todos los campos están vacíos
-	   if (
-		   certificadoConformidad === "" && empresaCertificacion === "" && fechaCertificacion === "" &&
-		   certificadoAutorizacion === "" && agenciaAutorizada === "" && inspectorAutorizado === "" && inspectorReporteDatos === "" &&
-		   certificadoInspeccion === "" && organismoInspeccion === "" && codigoInspeccion === "" &&
-		   fechaCertificacionCI === "" && vidaRemanenteCI === "" && fechaExternaCI === "" && fechaInternaCI === ""
-		   ) {
-			   seccionCertificadoConformidad.css('display', 'block');
-			   seccionReporteDatos.css('display', 'block');
-			   seccionCertificadoInspeccion.css('display', 'block');
-		   }
-      }
-	   verificarSecciones();
+  	 // Sección Certificado de Conformidad
+  	    if (seccionCertificadoConformidad.css('display') === 'block') {
+  	        $("#certificadoConformidad, #empresaCertificacion, #fechaCertificacion").attr('validate', '[O]');
+  	    } else {
+  	        $("#certificadoConformidad, #empresaCertificacion, #fechaCertificacion").removeAttr('validate');
+  	    }
 
-	   // Agregar evento 'input' a todos los campos relevantes para verificar las secciones cuando el usuario escribe
-	   $("#certificadoConformidad, #empresaCertificacion").on("input", verificarSecciones);
-	   $("#fechaCertificacion").on("change", verificarSecciones);
+  	    // Sección Reporte de Datos
+  	    if (seccionReporteDatos.css('display') === 'block') {
+  	        $("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos, #fechaInspeccionReporteDatos").attr('validate', '[O]');
+  	    } else {
+  	        $("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos, #fechaInspeccionReporteDatos").removeAttr('validate');
+  	    }
 
-	   $("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos").on("input", verificarSecciones);
-	   $("#fechaInspeccionReporteDatos").on("change", verificarSecciones);
+  	    // Sección Certificado de Inspección
+  	    if (seccionCertificadoInspeccion.css('display') === 'block') {
+  	    	$("#numeroCertificadoCI, #organismoInsperccionCI, #anioCertificacionCI, #fabricacionCI, #codigoInsperccionCI, #fechaCertificacionCI, #vidaRemaneteCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").attr('validate', '[O]');
+  	    } else {    	        
+  	    	$("#numeroCertificadoCI, #organismoInsperccionCI, #anioCertificacionCI, #fabricacionCI, #codigoInsperccionCI, #fechaCertificacionCI, #vidaRemaneteCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").removeAttr('validate');
+  	    }
+  	    
+  	    // Verificar si todos los campos están vacíos
+  	    if (
+  	        certificadoConformidad === "" && empresaCertificacion === "" && fechaCertificacion === "" &&
+  	        certificadoAutorizacion === "" && agenciaAutorizada === "" && inspectorAutorizado === "" && inspectorReporteDatos === "" &&
+  	        certificadoInspeccion === "" && organismoInspeccion === "" && codigoInspeccion === "" &&
+  	        fechaCertificacionCI === "" && vidaRemanenteCI === "" && fechaExternaCI === "" && fechaInternaCI === ""
+  	    ) {
+  	        seccionCertificadoConformidad.css('display', 'block');
+  	        $("#certificadoConformidad, #empresaCertificacion, #fechaCertificacion").attr('validate', '[O]');
 
-	   $("#numeroCertificadoCI, #organismoInsperccionCI, #codigoInsperccionCI, #vidaRemaneteCI").on("input", verificarSecciones);
-	   $("#fechaCertificacionCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").on("change", verificarSecciones);
+  	        seccionReporteDatos.css('display', 'block');
+  	        $("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos, #fechaInspeccionReporteDatos").attr('validate', '[O]');
+
+  	        seccionCertificadoInspeccion.css('display', 'block');
+  	        $("#numeroCertificadoCI, #organismoInsperccionCI, #anioCertificacionCI, #fabricacionCI, #codigoInsperccionCI, #fechaCertificacionCI, #vidaRemaneteCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").attr('validate', '[O]');
+
+  	    }
+  	}
+
+  	// Llamar a la función para verificar secciones
+  	verificarSecciones();
+
+  	// Agregar evento 'input' a todos los campos relevantes para verificar las secciones cuando el usuario escribe
+  	$("#certificadoConformidad, #empresaCertificacion").on("input", verificarSecciones);
+  	$("#fechaCertificacion").on("change", verificarSecciones);
+  	$("#certificadorAutorizacionReporteDatos, #agenciaAutorizadaNbReporteDatos, #inspectorAuotorizadoReporteDatos").on("input", verificarSecciones);
+  	$("#fechaInspeccionReporteDatos").on("change", verificarSecciones);
+  	$("#numeroCertificadoCI, #organismoInsperccionCI, #codigoInsperccionCI, #vidaRemaneteCI").on("input", verificarSecciones);
+  	$("#fechaCertificacionCI, #fechaInspeccionExternaCI, #fechaInspeccionInternaCI").on("change", verificarSecciones);
+
 </script>
 </html>

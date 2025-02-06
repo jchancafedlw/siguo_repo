@@ -300,14 +300,7 @@ var mantAccesorioTanqueGlpPlantaEnv = {
 			
 				if( $(this).find(".accesorioAnioFabricacion").val() != undefined ) {
 				
-				
-				if( $(this).find(".accesorioAnioFabricacion").val().trim() == ''){
-			    	alert('El año ingresado no es v\u00E1lido.');
-			    	$(this).find(".accesorioModelo").focus();
-			    	accesoriosValidos = false;
-			    	return false;
-			    }	
-				
+					if( $(this).find(".accesorioAnioFabricacion").val() != ''){
 				if( $(this).find(".accesorioAnioFabricacion").val().trim().length != 4 ) {
 					alert('El año ingresado no es v\u00E1lido.');
 			    	$(this).find(".accesorioAnioFabricacion").focus();
@@ -325,6 +318,20 @@ var mantAccesorioTanqueGlpPlantaEnv = {
 			    	return false;
 	            }
 		}
+
+		}
+		        var contenedorDocumento = $(this).find('.accesorioFormUploadDocumentoAdjuntoContainer');
+		        console.log(contenedorDocumento);
+		        if (contenedorDocumento.length > 0) { 
+		            var tieneDocumentoAdjunto = contenedorDocumento.find('span').length > 0;
+		            if (!tieneDocumentoAdjunto) {
+					alert('No se ha seleccionado ningún archivo.');
+	            	$(this).find(".accesorioUploadDocumentoAdjunto").focus();
+	            	accesoriosValidos = false;
+			    	return false;
+				}
+		        }
+				    
 		});
 		
 		if( !accesoriosValidos ){
@@ -499,15 +506,15 @@ var mantAccesorioTanqueGlpPlantaEnv = {
 	        	  $form.find(".accesorioNombreDocumento[data-index='" + index + "']").val(data.archivo.nombreDocumento);
 	        	  $form.find(".accesorioNombreTemporalDocumento[data-index='" + index + "']").val(data.archivo.nombreTemporalDocumento);
 	        	  
-	        	  mantAccesorioTanqueGlpPlantaEnv.agregar_descargar_documento(index, data.archivo.idDocumentoAdjunto, data.archivo.nombreDocumento, data.archivo.nombreTemporalDocumento);
+	        	  mantAccesorioTanqueGlpPlantaEnv.agregar_descargar_documento('insertar',index, data.archivo.idDocumentoAdjunto, data.archivo.nombreDocumento, data.archivo.nombreTemporalDocumento);
 	          }else{
 	        	  mensajeGrowl("error", 'Ocurri\u00F3 un error inesperado al subir el archivo', "");
 	          }
 	      },
-          beforeSend: function(){
-        	  var html = "<div class='osi-progressbar' data-index='" + index + "'><div class='osi-progressbar-progress'></div></div>";
-        	  $form.find(".accesorioFormUploadDocumentoAdjuntoContainer[data-index='" + index + "']").html(html);
-          },
+//          beforeSend: function(){
+//        	  var html = "<div class='osi-progressbar' data-index='" + index + "'><div class='osi-progressbar-progress'></div></div>";
+//        	  $form.find(".accesorioFormUploadDocumentoAdjuntoContainer[data-index='" + index + "']").html(html);
+//          },
           xhr: function () {
               var xhr = new window.XMLHttpRequest();
               xhr.upload.addEventListener("progress", function(evt) {

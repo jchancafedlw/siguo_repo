@@ -129,6 +129,28 @@ var mantTanqueGlpConsumidorDir = {
 	    var valido = $form.validateAllForm("#divMensajeValidaFormMantTanqueGlpConsumidorDir");
 	    var pregunta;
 
+	    const checkboxes = document.querySelectorAll('input[name="checkboxOp"]');
+	    const labels = document.querySelectorAll('label[for="pSi"], label[for="pNo"]');
+	    var flagActivo = true;
+	    if (checkboxes.length === 0 || labels.length === 0) {
+	    	flagActivo= false; 
+	    }
+	    
+	    if(flagActivo){
+	    	checkboxes.forEach(input => input.classList.remove('error'));
+		    labels.forEach(label => label.classList.remove('error'));
+
+		    // Verifica si hay al menos un checkbox marcado
+        if (!document.querySelector('input[name="checkboxOp"]:checked')) {
+		        checkboxes.forEach(input => input.classList.add('error'));
+		        labels.forEach(label => label.classList.add('error'));
+
+            alert('Por favor, seleccione una opción.');
+	        return;
+		    }	
+	    }
+
+	    
 	    if(accion=='modificar'){
 	        pregunta=constant.preguntaConfirmacion.edit;
 	    }else if(accion=='insertar'){
@@ -190,17 +212,7 @@ var mantTanqueGlpConsumidorDir = {
 //	 		 $form.find("#presionPruebaHidrostatica").focus();
 //	 		 return false;
 //	    }
- 	   	
- 	   	if( anioFabricacion == '' && mesFabricacion != '' ){
-	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#anioFabricacion").focus();
-	    	return false;
- 	   	}else if( anioFabricacion != '' && mesFabricacion == '' ){
-	    	alert('El Mes de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#idMesFabricacion").focus();
-	    	return false;
- 	   	}
- 	   	
+// 	   	
 	    if( anioFabricacion != '' ){
 		    if( anioFabricacion.trim().length != 4 ){
 		    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
@@ -219,11 +231,11 @@ var mantTanqueGlpConsumidorDir = {
 		    }
 	    }
 	    
-	    if( fechaInstalacion == '' ){
-	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
-	 		   $form.find("#fechaInstalacion").focus();
-	 		   return false;
-		 	}
+//	    if( fechaInstalacion == '' ){
+//	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
+//	 		   $form.find("#fechaInstalacion").focus();
+//	 		   return false;
+//		 	}
 		 	   
 	    if( fechaInstalacion != '' ){
 		    var aoDate = fechaInstalacion.split("/");
