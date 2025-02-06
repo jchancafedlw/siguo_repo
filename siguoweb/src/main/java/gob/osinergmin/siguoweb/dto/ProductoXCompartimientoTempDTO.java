@@ -8,6 +8,7 @@ import java.util.List;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.ProductoXCompartimientoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadMedidaDTO;
+import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
 
 import java.math.BigInteger;
 
@@ -24,7 +25,8 @@ public class ProductoXCompartimientoTempDTO {
    private BigInteger numeroCompartimiento;
    private String estadoVigencia;
    private Long idProductoXCompartimiento;
-   private Long idTipoEstado;
+   private Long tipoEstado;
+   private MdiMaestroColumna idTipoEstado;
 
    public ProductoViewDTO getProducto() {
       return this.producto;
@@ -106,13 +108,22 @@ public class ProductoXCompartimientoTempDTO {
       this.compartimiento = compartimiento;
    }
 
-   public Long getIdTipoEstado() {
-      return this.idTipoEstado;
+   
+	public Long getTipoEstado() {
+		return tipoEstado;
+	}
+	
+	public void setTipoEstado(Long tipoEstado) {
+		this.tipoEstado = tipoEstado;
    }
 
-   public void setIdTipoEstado(Long idTipoEstado) {
+	public MdiMaestroColumna getIdTipoEstado() {
+		return idTipoEstado;
+	}
+	
+	public void setIdTipoEstado(MdiMaestroColumna idTipoEstado) {
       this.idTipoEstado = idTipoEstado;
-   }
+}
 
 	public Long getIdItem() {
 		return idItem;

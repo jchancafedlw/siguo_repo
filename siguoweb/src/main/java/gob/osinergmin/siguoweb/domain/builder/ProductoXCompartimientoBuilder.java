@@ -114,7 +114,7 @@ public class ProductoXCompartimientoBuilder {
 			}
 			// REQF-002 - BITMINDS - Inicio
 			pghProductoXCompartimientoDTO.setIdItem(pghProductoXCompartimientoPgh.getIdItem());
-			pghProductoXCompartimientoDTO.setIdTipoEstado(pghProductoXCompartimientoPgh.getIdTipoEstado());
+			pghProductoXCompartimientoDTO.setTipoEstado(pghProductoXCompartimientoPgh.getIdTipoEstado());
 			// REQF-002 - BITMINDS - Fin
 			
 		}

@@ -207,7 +207,7 @@ public class CompartimientoBuilder {
 					productoXCompartimientoDTO.setIdProductoXCompartimiento(pc.getIdProductoXCompartimiento());
 					productoXCompartimientoDTO.setEstado(pc.getEstado());
 					// REQF-002 - BITMINDS - Inicio
-					productoXCompartimientoDTO.setIdTipoEstado(pc.getIdTipoEstado());
+					productoXCompartimientoDTO.setTipoEstado(compartimientoDTO.getIdTipoEstado().getIdMaestroColumna());
 					// REQF-002 - BITMINDS - Fin
 
 					if(pc.getIdCompartimiento()!=null){
