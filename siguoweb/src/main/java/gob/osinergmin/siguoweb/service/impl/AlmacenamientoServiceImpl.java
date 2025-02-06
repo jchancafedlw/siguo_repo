@@ -289,7 +289,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 
 	        		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
 	        		for (ProductoXCompartimientoTempDTO prod : producto){
-	        			if(prod.getCompartimiento().getIdItem() == compartimiento.getIdItem()) {
+	        			if(prod.getCompartimiento().getIdItem().equals(compartimiento.getIdItem())) {
 							guardarProductoXCompartimientoTemp(prod, null, usuario, mdiCompartimiento, compartimiento);
 
 	        				}
@@ -1578,12 +1578,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setIdCompartimiento(compa);
         	registro.setIdProducto(productoMdi);
         	// REQF-002 - BITMINDS - Inicio
-			List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
-					maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
-							gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
-							gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
-							gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO);
-        	registro.setIdTipoEstado(tipoEstadoProductoOperativoLst.get(0).getIdMaestroColumna());
+
+        	registro.setIdTipoEstado(mdiCompartimiento.getIdTipoEstado().getIdMaestroColumna());
             // REQF-002 - BITMINDS - Fin
         	crudService.create(registro);
         	

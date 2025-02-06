@@ -228,7 +228,7 @@ public class AlmacenamientoBuilder {
 				maestroColumnaDto01.setCodigo(almacenamientoPgh.getIdTipoEstado().getCodigo());
 				maestroColumnaDto01.setDescripcion(almacenamientoPgh.getIdTipoEstado().getDescripcion());
 				maestroColumnaDto01.setDominio(almacenamientoPgh.getIdTipoEstado().getDominio());
-				almacenamiento.setTipoEstado(maestroColumnaDto01);
+				almacenamiento.setIdTipoEstado(maestroColumnaDto01);
 			}
 			// REQF-002 - BITMINDS - Fin
 		}
@@ -358,15 +358,15 @@ public class AlmacenamientoBuilder {
 			}
 			
             if (almacenamientoDTO.getIdTipoEstado() != null) {
-				almacenamiento.setIdTipoEstado(almacenamientoDTO.getTipoEstado());
+				almacenamiento.setIdTipoEstado(almacenamientoDTO.getIdTipoEstado());
 
 			}
-            if (almacenamientoDTO.getTipoEstado() != null) {
+            if (almacenamientoDTO.getIdTipoEstado() != null) {
 				MdiMaestroColumna maestroColumnaDto01 = new MdiMaestroColumna();
-				maestroColumnaDto01.setIdMaestroColumna(almacenamientoDTO.getTipoEstado().getIdMaestroColumna());
-				maestroColumnaDto01.setCodigo(almacenamientoDTO.getTipoEstado().getCodigo());
-				maestroColumnaDto01.setDescripcion(almacenamientoDTO.getTipoEstado().getDescripcion());
-				maestroColumnaDto01.setDominio(almacenamientoDTO.getTipoEstado().getDominio());
+				maestroColumnaDto01.setIdMaestroColumna(almacenamientoDTO.getIdTipoEstado().getIdMaestroColumna());
+				maestroColumnaDto01.setCodigo(almacenamientoDTO.getIdTipoEstado().getCodigo());
+				maestroColumnaDto01.setDescripcion(almacenamientoDTO.getIdTipoEstado().getDescripcion());
+				maestroColumnaDto01.setDominio(almacenamientoDTO.getIdTipoEstado().getDominio());
 				almacenamiento.setIdTipoEstado(maestroColumnaDto01);
 			}
 			// REQF-002 - BITMINDS - Fin

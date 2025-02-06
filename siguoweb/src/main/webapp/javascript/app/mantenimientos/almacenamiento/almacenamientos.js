@@ -232,8 +232,8 @@ var mantenimientoAlmacenamiento ={
 	        { name : "proteccionPintura", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "proteccionCatodica", width : 50, sortable : false, hidden: true, align : "center" },
 	        { name : "proteccionRevestimiento", width : 50, sortable : false, hidden: true, align : "center" },
-	        { name : "tipoEstado.idMaestroColumna", width : 135, sortable : false, hidden: true, align : "center" },
-	        { name : "tipoEstado.descripcion", width : 135, sortable : false, hidden: false, align : "center" },
+	        { name : "idTipoEstado.idMaestroColumna", width : 135, sortable : false, hidden: true, align : "center" },
+	        { name : "idTipoEstado.descripcion", width : 135, sortable : false, hidden: false, align : "center" },
 	        { name : "tuberiaEnterrada", width : 135, sortable : false, hidden: true, align : "center" },
 	        // REQF-002 - BITMINDS - Fin
 	  	];
@@ -309,7 +309,10 @@ var mantenimientoAlmacenamiento ={
             },
             loadComplete: function(data){
             	
-            	//$('#contextMenuAlmacenamientoTemp').parent().css('opacity',1);
+            	$('#contextMenuAlmacenamientoTemp').parent().css('opacity',1);
+            	$('#contextMenuAlmacenamientoTemp').parent().remove();
+                $('#divContextMenuAlmacenamientoTemp').html("");
+
             	if($('#tipo').val()!='CO'){
 	                $('#divContextMenuAlmacenamientoTemp').html("<ul id='contextMenuAlmacenamientoTemp'>"
 	                		+"<li> <a value='CO-ALMACENAMIENTO'></a></li>"
@@ -322,7 +325,7 @@ var mantenimientoAlmacenamiento ={
                 			+"<li> <a value='CO-ALMACENAMIENTO'></a></li>"
                 			+ "</ul>"); 	
                 }
-                $('#divContextMenuAlmacenamientoTemp').puicontextmenu({
+            	$('#contextMenuAlmacenamientoTemp').puicontextmenu({
                     target: $('#gridAlmacenamientoTemp')
                 });
             }
@@ -1036,7 +1039,7 @@ var mantenimientoAlmacenamiento ={
 			{name : "producto.idProducto",width : 150,sortable : false,hidden: true,align : "center"},
 			{name : "compartimiento.idCompartimiento",width : 150,sortable : false,hidden: true,align : "center"},
 			{name : "numeroCompartimiento",width : 120,sortable : false,hidden: false,align : "center"},
-            {name: 'idTipoEstado', width: 200, align: 'center', editable: false, edittype: 'select', // REQF-002 - BITMINDS
+            {name: 'idTipoEstado.idMaestroColumna', width: 200, align: 'center', editable: false, edittype: 'select', // REQF-002 - BITMINDS
                 editoptions: {
                     value: function() { return buildSelect(); }
                 },
@@ -1593,6 +1596,7 @@ var mantenimientoCompartimiento ={
             	'idAlmacenamiento.idAlmacenamiento'	: idAlmacenamiento,
             	capacidad							: row.capacidad,
             	eliminarProducto					: eliminarProducto,
+            	numero								: row.numero,
             	idProductoXCompartimiento			: $('#idProductoXCompartimiento').val(),
 
 	        },
@@ -1602,21 +1606,21 @@ var mantenimientoCompartimiento ={
 	            if(data.resultado=="SUCCESS"){
 	                mensajeGrowl("success", data.mensaje, "");
 	                
-	                mantenimientoAlmacenamiento.procesarGridAlmacenamientoTemp('AlmacenamientoTemp');
+	               // mantenimientoAlmacenamiento.procesarGridAlmacenamientoTemp('AlmacenamientoTemp');
 	                mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
 	                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
                     mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento',idAlmacenamiento,'editar');
-	                mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
+	               // mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar',1);
 	                console.log(tipoMenu);
 	                if(tipoMenu=='agregarCompartimiento'){
 	                	
-	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
+	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar',1);
 		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento,'editar');
 
 		            	$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }else if(tipoMenu=='editarTanque'){
 	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento',row.idAlmacenamiento,accion);
-	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar');
+	                	mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp',idAlmacenamiento,'editar',1);
 
 		            	$('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }
@@ -1636,7 +1640,8 @@ var mantenimientoCompartimiento ={
 		var row;
 		var idAlmacenamiento;
 		var capacidadAlmacenamiento;
-		
+		var idAlmacenamiento;
+		var idAlmacenamiento2;
 		if(tipoMenu=='agregarCompartimiento'){
 			row = $('#gridCompartimientoAlmacenamientoTemp').jqGrid('getRowData', rowid);
 			
@@ -1645,10 +1650,14 @@ var mantenimientoCompartimiento ={
         }else if(tipoMenu=='editarTanque'){
         	row = $('#gridCompartimientoAlmacenamientoTemp').jqGrid('getRowData', rowid);
         	idAlmacenamiento=$('#idItem').val();
-			idAlmacenamiento2=$('#idAlmacenamientoCompartimiento').val();
+			idAlmacenamiento2=row['idAlmacenamiento.idAlmacenamiento']
 
         	capacidadAlmacenamiento=$('#idCapacidadTotalAlmacenamiento').val();
         }
+    	console.log(tipoMenu);
+    	console.log(idAlmacenamiento);
+    	console.log();
+    	console.log(row);
 		
 	    $.ajax({
 	        url:baseURL + "pages/almacenamiento/eliminarCompartimientoTemp",
@@ -1666,30 +1675,25 @@ var mantenimientoCompartimiento ={
 	        beforeSend:muestraLoading,
 	        success: function(data) {
 	            ocultaLoading();
-	            console.log(data.restultado)
 	            if (data.resultado == "SUCCESS") {
-	            	console.log(tipoMenu);
-                	console.log(idAlmacenamiento);
-                	console.log(idAlmacenamiento2);
-                	console.log(row);
 	                
-	                mantenimientoAlmacenamiento.procesarGridAlmacenamientoTemp('AlmacenamientoTemp');
+
 	                mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
 	                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
-                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento, 'editar');
+                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento2, 'editar',1);
 
 	                if (tipoMenu == 'agregarCompartimiento') {
 	                	console.log(idAlmacenamiento);
-	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento, 'editar');
-		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
+	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamientoTemp2('CompartimientoAlmacenamientoTemp', idAlmacenamiento2, 'editar',1);
+		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento',idAlmacenamiento2, 'editar');
 
 		            	$('#idCapacidadAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                } else if (tipoMenu == 'editarTanque') {
 	                	console.log(idAlmacenamiento2);
 	                    mantenimientoAlmacenamiento.procesarGridCompartimientoAlmacenamiento('CompartimientoAlmacenamiento', idAlmacenamiento2, 'editar');
 		                mantenimientoCompartimiento.procesarGridCompartimiento('Compartimiento', idAlmacenamiento2, 'editar');
+	                    $('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 
-		            	$('#idCapacidadTotalAlmacenamiento').val(data.Compartimiento.idAlmacenamiento.capacidad);
 	                }
 	            } else if (data.resultado == "RESTRICT") {
 	                confirmer.open(data.mensaje, "mantenimientoCompartimiento.procesarEliminarCompartimientoTemp('" + row.idItem + "','" + tipoMenu + "','" + true + "')");

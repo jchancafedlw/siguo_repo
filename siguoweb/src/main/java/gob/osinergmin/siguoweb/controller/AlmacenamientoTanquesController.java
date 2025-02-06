@@ -492,13 +492,14 @@ public class AlmacenamientoTanquesController {
 				if (compartimiento != null) {
 				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
 				productoDTO.setCompartimiento(compartimiento);
+						productoDTO.setIdTipoEstado(compartimiento.getIdTipoEstado());
 				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);    
 						Listaproducto.addAll(producto);
 					}
 				}
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
             	almacenamiento.setEstado(Constantes.CONSTANTE_ACTIVO);
-            	almacenamiento.setIdTipoEstado(Long.parseLong(Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO));
+            	almacenamiento.setTipoEstado(Long.parseLong(Constantes.CONSTANTE_CODIGO_TANQUE_CL_ESTADO_PRODUCTO_OPERATIVO));
             	almacenamiento.setCapacidad(new BigDecimal(0));
             	salida=almacenamientoService.guardarAlmacenamientoTanqueTemp(listaAlmacenamiento, listaCompartimiento, Listaproducto ,usuarioDTO);
             }
@@ -981,12 +982,15 @@ public class AlmacenamientoTanquesController {
 
 			for (CompartimientoTempDTO compartimientoFin : listaCompartimiento) {
 			    if (compartimientoFin.getNumero().equals(compartimiento.getNumero())) {
+			    	if(compartimientoFin.getIdCompartimiento()!= null) {
 			    	if (!compartimientoFin.getIdCompartimiento().equals(compartimiento.getIdCompartimiento())) {
 		            	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE_NUMERO_COMPARTIMIENTO;
 				    	flagNumero = false;
 				    	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
 			        	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
 			    	}
+			    	}
+			    	
 
 				}
 			    if(capacidadAlmacenamiento == null) {
@@ -1037,14 +1041,22 @@ public class AlmacenamientoTanquesController {
             	
             	// Actualizar Almacenamiento, capacidad.
             	capacidadAlmacenamiento = capacidadAlmacenamiento.add(compartimiento.getCapacidad());
+            	CompartimientoTempDTO compartimientoMigrar = new CompartimientoTempDTO();
             	
-            	listaCompartimiento.get(0).getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento);
-            	listaCompartimiento.get(0).setEstado(Constantes.CONSTANTE_ACTIVO);
+            	for(CompartimientoTempDTO compartimientoOriginal:listaCompartimiento){
+            		if(compartimientoOriginal.getNumero().equals(compartimiento.getNumero())) {
+            			compartimientoOriginal.getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento);
+            			compartimientoOriginal.setEstado(Constantes.CONSTANTE_ACTIVO);
 				List<ProductoXCompartimientoTempDTO> producto = null;
 				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
 				productoDTO.setCompartimiento(compartimiento);
 				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);  
-            	salida=almacenamientoService.guardarCompartimientoTanqueTemp(listaAlmacenamiento, producto,listaCompartimiento.get(0),usuarioDTO);
+                    	salida=almacenamientoService.guardarCompartimientoTanqueTemp(listaAlmacenamiento, producto,compartimientoOriginal,usuarioDTO);
+            		}
+            		
+            	}
+
+				
             }
            // listaAlmacenamiento.setCapacidad(capacidadAlmacenamiento);
             // REQF-002 - BITMINDS - Inicio
@@ -1468,7 +1480,7 @@ public class AlmacenamientoTanquesController {
 							productoXCompartimiento.setNumeroProducto(new BigInteger(Constantes.ESTADO_ACTIVO));
 							productoXCompartimiento.setEstadoVigencia(Constantes.ESTADO_VIGENTE);
 							// REQF-002 - BITMINDS - Inicio
-							productoXCompartimiento.setIdTipoEstado(productoXCompartimiento.getIdTipoEstado());
+							productoXCompartimiento.setIdTipoEstado(compartimiento.getIdTipoEstado());
 							// REQF-002 - BITMINDS - Fin
 							listaProductoXCompartimiento.add(productoXCompartimiento);
 						}

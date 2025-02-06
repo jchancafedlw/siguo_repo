@@ -62,8 +62,8 @@ public class AlmacenamientoHerTempDTO implements Serializable {
     private Long proteccionRevestimiento;
     //private String proximaPruebaHermaticidad;
     private String estado;
-    private Long idTipoEstado;
-    private MdiMaestroColumna tipoEstado;
+    private MdiMaestroColumna idTipoEstado;
+    private Long tipoEstado;
     
     private BigDecimal profundidad;
     private Long idUnidadProfundidad;
@@ -433,19 +433,20 @@ public class AlmacenamientoHerTempDTO implements Serializable {
 		this.estado = estado;
 	}
 
-	public Long getIdTipoEstado() {
+
+	public MdiMaestroColumna getIdTipoEstado() {
 		return idTipoEstado;
 	}
 
-	public void setIdTipoEstado(Long idTipoEstado) {
+	public void setIdTipoEstado(MdiMaestroColumna idTipoEstado) {
 		this.idTipoEstado = idTipoEstado;
 	}
 
-	public MdiMaestroColumna getTipoEstado() {
+	public Long getTipoEstado() {
 		return tipoEstado;
 	}
 
-	public void setTipoEstado(MdiMaestroColumna tipoEstado) {
+	public void setTipoEstado(Long tipoEstado) {
 		this.tipoEstado = tipoEstado;
 	}
 
