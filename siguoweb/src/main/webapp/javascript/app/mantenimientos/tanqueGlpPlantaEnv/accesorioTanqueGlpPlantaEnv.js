@@ -280,7 +280,7 @@ var mantAccesorioTanqueGlpPlantaEnv = {
 		$form = $('#formMantSubaccesorioTanqueGlpPlantaEnv');
 		var accion = $('#formMantAccesorioTanqueGlpPlantaEnv').find('#accion').val();
 		var accesoriosValidos = true;
-
+		var descripcionSeleccionada = $("#idTipoEquipamiento option:selected").text();
 		$form.find('tr.rowAccesorio').each(function () {
 			var marca = $(this).find(".accesorioMarca").val();
 			var modelo = $(this).find(".accesorioModelo").val();
@@ -297,6 +297,22 @@ var mantAccesorioTanqueGlpPlantaEnv = {
 		    	accesoriosValidos = false;
 		    	return false;
 		    }	
+			
+			if(descripcionSeleccionada == 'VÁLVULA DE SEGURIDAD'){
+				if( $(this).find(".accesorioIdMesFabricacion").val().trim() == '' ){
+			    	alert('No ha seleccionado un mes v\u00E1lido.'); 
+			    	$(this).find(".accesorioIdMesFabricacion").focus();
+			    	accesoriosValidos = false;
+			    	return false;
+			    }
+				if( $(this).find(".accesorioAnioFabricacion").val().trim() == '' ){
+			    	alert('Debe ingresar un año v\u00E1lido.');
+			    	$(this).find(".accesorioModelo").focus();
+			    	accesoriosValidos = false;
+			    	return false;
+			    }	
+				
+			}
 			
 				if( $(this).find(".accesorioAnioFabricacion").val() != undefined ) {
 				

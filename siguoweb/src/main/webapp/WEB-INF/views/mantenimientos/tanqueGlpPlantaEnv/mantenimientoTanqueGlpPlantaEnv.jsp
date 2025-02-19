@@ -408,13 +408,14 @@
 				  	</div>
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="presionDiseno">Presi&oacute;n de Dise&ntilde;o (PSI)</label>
+					    	<label for="presionDiseno">Presi&oacute;n de Dise&ntilde;o (PSI) (*)</label>
 					    	<input 
 					    		type="text" 
 						    		class="form-control integer_positivo" 
 					    		id="presionDiseno" 
 					    		name="presionDiseno"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.presionDiseno}">
 					  </div>
 				  	</div>
@@ -437,8 +438,8 @@
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="idCertificadoPor">Certificado por</label>
-	   		                <select id="idCertificadoPor" name="idCertificadoPor" class="form-control">
+					    	<label for="idCertificadoPor">Certificado por (*)</label>
+	   		                <select id="idCertificadoPor" name="idCertificadoPor" class="form-control" validate="[O]">
 	                         <option value="">--Seleccione--</option>
 	                  	        <c:forEach items="${certificadorList}" var="bean">
 	                             <option value='${bean.idMaestroColumna}'  <c:if test="${(tanqueDTO.idCertificadoPor == bean.idMaestroColumna)}">selected</c:if>>${bean.descripcion}</option>
@@ -449,13 +450,14 @@
 				  	
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="nombreInspector">Nombre y apellido del Inspector</label>
+					    	<label for="nombreInspector">Nombre y apellido del Inspector (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="nombreInspector" 
 					    		name="nombreInspector"
 					    		maxlength=100
+					    		validate="[O]"
 					    		value="${tanqueDTO.nombreInspector}"
 					    		onkeydown="eliminarEspacioInicial(event)">
 					  </div>
@@ -467,13 +469,14 @@
 
 			  	<div class="col-4">
 			  	  <div class="form-group">
-				    	<label for="nombreOrganismoAcreditadoInacal">Nombre de Organismo Acreditado por <br/>INACAL</label>
+				    	<label for="nombreOrganismoAcreditadoInacal">Nombre de Organismo Acreditado por (*) <br/>INACAL</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="nombreOrganismoAcreditadoInacal" 
 				    		name="nombreOrganismoAcreditadoInacal"
 				    		maxlength=100
+				    		validate="[O]"
 				    		value="${tanqueDTO.nombreOrganismoAcreditadoInacal}"
 							onkeydown="eliminarEspacioInicial(event)">
 				  </div>
@@ -551,16 +554,24 @@
 		    
 		    // Obtener el valor seleccionado del select
 		    var selectedValue = slctCertificado.value;
+			var selectedText = $('#idCertificadoPor option:selected').text();
+			
 		
 		    // Habilitar o deshabilitar los inputs basados en la selección
-		    if (selectedValue !== "3143") {
-		    	nombre_inspector.disabled = true;
-		        nombre_organismo.disabled = false;
-		        nombre_inspector.value = "";
-		    } else {
+		    if (selectedText == 'INSPECTOR ASME') {
 		    	nombre_inspector.disabled = false;
 		        nombre_organismo.disabled = true;
+		        $('#nombreOrganismoAcreditadoInacal').removeAttr('validate');
+		        $('#nombreInspector').attr('validate', '[O]'); 
+
 		        nombre_organismo.value = "";
+		    } else {
+		    	nombre_inspector.disabled = true;
+		        nombre_organismo.disabled = false;
+		        $('#nombreInspector').removeAttr('validate');
+		        $('#nombreOrganismoAcreditadoInacal').attr('validate', '[O]'); 
+
+		        nombre_inspector.value = "";
 		    }
 		}
 		

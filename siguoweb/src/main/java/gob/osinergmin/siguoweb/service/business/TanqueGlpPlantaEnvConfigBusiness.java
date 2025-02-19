@@ -89,7 +89,7 @@ public class TanqueGlpPlantaEnvConfigBusiness{
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENV_MEDIDOR_VARIABLE, false, false, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENV_TERMOMETRO, false, false, false));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENV_MANOMETRO_CALIBRADO, false, false, true));
-    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENV_VALVULA_SEGURIDAD, true, true, true));
+    	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.EQUIPAMIENTO_TANQUE_GLP_PLANTA_ENV_VALVULA_SEGURIDAD, false, true, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_INTERNA, false, true, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_CIERRE_POSITIVO, false, false, true));
     	CONFIG_SUBACCESORIOS.add(getConfigSubaccesorio(Constantes.ACCESORIO_TANQUE_GLP_PLANTA_ENV_VALVULA_EXCESO_FLUJO, false, false, true));

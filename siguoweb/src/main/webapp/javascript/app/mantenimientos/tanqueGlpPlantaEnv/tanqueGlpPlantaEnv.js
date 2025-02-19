@@ -30,7 +30,7 @@ var mainTanqueGlpPlantaEnv = {
                 idUnidadSupervisada: $('#IdUnidadSupervisada').val()
             },
             hidegrid: false,
-            rowNum: 5,
+            rowNum: 20,
             mtype:'GET',
             pager: "#paginacion"+gridId,
             emptyrecords: "No se encontraron resultados",
@@ -86,7 +86,21 @@ var mainTanqueGlpPlantaEnv = {
     },
     
     mesAnioColumnFormatter: function(cellvalue, options, rowObject){
-    	return rowObject.mesFabricacion + ' - ' + rowObject.anioFabricacion;
+    	var msje= '';
+    	if (rowObject.mesFabricacion && rowObject.anioFabricacion){
+    		msje += rowObject.mesFabricacion + ' - ' + rowObject.anioFabricacion;
+    		
+    	}else if(rowObject.mesFabricacion && !rowObject.anioFabricacion){
+
+    		msje += rowObject.mesFabricacion + ' - ';
+    	}else if(!rowObject.mesFabricacion && rowObject.anioFabricacion){
+
+    		msje +=  '- ' + rowObject.anioFabricacion;
+    	}else {
+    		msje= '  -  '
+    	}
+    	
+    	return msje;
     },
     
     abrirDialogMantenimientoTanqueGlpPlantaEnv: function(accion, rowId, gridId) {

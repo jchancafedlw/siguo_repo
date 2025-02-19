@@ -15,7 +15,16 @@ var mantTanqueGlpPlantaEnv = {
 	        $("link[href*='bootstrap.min.css']").remove();
 	    });
 
-	    $form.find('#fechaInstalacion').datepicker();
+	   // $form.find('#fechaInstalacion').datepicker();
+	    
+	    $form.find("#fechaInstalacion").datepicker({
+	    	    dateFormat: 'dd/mm/yy',
+	    	    changeMonth: true,
+	    	    changeYear: true,
+	    	    maxDate: new Date(), 
+	    	    yearRange: '1950:' + new Date().getFullYear() 
+	    	});
+	     
 	    $form.find('#fechaCertificacion').datepicker();
 
 	    confirmer.start();
@@ -144,15 +153,15 @@ var mantTanqueGlpPlantaEnv = {
  		  return false;
 		}
  	   
- 	   	if( anioFabricacion == '' && mesFabricacion != '' ){
-	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#anioFabricacion").focus();
-	    	return false;
- 	   	}else if( anioFabricacion != '' && mesFabricacion == '' ){
-	    	alert('El Mes de Fabricaci\u00F3n no es v\u00E1lido.');
-	    	$form.find("#idMesFabricacion").focus();
-	    	return false;
-	    }
+// 	   	if( anioFabricacion == '' && mesFabricacion != '' ){
+//	    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
+//	    	$form.find("#anioFabricacion").focus();
+//	    	return false;
+// 	   	}else if( anioFabricacion != '' && mesFabricacion == '' ){
+//	    	alert('El Mes de Fabricaci\u00F3n no es v\u00E1lido.');
+//	    	$form.find("#idMesFabricacion").focus();
+//	    	return false;
+//	    }
  	   	
 	    if( anioFabricacion != '' ){
 		    if( anioFabricacion.trim().length != 4 ){
