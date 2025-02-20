@@ -181,11 +181,11 @@ var mantTanqueGlpPlantaEnv = {
 	    }
 	    }
 	    
-	    if( fechaInstalacion == '' ){
-	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
-	 		   $form.find("#fechaInstalacion").focus();
-	 		   return false;
-		 	}
+//	    if( fechaInstalacion == '' ){
+//	   		   alert('El A\u00F1o de instalaci\u00F3n ingresado no es v\u00E1lido');
+//	 		   $form.find("#fechaInstalacion").focus();
+//	 		   return false;
+//		 	}
 	    
 	    if( fechaInstalacion != '' ){
 	    var aoDate = fechaInstalacion.split("/");

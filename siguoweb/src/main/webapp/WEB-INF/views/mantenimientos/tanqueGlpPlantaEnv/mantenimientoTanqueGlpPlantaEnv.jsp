@@ -425,13 +425,14 @@
 
 				  	<div class="col-4">
 				  	  <div class="form-group">
-					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n</label>
+					    	<label for="fechaCertificacion">Fecha de Certificaci&oacute;n (*)</label>
 					    	<input 
 					    		type="text" 
 					    		class="form-control" 
 					    		id="fechaCertificacion" 
 					    		name="fechaCertificacion"
 					    		maxlength=10
+					    		validate="[O]"
 					    		value="${tanqueDTO.fechaCertificacion}">
 					  </div>
 				  	</div>
@@ -484,13 +485,14 @@
 			  	
 			  	<div class="col-4">
 			  	  <div class="form-group">
-				    	<label for="certificadoConformidad">Nro de Reporte de datos o Nro de Certificado de Conformidad</label>
+				    	<label for="certificadoConformidad">Nro de Reporte de datos o Nro de Certificado de Conformidad (*)</label>
 				    	<input 
 				    		type="text" 
 				    		class="form-control" 
 				    		id="certificadoConformidad" 
 				    		name="certificadoConformidad"
 				    		maxlength=30
+				    		validate="[O]"
 				    		value="${tanqueDTO.certificadoConformidad}">
 				  </div>
 			  	</div>
@@ -565,13 +567,19 @@
 		        $('#nombreInspector').attr('validate', '[O]'); 
 
 		        nombre_organismo.value = "";
-		    } else {
+		    } else if (selectedText == 'ORGANISMO DE CERTIFICACIÓN DE PRODUCTOS ACREDITADO POR INACAL') {
 		    	nombre_inspector.disabled = true;
 		        nombre_organismo.disabled = false;
 		        $('#nombreInspector').removeAttr('validate');
 		        $('#nombreOrganismoAcreditadoInacal').attr('validate', '[O]'); 
 
 		        nombre_inspector.value = "";
+		    }else{
+		    	nombre_inspector.disabled = false;
+		        nombre_organismo.disabled = false;
+		        $('#nombreOrganismoAcreditadoInacal').attr('validate', '[O]'); 
+		        $('#nombreInspector').attr('validate', '[O]'); 
+
 		    }
 		}
 		
