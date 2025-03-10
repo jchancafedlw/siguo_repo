@@ -2,7 +2,7 @@ var mainTanqueGlpPlantaEnv = {
     gridTanqueGlpPlantaEnv: function(gridId) {
         $("link[href*='bootstrap.min.css']").remove();
 
-        var nombres = ['', '', '', '', '', '', 'N&deg; INSPECCIÓN ', 'RAZON SOCIAL', 'TANQUE GLP', 'TIPO DE INSPECCIÓN', 'ESTADO', 'FECHA' + '\n' + 'DE LA'+ '\n' +'INSPECCI&Oacute;N',/*'FECHA' + '\n' + 'DE '+ '\n' + 'SIGUIENTE'+ '\n' +'INSPECCI&Oacute;N',*/ 'FECHA DE REGISTRO', ''];
+        var nombres = ['', '', '', '', '', '', 'N&deg; INSPECCIÓN ', 'RAZON SOCIAL', 'TANQUE GLP', 'TIPO DE INSPECCIÓN', 'ESTADO', 'FECHA' + '\n' + 'DE LA'+ '\n' +'INSPECCI&Oacute;N',/*'FECHA' + '\n' + 'DE '+ '\n' + 'SIGUIENTE'+ '\n' +'INSPECCI&Oacute;N',*/ 'FECHA DE REGISTRO', '','OPCIONES'];
     	var columnas = [
 
     		{ name: "idTanqueGLP", width: 30, sortable: false, hidden: true, align: "left" },
@@ -20,17 +20,15 @@ var mainTanqueGlpPlantaEnv = {
     		//{ name: "fechaFin", width: 105, sortable: false, hidden: false, align: "left", formatter: "fmtFechaF" },
     		{ name: "fechaCreacion", width: 95, sortable: false, hidden: false, align: "left", formatter: "fmtFechaC" },
     		{ name: "fechaSolicitud", width: 75, sortable: false, hidden: true, align: "left", formatter: "fmtFechaS" },
-    		
+            { name: "consultar", width: 80, sortable: false, hidden: false, align: "center", formatter: "fmtEstadoOpciones"},
     	];
+
+    		
         var url = "/siguoweb/pages/tanqueGlpPlantaEnv/buscarInspeccionTanquesGlpPlantaEnv";
-        $("#gridContenedor"+gridId).html("");
-        var grid = $("<table>", {
-            "id": "grid"+gridId
-        });
-        var pager = $("<div>", {
-            "id": "paginacion"+gridId
-        });
-        $("#gridContenedor"+gridId).append(grid).append(pager);
+        $("#gridContenedor" + gridId).html("");
+        var grid = $("<table>", { "id": "grid" + gridId });
+        var pager = $("<div>", { "id": "paginacion" + gridId });
+        $("#gridContenedor" + gridId).append(grid).append(pager);
 
         grid.jqGrid({
             url: url,
@@ -40,8 +38,8 @@ var mainTanqueGlpPlantaEnv = {
             },
             hidegrid: false,
             rowNum: 10,
-            mtype:'GET',
-            pager: "#paginacion"+gridId,
+            mtype: 'GET',
+            pager: "#paginacion" + gridId,
             emptyrecords: "No se encontraron resultados",
             recordtext: "{0} - {1}",
             loadtext: "Cargando",
@@ -61,35 +59,8 @@ var mainTanqueGlpPlantaEnv = {
             onSelectRow: function(rowid, status) {
                 grid.resetSelection();
             },
-            onRightClickRow: function(rowid, iRow, iCol, e) {
-                $('#linkConsultarTanqueGlpPlantaEnv').attr('onClick', 'mainTanqueGlpPlantaEnv.abrirDialogMantenimientoTanqueGlpPlantaEnv("consultar","'+rowid +'","gridTanqueGlpPlantaEnv")');
-                //$('#linkEditarTanqueGlpPlantaEnv').attr('onClick', 'mainTanqueGlpPlantaEnv.abrirDialogMantenimientoTanqueGlpPlantaEnv("modificar","'+rowid +'","gridTanqueGlpPlantaEnv")');
-                //$('#linkEliminarTanqueGlpPlantaEnv').attr('onClick', 'mainTanqueGlpPlantaEnv.validarEliminarTanqueGlpPlantaEnv("' + rowid +'")');
-                //$('#linkAccesorioTanqueGlpPlantaEnv').attr('onClick', 'mainTanqueGlpPlantaEnv.abrirDialogAccesorioTanqueGlpPlantaEnv("' + rowid +'")');
-                
-                $('#contextMenuTanqueGlpPlantaEnv li a[value="CO-ALMACENAMIENTO"]').html($('#divLinkTagConsultarTanqueGlpPlantaEnv').html());
-               // $('#contextMenuTanqueGlpPlantaEnv li a[value="MO-ALMACENAMIENTO"]').html($('#divLinkTagEditarTanqueGlpPlantaEnv').html());
-               // $('#contextMenuTanqueGlpPlantaEnv li a[value="EL-ALMACENAMIENTO"]').html($('#divLinkTagEliminarTanqueGlpPlantaEnv').html());
-               // $('#contextMenuTanqueGlpPlantaEnv li a[value="CO-ACCESORIO"]').html($('#divLinkTagAccesorioTanqueGlpPlantaEnv').html());
-            },
-            loadComplete: function(data){
-                $('#contextMenuTanqueGlpPlantaEnv').parent().css('opacity',1);
-                $('#contextMenuTanqueGlpPlantaEnv').parent().remove();
-                if($('#tipo').val()!='CO'){
-                    $('#divContextMenuTanqueGlpPlantaEnv').html("<ul id='contextMenuTanqueGlpPlantaEnv'>"
-                        +"<li> <a id='linkConsultarTanqueGlpPlantaEnv' value='CO-ALMACENAMIENTO'></a></li>"
-                       // +"<li> <a id='linkEditarTanqueGlpPlantaEnv' value='MO-ALMACENAMIENTO'></a></li>"
-                      // +"<li> <a id='linkEliminarTanqueGlpPlantaEnv' value='EL-ALMACENAMIENTO'></a></li>"
-                      //  +"<li> <a id='linkAccesorioTanqueGlpPlantaEnv' value='CO-ACCESORIO'></a></li>"
-                        + "</ul>");
-                }else{
-                    $('#divContextMenuTanqueGlpPlantaEnv').html("<ul id='contextMenuTanqueGlpPlantaEnv'>"
-                        +"<li> <a id='linkConsultarTanqueGlpPlantaEnv' value='CO-ALMACENAMIENTO'></a></li>"
-                        + "</ul>");
-                }
-                $('#contextMenuTanqueGlpPlantaEnv').puicontextmenu({
-                    target: $('#gridTanqueGlpPlantaEnv')
-                });
+            loadComplete: function(data) {
+                var rowData = $("#grid" + gridId).jqGrid('getRowData');
             }
         });
     },
@@ -241,6 +212,16 @@ jQuery.extend($.fn.fmatter, {
 
 		}
 	}
+});
+jQuery.extend($.fn.fmatter, {
+	fmtEstadoOpciones: function(cellvalue, row, rowObject) {
+    	if(rowObject.estado == 'F'){
+        	return "<a href='javascript:void(0);' onclick='mainTanqueGlpPlantaEnv.abrirDialogMantenimientoTanqueGlpPlantaEnv(\"consultar\", \"" + row.rowId + "\", \"gridTanqueGlpPlantaEnv\")'>Consultar</a>";
+
+    	}else{
+    		return "<a></a>";
+    	}
+    }
 });
 
 jQuery.extend($.fn.fmatter, {

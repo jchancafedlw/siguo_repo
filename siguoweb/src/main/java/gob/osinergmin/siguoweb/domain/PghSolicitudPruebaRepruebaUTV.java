@@ -115,8 +115,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 																															    	            " when e.flagInspeccion = 'INSREP' then 'REPARACIÓN' " + 
 																															    	            " when e.flagInspeccion = 'INSMOD' then 'MODIFICACIÓN' " + 
 																															    	            " when e.flagInspeccion = 'INSREU' then 'REUBICACIÓN' end) like :flagInspeccion) or " + 
-																															    	            " (:flagInspeccion is null or upper(e.numeroSerieGLP) like :flagInspeccion)) and " + 
-																															    	            " (:estado is null or upper(e.estado) like :estado)")
+																															    	            " (:flagInspeccion is null or upper(e.numeroSerieGLP) like :flagInspeccion))")
 				
 })
 

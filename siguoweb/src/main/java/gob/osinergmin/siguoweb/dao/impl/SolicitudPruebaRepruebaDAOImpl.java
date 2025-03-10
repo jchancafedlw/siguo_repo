@@ -99,12 +99,12 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
                 		            			     LOG.info("BUSCARA POR FECHA PROX. PRUEBA --> "+filtro.getFechaProxPrueba());
                 		                		query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findByFechaProximaPrueba");
                     		            	} else {
-                    		            		if(filtro.getIdUnidSupervTanque() != null){	
+                    		            		if(filtro.getIdUnidadSupervisadaGLP() != null){	
                     		            			if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){	            		            		
                             		            		LOG.info("BUSCARA POR RESULTADO DE PRUEBA "+filtro.getResultadoPrueba());
                             		            		query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findBySoloResultadoPH");	
                             		            	} else {
-                            		            		query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findBySolicitudFilter");
+                            		            		query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaV.findBySoloResultadoGLP");
                             		            	}        		
                     		                	}else if(filtro.getIdUnidSupervModulo() != null){
         											if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){	            		            		
@@ -144,7 +144,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 		
 		            		        		   if(filtro.getFechaProxPrueba()==null || filtro.getFechaProxPrueba().equals("")){
 		
-		            		        			   if(filtro.getIdUnidSupervTanque()==null){
+		            		        			   if(filtro.getIdUnidadSupervisadaGLP()==null){
 		
 		                    		        		   if(filtro.getIdUnidSupervModulo()!=null && (filtro.getResultadoPrueba()==null || filtro.getResultadoPrueba().equals(""))){
 		                    		        			   
@@ -168,9 +168,10 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 			                    				            }
 			                    				            
 		            		        			   		}else{
+		                    		        			   	query.setParameter("idUnidadSupervisadaGLP",filtro.getIdUnidadSupervisadaGLP());
 		            		        			   			
-		            		        			   			query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
-		                    		        				query.setParameter("idUnidSupervModulo",filtro.getIdUnidSupervModulo());
+//		            		        			   			query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
+//		                    		        				query.setParameter("idUnidSupervModulo",filtro.getIdUnidSupervModulo());
 		            		        			   			
 		            		        			   		}
 	                    				            	/*if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
@@ -183,7 +184,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 		                    		        	   } else { 
 		                    			        	   if(filtro.getIdUnidSupervTanque()!=null && (filtro.getResultadoPrueba()==null || filtro.getResultadoPrueba().equals(""))){
 		                    			        		   LOG.info("Existe Id Unidad Supervisada");
-		                    			        		   query.setParameter("idUnidSupervTanque",filtro.getIdUnidSupervTanque());
+		                    			        		   query.setParameter("idUnidadSupervisadaGLP",filtro.getIdUnidadSupervisadaGLP());
 		                    			        		   
 			                    				            if(filtro.getNroSolicitudUnidadSupervisa()!=null && !filtro.getNroSolicitudUnidadSupervisa().equals("")){
 			                    				            	LOG.info("Existe Nro Solicitud");
@@ -206,8 +207,10 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 			                    				            
 		                    		        	   		}else{
 		                    		        	   		
-		                    		        	   			query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
-		                    		        				query.setParameter("idUnidSupervTanque",filtro.getIdUnidSupervTanque());
+		                    		        	   			//query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
+		                    		        				//query.setParameter("idUnidSupervTanque",filtro.getIdUnidSupervTanque());
+		                    		        			   	query.setParameter("idUnidadSupervisadaGLP",filtro.getIdUnidadSupervisadaGLP());
+	
 		                    		        	   			
 		                    		        	   		}
 	                    				            	/*if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
@@ -478,7 +481,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 					} else {
 						query.setParameter("flagInspeccion", null);
 					}
-					query.setParameter("estado", "%" + "F" + "%");
+//					query.setParameter("estado", "%" + "F" + "%");
 					
 					query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
 				}

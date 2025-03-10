@@ -35,7 +35,7 @@ import gob.osinergmin.siguoweb.util.Constantes;
 	//BUSCAR POR FECHA PROXIMA PRUEBA
 	@NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByFechaProximaPrueba", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.fechaProxPrueba = :fechaProxPrueba"),
 	//LISTAR SOLICITUDES PRUEBA HERMETICIDAD
-    @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySolicitudFilter", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidSupervTanque = :idUnidSupervTanque and" +
+    @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySolicitudFilter", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and" +
 																															" upper(e.nroSolicitudUnidadSupervisa) like :nroSolicitudUnidadSupervisa and" + 
     																														" upper(e.empresaAcreditada) like :empresaAcreditada and" +
     																														" upper(e.estado) like :estado"),
@@ -108,7 +108,7 @@ import gob.osinergmin.siguoweb.util.Constantes;
 
     //afc
     
-    @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySoloResultadoGLP", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and upper(e.resultadoPrueba) like :resultadoPrueba"),
+    @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySoloResultadoGLP", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP"),
     
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findByPruebaFilter2", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.idUnidadSupervisadaGLP = :idUnidadSupervisadaGLP and upper(e.numeroSerieGLP) like :numeroSerieGLP and upper(e.estado) like :estado"),  
   
