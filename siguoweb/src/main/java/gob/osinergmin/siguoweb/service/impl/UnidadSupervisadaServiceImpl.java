@@ -163,7 +163,8 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
 		ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
 		List<BusquedaUnidadSupervisadaViewDTO> listaBusquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
-		
+	    List<BusquedaUnidadSupervisadaViewDTO> listaFiltrada = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+
 		UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
 		filtroWS.setCodigoOsinerg(filtroUnidad.getCodigoOsinerg());
 		filtroWS.setCadIdUnidadSupervisada(filtroUnidad.getCadIdUnidadSupervisada());
@@ -278,7 +279,18 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		    }
 		    //listaBusquedaUnidadSupervisadaViewDTO = BusquedaUnidadSupervisadaWSBuilder.listaUnidadSupervisadaViewDTO(listaBusquedaUnidadSupervisadaDTO);
 		    listaBusquedaUnidadSupervisadaViewDTO = BusquedaUnidadSupervisadaWSBuilder.listaUnidadSupervisadaViewDTO(retorno);
-		    /* OSINE_SFS-598 - RSIS 06 - Fin */
+		    if(filtroUnidad.getIdComponenteAlmacenamiento() != null && (filtroUnidad.getIdComponenteAlmacenamiento() ==53
+		    		|| filtroUnidad.getIdComponenteAlmacenamiento() == 52
+		    		||filtroUnidad.getIdComponenteAlmacenamiento()== 37 || filtroUnidad.getIdComponenteAlmacenamiento()== 17 )) {
+			    for(BusquedaUnidadSupervisadaViewDTO lista : listaBusquedaUnidadSupervisadaViewDTO) {
+			    	
+			    	List<BusquedaUnidadSupervisadaViewDTO> e = orgaActiModuSeccService.getByIdCodigoOsi(lista.getIdUnidadSupervisada(),filtroUnidad.getIdComponenteAlmacenamiento());
+			    	if (e != null && !e.isEmpty()) {
+			    	    listaFiltrada.add(lista);
+			    	}
+			    }
+			    return listaFiltrada;
+			}
 		}
 		return listaBusquedaUnidadSupervisadaViewDTO;
     }
@@ -362,6 +374,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
 			peticion.setFiltroUnidad(filtroWS);
 			exportarExcelDto = unidadSupervisadaEndpoint.getResultExportarExcel(peticion,cuenta, exportarExcel);
+			LOG.info("EXPORT DATA :" + exportarExcelDto);
 
 		} catch (Exception ex) {
 			LOG.error("ERROR", ex);

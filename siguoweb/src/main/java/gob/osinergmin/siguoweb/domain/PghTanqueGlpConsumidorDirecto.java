@@ -25,6 +25,8 @@ import javax.validation.constraints.NotNull;
 	@NamedQuery(name = "PghTanqueGlpConsumidorDirecto.findById", query = "SELECT p FROM PghTanqueGlpConsumidorDirecto p WHERE p.idTanqueGlpConsumidorDir = :idTanqueGlpConsumidorDir"),
 	@NamedQuery(name = "PghTanqueGlpConsumidorDirecto.findByUnidadSupervisada", query = "SELECT p FROM PghTanqueGlpConsumidorDirecto p WHERE p.idUnidadSupervisada = :idUnidadSupervisada and p.estadoRegistro = :estadoRegistro order by fechaCreacion"),
     @NamedQuery(name = "PghTanqueGlpConsumidorDirecto.getNuevoNumero", query = "select nvl(max(a.numero),0) + 1 from PghTanqueGlpConsumidorDirecto a where a.idUnidadSupervisada = :idUnidadSupervisada and a.estadoRegistro = :estadoRegistro"),
+	@NamedQuery(name = "PghTanqueGlpConsumidorDirecto.findByIdUniSup", query = "SELECT p FROM PghTanqueGlpConsumidorDirecto p WHERE p.idUnidadSupervisada = :idUnidadSupervisada"),
+
 })
 
 public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Serializable {

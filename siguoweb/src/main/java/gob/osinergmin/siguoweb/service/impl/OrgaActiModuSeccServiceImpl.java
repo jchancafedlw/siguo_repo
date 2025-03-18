@@ -19,7 +19,12 @@ import javax.inject.Inject;
 import javax.persistence.Query;
 
 import gob.osinergmin.siguoweb.domain.PghOrgaActiModuSecc;
+import gob.osinergmin.siguoweb.domain.PghResultadoPruebaReprueba;
 import gob.osinergmin.siguoweb.domain.PghSeccion;
+import gob.osinergmin.siguoweb.domain.PghSolicitudPruebaRepruebaV;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpConsumidorDirecto;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpPlantaEnvasadora;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpUnidadTransporte;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.util.Constantes;
 import org.slf4j.Logger;
@@ -28,9 +33,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
 import gob.osinergmin.siguoweb.domain.builder.OrgaActiModuSeccBuilder;
+import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
 import gob.osinergmin.siguoweb.service.CrudService;
 import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
+import gob.osinergmin.siguoweb.service.builderWS.BusquedaUnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
 
 @Service("OrgaActiModuSeccService")
@@ -163,7 +170,7 @@ public class OrgaActiModuSeccServiceImpl implements OrgaActiModuSeccService {
 		}
 		return query;
 	}
-
+	
 	// REQF-007 - BITMINDS - Inicio
 	@Transactional(readOnly=true)
 	public List<OrgaActiModuSeccDTO> getByIdSeccion(SeccionDTO seccionDto) {
@@ -180,4 +187,36 @@ public class OrgaActiModuSeccServiceImpl implements OrgaActiModuSeccService {
 		return orgaActiModuSeccDtoLst;
 	}
 	// REQF-007 - BITMINDS - Fin
+	
+	@Transactional(readOnly=true)
+	public List<BusquedaUnidadSupervisadaViewDTO> getByIdCodigoOsi(Long idUnidadSupervisadaGLP,Long cod) {
+		List<BusquedaUnidadSupervisadaViewDTO> lista = null;
+		try {
+			List<PghTanqueGlpPlantaEnvasadora> pghTanqueGlpPlantaEnvasadora = null;
+			List<PghTanqueGlpUnidadTransporte> pghTanqueGlpUnidadTransporte = null;
+			List<PghTanqueGlpConsumidorDirecto> pghTanqueGlpConsumidorDirecto = null;
+
+			Map<String, Object> parameters = new HashMap<String, Object>();
+			parameters.put("idUnidadSupervisada", idUnidadSupervisadaGLP);
+
+			if(cod == 52) {
+				pghTanqueGlpPlantaEnvasadora = crud.findByNamedQuery("PghTanqueGlpPlantaEnvasadora.findByIdUniSup", parameters);
+				lista = BusquedaUnidadSupervisadaWSBuilder.listTanqueGlpPlantaEnvasadoraDTOFilter(pghTanqueGlpPlantaEnvasadora);
+			}
+			
+			if(cod == 53) {
+				pghTanqueGlpUnidadTransporte = crud.findByNamedQuery("PghTanqueGlpUnidadTransporte.findByIdUniSup", parameters);
+				lista = BusquedaUnidadSupervisadaWSBuilder.listaTanqueGlpUnidadTransporteDTOFilter(pghTanqueGlpUnidadTransporte);
+			}
+			
+			if(cod == 37 || cod == 17) {
+				pghTanqueGlpConsumidorDirecto = crud.findByNamedQuery("PghTanqueGlpConsumidorDirecto.findByIdUniSup", parameters);
+				lista = BusquedaUnidadSupervisadaWSBuilder.listaTanqueGlpConsumidorDirectoDTOFilter(pghTanqueGlpConsumidorDirecto);
+			}
+			
+		} catch (Exception ex) {
+			LOG.error("Error OrgaActiModuSeccServiceImpl - getByIdSeccion: " + ex.getMessage());
+		}
+		return lista;
+	}
 }

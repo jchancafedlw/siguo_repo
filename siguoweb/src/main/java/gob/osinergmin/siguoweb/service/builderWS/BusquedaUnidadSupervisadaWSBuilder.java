@@ -5,6 +5,10 @@ import gob.osinergmin.mdicommon.domain.dto.DireccionUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UbigeoDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
+import gob.osinergmin.siguoweb.domain.PghSolicitudPruebaRepruebaV;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpConsumidorDirecto;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpPlantaEnvasadora;
+import gob.osinergmin.siguoweb.domain.PghTanqueGlpUnidadTransporte;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UbigeoViewDTO;
@@ -99,4 +103,37 @@ public class BusquedaUnidadSupervisadaWSBuilder {
 	}
 	return listaUnidadSupervisadaViewDTO;
     }
+
+	public static List<BusquedaUnidadSupervisadaViewDTO> listTanqueGlpPlantaEnvasadoraDTOFilter(List<PghTanqueGlpPlantaEnvasadora> pghTanqueGlpPlantaEnvasadora) {
+		List<BusquedaUnidadSupervisadaViewDTO> busquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+		for (PghTanqueGlpPlantaEnvasadora solicitudPruebaReprueba : pghTanqueGlpPlantaEnvasadora) {
+			BusquedaUnidadSupervisadaViewDTO unidadSupervisadaViewDTO = new BusquedaUnidadSupervisadaViewDTO();
+			unidadSupervisadaViewDTO.setIdUnidadSupervisada(solicitudPruebaReprueba.getIdUnidadSupervisada());
+			busquedaUnidadSupervisadaViewDTO.add(unidadSupervisadaViewDTO);
+		}
+	
+		return busquedaUnidadSupervisadaViewDTO;
+	}
+	
+	public static List<BusquedaUnidadSupervisadaViewDTO> listaTanqueGlpUnidadTransporteDTOFilter(List<PghTanqueGlpUnidadTransporte> pghTanqueGlpUnidadTransporte) {
+		List<BusquedaUnidadSupervisadaViewDTO> busquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+		for (PghTanqueGlpUnidadTransporte solicitudPruebaReprueba : pghTanqueGlpUnidadTransporte) {
+			BusquedaUnidadSupervisadaViewDTO unidadSupervisadaViewDTO = new BusquedaUnidadSupervisadaViewDTO();
+			unidadSupervisadaViewDTO.setIdUnidadSupervisada(solicitudPruebaReprueba.getIdUnidadSupervisada());
+			busquedaUnidadSupervisadaViewDTO.add(unidadSupervisadaViewDTO);
+		}
+	
+		return busquedaUnidadSupervisadaViewDTO;
+	}
+	
+	public static List<BusquedaUnidadSupervisadaViewDTO> listaTanqueGlpConsumidorDirectoDTOFilter(List<PghTanqueGlpConsumidorDirecto> pghTanqueGlpConsumidorDirecto) {
+		List<BusquedaUnidadSupervisadaViewDTO> busquedaUnidadSupervisadaViewDTO = new ArrayList<BusquedaUnidadSupervisadaViewDTO>();
+		for (PghTanqueGlpConsumidorDirecto solicitudPruebaReprueba : pghTanqueGlpConsumidorDirecto) {
+			BusquedaUnidadSupervisadaViewDTO unidadSupervisadaViewDTO = new BusquedaUnidadSupervisadaViewDTO();
+			unidadSupervisadaViewDTO.setIdUnidadSupervisada(solicitudPruebaReprueba.getIdUnidadSupervisada());
+			busquedaUnidadSupervisadaViewDTO.add(unidadSupervisadaViewDTO);
+		}
+	
+		return busquedaUnidadSupervisadaViewDTO;
+	}
 }

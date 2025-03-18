@@ -13,6 +13,7 @@
 */ 
 package gob.osinergmin.siguoweb.service;
 import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
+import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
 import gob.osinergmin.siguoweb.service.exception.OrgaActiModuSeccException;
@@ -24,4 +25,5 @@ public interface OrgaActiModuSeccService {
 	// REQF-007 - BITMINDS - Inicio
 	List<OrgaActiModuSeccDTO> getByIdSeccion(SeccionDTO seccionDto);
 	// REQF-007 - BITMINDS - Fin
+	public List<BusquedaUnidadSupervisadaViewDTO> getByIdCodigoOsi(Long idUnidadSupervisada, Long cod);
 }

@@ -202,50 +202,9 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         		
         		
         	}
-//        	//Guardar Compartimiento
-//        		if (compartimiento != null && producto != null) {
-//        		almacenamiento.setIdAlmacenamiento(registro.getIdAlmacenamiento());
-//        		compartimiento.setIdAlmacenamiento(almacenamiento);
-//    			PghCompartimiento mdiCompartimiento = CompartimientoBuilder.getPghCompartimientoTemp(compartimiento);
-//    			mdiCompartimiento.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
-//    			mdiCompartimiento.setDatosAuditoria(usuario);			
-//    			mdiCompartimiento = crudService.create(mdiCompartimiento);	
-//        		
-//    			//guardamos los productos
-//    			if(!CollectionUtils.isEmpty(compartimiento.getProductoXCompartimientoList())){
-//    				compartimiento.setIdCompartimiento(mdiCompartimiento.getIdCompartimiento());
-//    				compartimiento.setProductoXCompartimientoList(producto);
-//    			    for (ProductoXCompartimientoTempDTO productoList : compartimiento.getProductoXCompartimientoList()) {
-//    			        productoList.setIdCompartimiento(mdiCompartimiento.getIdCompartimiento());
-//    			        productoList.setCapacidad(mdiCompartimiento.getCapacidad().intValue());
-//    			        productoList.setEstado(mdiCompartimiento.getEstado());
-//    			    }
-//    				List<PghProductoXCompartimiento> listaProdComp = ProductoCompartimientoWSBuilder.getListaPghProductoXCompartimientoTemp(compartimiento.getProductoXCompartimientoList());
-//    				for(PghProductoXCompartimiento pghProdItem : listaProdComp){
-//    					pghProdItem.setIdCompartimiento(mdiCompartimiento);
-//    					//pghProdItem.setIdProducto(producto);
-//    					pghProdItem.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
-//    					pghProdItem.setDatosAuditoria(usuario);
-//    					crudService.create(pghProdItem);
-//
-//    				}
-//    				
-//    			}
-//    			//actualizamos la capacidad del almacenamiento
-//    			BigDecimal capacidad = new BigDecimal("0");
-//    			PghAlmacenamiento almStored = mdiCompartimiento.getIdAlmacenamiento();
-//    			for(PghCompartimiento pghCompStored : almStored.getPghCompartimientoList()){
-//    				if("1".equals(pghCompStored.getEstado())){
-//    					capacidad = capacidad.add(pghCompStored.getCapacidad());					
-//    				}
-//    			}
-//    			almStored.setCapacidad(mdiCompartimiento.getCapacidad());
-//    			almStored.setDatosAuditoria(usuario);
-//    			crudService.merge(almStored);			
-//        		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
-//
-//        		}
+
         		guardarCompartimientoTanqueTemp2(registro,producto, compartimiento, usuario);
+        		
     			retorno.put("Almacenamiento", AlmacenamientoBuilder.toAlmacenamientoDto(registro));
 			//}
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
@@ -276,33 +235,34 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 					mdiCompartimiento = CompartimientoBuilder.getPghCompartimientoTemp(compartimiento);
 	    			mdiCompartimiento.setIdTipoEstado(compartimiento.getIdTipoEstado());
     			mdiCompartimiento.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
-    			mdiCompartimiento.setDatosAuditoria(usuario);			
+	    			mdiCompartimiento.setDatosAuditoria(usuario);
 	    			mdiCompartimiento.setIdAlmacenamiento(registro2);
-
+	        		
 	        				List<MaestroColumnaDTO> tipoEstadoProductoOperativoLst =
 	        						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
 	        								gob.osinergmin.siguoweb.util.Constantes.DOMINIO_TIPO_ESTADO_PRODUCTO,
 	        								gob.osinergmin.siguoweb.util.Constantes.APPLICACION,
 	        								gob.osinergmin.siguoweb.util.Constantes.CODIGO_TIPO_ESTADO_PRODUCTO_OPERATIVO);
 	    			mdiCompartimiento = crudService.create(mdiCompartimiento);
-	            	        	//crudService.create(pro);
-
+	    			
+	    			
 	        		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
 	        		for (ProductoXCompartimientoTempDTO prod : producto){
 	        			if(prod.getCompartimiento().getIdItem().equals(compartimiento.getIdItem())) {
 							guardarProductoXCompartimientoTemp(prod, null, usuario, mdiCompartimiento, compartimiento);
+	
+	        			}
 
 	        				}
  				
-        		}
-            	
-            	
+
 				}
 
 				retorno.put("Compartimiento",CompartimientoBuilder.toCompartimientoDto(mdiCompartimiento));
 
 
 			}
+
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
 			retorno.put(ConstantesWeb.VV_MENSAJE, ConstantesWeb.mensajes.MSG_OPERATION_SUCCESS_CREATE);
         }catch(Exception ex){
@@ -312,6 +272,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         }
 		return retorno;
 	}
+	
+
 	
 	@Transactional
 	public Map<String, Object> guardarCompartimientoTanqueTemp(AlmacenamientoDTO almacenamientoDTO,List<ProductoXCompartimientoTempDTO> producto,CompartimientoTempDTO compartimiento, UsuarioDTO usuario){
@@ -360,7 +322,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         				for(PghProductoXCompartimiento pghProdItem : listaProdComp){
 //        					
         					pghProdItem.setIdCompartimiento(mdiCompartimiento);
-        					//pghProdItem.setIdProducto(producto);
+        				//	pghProdItem.setIdProductoXCompartimiento(mdiCompartimiento.getPghProductoXCompartimientoList().get(0).getIdProductoXCompartimiento());
         					pghProdItem.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
         					pghProdItem.setDatosAuditoria(usuario);
         					pghProdItem.setIdTipoEstado(tipoEstadoProductoOperativoLst.get(0).getIdMaestroColumna());
@@ -799,7 +761,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 //		}
 		return temporal;
 	}
-
+	
 	@Override
 	@Transactional
 	public AlmacenamientoDTO eliminarAlmacenamientoTanque(Long idAlmacenamiento, String estado, UsuarioDTO usuario, boolean eliminarCompartimiento) {
@@ -1316,6 +1278,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 		return result;
 	}
 
+	
 	private PghAlmacenamientoTemp getAlmacenamientoTemporal(Long idAlmacenamiento, UsuarioDTO usuario){
 		PghAlmacenamientoTemp almacenamientoTemporal = null;
 		Map<String, Object> parameters = new HashMap<String, Object>();
