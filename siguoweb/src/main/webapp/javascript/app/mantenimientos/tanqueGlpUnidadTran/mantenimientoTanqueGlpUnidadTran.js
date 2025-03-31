@@ -153,6 +153,17 @@ var mantTanqueGlpUnidadTran = {
 //	    	return false;
 // 	   	}
  	   	
+ 	// Verificar si el valor ingresado es una fecha válida o un año válido
+  	   if (fechaMontaje.match(/^\d{4}$/)) {  // Si es un año (4 dígitos)
+  	       var anio = parseInt(fechaMontaje, 10);
+  	       if (!esAnioValido(anio)) {
+  	           alert("El año debe ser mayor a 1950 y menor o igual al año actual.");
+ 		    	return false;
+
+  	       }  
+  	   }
+  	   
+  	   
 	    if( anioFabricacion != '' ){
 		    if( anioFabricacion.trim().length != 4 ){
 		    	alert('El A\u00F1o de Fabricaci\u00F3n no es v\u00E1lido.');
@@ -297,6 +308,31 @@ var mantTanqueGlpUnidadTran = {
     	return output;
     },
 };
+
+//Función para validar si el valor es una fecha válida
+function esFechaValida(fecha) {
+    var regexFecha = /^(\d{2})\/(\d{2})\/(\d{4})$/; // Expresión regular para formato dd/mm/yyyy
+    var resultado = fecha.match(regexFecha);
+    
+    if (resultado) {
+        var dia = parseInt(resultado[1], 10);
+        var mes = parseInt(resultado[2], 10) - 1; // Los meses en JavaScript van de 0 a 11
+        var anio = parseInt(resultado[3], 10);
+        
+        // Crear un objeto Date con la fecha proporcionada
+        var fechaObjeto = new Date(anio, mes, dia);
+        
+        // Verificar si la fecha es válida
+        return fechaObjeto.getDate() === dia && fechaObjeto.getMonth() === mes && fechaObjeto.getFullYear() === anio;
+    }
+    return false;
+}
+
+// Función para validar el año
+function esAnioValido(anio) {
+    var anioActual = new Date().getFullYear();
+    return anio > 1950 && anio <= anioActual;
+}
 
 function esPositivo(cadena) {
 	 var expresionRegular = /^\d+(\.\d+)?$/;

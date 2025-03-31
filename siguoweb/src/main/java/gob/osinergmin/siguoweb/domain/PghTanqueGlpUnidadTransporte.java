@@ -63,8 +63,8 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
     private String nombreFabricante;
     
     @Column(name = "FE_MONTAJE")
-    @Temporal(TemporalType.DATE)
-    private Date fechaMontaje;
+    //@Temporal(TemporalType.DATE)
+    private String fechaMontaje;
 
     @Column(name = "CO_FABRICACION")
     private String codigoFabricacion;
@@ -157,7 +157,7 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
     private String fabricacionCI;
     
     @Column(name = "VIDA_REMANENTE_CI")
-    private Integer vidaRemaneteCI;
+    private BigDecimal vidaRemaneteCI;
     
     @Column(name = "FECHA_PROX_INS_EXTERNA_CI")
     @Temporal(TemporalType.DATE)
@@ -232,11 +232,11 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
 		this.nombreFabricante = nombreFabricante;
 	}
 
-	public Date getFechaMontaje() {
+	public String getFechaMontaje() {
 		return fechaMontaje;
 	}
 
-	public void setFechaMontaje(Date fechaMontaje) {
+	public void setFechaMontaje(String fechaMontaje) {
 		this.fechaMontaje = fechaMontaje;
 	}
 
@@ -470,11 +470,11 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
 		this.fabricacionCI = fabricacionCI;
 	}
 
-	public Integer getVidaRemaneteCI() {
+	public BigDecimal getVidaRemaneteCI() {
 		return vidaRemaneteCI;
 	}
 
-	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+	public void setVidaRemaneteCI(BigDecimal vidaRemaneteCI) {
 		this.vidaRemaneteCI = vidaRemaneteCI;
 	}
 

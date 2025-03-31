@@ -32,7 +32,7 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private BigDecimal longitudTotalCuerpo;
     private String materialCuerpo;
     private BigDecimal espesorCuerpo;
-    private Long presionDisenoCuerpo;
+    private BigDecimal presionDisenoCuerpo;
     private BigDecimal presionPruebaHidrostatica;
     private String certificadoConformidad;
     private String empresaCertificacion;
@@ -210,11 +210,11 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 		this.espesorCuerpo = espesorCuerpo;
 	}
 
-	public Long getPresionDisenoCuerpo() {
+	public BigDecimal getPresionDisenoCuerpo() {
 		return presionDisenoCuerpo;
 	}
 
-	public void setPresionDisenoCuerpo(Long presionDisenoCuerpo) {
+	public void setPresionDisenoCuerpo(BigDecimal presionDisenoCuerpo) {
 		this.presionDisenoCuerpo = presionDisenoCuerpo;
 	}
 

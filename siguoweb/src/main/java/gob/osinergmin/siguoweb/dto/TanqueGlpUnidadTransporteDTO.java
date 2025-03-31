@@ -48,7 +48,7 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
     private String fechaCertificacionCI;
     private Integer anioCertificacionCI;
     private String fabricacionCI;
-    private Integer vidaRemaneteCI;
+    private BigDecimal vidaRemaneteCI;
     private String fechaInspeccionExternaCI;
     private String fechaInspeccionInternaCI;
     
@@ -303,10 +303,10 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
 	public void setFabricacionCI(String fabricacionCI) {
 		this.fabricacionCI = fabricacionCI;
 	}
-	public Integer getVidaRemaneteCI() {
+	public BigDecimal getVidaRemaneteCI() {
 		return vidaRemaneteCI;
 	}
-	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+	public void setVidaRemaneteCI(BigDecimal vidaRemaneteCI) {
 		this.vidaRemaneteCI = vidaRemaneteCI;
 	}
 	public String getFechaInspeccionExternaCI() {

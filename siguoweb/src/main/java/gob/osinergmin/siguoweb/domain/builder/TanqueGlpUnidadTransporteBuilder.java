@@ -18,8 +18,8 @@ public class TanqueGlpUnidadTransporteBuilder {
 		
 	public static PghTanqueGlpUnidadTransporte getDominioTanqueGlpUnidadTransporte(TanqueGlpUnidadTransporteDTO dto){
 		PghTanqueGlpUnidadTransporte domain = new PghTanqueGlpUnidadTransporte();
-		BeanUtils.copyProperties(dto, domain, new String[] {"fechaMontaje", "fechaCertificacion", "fechaInspeccionReporteDatos", "fechaUltimaCertificacionCuerpo" ,"fechaCertificacionCI","fechaInspeccionExternaCI","fechaInspeccionInternaCI"});
-		domain.setFechaMontaje(DateUtil.stringToDate(dto.getFechaMontaje()));
+		BeanUtils.copyProperties(dto, domain, new String[] {"fechaCertificacion", "fechaInspeccionReporteDatos", "fechaUltimaCertificacionCuerpo" ,"fechaCertificacionCI","fechaInspeccionExternaCI","fechaInspeccionInternaCI"});
+		//domain.setFechaMontaje(DateUtil.stringToDate(dto.getFechaMontaje()));
 		domain.setFechaCertificacion(DateUtil.stringToDate(dto.getFechaCertificacion()));
 		domain.setFechaInspeccionReporteDatos(DateUtil.stringToDate(dto.getFechaInspeccionReporteDatos()));
 		domain.setFechaUltimaCertificacionCuerpo(DateUtil.stringToDate(dto.getFechaUltimaCertificacionCuerpo()));
@@ -31,8 +31,8 @@ public class TanqueGlpUnidadTransporteBuilder {
 	
 	public static TanqueGlpUnidadTransporteDTO getDtoTanqueGlpUnidadTransporte(PghTanqueGlpUnidadTransporte domain){
 		TanqueGlpUnidadTransporteDTO dto = new TanqueGlpUnidadTransporteDTO();
-		BeanUtils.copyProperties(domain, dto, new String[] {"fechaMontaje", "fechaCertificacion", "fechaInspeccionReporteDatos", "fechaUltimaCertificacionCuerpo", "fechaCertificacionCI","fechaInspeccionExternaCI","fechaInspeccionInternaCI"});
-		dto.setFechaMontaje(DateUtil.convertirFechaString(domain.getFechaMontaje()));
+		BeanUtils.copyProperties(domain, dto, new String[] {"fechaCertificacion", "fechaInspeccionReporteDatos", "fechaUltimaCertificacionCuerpo", "fechaCertificacionCI","fechaInspeccionExternaCI","fechaInspeccionInternaCI"});
+		//dto.setFechaMontaje(DateUtil.convertirFechaString(domain.getFechaMontaje()));
 		dto.setFechaCertificacion(DateUtil.convertirFechaString(domain.getFechaCertificacion()));
 		dto.setFechaInspeccionReporteDatos(DateUtil.convertirFechaString(domain.getFechaInspeccionReporteDatos()));
 		dto.setFechaUltimaCertificacionCuerpo(DateUtil.convertirFechaString(domain.getFechaUltimaCertificacionCuerpo()));

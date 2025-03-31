@@ -97,7 +97,7 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
     private BigDecimal espesorCuerpo;
     
     @Column(name = "PRESION_DISENO_CUERPO")
-    private Long presionDisenoCuerpo;
+    private BigDecimal presionDisenoCuerpo;
     
     @Column(name = "PRESION_PRUEBA_HIDROSTATICA")
     private BigDecimal presionPruebaHidrostatica;
@@ -325,11 +325,11 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
 		this.espesorCuerpo = espesorCuerpo;
 	}
 
-	public Long getPresionDisenoCuerpo() {
+	public BigDecimal getPresionDisenoCuerpo() {
 		return presionDisenoCuerpo;
 	}
 
-	public void setPresionDisenoCuerpo(Long presionDisenoCuerpo) {
+	public void setPresionDisenoCuerpo(BigDecimal presionDisenoCuerpo) {
 		this.presionDisenoCuerpo = presionDisenoCuerpo;
 	}
 

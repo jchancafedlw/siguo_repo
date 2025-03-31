@@ -509,32 +509,32 @@
 					    		value="${tanqueDTO.fechaCertificacionCI}">
 					  </div>
 				  	</div>
-				  	<div class="col-4">
-				  	  <div class="form-group">
-					    	<label for="anioCertificacionCI">A&#241;o de Fabricaci&oacute;n (*)</label>
-					    	<input 
-					    		type="text" 
-					    		class="form-control" 
-					    		id="anioCertificacionCI" 
-					    		name="anioCertificacionCI"
-					    		maxlength=10
-					    		validate="[O]"
-					    		value="${tanqueDTO.anioCertificacionCI}">
-					  </div>
-				  	</div>
-				  	<div class="col-4">
-				  	  <div class="form-group">
-					    	<label for="fabricacionCI">Fabricante</label>
-					    	<input 
-					    		type="text" 
-					    		class="form-control" 
-					    		id="fabricacionCI" 
-					    		name="fabricacionCI"
-					    		maxlength=10
-					    		validate="[O]"
-					    		value="${tanqueDTO.fabricacionCI}">
-					  </div>
-				  	</div>
+<!-- 				  	<div class="col-4"> -->
+<!-- 				  	  <div class="form-group"> -->
+<!-- 					    	<label for="anioCertificacionCI">A&#241;o de Fabricaci&oacute;n (*)</label> -->
+<!-- 					    	<input  -->
+<!-- 					    		type="text"  -->
+<!-- 					    		class="form-control"  -->
+<!-- 					    		id="anioCertificacionCI"  -->
+<!-- 					    		name="anioCertificacionCI" -->
+<!-- 					    		maxlength=10 -->
+<!-- 					    		validate="[O]" -->
+<%-- 					    		value="${tanqueDTO.anioCertificacionCI}"> --%>
+<!-- 					  </div> -->
+<!-- 				  	</div> -->
+<!-- 				  	<div class="col-4"> -->
+<!-- 				  	  <div class="form-group"> -->
+<!-- 					    	<label for="fabricacionCI">Fabricante</label> -->
+<!-- 					    	<input  -->
+<!-- 					    		type="text"  -->
+<!-- 					    		class="form-control"  -->
+<!-- 					    		id="fabricacionCI"  -->
+<!-- 					    		name="fabricacionCI" -->
+<!-- 					    		maxlength=10 -->
+<!-- 					    		validate="[O]" -->
+<%-- 					    		value="${tanqueDTO.fabricacionCI}"> --%>
+<!-- 					  </div> -->
+<!-- 				  	</div> -->
 				  	<div class="col-4">
 				  	  <div class="form-group">
 					    	<label for="vidaRemaneteCI">Vida remanente del recipiente (a&#241;os) (*)</label>
