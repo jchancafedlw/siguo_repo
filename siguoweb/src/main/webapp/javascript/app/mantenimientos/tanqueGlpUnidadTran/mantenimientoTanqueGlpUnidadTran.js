@@ -36,6 +36,7 @@ var mantTanqueGlpUnidadTran = {
 	    $form.find('#certificadorConformidad').alphanum(constant.valida.alphanum.alfanumerico);
 	    $form.find('#certificadorAutorizacionReporteDatos').alphanum(constant.valida.alphanum.alfanumerico);
 	    $form.find("#diametroExterior").numeric(constant.valida.alphanum.decimalTanques);//afc
+	    $form.find('#vidaRemaneteCI').numeric(constant.valida.alphanum.decimalTanques);
 
 	},
 		
