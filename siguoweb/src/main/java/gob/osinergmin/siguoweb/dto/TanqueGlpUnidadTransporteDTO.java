@@ -42,7 +42,7 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
     private BigDecimal diametroExterior;//AFC
     private Long idFormaMontaje;//afc
     private String formaMontaje;//afc
-    private Integer numeroCertificadoCI;
+    private String numeroCertificadoCI;
     private String organismoInsperccionCI;
     private String codigoInsperccionCI;
     private String fechaCertificacionCI;
@@ -267,10 +267,10 @@ public class TanqueGlpUnidadTransporteDTO extends GenericDTO implements Serializ
 	public void setFormaMontaje(String formaMontaje) {
 		this.formaMontaje = formaMontaje;
 	}
-	public Integer getNumeroCertificadoCI() {
+	public String getNumeroCertificadoCI() {
 		return numeroCertificadoCI;
 	}
-	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+	public void setNumeroCertificadoCI(String numeroCertificadoCI) {
 		this.numeroCertificadoCI = numeroCertificadoCI;
 	}
 	public String getOrganismoInsperccionCI() {

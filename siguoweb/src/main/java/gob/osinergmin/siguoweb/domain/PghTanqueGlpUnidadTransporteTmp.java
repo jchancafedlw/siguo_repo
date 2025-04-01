@@ -136,7 +136,7 @@ public class PghTanqueGlpUnidadTransporteTmp extends GenericoDomain implements S
     
     @Column(name = "ES_REGISTRO")
     private String estadoRegistro;
-   
+    
     //afc
     @Column(name = "DIAMETRO_EXTERIOR")
     private BigDecimal diametroExterior;
@@ -145,7 +145,7 @@ public class PghTanqueGlpUnidadTransporteTmp extends GenericoDomain implements S
     private Long idFormaMontaje;
     
     @Column(name = "NUMERO_CERTIFICADO_CI")
-    private Integer numeroCertificadoCI;
+    private String numeroCertificadoCI;
 
     @Column(name = "ORGANISMO_INSPECCION_CI")
     private String organismoInsperccionCI;
@@ -471,11 +471,11 @@ public class PghTanqueGlpUnidadTransporteTmp extends GenericoDomain implements S
 	
 	//AFC
 	
-	public Integer getNumeroCertificadoCI() {
+	public String getNumeroCertificadoCI() {
 		return numeroCertificadoCI;
 	}
 
-	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+	public void setNumeroCertificadoCI(String numeroCertificadoCI) {
 		this.numeroCertificadoCI = numeroCertificadoCI;
 	}
 

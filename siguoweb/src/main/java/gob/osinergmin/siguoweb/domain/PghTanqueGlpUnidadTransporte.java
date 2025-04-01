@@ -138,7 +138,7 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
     private Long idFormaMontaje;
     
     @Column(name = "NUMERO_CERTIFICADO_CI")
-    private Integer numeroCertificadoCI;
+    private String numeroCertificadoCI;
 
     @Column(name = "ORGANISMO_INSPECCION_CI")
     private String organismoInsperccionCI;
@@ -422,11 +422,11 @@ public class PghTanqueGlpUnidadTransporte extends GenericoDomain implements Seri
 		this.idFormaMontaje = idFormaMontaje;
 	}
 
-	public Integer getNumeroCertificadoCI() {
+	public String getNumeroCertificadoCI() {
 		return numeroCertificadoCI;
 	}
 
-	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+	public void setNumeroCertificadoCI(String numeroCertificadoCI) {
 		this.numeroCertificadoCI = numeroCertificadoCI;
 	}
 

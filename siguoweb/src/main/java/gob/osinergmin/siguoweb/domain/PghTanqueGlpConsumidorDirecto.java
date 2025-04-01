@@ -137,7 +137,7 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
     private BigDecimal diametroExterior;
     
     @Column(name = "NUMERO_CERTIFICADO_CI")
-    private Integer numeroCertificadoCI;
+    private String numeroCertificadoCI;
 
     @Column(name = "ORGANISMO_INSPECCION_CI")
     private String organismoInsperccionCI;
@@ -156,7 +156,7 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
     private String fabricacionCI;
     
     @Column(name = "VIDA_REMANENTE_CI")
-    private Integer vidaRemaneteCI;
+    private BigDecimal vidaRemaneteCI;
     
     @Column(name = "FECHA_PROX_INS_EXTERNA_CI")
     @Temporal(TemporalType.DATE)
@@ -428,11 +428,11 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
 	
 	//AFC
 	
-	public Integer getNumeroCertificadoCI() {
+	public String getNumeroCertificadoCI() {
 		return numeroCertificadoCI;
 	}
 
-	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+	public void setNumeroCertificadoCI(String numeroCertificadoCI) {
 		this.numeroCertificadoCI = numeroCertificadoCI;
 	}
 
@@ -476,11 +476,11 @@ public class PghTanqueGlpConsumidorDirecto extends GenericoDomain implements Ser
 		this.fabricacionCI = fabricacionCI;
 	}
 
-	public Integer getVidaRemaneteCI() {
+	public BigDecimal getVidaRemaneteCI() {
 		return vidaRemaneteCI;
 	}
 
-	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+	public void setVidaRemaneteCI(BigDecimal vidaRemaneteCI) {
 		this.vidaRemaneteCI = vidaRemaneteCI;
 	}
 

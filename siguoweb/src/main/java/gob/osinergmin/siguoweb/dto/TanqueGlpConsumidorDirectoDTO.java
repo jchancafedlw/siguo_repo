@@ -44,13 +44,13 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
     private String fechaInspeccionReporteDatos;
     private String estadoRegistro;
     private BigDecimal diametroExterior;//afc
-    private Integer numeroCertificadoCI;
+    private String numeroCertificadoCI;
     private String organismoInsperccionCI;
     private String codigoInsperccionCI;
     private String fechaCertificacionCI;
     private Integer anioCertificacionCI;
     private String fabricacionCI;
-    private Integer vidaRemaneteCI;
+    private BigDecimal vidaRemaneteCI;
     private String fechaInspeccionExternaCI;
     private String fechaInspeccionInternaCI;
     private String flagDistanciaSeg; 
@@ -350,11 +350,11 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 		this.diametroExterior = diametroExterior;
 	}
 
-	public Integer getNumeroCertificadoCI() {
+	public String getNumeroCertificadoCI() {
 		return numeroCertificadoCI;
 	}
 
-	public void setNumeroCertificadoCI(Integer numeroCertificadoCI) {
+	public void setNumeroCertificadoCI(String numeroCertificadoCI) {
 		this.numeroCertificadoCI = numeroCertificadoCI;
 	}
 
@@ -398,11 +398,11 @@ public class TanqueGlpConsumidorDirectoDTO extends GenericDTO implements Seriali
 		this.fabricacionCI = fabricacionCI;
 	}
 
-	public Integer getVidaRemaneteCI() {
+	public BigDecimal getVidaRemaneteCI() {
 		return vidaRemaneteCI;
 	}
 
-	public void setVidaRemaneteCI(Integer vidaRemaneteCI) {
+	public void setVidaRemaneteCI(BigDecimal vidaRemaneteCI) {
 		this.vidaRemaneteCI = vidaRemaneteCI;
 	}
 
