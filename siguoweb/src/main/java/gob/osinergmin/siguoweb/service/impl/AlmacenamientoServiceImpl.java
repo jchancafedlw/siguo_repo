@@ -305,6 +305,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
     			}
     			
     			almStored.setCapacidad(capacidad);
+    			List<MaestroColumnaDTO> tipoEstadoOperativoLst =
+						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+								Constantes.DOMINIO_ESTADOS_TANQUE_CL,
+								Constantes.APPLICACION,
+								Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVO);
+    			almStored.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoOperativoLst.get(0).getIdMaestroColumna()));
     			almStored.setDatosAuditoria(usuario);
     			crudService.merge(almStored);			
         		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
