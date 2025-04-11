@@ -225,6 +225,12 @@ function guardarAlmacenamiento(accion) {
 	var tipoTanque = $('#idTipoTanqueAlmacenamiento').val();
 	var profundidad;
 	var idUnidadProfundidad;
+	var flag = true;	
+	
+	if (String(nroTanque) === $("#idNumeroTanqueAlmacenamiento").val().trim()){
+		flag = false;	
+	}
+	
 	
 	switch (tipoTanque) {
 		case idTipoTanque.eliptico:
@@ -243,7 +249,9 @@ function guardarAlmacenamiento(accion) {
 	
 	var data = {
         	accion: accion,
+			flag: flag,
         	idAlmacenamiento: $('#idAlmacenamiento').val(),
+        	numero: $('#idNumeroTanqueAlmacenamiento').val(),
         	numeroSerie: $('#idNumeroSerieAlmacenamiento').val(),
         	'idMesFabricacion.idMaestroColumna': $('#idMesFabricacion').val(),
         	anioFabricacion: $('#idAnioFabricacionAlmacenamiento').val(),
@@ -280,7 +288,6 @@ function guardarAlmacenamiento(accion) {
         	//fechaProxPruebHermeticidad: $('#idProximaPruebaHermeticidadAlmacenamiento').val()
         	// REQF-002 - BITMINDS - Fin  
 	};
-	console.log(data);
     $.ajax({
         url:baseURL + "pages/almacenamiento/guardarAlmacenamiento",
         type:'post',
@@ -295,9 +302,9 @@ function guardarAlmacenamiento(accion) {
             	$("#dialogMantenimientoAlmacenamiento").dialog("close");
             	mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
             	
-            	if(accion=='insertar'){
-            		$('#idNumeroTanqueAlmacenamiento').val(data.Almacenamiento.idAlmacenamiento);
-            	}
+//            	if(accion=='insertar'){
+//            		$('#idNumeroTanqueAlmacenamiento').val(data.Almacenamiento.idAlmacenamiento);
+//            	}
                 
             }else{
                 mensajeGrowl("error", data.mensaje, "");
@@ -313,6 +320,11 @@ function guardarAlmacenamientoTemp(accion) {
 	var idItem= $('#idItem').val();
 	var profundidad;
 	var idUnidadProfundidad;
+	var flag2 = true;
+	
+	if (String(nroTanque2) === $("#idNumeroTanqueAlmacenamiento").val().trim()){
+		flag2 = false;	
+	}
 	
 	switch (tipoTanque) {
 		case idTipoTanque.eliptico:
@@ -331,8 +343,10 @@ function guardarAlmacenamientoTemp(accion) {
 	
 	var data = {
         	accion: accion,
+        	flag: flag2,
         	idItem:  idItem,
         	idAlmacenamiento: $('#idAlmacenamiento').val(),
+        	numero: $('#idNumeroTanqueAlmacenamiento').val(),
         	numeroSerie: $('#idNumeroSerieAlmacenamiento').val(),
         	'idMesFabricacion.idMaestroColumna': $('#idMesFabricacion').val(),
         	anioFabricacion: $('#idAnioFabricacionAlmacenamiento').val(),
@@ -385,9 +399,9 @@ function guardarAlmacenamientoTemp(accion) {
             	mantenimientoAlmacenamiento.procesarGridAlmacenamientoTemp('AlmacenamientoTemp');
             	mantenimientoAlmacenamiento.procesarGridAlmacenamiento('Almacenamiento');
             	
-            	if(accion=='insertar'){
-            		$('#idNumeroTanqueAlmacenamiento').val(data.Almacenamiento.idAlmacenamiento);
-            	}
+//            	if(accion=='insertar'){
+//            		$('#idNumeroTanqueAlmacenamiento').val(data.Almacenamiento.idAlmacenamiento);
+//            	}
                 
             }else{
                 mensajeGrowl("error", data.mensaje, "");

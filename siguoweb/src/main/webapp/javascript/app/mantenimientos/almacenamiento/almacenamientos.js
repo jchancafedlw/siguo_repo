@@ -15,6 +15,8 @@ var resultado = "";
 var fechaProximaPrueba;
 var anioHermeticidad;
 var mesFabricacion;
+var nroTanque;
+var nroTanque2;
 var meses = {
 	    "ENERO": 1,
 	    "FEBRERO": 2,
@@ -130,6 +132,9 @@ var mantenimientoAlmacenamiento ={
                 grid.resetSelection();
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
+                var row = $('#gridAlmacenamiento').jqGrid("getRowData", rowid);
+                nroTanque= (row.numero);
+                
                 $('#linkConsultarAlmacenamiento').attr('onClick', 'mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamiento("consultar","'+rowid +'","gridAlmacenamiento")');
                 $('#linkEditarAlmacenamiento').attr('onClick', 'mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamiento("modificar","'+rowid +'","gridAlmacenamiento")');
                 $('#linkEliminarAlmacenamiento').attr('onClick', 'mantenimientoAlmacenamiento.validarEliminarAlmacenamiento("' + rowid +'")');
@@ -278,6 +283,8 @@ var mantenimientoAlmacenamiento ={
                 grid.resetSelection();
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
+                var row = $('#gridAlmacenamientoTemp').jqGrid("getRowData", rowid);
+                nroTanque2= (row.numero);
                 $('#linkConsultarAlmacenamientoTemp').attr('onClick', 'mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamientoTemp("consultar","'+rowid +'","gridAlmacenamientoTemp")');
                 $('#linkEditarAlmacenamientoTemp').attr('onClick', 'mantenimientoAlmacenamiento.abrirMantenimientoAlmacenamientoTemp("modificar","'+rowid +'","gridAlmacenamientoTemp")');
                 $('#linkEliminarAlmacenamientoTemp').attr('onClick', 'mantenimientoAlmacenamiento.validarEliminarAlmacenamientoTemp("' + rowid +'")');
@@ -430,9 +437,9 @@ var mantenimientoAlmacenamiento ={
                 	$('#botonEditarAlmacenamiento input').attr('style', 'display:none');
                 	$('#botonGuardarAlmacenamientoTemp input').attr('style', 'display:none');
 
-                	$('#divNroTanque').hide();
+                	//$('#divNroTanque').hide();
                 }else if(accion=='modificar'){
-                	$('#divNroTanque').show();
+                	//$('#divNroTanque').show();
                 	$('#botonGuardarAlmacenamiento input').attr('style', 'display:none');
                 	$('#botonGuardarAlmacenamientoTemp input').attr('style', 'display:none');
                 }else if(accion=='consultar'){
@@ -441,7 +448,7 @@ var mantenimientoAlmacenamiento ={
                 	$('#botonGuardarAlmacenamiento div,#botonEditarAlmacenamiento div').attr('style', 'display:none');
                 	$('#botonGuardarAlmacenamientoTemp div,#botonEditarAlmacenamientoTemp div').attr('style', 'display:none');
 
-                	$('#divNroTanque').show();
+                	//$('#divNroTanque').show();
                 }
                 
             },
@@ -544,9 +551,9 @@ var mantenimientoAlmacenamiento ={
 
                 if(accion=='insertar'){
                 	$('#botonEditarAlmacenamiento input').attr('style', 'display:none');
-                	$('#divNroTanque').hide();
+                	//$('#divNroTanque').hide();
                 }else if(accion=='modificar'){
-                	$('#divNroTanque').show();
+                	//$('#divNroTanque').show();
                 	$('#botonGuardarAlmacenamiento input').attr('style', 'display:none');
                 	$('#botonEditarAlmacenamiento input').attr('style', 'display:none');
 
@@ -558,7 +565,7 @@ var mantenimientoAlmacenamiento ={
                 	$('#botonEditarAlmacenamiento div,#botonEditarAlmacenamiento div').attr('style', 'display:none');
                 	$('#botonGuardarAlmacenamientoTemp div,#botonEditarAlmacenamientoTemp div').attr('style', 'display:none');
 
-                	$('#divNroTanque').show();
+                	//$('#divNroTanque').show();
                 }
                 
             },
@@ -1285,6 +1292,24 @@ var mantenimientoCompartimiento ={
                        }
                    }
                }
+
+               // Si tiene protección de revestimiento
+               else if (protRevestimiento === '1') {
+                   if (edadTanque <= 14) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 7;
+                       }
+                   } else if (edadTanque > 14 && edadTanque <= 24) {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 5;
+                       }
+                   } else {
+                       if (proximaPrueba === null) {
+                           proximaPrueba = 3;
+                       }
+                   }
+               }
+               
                // Si tiene revestimiento asfáltico
                else if (protPintura === '1') {
                    if (edadTanque <= 15) {
@@ -1302,22 +1327,6 @@ var mantenimientoCompartimiento ={
                    } else {
                        if (proximaPrueba === null) {
                            proximaPrueba = 1;
-                       }
-                   }
-               }
-               // Si tiene protección de revestimiento
-               else if (protRevestimiento === '1') {
-                   if (edadTanque <= 14) {
-                       if (proximaPrueba === null) {
-                           proximaPrueba = 7;
-                       }
-                   } else if (edadTanque > 14 && edadTanque <= 24) {
-                       if (proximaPrueba === null) {
-                           proximaPrueba = 5;
-                       }
-                   } else {
-                       if (proximaPrueba === null) {
-                           proximaPrueba = 3;
                        }
                    }
                }
