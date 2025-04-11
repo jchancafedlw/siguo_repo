@@ -180,6 +180,9 @@ public class CompartimientoBuilder {
 				almacenamiento.setIdAlmacenamiento(compartimientoPgh.getIdAlmacenamiento().getIdAlmacenamiento());
 				almacenamiento.setCapacidad(compartimientoPgh.getIdAlmacenamiento().getCapacidad());
 				almacenamiento.setIdItem(compartimientoPgh.getIdAlmacenamientoItem());
+				if(almacenamiento.getCapacidad()== null) {
+					almacenamiento.setCapacidad(compartimientoPgh.getCapacidad());
+				}
 				compartimientoDTO.setIdAlmacenamiento(almacenamiento);
 			}
 			
