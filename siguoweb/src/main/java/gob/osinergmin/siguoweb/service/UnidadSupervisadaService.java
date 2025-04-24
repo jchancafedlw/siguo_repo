@@ -3,6 +3,9 @@ import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.dto.busqueda.BusquedaUnidadSupervisadaDTO;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
+import gob.osinergmin.siguoweb.domain.MdiRegistroHidrocarburo;
+import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisadaDireccion;
+import gob.osinergmin.siguoweb.domain.Mdi_Unidad_Supervisada;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.CoordenadaViewDTO;
@@ -11,6 +14,8 @@ import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
+import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
+import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
@@ -31,6 +36,10 @@ public interface UnidadSupervisadaService {
 	public List<BusquedaUnidadSupervisadaDTO> obtenerDatosUnidadSupervisada(List<BusquedaUnidadSupervisadaViewDTO> listaUnidadSupervisadaViewDTO ,List<PlacaViewDTO> listaPlacaDTO);
 	public List<DocuUnidadSupervisadaViewDTO>buscarDocxUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad);
 	public List<DetalleUnidadSupervisadaDTO>buscarDetalleUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad);
+	
+	public List<UnidadSupervisadaActividadViewDTO>buscarUnidadSupervisadaActividad(String codOsi);
+
+	
 	
 	public UnidadSupervisadaViewDTO guardarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada, List<DireccionUnidadSupervisadaViewDTO> listaDireccionUnidadSupervisada, UsuarioViewDTO usuario);
 	public UnidadSupervisadaViewDTO actualizarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada, UsuarioViewDTO usuario);
@@ -58,4 +67,10 @@ public interface UnidadSupervisadaService {
 	ExportarExcelDTO busquedaExportarExcelLocal(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel, String[] ListaExportaciones, String tipoRevisionSolicitud);
 	
 	List<gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO> ListarUnidadSupervisada(gob.osinergmin.siguoweb.dto.filter.UnidadSupervisadaFilter filtro);
+	Mdi_Unidad_Supervisada guardarUnidadSupervisadaActividad(UnidadSupervisadaActividadViewDTO unidadSupervisada, UsuarioViewDTO usuario);
+	MdiRegistroHidrocarburo guardarRegistroHidrocarburo(UnidadSupervisadaActividadViewDTO unidadSupervisada,UsuarioViewDTO usuario);
+	MdiUnidadSupervisadaDireccion guardarUnidadSupervisadaDireccion(UnidadSupervisadaActividadViewDTO unidadSupervisada,UsuarioViewDTO usuario);
+	Long obtenerIdUniSupervisada(String codigo);
+	public void eliminarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO, UsuarioViewDTO usuarioViewDTO);
+	public RegistroHidrocarburoViewDTO actualizarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO,	UsuarioViewDTO usuarioViewDTO);
 }

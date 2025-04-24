@@ -311,7 +311,7 @@
 					</td>
 					<td>
 						<!-- REQF-001 - BITMINDS - Inicio -->	
-						<!-- <seg:botonTag code="IN" value="Nuevo" styleClass="btn_small btnSimple" id="btnNuevaUnidad" title="Nuevo" onclick="" /> -->
+						<seg:botonTag code="IN" value="Nuevo" styleClass="btn_small btnSimple" id="btnNuevaUnidad" title="Nuevo" onclick="" />
 						<!-- REQF-001 - BITMINDS - Fin -->
 					</td>
 					<td>	
@@ -342,6 +342,11 @@
 		       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 		            <seg:enlaceTag id="linkEditarUnidadSupervisada" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Editar</span>
+		       	</div>
+		       	<div id="divEnlaceTagEliminarUnidadSupervisada">
+		       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
+		            <seg:enlaceTag id="linkEliminarUnidadSupervisada" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Eliminar</span>
 		       	</div>
 			</div>		
 			<!--	
@@ -537,6 +542,54 @@
 				</div>
 			</fieldset>			
 		</div> 
+				<!-- Modal de confirmación -->
+		<div id="modalConfirmacion" style="
+		    display: none;
+		    position: fixed;
+		    top: 0; left: 0;
+		    width: 100%; height: 100%;
+		    background-color: rgba(0,0,0,0.5);
+		    z-index: 1000;
+		    justify-content: center;
+		    align-items: center;
+		    font-family: Arial, sans-serif;
+		">
+		    <div style="
+		        position: relative;
+		        background: #fff;
+		        padding: 20px 30px;
+		        border-radius: 8px;
+		        width: 350px;
+		        box-shadow: 0 0 10px rgba(0,0,0,0.3);
+		        text-align: center;
+		    ">
+		        <!-- Botón de cierre "X" -->
+		        <span onclick="cerrarModal()" style="
+		            position: absolute;
+		            top: 10px;
+		            right: 15px;
+		            font-size: 18px;
+		            font-weight: bold;
+		            color: #888;
+		            cursor: pointer;
+		        " title="Cerrar">&times;</span>
+		
+		        <!-- Título -->
+				<h3 style="font-size: 20px; font-weight: bold; margin-top: 0; margin-bottom: 15px;">
+				    Confirmar eliminación
+				</h3>
+		        <!-- Mensaje -->
+		        <p style="margin-bottom: 25px;">
+		            ¿Estás seguro de que deseas eliminar esta unidad supervisada?
+		        </p>
+		
+		        <!-- Botones -->
+		        <div style="display: flex; justify-content: center; gap: 15px;">
+		            <button onclick="confirmarEliminar()" class="btnConfirmar">Eliminar</button>
+		            <button onclick="cerrarModal()" class="btnCancelar">Cancelar</button>
+		        </div>
+		    </div>
+		</div>
 		<div id="createContainer"></div>
 		<!-- REQF-007 - BITMINDS - Inicio -->
 		<div id="dialogExportarExcel" class="dialog" style="display:none;"></div>

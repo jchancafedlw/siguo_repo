@@ -41,10 +41,19 @@
 			                 </div>
 			             </div>
 			             <div class="filaForm">
+			             <div class="divIzqDG">
 			                 <div class="lbl-medium"><label>Registro de Hidrocarburos:</label></div>
 			                 <div class="ipt-medium">
 			                     <input id="txtRegistroHidrocarburosUO" name="registroHidrocarburosUO" type="text" value="${RHO.numeroRegistroHidrocarburo}" disabled="disabled"/>
 			                 </div>
+			             </div>
+			             <div class="divDerDG">
+			             	 <div class="lbl-small"><label></label></div>
+			                 <div class="ipt-small">
+			                     <input  class="btn_a btn_large" id="btnActualizarUO" name="btnActualizarUO" value="Sincronizar con SFH" type="button"  onclick="actualizarUO('${unidadOperativa.codigoOsinergmin}','${idUnidadSupervisada}');" />
+
+			                 </div>
+			             </div>
 			             </div>
 			             <div class="filaForm">
 			             	<div class="lbl-medium"><label>R.U.C.(*):</label></div>

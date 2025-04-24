@@ -6,7 +6,9 @@ import gob.osinergmin.mdicommon.domain.dto.EtapaDTO;
 import gob.osinergmin.mdicommon.domain.dto.MaestroColumnaDTO;
 import gob.osinergmin.mdicommon.domain.dto.PlantaEnvasadoraDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
+import gob.osinergmin.siguoweb.domain.MdiRegistroHidrocarburo;
 import gob.osinergmin.siguoweb.dto.PlantaEnvasadoraViewDTO;
+import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 
 import java.util.ArrayList;
@@ -98,5 +100,17 @@ public class UnidadSupervisadaWSBuilder {
     	}
     	return unidadView;
     }
+
+	public static MdiRegistroHidrocarburo getDominioHidrocarburo(RegistroHidrocarburoViewDTO rHO) {
+		MdiRegistroHidrocarburo unidadView = null;
+    	if(rHO!=null){
+    		unidadView = new MdiRegistroHidrocarburo();
+    		
+    		unidadView.setIdRegistroHidrocarburo(rHO.getIdRegistroHidrocarburo());
+    		
+    	}
+        	return unidadView;
+
+	}
 
 }

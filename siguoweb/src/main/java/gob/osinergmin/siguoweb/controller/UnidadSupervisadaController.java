@@ -33,6 +33,7 @@ import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
 import gob.osinergmin.siguoweb.dto.ProvinciaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
+import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.dto.filter.ActividadFilter;
@@ -47,6 +48,8 @@ import gob.osinergmin.siguoweb.util.UtilComunes;
 import gob.osinergmin.siguoweb.util_old.Constantes;
 
 import java.io.*;
+import java.net.Inet4Address;
+import java.net.UnknownHostException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
@@ -191,6 +194,60 @@ public class UnidadSupervisadaController {
         model.addAttribute("idTramiteAct", idTramite);
         return ConstantesWeb.Navegacion.PAGE_REQUISITOS_FRM_SELECT_ACTIVIDADES;
     }
+	
+	@RequestMapping(value = "/registrarUnidad", method = RequestMethod.GET)
+	@ResponseBody
+	public Map<String, Object> registrarUnidad(@RequestParam String codOsi, HttpSession sesion,HttpServletRequest request,Model model,
+	        @RequestParam(required = false) String codActividad) {
+
+	    Map<String, Object> resultado = new HashMap<String, Object>();
+
+	    try {
+	        UsuarioViewDTO usuarioViewDTO = new UsuarioViewDTO();
+	        usuarioViewDTO.setCodigo(gob.osinergmin.siguoweb.util.Constantes.getUsuario(request));
+	        usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress());
+
+	        List<UnidadSupervisadaActividadViewDTO> lista = unidadSupervisadaService.buscarUnidadSupervisadaActividad(codOsi);
+
+	        if (lista == null || lista.isEmpty()) {
+	            resultado.put("exito", false);
+	            resultado.put("mensaje", "El Código de OSINERGMIN ingresado no existe.");
+	            return resultado;
+	        }
+
+	        boolean algunRegistroNuevo = false;
+
+	        for (UnidadSupervisadaActividadViewDTO unidad : lista) {
+	        	
+	        	if (unidadSupervisadaService.obtenerIdUniSupervisada(codOsi) != null) {
+	            	componenteElimnar(unidad.getId(), "EL", model, sesion, request);
+
+	        	}
+	                unidadSupervisadaService.guardarUnidadSupervisadaActividad(unidad, usuarioViewDTO);
+	                unidadSupervisadaService.guardarRegistroHidrocarburo(unidad, usuarioViewDTO);
+	                unidadSupervisadaService.guardarUnidadSupervisadaDireccion(unidad, usuarioViewDTO);
+	                algunRegistroNuevo = true;
+	            
+	        }
+
+	        if (algunRegistroNuevo) {
+	            resultado.put("exito", true);
+	            resultado.put("mensaje", "La unidad operativa se ha guardado correctamente.");
+	        } 
+//	        else {
+//	            resultado.put("exito", false);
+//	            resultado.put("mensaje", "La unidad operativa ingresada ya existe.");
+//	        }
+
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        resultado.put("exito", false);
+	        resultado.put("mensaje", "Ocurrió un error con el Servicio: " + e.getMessage());
+	    }
+
+	    return resultado;
+	}
+
 	
 	 @RequestMapping(value="/loadActividad",method=RequestMethod.POST)
 	    public @ResponseBody Map<String,Object> loadActividad(ActividadFilter filtro){
@@ -1298,6 +1355,40 @@ public class UnidadSupervisadaController {
 		}
 		return ConstantesWeb.Navegacion.PAGE_CONTENIDO;
 	}
+	
+	/* OSINE_SFS-598 - RSIS 04 - Inicio */
+	@RequestMapping(value = "/componenteEliminar", method = RequestMethod.POST)
+	public String componenteElimnar(Long idUnidad, String tipo, Model model, HttpSession sesion, HttpServletRequest request) {
+		log.info("procesando POST para RequestMapping /componente");
+		UnidadSupervisadaViewDTO unidadSup=null;
+		ActividadViewDTO actividad=new ActividadViewDTO();	
+		RegistroHidrocarburoViewDTO RHO=new RegistroHidrocarburoViewDTO();
+
+		
+		try {		
+			UsuarioViewDTO usuarioViewDTO = new UsuarioViewDTO();
+	        usuarioViewDTO.setCodigo(gob.osinergmin.siguoweb.util.Constantes.getUsuario(request));
+	        usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress());
+	        
+			if((idUnidad!=null) && (tipo.equals(gob.osinergmin.siguoweb.util.Constantes.ACCION_TIPO_ELIMINAR))){
+				Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(idUnidad);
+				unidadSup=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
+				actividad=(ActividadViewDTO)datosUnidad.get("actividad");
+
+				@SuppressWarnings("unchecked")
+				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
+				if(listaRHO!=null && listaRHO.size()!=0){
+					RHO=listaRHO.get(0);
+				}
+				unidadSupervisadaService.eliminarRegistroHidrocarburo(RHO, usuarioViewDTO);
+						
+			} 
+		} catch (Exception ex) {
+			log.error("", ex);
+		}
+		return ConstantesWeb.Navegacion.PAGE_UNIDAD_SUPERVISADA_BUSQUEDA;
+	}
+	
 	
 	@RequestMapping(value = "/limpiarSesion", method = RequestMethod.POST)
 	public @ResponseBody String limpiarSesion(HttpSession sesion){
