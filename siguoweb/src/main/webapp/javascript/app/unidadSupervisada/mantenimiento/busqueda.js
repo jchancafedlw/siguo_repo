@@ -1727,8 +1727,16 @@ function confirmarEliminar() {
     }
 
     cerrarModal();
+    setTimeout(() => {
+    botonRegresar();
+    }, 3000); 
 }
 
+
+function botonRegresar(){
+		var URL = baseURL + "pages/unidadSupervisada/";
+		redir(URL);
+}
 
 $(function(){		
 	busquedaUnidadSupervisada.gridUnidadesSupervisadas();

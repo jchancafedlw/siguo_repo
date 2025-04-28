@@ -109,6 +109,7 @@ public class DatosGeneralesController {
             } else {
             	//Actualizar UnidadOrganica
             	unidadSup.setTipoEstablecimiento(UnidadOperativa.getTipoEstablecimiento());
+            	unidadSup.setNroRegistro(RHO.getNumeroRegistroHidrocarburo());
             	unidadSup.setNombreUnidad(UnidadOperativa.getNombreUnidad());
             	unidadSup.setRuc(UnidadOperativa.getRuc());
             	unidadSup.setNombreComercial(UnidadOperativa.getNombreComercial());

@@ -216,11 +216,11 @@ public class UnidadSupervisadaController {
 	        }
 
 	        boolean algunRegistroNuevo = false;
-
+	        Long idUniSupe = unidadSupervisadaService.obtenerIdUniSupervisada(codOsi);
 	        for (UnidadSupervisadaActividadViewDTO unidad : lista) {
 	        	
-	        	if (unidadSupervisadaService.obtenerIdUniSupervisada(codOsi) != null) {
-	            	componenteElimnar(unidad.getId(), "EL", model, sesion, request);
+	        	if (idUniSupe != null) {
+	            	componenteElimnar(idUniSupe, "EL", model, sesion, request);
 
 	        	}
 	                unidadSupervisadaService.guardarUnidadSupervisadaActividad(unidad, usuarioViewDTO);
@@ -1380,6 +1380,7 @@ public class UnidadSupervisadaController {
 				if(listaRHO!=null && listaRHO.size()!=0){
 					RHO=listaRHO.get(0);
 				}
+				RHO.setIdUnidadSupervisada(unidadSup.getIdUnidadSupervisada());
 				unidadSupervisadaService.eliminarRegistroHidrocarburo(RHO, usuarioViewDTO);
 						
 			} 
