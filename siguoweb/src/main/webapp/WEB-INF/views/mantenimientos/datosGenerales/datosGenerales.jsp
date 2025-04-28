@@ -47,6 +47,7 @@
 			                     <input id="txtRegistroHidrocarburosUO" name="registroHidrocarburosUO" type="text" value="${RHO.numeroRegistroHidrocarburo}" disabled="disabled"/>
 			                 </div>
 			             </div>
+			             <c:if test="${tipo=='MO'}">
 			             <div class="divDerDG">
 			             	 <div class="lbl-small"><label></label></div>
 			                 <div class="ipt-small">
@@ -54,6 +55,7 @@
 
 			                 </div>
 			             </div>
+			             </c:if>
 			             </div>
 			             <div class="filaForm">
 			             	<div class="lbl-medium"><label>R.U.C.(*):</label></div>

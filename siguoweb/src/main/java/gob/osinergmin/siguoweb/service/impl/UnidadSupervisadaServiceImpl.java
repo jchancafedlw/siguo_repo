@@ -56,6 +56,7 @@ import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaContactoViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
+import gob.osinergmin.siguoweb.dto.ExportarExcelTanquesClDTO;
 import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
 import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
@@ -85,6 +86,7 @@ import gob.osinergmin.siguoweb.service.ExportarPruebaGlpService;
 import gob.osinergmin.siguoweb.service.ExportarPruebaHermeticidadService;
 import gob.osinergmin.siguoweb.service.ExportarRepruebaGncService;
 import gob.osinergmin.siguoweb.service.ExportarRepruebaGnvService;
+import gob.osinergmin.siguoweb.service.ExportarTanqueClService;
 import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
 import gob.osinergmin.siguoweb.service.UbigeoService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
@@ -114,6 +116,10 @@ import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.servlet.http.HttpServletRequest;
 
+import org.apache.cxf.endpoint.Client;
+import org.apache.cxf.frontend.ClientProxy;
+import org.apache.cxf.transport.http.HTTPConduit;
+import org.apache.cxf.transports.http.configuration.HTTPClientPolicy;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -172,6 +178,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	@Inject
 	private UnidadSupervisadaDAO unidadSupervisadaDAO;
+	
+	@Inject
+	private ExportarTanqueClService exportarTanqueClService;
 	
     @Override
     public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request) {
@@ -315,6 +324,26 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	public ExportarExcelDTO busquedaExportarExcel(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, int exportarExcel) {
 		ExportarExcelDTO exportarExcelDto = null;
 		try {
+			
+		    // Configurar timeouts para evitar el "Could not send Message"
+		    Client client = ClientProxy.getClient(unidadSupervisadaEndpoint);
+		    HTTPConduit conduit = (HTTPConduit) client.getConduit();
+		    HTTPClientPolicy policy = new HTTPClientPolicy();
+		    policy.setConnectionTimeout(10000); 
+		    policy.setReceiveTimeout(60000);    
+		    conduit.setClient(policy);
+
+		    
+		 // Configurar timeouts para evitar el "Could not send Message"
+		    Client client2 = ClientProxy.getClient(orgaActiModuSeccService);
+		    HTTPConduit conduit2 = (HTTPConduit) client2.getConduit();
+		    HTTPClientPolicy policy2 = new HTTPClientPolicy();
+		    policy2.setConnectionTimeout(10000); 
+		    policy2.setReceiveTimeout(60000);    
+		    conduit2.setClient(policy2);
+		    
+		    
+		    
 			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
 			UnidadSupervisadaFilter filtroWS = new UnidadSupervisadaFilter();
 
@@ -413,6 +442,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
         List<ExportarIMLInspectoresDTO> exportarIMLInsp = null;
         List<ExportarPruebaGlpDTO> exportarGlp = null;
         List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl = null;
+        List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl = null;
         
 		try {
 			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
@@ -538,7 +568,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        			exportarRpbaGnc = repruebaGncService.listarRepruebasGnc(filtroUnidadAux);
 		        		}
 		        	}
-
+		        	if(value.equals("FichaTecnicaCL")) {
+		        		exportarExcelTanquesCl = exportarTanqueClService.ListarTanqueCl(filtroUnidadAux); 
+		        	}	
 		        	if(value.equals("PruebaGLP")) {
 		        		exportarGlp = pruebaGlpService.ListarPruebaGlp(filtroUnidadAux); 
 		        	}	
@@ -549,7 +581,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        }
 	        }
 			
-			ExportarExcel exportarExcelAgentePbaHermeticidad = new ExportarExcel(exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp, exportarInspeccionTanqueGnl);
+			ExportarExcel exportarExcelAgentePbaHermeticidad = new ExportarExcel(exportarExcelTanquesCl,exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp, exportarInspeccionTanqueGnl);
 			exportarExcelDto = exportarExcelAgentePbaHermeticidad.generateExcel(ListaExportaciones);
 			LOG.info("FIN EXPORTACION O AL MENOS EN PROCESO");
 			
@@ -746,6 +778,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
     
     @Override
+    @Transactional(readOnly = true)
     public List<UnidadSupervisadaActividadViewDTO> buscarUnidadSupervisadaActividad(String codOsi) {
 
 		List<UnidadSupervisadaActividadViewDTO> listaDetalleUnidadSupervisada = new ArrayList<UnidadSupervisadaActividadViewDTO>();
@@ -986,17 +1019,18 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     @Override
     @Transactional
     public void eliminarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO, UsuarioViewDTO usuarioViewDTO){
+		LOG.info("-- eliminarRegistroHidrocarburo -- ");
 	
 		UsuarioDTO usuarioWS = UsuarioWSBuilder.getUsuarioDTO(usuarioViewDTO);
 		
 		  Map<String, Object> parameters = new HashMap<String, Object>();
-	        parameters.put("idRegistroHidrocarburo", rHO.getIdRegistroHidrocarburo());
+	        parameters.put("idUnidadSupervisada", rHO.getIdUnidadSupervisada());
 	       
-	        List<MdiRegistroHidrocarburo>  peticiones = crud.findByNamedQuery("MdiRegistroHidrocarburo.findById", parameters);
+	        List<Mdi_Unidad_Supervisada>  peticiones = crud.findByNamedQuery("Mdi_Unidad_Supervisada.findById", parameters);
 	   
 	        if (peticiones != null) {
 
-			   for (MdiRegistroHidrocarburo peticion : peticiones) {
+			   for (Mdi_Unidad_Supervisada peticion : peticiones) {
 					peticion.setEstado(Constantes.CONSTANTE_ESTADO_INACTIVO);
 					peticion.setFechaActualizacion(new Date());
 					peticion.setUsuarioActualizacion(usuarioWS.getCodigo());
@@ -1006,6 +1040,27 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	        } else {
 	            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
 	        }
+		
+			LOG.info("-- eliminarRegistroHidrocarburo -- ");
+
+			
+			  Map<String, Object> parameters2 = new HashMap<String, Object>();
+		        parameters2.put("idRegistroHidrocarburo", rHO.getIdRegistroHidrocarburo());
+
+		        List<MdiRegistroHidrocarburo>  peticiones2 = crud.findByNamedQuery("MdiRegistroHidrocarburo.findById", parameters2);
+		   
+		        if (peticiones2 != null) {
+
+				   for (MdiRegistroHidrocarburo peticion2 : peticiones2) {
+					   peticion2.setEstado(Constantes.CONSTANTE_ESTADO_INACTIVO);
+					   peticion2.setFechaActualizacion(new Date());
+					   peticion2.setUsuarioActualizacion(usuarioWS.getCodigo());
+					   peticion2.setTerminalActualizacion(usuarioWS.getTerminal());
+						crud.update(peticion2);
+				   }
+		        } else {
+		            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
+		        }
 		
     }
     
@@ -1039,6 +1094,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     
     
     @Override
+    @Transactional
     public void eliminarDireccionUnidadSupervisada(Long idDireccionUnidadSupervisada, UsuarioViewDTO usuarioView){
 		
 		UsuarioDTO usuarioWS = UsuarioWSBuilder.getUsuarioDTO(usuarioView);

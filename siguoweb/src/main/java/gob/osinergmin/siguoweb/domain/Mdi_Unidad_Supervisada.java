@@ -20,9 +20,9 @@ import gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO;
 @Entity
 @Table(name = "MDI_UNIDAD_SUPERVISADA")
 @NamedQueries({
-    @NamedQuery(name = "Mdi_Unidad_Supervisada.findAll", query = "SELECT t FROM Mdi_Unidad_Supervisada t WHERE t.idUnidadSupervisada = :idUnidadSupervisada"),
+    @NamedQuery(name = "Mdi_Unidad_Supervisada.findById", query = "SELECT t FROM Mdi_Unidad_Supervisada t WHERE t.idUnidadSupervisada = :idUnidadSupervisada"),
     @NamedQuery(name = "Mdi_Unidad_Supervisada.findByCodigoOsinergmin", query = "SELECT MAX(t.idUnidadSupervisada) FROM Mdi_Unidad_Supervisada t WHERE t.codigoOsinergmin = :codigoOsinergmin AND t.estado = '1' "),
-    @NamedQuery(name = "Mdi_Unidad_Supervisada.findByRuc", query = "SELECT t FROM Mdi_Unidad_Supervisada t WHERE t.ruc = :ruc AND t.estado = '1' ")
+    @NamedQuery(name = "Mdi_Unidad_Supervisada.findByRuc", query = "SELECT t FROM Mdi_Unidad_Supervisada t WHERE t.ruc = :ruc AND t.estado = '1' "),
 })
 public class Mdi_Unidad_Supervisada  extends Auditoria implements Serializable {
 	

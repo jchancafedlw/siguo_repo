@@ -100,12 +100,12 @@
                 <label class="form-check-label">
                     <input
                             type="checkbox"
-                            id="componentesAlmacenamiento"
-                            name="componentesAlmacenamiento"
+                            id="FichaTecnicaCL"
+                            name="FichaTecnicaCL"
                             class="form-check-input"
-                            value=""
+                            value="FichaTecnicaCL"
                     >
-                    Componentes de Almacenamiento.
+                    Ficha Técnica de Tanques CL.
                 </label>
             </div>
             <div class="form-check">
