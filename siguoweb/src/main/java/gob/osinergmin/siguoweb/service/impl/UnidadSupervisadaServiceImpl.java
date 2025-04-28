@@ -1038,7 +1038,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 					crud.update(peticion);
 			   }
 	        } else {
-	            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
+	            throw new RuntimeException("No se encontro el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
 	        }
 		
 			LOG.info("-- eliminarRegistroHidrocarburo -- ");
@@ -1059,7 +1059,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 						crud.update(peticion2);
 				   }
 		        } else {
-		            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
+		            throw new RuntimeException("No se encontro el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
 		        }
 		
     }
@@ -1086,7 +1086,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 					crud.update(peticion);
 			   }
 	        } else {
-	            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
+	            throw new RuntimeException("No se encontro el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
 	        }
 			return rHO;
 		
