@@ -287,13 +287,13 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	synchronized (this) {
 	
         	//Guardar Compartimiento
-    			PghAlmacenamiento registro = AlmacenamientoBuilder.getPghAlmacenamiento(almacenamientoDTO);
+    			//PghAlmacenamiento registro = AlmacenamientoBuilder.getPghAlmacenamiento(almacenamientoDTO);
 
     			PghCompartimiento mdiCompartimiento = CompartimientoBuilder.getPghCompartimientoTemp(compartimiento);
     			mdiCompartimiento.setIdTipoEstado(compartimiento.getIdTipoEstado());
     			mdiCompartimiento.setEstado(gob.osinergmin.siguoweb.util_old.Constantes.CONSTANTE_BOOLEANO_TRUE);
     			mdiCompartimiento.setDatosAuditoria(usuario);			
-    			mdiCompartimiento.setIdAlmacenamiento(registro);
+    			//mdiCompartimiento.setIdAlmacenamiento(registro);
     			mdiCompartimiento = crudService.create(mdiCompartimiento);			
 
     			//actualizamos la capacidad del almacenamiento
@@ -305,6 +305,12 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
     			}
     			
     			almStored.setCapacidad(capacidad);
+    			List<MaestroColumnaDTO> tipoEstadoOperativoLst =
+                        maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+                                Constantes.DOMINIO_ESTADOS_TANQUE_CL,
+                                Constantes.APPLICACION,
+                                Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVO);
+                almStored.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoOperativoLst.get(0).getIdMaestroColumna()));
     			almStored.setDatosAuditoria(usuario);
     			crudService.merge(almStored);			
         		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
