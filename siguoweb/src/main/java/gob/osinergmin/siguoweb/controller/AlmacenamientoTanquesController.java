@@ -1025,6 +1025,7 @@ public class AlmacenamientoTanquesController {
 			}
 			
 			AlmacenamientoDTO listaAlmacenamiento = almacenamientoService.getAlmacenamientoById(compartimiento.getIdAlmacenamiento().getIdAlmacenamiento()); 
+			//List<AlmacenamientoHerTempDTO>  listaAlmacenamiento = almacenamientoService.listarAlmacenamientosTemp(almacenamiento); 
 
 			for (CompartimientoTempDTO compartimientoFin : listaCompartimiento) {
 			    if (compartimientoFin.getNumero().equals(compartimiento.getNumero())) {
@@ -1104,6 +1105,10 @@ public class AlmacenamientoTanquesController {
 
 				
             }
+           // listaAlmacenamiento.setCapacidad(capacidadAlmacenamiento);
+            // REQF-002 - BITMINDS - Inicio
+			//almacenamientoService.actualizarAlmacenamientoTanque(listaAlmacenamiento, usuarioDTO);
+            // REQF-002 - BITMINDS - Fin
         } catch (Exception e) {
         	salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
         	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);

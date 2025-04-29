@@ -1,19 +1,11 @@
 package gob.osinergmin.siguoweb.domain.builder;
 
-import gob.osinergmin.mdicommon.domain.dto.UnidadSupervisadaDTO;
-import gob.osinergmin.siguoweb.dao.UnidadSupervisadaDAO;
 import gob.osinergmin.siguoweb.domain.PghDetalleUnidadSupervisada;
-import gob.osinergmin.siguoweb.domain.PghUnidadActividadV;
 import gob.osinergmin.siguoweb.dto.DetalleUnidadSupervisadaDTO;
-import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
-import gob.osinergmin.siguoweb.util.Constantes;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 public class DetalleUnidadSupervisadaBuilder {
@@ -88,47 +80,4 @@ public class DetalleUnidadSupervisadaBuilder {
 	return detalleUnidadSupervisada;
 
     }
-
-	
-	
-	public static List<UnidadSupervisadaActividadViewDTO> getUnidadeSupervisadaActividadDTO(List<PghUnidadActividadV> listaDetalleUnidadSupevisada) {
-		List<UnidadSupervisadaActividadViewDTO> listaUnidadSupervisdaDTO = new ArrayList<UnidadSupervisadaActividadViewDTO>();
-
-		if (!CollectionUtils.isEmpty(listaDetalleUnidadSupevisada)) {
-			UnidadSupervisadaActividadViewDTO detalleUnidadSupervisadaDTO = new UnidadSupervisadaActividadViewDTO();
-		    for (PghUnidadActividadV detalleUnidadSupervisada : listaDetalleUnidadSupevisada) {
-			detalleUnidadSupervisadaDTO = getUnidadSupervisadaActividadDTO(detalleUnidadSupervisada);
-			listaUnidadSupervisdaDTO.add(detalleUnidadSupervisadaDTO);
-		    }
-		}
-		return listaUnidadSupervisdaDTO;
-	}
-	
-	 @SuppressWarnings("unused")
-	public static UnidadSupervisadaActividadViewDTO getUnidadSupervisadaActividadDTO(PghUnidadActividadV unidadSupervisada) {
-		 UnidadSupervisadaActividadViewDTO uniidadSupervisadaDTO = null;
-
-			if (unidadSupervisada != null) {
-				uniidadSupervisadaDTO = new UnidadSupervisadaActividadViewDTO();
-				uniidadSupervisadaDTO.setCodOsinergmin(unidadSupervisada.getCodOsinergmin());
-				uniidadSupervisadaDTO.setActividad(unidadSupervisada.getActividad());
-				uniidadSupervisadaDTO.setCodActividad(unidadSupervisada.getCodActividad());
-				uniidadSupervisadaDTO.setEstado(unidadSupervisada.getEstado());
-				uniidadSupervisadaDTO.setDireccion(unidadSupervisada.getDireccion());
-				uniidadSupervisadaDTO.setRuc(unidadSupervisada.getRuc());
-				uniidadSupervisadaDTO.setNroRegistro(unidadSupervisada.getNroRegistro());
-				uniidadSupervisadaDTO.setUbigeo(unidadSupervisada.getUbigeo());
-				uniidadSupervisadaDTO.setRazonSocial(unidadSupervisada.getRazonSocial());
-				//uniidadSupervisadaDTO.setIdUniSupervisada();
-				uniidadSupervisadaDTO.setIdActividad(unidadSupervisada.getIdActividad());
-				uniidadSupervisadaDTO.setIdActividadPadre(unidadSupervisada.getIdActividadPadre());
-				uniidadSupervisadaDTO.setIdEstado(unidadSupervisada.getIdEstado());
-				
-			}
-			return uniidadSupervisadaDTO;
-
-		    }
-		    
-
-	 
 }

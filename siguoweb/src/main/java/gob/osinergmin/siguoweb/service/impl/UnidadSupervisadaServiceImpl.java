@@ -27,25 +27,14 @@ import gob.osinergmin.mdicommon.domain.ui.UbigeoFilter;
 import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.mdicommon.remote.UnidadSupervisadaEndpoint;
 import gob.osinergmin.siguoweb.dao.UnidadSupervisadaDAO;
-import gob.osinergmin.siguoweb.domain.MdiActividad;
-import gob.osinergmin.siguoweb.domain.MdiMaestroColumna;
-import gob.osinergmin.siguoweb.domain.MdiRegistroHidrocarburo;
-import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisada;
-import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisadaDireccion;
-import gob.osinergmin.siguoweb.domain.Mdi_Unidad_Supervisada;
 import gob.osinergmin.siguoweb.domain.PghActividadConfiguracion;
 import gob.osinergmin.siguoweb.domain.PghDetalleUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghDocuUnidadSupervisada;
 import gob.osinergmin.siguoweb.domain.PghPlaca;
-import gob.osinergmin.siguoweb.domain.PghTanqueGlpPlantaEnvasadora;
-import gob.osinergmin.siguoweb.domain.PghTanqueGlpUnidadTransporte;
-import gob.osinergmin.siguoweb.domain.PghUnidadActividadV;
 import gob.osinergmin.siguoweb.domain.builder.ActividadConfiguracionBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DetalleUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.DocuUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.PlacaBuilder;
-import gob.osinergmin.siguoweb.domain.builder.TanqueGlpPlantaEnvasadoraBuilder;
-import gob.osinergmin.siguoweb.domain.builder.TanqueGlpUnidadTransporteBuilder;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
@@ -71,7 +60,6 @@ import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
-import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.ActividadService;
@@ -100,17 +88,14 @@ import gob.osinergmin.siguoweb.service.builderWS.RegistroHidrocarburoBuilderWS;
 import gob.osinergmin.siguoweb.service.builderWS.UnidadSupervisadaWSBuilder;
 import gob.osinergmin.siguoweb.service.builderWS.UsuarioWSBuilder;
 import gob.osinergmin.siguoweb.service.exception.UnidadSupervisadaException;
-import gob.osinergmin.siguoweb.util.Constantes;
 
 import java.util.ArrayList;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
 import javax.inject.Inject;
-import javax.persistence.NoResultException;
 import javax.persistence.Query;
 import javax.servlet.http.HttpServletRequest;
 
@@ -744,43 +729,6 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		return query;
     }
 
-    
-    @Override
-    public List<UnidadSupervisadaActividadViewDTO> buscarUnidadSupervisadaActividad(String codOsi) {
-
-		List<UnidadSupervisadaActividadViewDTO> listaDetalleUnidadSupervisada = new ArrayList<UnidadSupervisadaActividadViewDTO>();
-		try {
-		    Query query = getFingUnidadSupervisada(codOsi);
-		    List<PghUnidadActividadV> listaDetalleUnidadSupevisada = query.getResultList();
-		    listaDetalleUnidadSupervisada = DetalleUnidadSupervisadaBuilder.getUnidadeSupervisadaActividadDTO(listaDetalleUnidadSupevisada);
-		} catch (Exception e) {
-		    LOG.error("Error", e);
-		}
-	
-		return listaDetalleUnidadSupervisada;
-    }
-
-    public Query getFingUnidadSupervisada(String codOsi) {
-
-        StringBuilder jpql = new StringBuilder();
-        jpql.append(" select du ");
-        jpql.append(" from PghUnidadActividadV du ");
-        
-        if (!StringUtil.isEmpty(codOsi)) {
-            jpql.append(" where du.codOsinergmin = :codOsinergmin ");
-        }
-
-        LOG.info("query Doc Unidad Supervisada: " + jpql.toString());
-
-        Query query = crud.getEm().createQuery(jpql.toString());
-
-        if (!StringUtil.isEmpty(codOsi)) {
-            query.setParameter("codOsinergmin", codOsi);
-        }
-
-        return query;
-    }
-    
     @Override
     public UnidadSupervisadaViewDTO guardarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada,
 	    List<DireccionUnidadSupervisadaViewDTO> listaDireccionUnidadSupervisada, UsuarioViewDTO usuario) {
@@ -811,105 +759,6 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		return unidadSupervisada;
     }
     
-    @Transactional
-    @Override
-    public Mdi_Unidad_Supervisada guardarUnidadSupervisadaActividad(UnidadSupervisadaActividadViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
-		LOG.info("-- guardarUnidadSupervisadaActividad --");
-		//PghUnidadActividadV domain = UnidadSupervisadaWSBuilder.getDominioTanqueGlpPlantaEnvasadora(unidadSupervisada);
-
-		Mdi_Unidad_Supervisada mdiUnidadSupervisada = new Mdi_Unidad_Supervisada();
-	        
-		mdiUnidadSupervisada.setCodigoOsinergmin(unidadSupervisada.getCodOsinergmin());
-		mdiUnidadSupervisada.setNombreUnidad(unidadSupervisada.getRazonSocial());
-		mdiUnidadSupervisada.setFechaCreacion(new Date());
-		mdiUnidadSupervisada.setIdActividad(new MdiActividad(unidadSupervisada.getIdActividad()));
-		mdiUnidadSupervisada.setUsuarioCreacion(usuario.getCodigo());
-		mdiUnidadSupervisada.setTerminalCreacion(usuario.getTerminal());
-		mdiUnidadSupervisada.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-		mdiUnidadSupervisada.setRuc(unidadSupervisada.getRuc());
-	       // pghTanqueGlp.setNumero(obtenerNuevoNumeroTanque(dto.getIdUnidadSupervisada()));
-	    crud.merge(mdiUnidadSupervisada);
-		LOG.info("-- guardarUnidadSupervisadaActividad -- ");
-
-		return mdiUnidadSupervisada;
-    }
-	   
-    @Transactional
-    @Override
-    public MdiRegistroHidrocarburo guardarRegistroHidrocarburo(UnidadSupervisadaActividadViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
-		LOG.info("-- guardarRegistroHidrocarburo --");
-		//PghUnidadActividadV domain = UnidadSupervisadaWSBuilder.getDominioTanqueGlpPlantaEnvasadora(unidadSupervisada);
-
-	    MdiRegistroHidrocarburo mdiRegistroHidrocarburo = new MdiRegistroHidrocarburo();
-	    mdiRegistroHidrocarburo.setNumeroRegistroHidrocarburo(unidadSupervisada.getNroRegistro());
-	    mdiRegistroHidrocarburo.setIdUniSupervisada(obtenerIdUniSupervisada(unidadSupervisada.getCodOsinergmin()));
-	    mdiRegistroHidrocarburo.setFechaCreacion(new Date());
-	    mdiRegistroHidrocarburo.setUsuarioCreacion(usuario.getCodigo());
-	    mdiRegistroHidrocarburo.setTerminalCreacion(usuario.getTerminal());
-	    mdiRegistroHidrocarburo.setEstadoProceso(new MdiMaestroColumna(unidadSupervisada.getIdEstado()));
-	    mdiRegistroHidrocarburo.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-	    crud.merge(mdiRegistroHidrocarburo);
-		LOG.info("-- guardarRegistroHidrocarburo -- ");
-
-	    return mdiRegistroHidrocarburo;
-    }
-	  
-    @Override
-    @Transactional
-    public MdiUnidadSupervisadaDireccion guardarUnidadSupervisadaDireccion(UnidadSupervisadaActividadViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
-		LOG.info("-- guardarUnidadSupervisadaActividad --");
-		//PghUnidadActividadV domain = UnidadSupervisadaWSBuilder.getDominioTanqueGlpPlantaEnvasadora(unidadSupervisada);
-		
-		String ubigeo= unidadSupervisada.getUbigeo().toString();
-		
-		List<MdiMaestroColumna> listaMaestroColumna = null;
-        Map<String, Object> parameters = new HashMap<String, Object>();
-        parameters.put("dominio", Constantes.DOMINIO_TIPO_DIRECCION);
-        parameters.put("aplicacion", Constantes.APLICACION_SIGUO);
-        parameters.put("codigo", Constantes.CODIGO_TIPO_DIRECCION_INSTALACION);
-        listaMaestroColumna = crud.findByNamedQuery("MdiMaestroColumna.findByDominioAplicacionCodigo", parameters);
-        
-		if (ubigeo.matches("\\d{5,6}")) {
-		    if (ubigeo.length() == 5) {
-		        ubigeo = "0" + ubigeo;
-		    }
-		}
-		   
-		    String idDepartamento = ubigeo.substring(0, 2);
-		    String idProvincia = ubigeo.substring(2, 4);
-		    String idDistrito = ubigeo.substring(4, 6);
-		    
-	    MdiUnidadSupervisadaDireccion mdiUnidadSupervisadaDireccion = new MdiUnidadSupervisadaDireccion();
-	    mdiUnidadSupervisadaDireccion.setUnidadSupervisada(obtenerIdUniSupervisada(unidadSupervisada.getCodOsinergmin()));
-	    mdiUnidadSupervisadaDireccion.setIdTipoDireccion(listaMaestroColumna.get(0).getIdMaestroColumna());
-	    mdiUnidadSupervisadaDireccion.setDireccionCompleta(unidadSupervisada.getDireccion());
-	    mdiUnidadSupervisadaDireccion.setFechaCreacion(new Date());
-	    mdiUnidadSupervisadaDireccion.setUsuarioCreacion(usuario.getCodigo());
-	    mdiUnidadSupervisadaDireccion.setTerminalCreacion(usuario.getTerminal());
-	    mdiUnidadSupervisadaDireccion.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-	    mdiUnidadSupervisadaDireccion.setDescripcionVia(unidadSupervisada.getDireccion());
-	    mdiUnidadSupervisadaDireccion.setIdDepartamento(idDepartamento);
-	    mdiUnidadSupervisadaDireccion.setIdProvincia(idProvincia);
-	    mdiUnidadSupervisadaDireccion.setIdDistrito(idDistrito);	 
-	    crud.merge(mdiUnidadSupervisadaDireccion);
-
-		LOG.info("-- guardarUnidadSupervisadaActividad -- ");
-		 
-		return mdiUnidadSupervisadaDireccion;
-    }
-    
-     @Override
-	 @Transactional(readOnly = true)
-		public Long obtenerIdUniSupervisada(String codigo) {
-    	 try {
-			Map<String, Object> parameters = new HashMap<String, Object>();
-			parameters.put("codigoOsinergmin", codigo);
-		   return (Long) crud.findByNamedQuerySingleResult("Mdi_Unidad_Supervisada.findByCodigoOsinergmin", parameters);
-     	} catch (NoResultException e) {
-    	    return null; 
-    	}
-     }
-	 
     @Override
     public UnidadSupervisadaViewDTO actualizarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
 		LOG.info("-- actualizarUnidadSupervisada --");
@@ -982,61 +831,6 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		}
 		return idDireccionUnidadSupervisada;
     }
-    
-    @Override
-    @Transactional
-    public void eliminarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO, UsuarioViewDTO usuarioViewDTO){
-	
-		UsuarioDTO usuarioWS = UsuarioWSBuilder.getUsuarioDTO(usuarioViewDTO);
-		
-		  Map<String, Object> parameters = new HashMap<String, Object>();
-	        parameters.put("idRegistroHidrocarburo", rHO.getIdRegistroHidrocarburo());
-	       
-	        List<MdiRegistroHidrocarburo>  peticiones = crud.findByNamedQuery("MdiRegistroHidrocarburo.findById", parameters);
-	   
-	        if (peticiones != null) {
-
-			   for (MdiRegistroHidrocarburo peticion : peticiones) {
-					peticion.setEstado(Constantes.CONSTANTE_ESTADO_INACTIVO);
-					peticion.setFechaActualizacion(new Date());
-					peticion.setUsuarioActualizacion(usuarioWS.getCodigo());
-					peticion.setTerminalActualizacion(usuarioWS.getTerminal());
-					crud.update(peticion);
-			   }
-	        } else {
-	            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
-	        }
-		
-    }
-    
-    @Override
-    @Transactional
-    public RegistroHidrocarburoViewDTO actualizarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO,	UsuarioViewDTO usuarioViewDTO){
-	
-		UsuarioDTO usuarioWS = UsuarioWSBuilder.getUsuarioDTO(usuarioViewDTO);
-		
-		  Map<String, Object> parameters = new HashMap<String, Object>();
-	        parameters.put("idRegistroHidrocarburo", rHO.getIdRegistroHidrocarburo());
-	       
-	        List<MdiRegistroHidrocarburo>  peticiones = crud.findByNamedQuery("MdiRegistroHidrocarburo.findById", parameters);
-	   
-	        if (peticiones != null) {
-
-			   for (MdiRegistroHidrocarburo peticion : peticiones) {
-				    peticion.setEstado(rHO.getEstado());
-				    peticion.setNumeroRegistroHidrocarburo(rHO.getNumeroRegistroHidrocarburo());
-					peticion.setFechaActualizacion(new Date());
-					peticion.setUsuarioActualizacion(usuarioWS.getCodigo());
-					peticion.setTerminalActualizacion(usuarioWS.getTerminal());
-					crud.update(peticion);
-			   }
-	        } else {
-	            throw new RuntimeException("No se encontró el registro hidrocarburo con ID: " + rHO.getIdRegistroHidrocarburo());
-	        }
-			return rHO;
-		
-    }
-    
     
     @Override
     public void eliminarDireccionUnidadSupervisada(Long idDireccionUnidadSupervisada, UsuarioViewDTO usuarioView){

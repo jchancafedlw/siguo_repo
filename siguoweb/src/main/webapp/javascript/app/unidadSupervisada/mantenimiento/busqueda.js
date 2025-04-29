@@ -1528,8 +1528,6 @@ var busquedaUnidadSupervisada = ( function(){
             	$("#linkGenerarDocumento").attr("href", baseURL + 'pages/unidadSupervisada/descargarDocumento?idUnidadSupervisada=' + fila.idUnidadSupervisada + '&tipo=MO');
 				$("#linkVerUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.verUnidadSupervisada("+fila.idUnidadSupervisada+")");
 	        	$("#linkEditarUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.editarUnidadSupervisada("+fila.idUnidadSupervisada+")");
-	        	$("#linkEliminarUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.eliminarUnidadSupervisada("+fila.idUnidadSupervisada+")");
-
 	                        
                 if($('#divEnlaceTagConsultarUnidadSupervisada input').html()!=null){
                     $('#contextMenuUnidadSupervisada li a[value="CO-UNIDADOPERATIVA"]').html($('#divEnlaceTagConsultarUnidadSupervisada').html());
@@ -1542,12 +1540,6 @@ var busquedaUnidadSupervisada = ( function(){
                 } else {  
                     $('#contextMenuUnidadSupervisada li a[value="MO-UNIDADOPERATIVA"]').remove();
                 }
-                
-                if($('#divEnlaceTagEliminarUnidadSupervisada input').html()!=null){
-                    $('#contextMenuUnidadSupervisada li a[value="EL-UNIDADOPERATIVA"]').html($('#divEnlaceTagEliminarUnidadSupervisada').html());
-                } else {  
-                    $('#contextMenuUnidadSupervisada li a[value="EL-UNIDADOPERATIVA"]').remove();
-                }
                 if($("#contextMenuUnidadSupervisada a").length==0){
             		$('#contextMenuUnidadSupervisada').parent().css('opacity',0);
             	}
@@ -1559,7 +1551,6 @@ var busquedaUnidadSupervisada = ( function(){
                 		+"<li><a id='linkVerUnidadSupervisada' value='CO-UNIDADOPERATIVA' data-icon='ui-icon-search' title='Consultar Unidad Operativa'>Consultar</a></li>"
             			+"<li><a id='linkEditarUnidadSupervisada' value='MO-UNIDADOPERATIVA' data-icon='ui-icon-pencil' title='Editar Unidad Operativa'>Editar</a></li>"
             			+ "<li><a id='linkGenerarDocumento'  target='_blank' data-icon='ui-icon-search' title='Descargar'>Ficha T&eacutecnica</a></li>"
-            			+ "<li><a id='linkEliminarUnidadSupervisada' value='EL-UNIDADOPERATIVA' target='_blank' data-icon='ui-icon-trash' title='Eliminar'>Eliminar</a></li>"
                     + "</ul>");
                 $('#contextMenuUnidadSupervisada').puicontextmenu({
                     target: $('#grid'+nombreGrid)
@@ -1633,7 +1624,6 @@ var busquedaUnidadSupervisada = ( function(){
 		crearNuevaUnidadSupervisada : crearNuevaUnidadSupervisada,
 		verUnidadSupervisada: verUnidadSupervisada,
 		editarUnidadSupervisada: editarUnidadSupervisada,
-		eliminarUnidadSupervisada: eliminarUnidadSupervisada,
 		formularioBusqueda: formularioBusqueda,
 		comboDepartamentos:comboDepartamentos,
 		bacomboDepartamentos:bacomboDepartamentos,
@@ -1690,45 +1680,6 @@ jQuery.extend($.fn.fmatter, {
     }
 }); 
 /* OSINE_SFS-598 - RSIS 06 - Fin */
-
-let idUnidadParaEliminar = null;
-
-function eliminarUnidadSupervisada(idUnidadSupervisada) {
-    idUnidadParaEliminar = idUnidadSupervisada;
-    document.getElementById("modalConfirmacion").style.display = "flex";
-}
-
-function cerrarModal() {
-    document.getElementById("modalConfirmacion").style.display = "none";
-    idUnidadParaEliminar = null;
-}
-
-function confirmarEliminar() {
-    if (idUnidadParaEliminar != null) {
-        // Redirecciona con los parámetros
-        const form = document.createElement("form");
-        form.method = "POST";
-        form.action = baseURL + "pages/unidadSupervisada/componenteEliminar";
-
-        const inputId = document.createElement("input");
-        inputId.type = "hidden";
-        inputId.name = "idUnidad";
-        inputId.value = idUnidadParaEliminar;
-
-        const inputTipo = document.createElement("input");
-        inputTipo.type = "hidden";
-        inputTipo.name = "tipo";
-        inputTipo.value = "EL";
-
-        form.appendChild(inputId);
-        form.appendChild(inputTipo);
-        document.body.appendChild(form);
-        form.submit();
-    }
-
-    cerrarModal();
-}
-
 
 $(function(){		
 	busquedaUnidadSupervisada.gridUnidadesSupervisadas();

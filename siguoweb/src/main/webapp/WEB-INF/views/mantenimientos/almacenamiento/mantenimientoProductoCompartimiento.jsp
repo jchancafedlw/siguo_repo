@@ -25,7 +25,6 @@
 		<div id="formularioProductoCompartimiento" class="form">
             <form id="formMantProductoCompartimiento" action="/siguoweb/pages/almacenamiento/mantenimientoProductoCompartimiento" method="post" enctype="multipart/form-data" encoding="multipart/form-data">
                 <div id="divMensajeValidaFormMantProductoCompartimiento" class="errorMensaje" style="display: none"></div>
-					<!-- <input type="hidden" id="idItem" name="idItem" value="${compartimiento.idItem}"> -->
 							
                 	<input type="hidden" id="idCompartimientoProducto" name="idCompartimientoProducto" value="${compartimiento.idCompartimiento}">
                 	<input type="hidden" id="idExistente" name="idExistente" value="${idExistente}">
