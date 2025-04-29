@@ -27,7 +27,7 @@ public class UnidadSupervisadaWSBuilder {
 	
 		EtapaDTO etapaDTO = new EtapaDTO();
 		etapaDTO.setIdEtapa(unidadSupervisadaView.getIdEtapa());
-		unidadSupervisadaDTO.setNroRegistroHidrocarburo(unidadSupervisadaView.getNroRegistro());
+	
 		unidadSupervisadaDTO.setIdUnidadSupervisada(unidadSupervisadaView.getIdUnidadSupervisada());
 		unidadSupervisadaDTO.setCodigoOsinergmin(unidadSupervisadaView.getCodigoOsinergmin());
 		unidadSupervisadaDTO.setActividad(actividadDTO);
