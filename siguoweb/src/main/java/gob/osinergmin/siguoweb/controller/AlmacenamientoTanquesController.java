@@ -418,33 +418,10 @@ public class AlmacenamientoTanquesController {
     
     @RequestMapping(value = "/guardarAlmacenamiento", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarAlmacenamiento(
-    		String accion, AlmacenamientoDTO almacenamiento, String flag, HttpServletRequest request, HttpSession session, Model model){
+    		String accion, AlmacenamientoDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
         log.info("procesando guardarAlmacenamiento");
         Map<String, Object> salida = new HashMap<String, Object>();
 
-		List<AlmacenamientoDTO> listaAlmacenamientos = new ArrayList<AlmacenamientoDTO>();
-
-        if (almacenamiento.getIdUnidadSupervisada() != null) {
-			AlmacenamientoDTO almacenamientoDTO = new AlmacenamientoDTO();
-			almacenamientoDTO.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
-			listaAlmacenamientos = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
-		}
-        
-        // Validar si el tanque ya existe en la lista con un for
-        if(flag.equals("true")) {
-       	 for (AlmacenamientoDTO dto : listaAlmacenamientos) {
-                if (dto.getNumero().equals(almacenamiento.getNumero())) {
-                	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
-
-                    log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
-                    salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-                	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
-                    return salida;
-
-                }
-            } 
-        }
-        
         try {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
@@ -471,7 +448,7 @@ public class AlmacenamientoTanquesController {
     
     @RequestMapping(value = "/guardarAlmacenamientoTemp", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarAlmacenamientoTemp(
-    		String accion, String flag, AlmacenamientoHerTempDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
+    		String accion, AlmacenamientoHerTempDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
         log.info("procesando guardarAlmacenamientoTemp");
         Map<String, Object> salida = new HashMap<String, Object>();
 
@@ -479,29 +456,6 @@ public class AlmacenamientoTanquesController {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-    		List<AlmacenamientoHerTempDTO> listaAlmacenamientos = new ArrayList<AlmacenamientoHerTempDTO>();
-
-            if (almacenamiento.getIdUnidadSupervisada() != null) {
-            	AlmacenamientoHerTempDTO almacenamientoDTO = new AlmacenamientoHerTempDTO();
-    			almacenamientoDTO.setIdUnidadSupervisadaTemp(almacenamiento.getIdUnidadSupervisada());
-    			listaAlmacenamientos = almacenamientoService.listarAlmacenamientosTemp(almacenamientoDTO);
-    		}
-            
-            // Validar si el tanque ya existe en la lista con un for
-            if(flag.equals("true")) {
-           	 for (AlmacenamientoHerTempDTO dto : listaAlmacenamientos) {
-                    if (dto.getNumero().equals(almacenamiento.getNumero())) {
-                    	
-                        log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
-                    	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
-
-                        salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-                    	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
-                        return salida;
-
-                    }
-                } 
-            }
         	        	
             if(accion.equals(Constantes.ACCION_MODIFICAR)){
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
@@ -516,7 +470,6 @@ public class AlmacenamientoTanquesController {
             	AlmacenamientoHerTempDTO listaAlmacenamiento= null;
             
             	listaAlmacenamiento = almacenamientoService.getAlmacenamientoByIdTemp(almacenamiento.getIdItem());    
-            	listaAlmacenamiento.setNumero(almacenamiento.getNumero());
             	listaAlmacenamiento.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
             	List<CompartimientoTempDTO> listaCompartimiento = null;
 

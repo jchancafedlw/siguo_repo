@@ -166,8 +166,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         			new MdiMaestroColumna(tipoEstadoInoperativoLst.get(0).getIdMaestroColumna()));
 			// REQF-002 - BITMINDS - Fin
         	synchronized (this) {
-        		//BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
-        		//registro.setNumero(bigIntegerNumero);
+        		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
+        		registro.setNumero(bigIntegerNumero);
         		registro = crudService.create(registro);
         		
         		syncAlmacenamientoTemp(registro, usuario);
@@ -195,8 +195,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
         	synchronized (this) {
-        		//BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
-        		//registro.setNumero(bigIntegerNumero);
+        		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
+        		registro.setNumero(bigIntegerNumero);
         		registro = crudService.create(registro);
         		syncAlmacenamientoUpdateTemp(registro, usuario,almacenamiento.getIdItem());
         		
@@ -571,7 +571,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            registro.setFechaInstalacion(almacenamiento.getFechaInstalacion());
 	            registro.setNombreFabricante(almacenamiento.getNombreFabricante());
 				registro.setIdTipoTanque(almacenamiento.getIdTipoTanque());
-				registro.setNumero(almacenamiento.getNumero());
 
 				List<MaestroColumnaDTO> tipoTanqueCilindricoLst =
 						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(

@@ -46,15 +46,13 @@
                 	<input type="hidden" id="idUMCompartimientoHabilita" name="idUMCompartimientoHabilita" value="${idUMCompartimientoHabilita}">
                 	<!-- REQF-002 - BITMINDS - Inicio -->
                 	<div class="filaForm" style="margin-bottom:10px;">
-<!-- 	                    <div class="d-block" id="divNroTanque"> -->
-	                    <div class="d-block">
-	                    	<label>Tanque N°: (*):</label>
+	                    <div class="d-block" id="divNroTanque">
+	                    	<label>Tanque N°:</label>
 	                    	<input type="text" id="idNumeroTanqueAlmacenamiento" 
 	                    	name="idNumeroTanqueAlmacenamiento" 
 	                    	class="ipt-tnq-small margin-right" 
 	                    	value="${almacenamiento.numero}" 
-	                    	validate="[O]"
-	                    	/>
+	                    	disabled/>
 	                    </div>
 	                    <div class="d-block">
 	                    	<label>N° Serie: </label>
@@ -323,7 +321,7 @@
 	               							name="idProteccionPinturaAlmacenamiento" 
 	               							
 	               							<c:if test="${(almacenamiento.proteccionPintura == 1)}">checked</c:if>>
-	               						Protecci&oacute;n de Pintura (Con revestimiento Asf&aacute;ltico)
+	               						Protecci&oacute;n de Pintura
 	               					</label>
 	               				</div>
 	            				<div class="form-check">
@@ -335,7 +333,7 @@
 	               							name="idProteccionCatodicaAlmacenamiento" 
 	               							
 	               							<c:if test="${(almacenamiento.proteccionCatodica == 1)}">checked</c:if>>
-	               						Protecci&oacute;n Cat&oacute;dica (Con &Aacute;nodos de sacrificio)
+	               						Protecci&oacute;n Cat&oacute;dica
 	               					</label>
 	               				</div>
 	               				<div class="form-check">
@@ -347,7 +345,7 @@
 	               							name="idRevestimientoAlmacenamiento" 
 	               							
 	               							<c:if test="${(almacenamiento.proteccionRevestimiento == 1)}">checked</c:if>>
-	               						Revestimiento con pl&aacute;stico reforzado (Enfibrado)
+	               						Revestimiento
 	               					</label>
 	               				</div>
                				</div>
