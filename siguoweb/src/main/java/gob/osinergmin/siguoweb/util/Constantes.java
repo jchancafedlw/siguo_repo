@@ -75,6 +75,7 @@ public class Constantes {
 	/* OSINE_SFS-598 - RSIS 06 - Fin */
 	public static final String ACCION_TIPO_NUEVO = "IN";
 	public static final String ACCION_TIPO_MODIFICAR = "MO";
+	public static final String ACCION_TIPO_ELIMINAR = "EL";
 	public static final String ACCION_TIPO_VER = "CO";
 	public static final String SESION_TIPO_ACCION = "tipo";
 	public static final String SESION_UNIDAD_SUPERVISADA = "unidadOperativa";

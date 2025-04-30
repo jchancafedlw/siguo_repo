@@ -42,7 +42,7 @@ public class UnidadSupervisadaDAOImpl implements UnidadSupervisadaDAO{
         Query query=null;
         try{
         	if(filtro.getIdUnidadSupervisada()!=null){
-        			query = crud.getEm().createNamedQuery("Mdi_Unidad_Supervisada.findAll");
+        			query = crud.getEm().createNamedQuery("Mdi_Unidad_Supervisada.findById");
         	} else {	
 	            if(filtro.getCodigoOsinergmin()!=null){
 	            	query = crud.getEm().createNamedQuery("Mdi_Unidad_Supervisada.findByCodigoOsinergmin");
