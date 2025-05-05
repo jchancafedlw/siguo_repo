@@ -84,9 +84,9 @@ public class DatosGeneralesController {
         	UnidadSupervisadaViewDTO unidadSup=(UnidadSupervisadaViewDTO) sesion.getAttribute(Constantes.SESION_UNIDAD_SUPERVISADA);
 
             	//Guardar UnidadOrganica
-            	UnidadOperativa=unidadSupervisadaService.guardarUnidadSupervisada(UnidadOperativa, new ArrayList<DireccionUnidadSupervisadaViewDTO>(), usuarioViewDTO);   
+        	//UnidadOperativa=unidadSupervisadaService.guardarUnidadSupervisada(UnidadOperativa, new ArrayList<DireccionUnidadSupervisadaViewDTO>(), usuarioViewDTO);   
         	Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(unidadSup.getIdUnidadSupervisada());
-            	UnidadOperativa=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
+        	//UnidadOperativa=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
             	actividad=(ActividadViewDTO)datosUnidad.get("actividad");
 				@SuppressWarnings("unchecked")
 				List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
@@ -113,7 +113,7 @@ public class DatosGeneralesController {
             	unidadSup.setNombreUnidad(UnidadOperativa.getNombreUnidad());
             	unidadSup.setRuc(UnidadOperativa.getRuc());
             	unidadSup.setNombreComercial(UnidadOperativa.getNombreComercial());
-            	unidadSup.setIdActividad(UnidadOperativa.getIdActividad());
+            	unidadSup.setIdActividad(actividad.getIdActividad());
             	unidadSup.setObservaciones(UnidadOperativa.getObservaciones());
             	UnidadOperativa=unidadSupervisadaService.actualizarUnidadSupervisada(unidadSup, usuarioViewDTO);
             	sesion.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, UnidadOperativa.getIdUnidadSupervisada());
