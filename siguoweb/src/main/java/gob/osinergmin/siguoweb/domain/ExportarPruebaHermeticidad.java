@@ -106,6 +106,10 @@ public class ExportarPruebaHermeticidad{
     @Column(name = "NUMERO_TANQUE")
     private String numeroTanque;
     
+    @Column(name = "NUMERO_COMPARTIMIENTO")
+    private String numeroCompartimiento;
+    
+    
     @Column(name = "PRODUCTO")
     private String producto;
     
@@ -129,6 +133,9 @@ public class ExportarPruebaHermeticidad{
     
     @Column(name = "HORA_FIN")
     private String horaFin;
+    
+    @Column(name = "FIN_RESGISTRO_RESULTADO")
+    private Date fechaFinResultado;
     
     @Column(name = "RESULTADO_PRUEBA")
     private String resultadoPrueba;
@@ -176,6 +183,15 @@ public class ExportarPruebaHermeticidad{
 
 	public void setCodigoOsinergmin(String codigoOsinergmin) {
 		this.codigoOsinergmin = codigoOsinergmin;
+	}
+
+	
+	public Date getFechaFinResultado() {
+		return fechaFinResultado;
+	}
+
+	public void setFechaFinResultado(Date fechaFinResultado) {
+		this.fechaFinResultado = fechaFinResultado;
 	}
 
 	public String getRegistroHidrocarburo() {
@@ -444,6 +460,14 @@ public class ExportarPruebaHermeticidad{
 
 	public String getEmpresaAcreditada() {
 		return empresaAcreditada;
+	}
+
+	public String getNumeroCompartimiento() {
+		return numeroCompartimiento;
+	}
+
+	public void setNumeroCompartimiento(String numeroCompartimiento) {
+		this.numeroCompartimiento = numeroCompartimiento;
 	}
 
 	public void setEmpresaAcreditada(String empresaAcreditada) {
