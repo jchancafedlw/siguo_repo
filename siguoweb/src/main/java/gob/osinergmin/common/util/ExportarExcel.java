@@ -2892,7 +2892,7 @@ public class ExportarExcel {
                 	}else if (obj.getResultadoPrueba().toUpperCase().equals("N")) {
                 		resultado = "NO HERMETICO";
                 	}else if (obj.getResultadoPrueba().toUpperCase().equals("I")) {
-                		resultado = "PRUEBA CONCLUIDA";
+                		resultado = "PRUEBA INCOMPLETA";
                 	}else
                 		resultado = obj.getResultadoPrueba();
                 	
