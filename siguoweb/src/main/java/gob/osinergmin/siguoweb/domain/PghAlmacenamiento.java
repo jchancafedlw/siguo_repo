@@ -39,7 +39,7 @@ import javax.persistence.TemporalType;
 																			+ "and p.estado=:estado order by p.fechaCreacion "),
 				@NamedQuery(name = PghAlmacenamiento.FIND_BY_UNIDAD_SUPERVISADA_AND_ESTADO, query = "SELECT p FROM PghAlmacenamiento p "
 																									+ "where p.idUnidadSupervisada=:idUnidadSupervisada "
-																									+ "and p.estado = 1 order by p.numero ")
+																									+ "and p.estado=:estado order by p.numero ")
 			 })
 public class PghAlmacenamiento extends Auditoria {
 	

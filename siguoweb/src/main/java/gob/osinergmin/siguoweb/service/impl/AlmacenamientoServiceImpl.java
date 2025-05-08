@@ -97,7 +97,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	@Override
 	@Transactional
 	public List<AlmacenamientoHerTempDTO> listarAlmacenamientosTemp(AlmacenamientoHerTempDTO almacenamiento) {
-		LOG.info("listarAlmacenamientosTemp");
+		LOG.info("listarAlmacenamientos");
         List<AlmacenamientoHerTempDTO> listado=null;
         try{
         	Query query = getFindQueryAlmacenamientoTemp(almacenamiento);
@@ -119,7 +119,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             }
 			if(filtro.getIdUnidadSupervisada()!=null){
 	        	query.setParameter("idUnidadSupervisada",filtro.getIdUnidadSupervisada());
-	        	//query.setParameter("estado","1");
+	        	query.setParameter("estado","1");
 	        }
 		}catch(Exception e){
 			LOG.error("Error getFindQuery: "+e.getMessage());
@@ -138,7 +138,7 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
             }
 			if(filtro.getIdUnidadSupervisadaTemp()!=null){
 	        	query.setParameter("idUnidadSupervisada",filtro.getIdUnidadSupervisadaTemp());
-	        	//query.setParameter("estado","1");
+	        	query.setParameter("estado","1");
 	        }
 		}catch(Exception e){
 			LOG.error("Error getFindQuery: "+e.getMessage());
@@ -166,8 +166,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         			new MdiMaestroColumna(tipoEstadoInoperativoLst.get(0).getIdMaestroColumna()));
 			// REQF-002 - BITMINDS - Fin
         	synchronized (this) {
-        		//BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
-        		//registro.setNumero(bigIntegerNumero);
+        		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
+        		registro.setNumero(bigIntegerNumero);
         		registro = crudService.create(registro);
         		
         		syncAlmacenamientoTemp(registro, usuario);
@@ -195,8 +195,8 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
         	registro.setDatosAuditoria(usuario);
         	registro.setEstado(ConstantesWeb.ESTADO_ACTIVO);
         	synchronized (this) {
-        		//BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
-        		//registro.setNumero(bigIntegerNumero);
+        		BigInteger bigIntegerNumero = getNumeroTanque(almacenamiento.getIdUnidadSupervisada());
+        		registro.setNumero(bigIntegerNumero);
         		registro = crudService.create(registro);
         		syncAlmacenamientoUpdateTemp(registro, usuario,almacenamiento.getIdItem());
         		
@@ -306,11 +306,11 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
     			
     			almStored.setCapacidad(capacidad);
     			List<MaestroColumnaDTO> tipoEstadoOperativoLst =
-						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
-								Constantes.DOMINIO_ESTADOS_TANQUE_CL,
-								Constantes.APPLICACION,
-								Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVO);
-    			almStored.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoOperativoLst.get(0).getIdMaestroColumna()));
+                        maestroColumnaServiceNeg.findByDominioAplicacionCodigo(
+                                Constantes.DOMINIO_ESTADOS_TANQUE_CL,
+                                Constantes.APPLICACION,
+                                Constantes.CODIGO_TIPO_ESTADO_TANCL_OPERATIVO);
+                almStored.setIdTipoEstado(new MdiMaestroColumna(tipoEstadoOperativoLst.get(0).getIdMaestroColumna()));
     			almStored.setDatosAuditoria(usuario);
     			crudService.merge(almStored);			
         		syncCompartimientoUpdateTemp(mdiCompartimiento, usuario,compartimiento.getIdItem());
@@ -577,7 +577,6 @@ public class AlmacenamientoServiceImpl implements AlmacenamientoService{
 	            registro.setFechaInstalacion(almacenamiento.getFechaInstalacion());
 	            registro.setNombreFabricante(almacenamiento.getNombreFabricante());
 				registro.setIdTipoTanque(almacenamiento.getIdTipoTanque());
-				registro.setNumero(almacenamiento.getNumero());
 
 				List<MaestroColumnaDTO> tipoTanqueCilindricoLst =
 						maestroColumnaServiceNeg.findByDominioAplicacionCodigo(

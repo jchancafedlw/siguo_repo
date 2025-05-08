@@ -32,7 +32,6 @@ import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
-import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.MaestroColumnaService;
@@ -81,11 +80,12 @@ public class DatosGeneralesController {
 		ActividadViewDTO actividad=new ActividadViewDTO();
 		RegistroHidrocarburoViewDTO RHO= new RegistroHidrocarburoViewDTO();
 	    try{	   	
-        	UnidadSupervisadaViewDTO unidadSup=(UnidadSupervisadaViewDTO) sesion.getAttribute(Constantes.SESION_UNIDAD_SUPERVISADA);
-
+	    	usuarioViewDTO.setCodigo(Constantes.getUsuario(request));
+	    	usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+            if(sesion.getAttribute(Constantes.SESION_TIPO_ACCION).equals(Constantes.ACCION_TIPO_NUEVO)){
             	//Guardar UnidadOrganica
             	UnidadOperativa=unidadSupervisadaService.guardarUnidadSupervisada(UnidadOperativa, new ArrayList<DireccionUnidadSupervisadaViewDTO>(), usuarioViewDTO);   
-        	Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(unidadSup.getIdUnidadSupervisada());
+            	Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(UnidadOperativa.getIdUnidadSupervisada());
             	UnidadOperativa=(UnidadSupervisadaViewDTO)datosUnidad.get("unidadSupervisada");
             	actividad=(ActividadViewDTO)datosUnidad.get("actividad");
 				@SuppressWarnings("unchecked")
@@ -93,11 +93,6 @@ public class DatosGeneralesController {
 				if(listaRHO!=null && listaRHO.size()!=0){
 					RHO=listaRHO.get(0);
 				}		
-			
-	    	usuarioViewDTO.setCodigo(Constantes.getUsuario(request));
-	    	usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
-            if(sesion.getAttribute(Constantes.SESION_TIPO_ACCION).equals(Constantes.ACCION_TIPO_NUEVO)){
-	
 				sesion.setAttribute(Constantes.SESION_ESTADO_RHO, RHO); 
 				sesion.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, UnidadOperativa.getIdUnidadSupervisada());
 				sesion.setAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, UnidadOperativa);
@@ -108,8 +103,8 @@ public class DatosGeneralesController {
 				retorno.put("idUnidadSupervisada", UnidadOperativa.getIdUnidadSupervisada());
             } else {
             	//Actualizar UnidadOrganica
+            	UnidadSupervisadaViewDTO unidadSup=(UnidadSupervisadaViewDTO) sesion.getAttribute(Constantes.SESION_UNIDAD_SUPERVISADA);
             	unidadSup.setTipoEstablecimiento(UnidadOperativa.getTipoEstablecimiento());
-            	unidadSup.setNroRegistro(RHO.getNumeroRegistroHidrocarburo());
             	unidadSup.setNombreUnidad(UnidadOperativa.getNombreUnidad());
             	unidadSup.setRuc(UnidadOperativa.getRuc());
             	unidadSup.setNombreComercial(UnidadOperativa.getNombreComercial());
@@ -134,6 +129,7 @@ public class DatosGeneralesController {
 	    }
 		return retorno;
 	 }
+<<<<<<< HEAD
 	 
 	 @RequestMapping(value = "/sincronizarUnidadOperativa", method = {RequestMethod.GET,RequestMethod.POST})
 	 public @ResponseBody Map<String, Object> sincronizarUnidadOperativa(String codOsi, String uniSupervisada, HttpServletRequest request, HttpSession sesion, Model model) {
@@ -197,4 +193,6 @@ public class DatosGeneralesController {
 	    }
 		return retorno;
 	 }
+=======
+>>>>>>> parent of c99914f (SIGUO-148)
 }

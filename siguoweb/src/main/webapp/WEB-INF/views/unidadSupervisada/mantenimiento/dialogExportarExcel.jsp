@@ -96,28 +96,16 @@
                     Datos Generales.
                 </label>
             </div>
-<!--             <div class="form-check"> -->
-<!--                 <label class="form-check-label"> -->
-<!--                     <input -->
-<!--                             type="checkbox" -->
-<!--                             id="componentesAlmacenamiento" -->
-<!--                             name="componentesAlmacenamiento" -->
-<!--                             class="form-check-input" -->
-<!--                             value="" -->
-<!--                     > -->
-<!--                     Componentes de Almacenamiento. -->
-<!--                 </label> -->
-<!--             </div> -->
             <div class="form-check">
                 <label class="form-check-label">
                     <input
                             type="checkbox"
-                            id="FichaTecnicaCL"
-                            name="FichaTecnicaCL"
+                            id="componentesAlmacenamiento"
+                            name="componentesAlmacenamiento"
                             class="form-check-input"
-                            value="FichaTecnicaCL"
+                            value=""
                     >
-                    Ficha Técnica de Tanques CL.
+                    Componentes de Almacenamiento.
                 </label>
             </div>
             <div class="form-check">

@@ -361,11 +361,6 @@ public class AlmacenamientoBuilder {
 				almacenamiento.setIdTipoEstado(almacenamientoDTO.getIdTipoEstado());
 
 			}
-            if (almacenamientoDTO.getNumero() != null) {
-				almacenamiento.setNumero(almacenamientoDTO.getNumero());
-
-			}
-            
             if (almacenamientoDTO.getIdTipoEstado() != null) {
 				MdiMaestroColumna maestroColumnaDto01 = new MdiMaestroColumna();
 				maestroColumnaDto01.setIdMaestroColumna(almacenamientoDTO.getIdTipoEstado().getIdMaestroColumna());
