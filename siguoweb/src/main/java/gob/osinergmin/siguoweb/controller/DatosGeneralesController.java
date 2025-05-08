@@ -130,6 +130,7 @@ public class DatosGeneralesController {
 		return retorno;
 	 }
 <<<<<<< HEAD
+<<<<<<< HEAD
 	 
 	 @RequestMapping(value = "/sincronizarUnidadOperativa", method = {RequestMethod.GET,RequestMethod.POST})
 	 public @ResponseBody Map<String, Object> sincronizarUnidadOperativa(String codOsi, String uniSupervisada, HttpServletRequest request, HttpSession sesion, Model model) {
@@ -193,6 +194,8 @@ public class DatosGeneralesController {
 	    }
 		return retorno;
 	 }
+=======
+>>>>>>> parent of c99914f (SIGUO-148)
 =======
 >>>>>>> parent of c99914f (SIGUO-148)
 }
