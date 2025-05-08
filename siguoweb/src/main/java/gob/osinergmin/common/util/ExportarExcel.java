@@ -120,6 +120,10 @@ public class ExportarExcel {
     private static final String HEADING_HORA_INICIO = "HORA INICIO";
     private static final String HEADING_FECHA_FIN = "FECHA FIN";
     private static final String HEADING_HORA_FIN = "HORA FIN";
+    private static final String HEADING_FIN_REGISTRO = "FIN DE REGISTRO DE RESULTADOS";
+    private static final String HEADING_NRO_COMPARTIMIENTO = "NRO COMPARTIMIENTO";
+
+
     private static final String HEADING_RESULTADO = "RESULTADO";
     private static final String HEADING_RESULTADO_COMPARTIMIENTO = "RESULTADO DE COMPARTIMIENTO";
     private static final String HEADING_RESULTADO_TUBERIA = "RESULTADO DE TUBER\u00cdA";
@@ -466,6 +470,7 @@ public class ExportarExcel {
             HEADING_AGENTE_ACTIVIDAD,
             HEADING_NUMERO_SOLICITUD,
             HEADING_TANQUE_NRO,
+            HEADING_NRO_COMPARTIMIENTO,
             HEADING_PRODUCTO,
             HEADING_CAPACIDAD_COMPARTIMIENTO,
             HEADING_ESTADO_SOLICITUD,
@@ -475,6 +480,7 @@ public class ExportarExcel {
             HEADING_HORA_INICIO,
             HEADING_FECHA_FIN,
             HEADING_HORA_FIN,
+            HEADING_FIN_REGISTRO,
             HEADING_RESULTADO,
             HEADING_RESULTADO_COMPARTIMIENTO,
             HEADING_RESULTADO_TUBERIA,
@@ -2705,6 +2711,15 @@ public class ExportarExcel {
                     row.getCell(counter).setCellStyle(styles.get("cell"));
                     counter++;
                 }
+             // NUMERO COMPARTIMIENTO - SERIE
+                if (obj.getNumeroCompartimiento() != null) {
+                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellValue(obj.getNumeroCompartimiento());
+                    counter++;
+                } else {
+                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    counter++;
+                }
                 // PRODUCTO
                 if (obj.getProducto() != null) {
                     row.getCell(counter).setCellStyle(styles.get("cell"));
@@ -2806,15 +2821,25 @@ public class ExportarExcel {
                     row.getCell(counter).setCellStyle(styles.get("cell"));
                     counter++;
                 }
+              //HORA FIN
+                if (obj.getFechaFinResultado() != null) {
+                	String date = new SimpleDateFormat("dd-MM-yyyy").format(obj.getFechaFinResultado());
+                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    row.getCell(counter).setCellValue(date);
+                    counter++;
+                } else {
+                    row.getCell(counter).setCellStyle(styles.get("cell"));
+                    counter++;
+                }
               //RESULTADO
                 if (obj.getResultadoPrueba() != null) {
                 	String resultado = "";
                 	if (obj.getResultadoPrueba().toUpperCase().equals("A")) {
-                		resultado = "APROBADO";
+                		resultado = "HERMETICO";
                 	}else if (obj.getResultadoPrueba().toUpperCase().equals("N")) {
-                		resultado = "NO APROBADO";
+                		resultado = "NO HERMETICO";
                 	}else if (obj.getResultadoPrueba().toUpperCase().equals("I")) {
-                		resultado = "PRUEBA CONCLUIDA";
+                		resultado = "PRUEBA INCOMPLETA";
                 	}else
                 		resultado = obj.getResultadoPrueba();
                 	
