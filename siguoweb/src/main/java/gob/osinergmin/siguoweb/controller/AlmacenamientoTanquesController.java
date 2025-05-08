@@ -456,17 +456,7 @@ public class AlmacenamientoTanquesController {
         		salida=almacenamientoService.actualizarAlmacenamientoTanque(almacenamiento, usuarioDTO);
             }else if(accion.equals(Constantes.ACCION_NUEVO)){
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
-              	 for (AlmacenamientoDTO dto : listaAlmacenamientos) {
-                     if (dto.getNumero().equals(almacenamiento.getNumero())) {
-                     	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
-
-                         log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
-                         salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
-                     	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
-                         return salida;
-
-                     }
-                 } 
+            	
             	almacenamiento.setEstado(Constantes.CONSTANTE_ACTIVO);
             	almacenamiento.setCapacidad(new BigDecimal(0));
             	salida=almacenamientoService.guardarAlmacenamientoTanque(almacenamiento, usuarioDTO);

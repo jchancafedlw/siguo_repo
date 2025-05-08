@@ -1218,18 +1218,10 @@ var mantenimientoCompartimiento ={
 	
 	abrirMantenimientoCompartimiento: function(accion, rowid, idGrid){
 		var row=$('#'+idGrid).jqGrid("getRowData",rowid);
-
-		
-		if(row.idMaterial ||row.idPared|| row.anioFabricacion || row['idMesFabricacion.descripcion'] === "" || row.proteccionCatodica || row.proteccionPintura || row.proteccionRevestimiento){ 
-
-    		alert("No se puede agregar compartimiento, antes debe completar los campos obligatorios del tanque.");
-    		return;
-    	}		
 		
 		consultarCodigo(row.idPared);
-
 		var tipoHermeticidad = resultado;
-
+		
 		consultarCodigo(row.idMaterial);
 		var materialHermeticidad = resultado;
 		
