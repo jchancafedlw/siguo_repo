@@ -38,7 +38,6 @@ public class ExportarPruebaHermeticidadBuilder {
 		registroDTO.setEstado(registro.getEstado());
 		registroDTO.setFechaFin(registro.getFechaFin());
 		registroDTO.setFechaInicio(registro.getFechaInicio());
-		registroDTO.setFechaFinResultado(registro.getFechaFinResultado());
 		registroDTO.setFechaProgramada(registro.getFechaProgramada());
 		registroDTO.setFechaSolicitud(registro.getFechaSolicitud());
 		registroDTO.setFlagResultadoCompartimiento(registro.getFlagResultadoCompartimiento());
@@ -56,7 +55,6 @@ public class ExportarPruebaHermeticidadBuilder {
 		registroDTO.setNumeroIdentificacion(registro.getNumeroIdentificacion());
 		registroDTO.setNumeroInforme(registro.getNumeroInforme());
 		registroDTO.setNumeroTanque(registro.getNumeroTanque());
-		registroDTO.setNumeroCompartimiento(registro.getNumeroCompartimiento());
 		registroDTO.setObservacion(registro.getObservacion());
 		registroDTO.setProducto(registro.getProducto());
 		registroDTO.setProvincia(registro.getProvincia());

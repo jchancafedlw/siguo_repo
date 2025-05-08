@@ -25,8 +25,6 @@ public class ExportarPruebaHermeticidadDTO {
     private String estado;
     private String nroSolicitudUnidadSupervisa;
     private String numeroTanque;
-    private String numeroCompartimiento;
-
     private String producto;
     private Long capacidad;
     private Date fechaSolicitud;
@@ -35,8 +33,6 @@ public class ExportarPruebaHermeticidadDTO {
     private String HoraInicio;
     private Date fechaFin;
     private String horaFin;
-    private Date fechaFinResultado;
- 
     private String resultadoPrueba;
     private String flagResultadoTuberia;
     private String flagResultadoCompartimiento;
@@ -45,13 +41,6 @@ public class ExportarPruebaHermeticidadDTO {
     private String empresaAcreditada;
     private Long cantReprogramaciones;
     
-    
-	public String getNumeroCompartimiento() {
-		return numeroCompartimiento;
-	}
-	public void setNumeroCompartimiento(String numeroCompartimiento) {
-		this.numeroCompartimiento = numeroCompartimiento;
-	}
 	public Long getIdUnidadSupervisada() {
 		return idUnidadSupervisada;
 	}
@@ -237,13 +226,6 @@ public class ExportarPruebaHermeticidadDTO {
 	}
 	public void setHoraFin(String horaFin) {
 		this.horaFin = horaFin;
-	}
-	
-	public Date getFechaFinResultado() {
-		return fechaFinResultado;
-	}
-	public void setFechaFinResultado(Date fechaFinResultado) {
-		this.fechaFinResultado = fechaFinResultado;
 	}
 	public String getResultadoPrueba() {
 		return resultadoPrueba;
