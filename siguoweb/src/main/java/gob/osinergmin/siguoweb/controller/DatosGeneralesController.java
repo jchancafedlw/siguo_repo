@@ -116,6 +116,7 @@ public class DatosGeneralesController {
             	unidadSup.setIdActividad(actividad.getIdActividad());
             	unidadSup.setObservaciones(UnidadOperativa.getObservaciones());
             	UnidadOperativa=unidadSupervisadaService.actualizarUnidadSupervisada(unidadSup, usuarioViewDTO);
+				sesion.setAttribute(Constantes.SESION_ESTADO_RHO, RHO); 
             	sesion.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, UnidadOperativa.getIdUnidadSupervisada());
             	sesion.setAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, UnidadOperativa);
             	model.addAttribute(Constantes.SESION_ID_ACTIVIDAD, sesion.getAttribute(Constantes.SESION_ID_ACTIVIDAD));
@@ -178,7 +179,7 @@ public class DatosGeneralesController {
             	UnidadOperativa=unidadSupervisadaService.actualizarUnidadSupervisada(unidadSup, usuarioViewDTO);
             	
 
-
+				sesion.setAttribute(Constantes.SESION_ESTADO_RHO, RHO); 
             	sesion.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, UnidadOperativa.getIdUnidadSupervisada());
             	sesion.setAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, UnidadOperativa);
             	model.addAttribute(Constantes.SESION_ID_ACTIVIDAD, sesion.getAttribute(Constantes.SESION_ID_ACTIVIDAD));
