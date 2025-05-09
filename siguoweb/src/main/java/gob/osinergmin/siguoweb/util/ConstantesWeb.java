@@ -290,6 +290,7 @@ public class ConstantesWeb {
         
         public static final String MSG_VALIDACION_ACCESORIO_TANQUE_EXISTE = "El Accesorio / Subaccesorio seleccionado ya se encuentra registrado";
         
+        public static final String MSG_VALIDACION_NUMERO_TANQUE_EXISTE= "Error: El número del tanque ya existe.";
     }
     /* OSINE_SFS-598 - RSIS 18 - Fin */
 }

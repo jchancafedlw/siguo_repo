@@ -418,10 +418,33 @@ public class AlmacenamientoTanquesController {
     
     @RequestMapping(value = "/guardarAlmacenamiento", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarAlmacenamiento(
-    		String accion, AlmacenamientoDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
+    		String accion, AlmacenamientoDTO almacenamiento, String flag, HttpServletRequest request, HttpSession session, Model model){
         log.info("procesando guardarAlmacenamiento");
         Map<String, Object> salida = new HashMap<String, Object>();
 
+		List<AlmacenamientoDTO> listaAlmacenamientos = new ArrayList<AlmacenamientoDTO>();
+
+        if (almacenamiento.getIdUnidadSupervisada() != null) {
+			AlmacenamientoDTO almacenamientoDTO = new AlmacenamientoDTO();
+			almacenamientoDTO.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
+			listaAlmacenamientos = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
+		}
+        
+        // Validar si el tanque ya existe en la lista con un for
+        if(flag.equals("true")) {
+       	 for (AlmacenamientoDTO dto : listaAlmacenamientos) {
+                if (dto.getNumero().equals(almacenamiento.getNumero())) {
+                	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
+
+                    log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
+                    salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+                	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+                    return salida;
+
+                }
+            } 
+        }
+        
         try {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
@@ -433,7 +456,17 @@ public class AlmacenamientoTanquesController {
         		salida=almacenamientoService.actualizarAlmacenamientoTanque(almacenamiento, usuarioDTO);
             }else if(accion.equals(Constantes.ACCION_NUEVO)){
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
-            	
+              	 for (AlmacenamientoDTO dto : listaAlmacenamientos) {
+                     if (dto.getNumero().equals(almacenamiento.getNumero())) {
+                     	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
+
+                         log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
+                         salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+                     	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+                         return salida;
+
+                     }
+                 } 
             	almacenamiento.setEstado(Constantes.CONSTANTE_ACTIVO);
             	almacenamiento.setCapacidad(new BigDecimal(0));
             	salida=almacenamientoService.guardarAlmacenamientoTanque(almacenamiento, usuarioDTO);
@@ -448,7 +481,7 @@ public class AlmacenamientoTanquesController {
     
     @RequestMapping(value = "/guardarAlmacenamientoTemp", method = RequestMethod.POST)
     public @ResponseBody Map<String, Object> guardarAlmacenamientoTemp(
-    		String accion, AlmacenamientoHerTempDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
+    		String accion, String flag, AlmacenamientoHerTempDTO almacenamiento, HttpServletRequest request, HttpSession session, Model model){
         log.info("procesando guardarAlmacenamientoTemp");
         Map<String, Object> salida = new HashMap<String, Object>();
 
@@ -456,23 +489,45 @@ public class AlmacenamientoTanquesController {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+    		List<AlmacenamientoDTO> listaAlmacenamientos = new ArrayList<AlmacenamientoDTO>();
+
+            if (almacenamiento.getIdUnidadSupervisada() != null) {
+            	AlmacenamientoDTO almacenamientoDTO = new AlmacenamientoDTO();
+    			almacenamientoDTO.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
+    			listaAlmacenamientos = almacenamientoService.listarAlmacenamientos(almacenamientoDTO);
+    		}
+            
+            // Validar si el tanque ya existe en la lista con un for
+            if(flag.equals("true")) {
+           	 for (AlmacenamientoDTO dto : listaAlmacenamientos) {
+                    if (dto.getNumero().equals(almacenamiento.getNumero())) {
+                    	
+                        log.error("Error: El tanque con número " + almacenamiento.getNumero() + " ya existe.");
+                    	mensajeError= ConstantesWeb.mensajes.MSG_VALIDACION_NUMERO_TANQUE_EXISTE;
+
+                        salida.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);
+                    	salida.put(ConstantesWeb.VV_MENSAJE, mensajeError);
+                        return salida;
+
+                    }
+                } 
+            }
         	        	
             if(accion.equals(Constantes.ACCION_MODIFICAR)){
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_UPDATE;
             	
         		//salida=almacenamientoService.actualizarAlmacenamientoTanque(almacenamiento, usuarioDTO);
             }else if(accion.equals(Constantes.ACCION_NUEVO)){
-            	
-            	
-            	
-            	
-            	
+
             	AlmacenamientoHerTempDTO listaAlmacenamiento= null;
             
             	listaAlmacenamiento = almacenamientoService.getAlmacenamientoByIdTemp(almacenamiento.getIdItem());    
+            	listaAlmacenamiento.setNumero(almacenamiento.getNumero());
             	listaAlmacenamiento.setIdUnidadSupervisada(almacenamiento.getIdUnidadSupervisada());
             	List<CompartimientoTempDTO> listaCompartimiento = null;
 
+            	
+            	
             	CompartimientoTempDTO compartimientoDTO = new CompartimientoTempDTO();
 				//almacenamiento.setIdItem(almacenamiento.getIdItem());
 				compartimientoDTO.setIdAlmacenamiento(listaAlmacenamiento);
@@ -493,7 +548,7 @@ public class AlmacenamientoTanquesController {
 				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
 				productoDTO.setCompartimiento(compartimiento);
 						productoDTO.setIdTipoEstado(compartimiento.getIdTipoEstado());
-				producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);    
+						producto = almacenamientoService.listarProductosXCompartimientoTemp(productoDTO);
 						Listaproducto.addAll(producto);
 					}
 				}
@@ -934,6 +989,9 @@ public class AlmacenamientoTanquesController {
             	mensajeError=ConstantesWeb.mensajes.MSG_OPERATION_ERROR_CREATE;
             	
             	// Actualizar Almacenamiento, capacidad.
+            	if (capacidadAlmacenamiento == null) {
+            		capacidadAlmacenamiento = BigDecimal.ZERO;
+            	}
             	capacidadAlmacenamiento = capacidadAlmacenamiento.add(compartimiento.getCapacidad());
             	
             	compartimiento.getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento);
@@ -1040,14 +1098,14 @@ public class AlmacenamientoTanquesController {
             	
             	// Actualizar Almacenamiento, capacidad.
             	capacidadAlmacenamiento = capacidadAlmacenamiento.add(compartimiento.getCapacidad());
-            	AlmacenamientoHerTempDTO idAlmacenamiento = new AlmacenamientoHerTempDTO();
-            	idAlmacenamiento.setIdAlmacenamiento(listaAlmacenamiento.getIdAlmacenamiento());
+                AlmacenamientoHerTempDTO idAlmacenamiento = new AlmacenamientoHerTempDTO();
+                idAlmacenamiento.setIdAlmacenamiento(listaAlmacenamiento.getIdAlmacenamiento());
             	
             	for(CompartimientoTempDTO compartimientoOriginal:listaCompartimiento){
             		if(compartimientoOriginal.getNumero().equals(compartimiento.getNumero())) {
             			compartimientoOriginal.getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento);
             			compartimientoOriginal.setEstado(Constantes.CONSTANTE_ACTIVO);
-            			compartimientoOriginal.setIdAlmacenamiento(idAlmacenamiento);
+                        compartimientoOriginal.setIdAlmacenamiento(idAlmacenamiento);
 				List<ProductoXCompartimientoTempDTO> producto = null;
 				ProductoXCompartimientoTempDTO productoDTO = new ProductoXCompartimientoTempDTO();
 				productoDTO.setCompartimiento(compartimiento);

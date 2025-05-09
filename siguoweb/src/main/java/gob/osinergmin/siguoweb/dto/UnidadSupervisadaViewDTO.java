@@ -32,7 +32,7 @@ public class UnidadSupervisadaViewDTO {
     private Long idZona;
     private Long idTipoDireccionActividad;
     private Long idEtapa;
-    
+    private String nroRegistro;
     public Long getIdEtapa() {
         return idEtapa;
     }
@@ -258,4 +258,14 @@ public class UnidadSupervisadaViewDTO {
     public void setIdTipoDireccionActividad(Long idTipoDireccionActividad) {
     	this.idTipoDireccionActividad = idTipoDireccionActividad;
     }
+
+	public String getNroRegistro() {
+		return nroRegistro;
+	}
+
+	public void setNroRegistro(String nroRegistro) {
+		this.nroRegistro = nroRegistro;
+	}
+    
+    
 }

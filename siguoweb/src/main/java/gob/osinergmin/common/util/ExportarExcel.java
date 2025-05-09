@@ -1,6 +1,7 @@
 package gob.osinergmin.common.util;
 
 import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
+import gob.osinergmin.siguoweb.dto.ExportarExcelTanquesClDTO;
 import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
 import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
@@ -152,6 +153,23 @@ public class ExportarExcel {
     private static final String HEADING_OBSERVACIONES = "OBSERVACIONES";
     private static final String HEADING_INSPECCION_REALIZADA_POR = "INSPECCI\u00d3N REALIZADA POR";
     
+    
+    private static final String HEADING_NUMERO_SERIE = "N\u00FAMERO DE SERIE";
+    private static final String HEADING_NOMBRE_UNIDAD = "NOMBRE DE UNIDAD";
+    private static final String HEADING_NUMERO_REGISTRO_HIDROCARBURO = "N\u00DAMERO DE REGISTRO HIDROCARBURO";
+    private static final String HEADING_ANIO_FABRICACION = "A\u00D1O DE FABRICACI\u00D3N";
+    private static final String HEADING_NOMBRE_FABRICANTE = "NOMBRE DEL FABRICANTE";
+    private static final String HEADING_MES_FABRICACION = "MES DE FABRICACI\u00D3N";
+    private static final String HEADING_CAPACIDAD_TANQUE = "CAPACIDAD TANQUE";
+    private static final String HEADING_NUMERO_TANQUE = "N\u00DAMERO DE TANQUE";
+    private static final String HEADING_NUMERO_COPARTIMIENTO = "N\u00DAMERO DE COPARTIMIENTO";
+    private static final String HEADING_F_PROX_PRUEB_HERMETICIDAD = "FECHA PR\u00D3XIMA PRUEBA HERMETICIDAD";
+    private static final String HEADING_DIRECCION_COMPLETA = "DIRECCI\u00D3N COMPLETA";
+    private static final String HEADING_ESTADO_TANQUE = "ESTADO TANQUE";
+
+
+
+    
     private static final String TITLE_ROW_LISTADO_AGENTE = "LISTADO DE AGENTES Y/O INSTALACIONES";
     private static final String TITLE_ROW_FECHA_REPORTE = "Fecha de reporte:";
     private static final String FILE_NAME = "ReporteUO";
@@ -288,7 +306,7 @@ public class ExportarExcel {
             HEADING_INSPECCION_EXTERNA
     };
     
-    private static final String[] tanqueCLPbaHermHEADER = {
+    private static final String[] tanquesClHeader = {
             HEADING_CODIGO_OSINERGMIN,
             HEADING_REGISTRO_HIDRO,
             HEADING_RAZON_SOCIAL,
@@ -345,6 +363,29 @@ public class ExportarExcel {
             HEADING_RAZON_SOCIAL
     };
     
+    private static final String[] TanqueCLHeader = {
+    	    HEADING_NUMERO_SERIE,
+    	    HEADING_CODIGO_OSINERGMIN,
+    	    HEADING_NOMBRE_UNIDAD,
+    	    HEADING_RAZON_SOCIAL,
+    	    HEADING_NUMERO_REGISTRO_HIDROCARBURO,
+    	    HEADING_ANIO_FABRICACION,
+    	    HEADING_NOMBRE_FABRICANTE,
+    	    HEADING_MES_FABRICACION,
+    	    HEADING_TIPO_INSTALACION,
+    	    HEADING_MATERIAL,
+    	    HEADING_CAPACIDAD_TANQUE,
+    	    HEADING_NUMERO_TANQUE,
+    	    HEADING_NUMERO_COPARTIMIENTO,
+    	    HEADING_CAPACIDAD_COMPARTIMIENTO,
+    	    HEADING_F_PROX_PRUEB_HERMETICIDAD,
+    	    HEADING_DIRECCION_COMPLETA,
+    	    HEADING_DEPARTAMENTO,
+    	    HEADING_PROVINCIA,
+    	    HEADING_DISTRITO,
+    	    HEADING_ESTADO_TANQUE
+    	};
+
     private static final String[] InspMantLimpInspectoresHeader = {
     		HEADING_TIPO_ACCION,
             HEADING_NRO_ACCION,
@@ -587,12 +628,15 @@ public class ExportarExcel {
     private List<ExportarIMLInspectoresDTO> exportarIMLInsp;
     private List<ExportarPruebaGlpDTO> exportarPruebaGlp;
     private List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl;
+    private List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl;
+
+    
    
     private XSSFWorkbook wb;
     private Map<String, XSSFCellStyle> styles;
     private int typeExcel;
 
-    public ExportarExcel(List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad,List<ExportarPHEquiposDTO> exportarPHEquipos, 
+    public ExportarExcel(List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl, List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad,List<ExportarPHEquiposDTO> exportarPHEquipos, 
     					 List<ExportarPHInspectoresDTO> exportarPHInspectores,List<ExportarRepruebaGnvDTO> exportarRepruebaGnv,
     					 List<ExportarRepruebaGncDTO> exportarRepruebaGnc,
     					 List<ExportarProgramaIMLDTO> exportarProgramaIML,List<ExportarIMLInspectoresDTO> exportarIMLInsp,
@@ -622,6 +666,10 @@ public class ExportarExcel {
         	Log.info("datos exportarPruebaGlp : " + exportarPruebaGlp.size());
             this.exportarPruebaGlp = exportarPruebaGlp;
         }
+        if (exportarExcelTanquesCl != null) {
+        	Log.info("datos exportarExcelTanquesCl : " + exportarExcelTanquesCl.size());
+            this.exportarExcelTanquesCl = exportarExcelTanquesCl;
+        }
         if (exportarInspeccionTanqueGnl != null) {
         	Log.info("datos exportarInspeccionTanqueGnl : " + exportarInspeccionTanqueGnl.size());
             this.exportarInspeccionTanqueGnl = exportarInspeccionTanqueGnl;
@@ -640,6 +688,8 @@ public class ExportarExcel {
         Boolean resultProgramIML;
         Boolean resultIMLInsp;
         Boolean resulPruebaGlp;
+        Boolean resulTanquesCL;
+
 
         ExportarExcelDTO exportarExcelDTO;
         
@@ -662,6 +712,9 @@ public class ExportarExcel {
 	        	}	
 	        	if (value.equals("PruebaGLP")){
 	        		resulPruebaGlp = generatePruebaGlpSheets();   		
+	        	}
+	        	if ("FichaTecnicaCL".equalsIgnoreCase(value.trim())) {
+	        	    resulTanquesCL = generateTanquesClSheets();   		
 	        	}
 	        	if (value.equals("InspeccionTanqueGnl")){
 	        		generateInspeccionTanqueGnlSheets();   		
@@ -2964,6 +3017,139 @@ public class ExportarExcel {
 		}
     }
 
+    private boolean generateTanquesClSheets() {
+        try {
+            LOG.info("Tanques CL - Generacion de Excel");
+            XSSFSheet tanquesClSheet = wb.createSheet("TANQUES_CL");
+
+            // Crear encabezado
+            XSSFRow headerRow = tanquesClSheet.createRow(0);
+            headerRow.setHeightInPoints(20);
+            for (int i = 0; i < TanqueCLHeader.length; i++) {
+                XSSFCell cell = headerRow.createCell(i);
+                cell.setCellValue(TanqueCLHeader[i]);
+                cell.setCellStyle(styles.get("header"));
+                tanquesClSheet.autoSizeColumn(i);
+                int width = tanquesClSheet.getColumnWidth(i);
+                if (width < 6000) {
+                    tanquesClSheet.setColumnWidth(i, 6000);
+                }
+            }
+
+            // Crear y llenar filas
+            int rowIndex = 1;
+            for (ExportarExcelTanquesClDTO dto : exportarExcelTanquesCl) {
+                XSSFRow row = tanquesClSheet.createRow(rowIndex);
+                int col = 0;
+
+                XSSFCell cell;
+
+                // NUMERO SERIE
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNumeroSerie() != null ? dto.getNumeroSerie() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getCodigoOsinergmin() != null ? dto.getCodigoOsinergmin() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNombreUnidad() != null ? dto.getNombreUnidad() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getRazonSocial() != null ? dto.getRazonSocial() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNumeroRegistroHidrocarburo() != null ? dto.getNumeroRegistroHidrocarburo() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getAnioFabricacion() != null ? dto.getAnioFabricacion() : 0); // Asigna 0 si es null
+
+                // NOMBRE FABRICANTE
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNombreFabricante() != null ? dto.getNombreFabricante() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getMesFabricacion() != null ? dto.getMesFabricacion() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getTipoInstalacion() != null ? dto.getTipoInstalacion() : "");
+
+                // MATERIAL
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getMaterial() != null ? dto.getMaterial() : "");
+
+                // CAPACIDAD TANQUE
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getCapacidadTanque() != null ? dto.getCapacidadTanque() : 0.0); // Si es null, asigna 0.0
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNumeroTanque() != null ? dto.getNumeroTanque() : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getNumeroCopartimiento() != null ? dto.getNumeroCopartimiento() : "");
+
+                // CAPACIDAD COMPARTIMIENTO
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getCapacidadCompartimiento() != null ? dto.getCapacidadCompartimiento() : 0.0);
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getfProxPruebHermeticidad() != null ? formatDate(dto.getfProxPruebHermeticidad()) : "");
+
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getDireccionCompleta() != null ? dto.getDireccionCompleta() : "");
+
+                // DEPARTAMENTO
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getDepartamento() != null ? dto.getDepartamento() : "");
+
+                // PROVINCIA
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getProvincia() != null ? dto.getProvincia() : "");
+
+                // DISTRITO
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getDistrito() != null ? dto.getDistrito() : "");
+
+                // ESTADO TANQUE
+                cell = row.createCell(col++);
+                cell.setCellStyle(styles.get("cell"));
+                cell.setCellValue(dto.getEstadoTanque() != null ? dto.getEstadoTanque() : "");
+
+                rowIndex++;
+            }
+
+            return true;
+
+        } catch (Exception e) {
+            LOG.error("Error generando Excel Tanques CL: " + e.getMessage(), e);
+            return false;
+        }
+    }
+
+
+    private String formatDate(Date date) {
+        return new SimpleDateFormat("dd-MM-yyyy").format(date);
+    }
+
+    
     private void generateTanqueClSheet(List<ExportarExcelDTO> exportarExcelDtoLst) {
         // Agente Sheet
         XSSFSheet tanqueClSheet = wb.createSheet(TANQUE_CL_SHEET);

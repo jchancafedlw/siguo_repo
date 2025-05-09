@@ -104,3 +104,61 @@ $(function(){
 	boton.closeDialog();
 	general.inicio();
 });
+
+function actualizarUO(codOsi,idUniSupervisada){
+	$.ajax({
+        url:baseURL + "pages/datosGenerales/sincronizarUnidadOperativa", 
+        type:'post',
+        async:false,
+        data:{
+        	codOsi:codOsi.trim(),
+        	uniSupervisada:idUniSupervisada.trim()
+        },
+        beforeSend:muestraLoading,
+        success:function(data){  
+
+        	ocultaLoading();
+            if(data.resultado=="SUCCESS"){
+            	if($('#tipoDatosGenerales').val()=='MO'){ mensajeGrowl("success", constant.confirm.edit, ""); } 
+                $('#txtCodOsinergminUO').val(data.codigoOsinergmin);
+                $('#txtRazonSocialUO').val(data.unidadOperativa.nombreUnidad);
+            	$('#txtRegistroHidrocarburosUO').val(data.RHO.numeroRegistroHidrocarburo);
+            	$('#txtIdRegistroHidrocarburo').val(data.RHO.idRegistroHidrocarburo);
+            	$('#txtNombreComercialUO').val(data.unidadOperativa.nombreComercial);  
+            	$('#txtEstadoRHO').val(data.RHO.estadoProcesoDescripcion);
+            	$('#txtIdRegistroHidrocarburo').val(data.RHO.idRegistroHidrocarburo);
+            	$('#txtRUCUO').val(data.unidadOperativa.ruc);
+            	$('#tipoDatosGenerales').val(data.tipo);
+            	$('#menuCircular li').removeClass('disabled');
+            	$('#tabsSecciones li').removeClass('disabled');
+            	
+            	$('#tabsSecciones li a').prop( "disabled", false );
+            	$('#tabsSecciones li a').removeClass("estiloSeccionBloqueada");
+    		    
+            	$('#tipo').val('MO');
+            	$('#IdUnidadSupervisada').val(data.idUnidadSupervisada);
+            	
+            	var titulo='DATOS DE LA UNIDAD OPERATIVA ';
+            	if(data.unidadOperativa!=null && data.unidadOperativa.nombreUnidad!=null){
+            		titulo+=' - ' + data.unidadOperativa.nombreUnidad;
+            		if(data.codigoOsinergmin!=null){
+            			titulo+=' - ' + data.codigoOsinergmin + ' - ACTIVIDAD ';
+            		} else {
+            			titulo+=' - ACTIVIDAD ';
+            		}
+            	} 
+            	if(data.actividad!=null && data.actividad.codigo!=null){
+            		titulo+=' - ' + data.actividad.codigo;
+            		if(data.actividad.nombre!=null){
+            			titulo+=' - ' + data.actividad.nombre;
+            		}
+            	}	            	
+            	
+            	$('#spanTituloGeneral').html(titulo);
+            } else {
+                mensajeGrowl("error", data.mensaje, "");
+            }            	
+        },
+        error:errorAjax
+	});	
+}
