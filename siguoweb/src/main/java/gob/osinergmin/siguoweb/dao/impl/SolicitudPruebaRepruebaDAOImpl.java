@@ -242,7 +242,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 		            	            //query.setParameter("idTipoPrueba",filtro.getIdTipoPrueba());
 		            	            
 		            	            if(filtro.getNroSolicitudUnidadSupervisa()!=null && !filtro.getNroSolicitudUnidadSupervisa().equals("")){
-		            	                query.setParameter("nroSolicitudUnidadSupervisa","%"+filtro.getNroSolicitudUnidadSupervisa().toUpperCase()+"%");
+		            	                query.setParameter("idUnidSupervTanque",Long.valueOf(filtro.getNroSolicitudUnidadSupervisa()));
 		            	            }else{
 		            	                query.setParameter("nroSolicitudUnidadSupervisa","%");
 		            	            }

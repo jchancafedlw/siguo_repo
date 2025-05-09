@@ -54,6 +54,7 @@
 			<form id="formDatosGenerales">
 			
 			 <input type="hidden" id="codigoOsinergmin" class="ipt-medium" name="unidadOperativa" value="${unidadOperativa.codigoOsinergmin}"/>
+			 <input type="hidden" id="unidadSupervisada" class="ipt-medium" name="unidadOperativa" value="${unidadOperativa.idUnidadSupervisada}"/>
 			 <input type="hidden" id="nombreUnidad" class="ipt-medium" name="unidadOperativa" value="${unidadOperativa.nombreUnidad}"/>
  
  		                <div class="gridMargin" style="margin:10px;">

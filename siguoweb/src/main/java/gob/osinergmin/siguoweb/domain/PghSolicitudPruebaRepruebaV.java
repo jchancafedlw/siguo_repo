@@ -62,7 +62,7 @@ import gob.osinergmin.siguoweb.util.Constantes;
 																															" upper(e.estado) like 'E')"),
     //LISTAR SOLICITUDES ATENDIDAS
     @NamedQuery(name = "PghSolicitudPruebaRepruebaV.findBySolicitudFilterATEND", query = "SELECT e FROM PghSolicitudPruebaRepruebaV e WHERE e.tipoPrueba = 'PRUEBA DE HERMETICIDAD' and" +
-																												    		" upper(e.nroSolicitudUnidadSupervisa) like :nroSolicitudUnidadSupervisa and" +
+																												    		" e.idUnidSupervTanque = :idUnidSupervTanque and" +
 																												    		" (:empresaAcreditada IS NULL OR upper(e.empresaAcreditada) = :empresaAcreditada) and" +
 																															" upper(e.empresaUOTanque) like :empresaUOTanque and" +
 																															" (upper(e.estado) like :estado or upper(e.estado) like 'R'or upper(e.estado) like 'P' or upper(e.estado) like 'E' or upper(e.estado) like 'C' or upper(e.estado) like 'I')"),
