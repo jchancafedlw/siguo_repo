@@ -109,7 +109,7 @@ public class AlmacenamientoTanquesGlpUnidadTranController extends GenericControl
 		            if (idModuloComp.equals(idModuloPerm) && idSeccionComp.equals(idSeccionPerm)) {
 		           
 			            if(nomModuCom.equalsIgnoreCase("Unidad de Carga") || nomModuCom.equalsIgnoreCase("Almacenamiento")) {
-			            	if(nomSeccCom.equalsIgnoreCase("Tanques GLP para Unidades de Transporte y Distribución")) {
+			            	if(nomSeccCom.equalsIgnoreCase("Tanques GLP para Unidades de Transporte y DistribuciÃ³n")) {
 				             String tipoPermiso = permiso.getTipoPermiso(); // "R", "W", etc.
 				 			 model.addAttribute("tipoPermiso", tipoPermiso);
 
