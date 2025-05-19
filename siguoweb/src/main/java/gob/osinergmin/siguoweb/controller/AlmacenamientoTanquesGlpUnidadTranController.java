@@ -1,13 +1,18 @@
 package gob.osinergmin.siguoweb.controller;
 
 import gob.osinergmin.mdicommon.domain.dto.UsuarioDTO;
+import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
+import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.DocumentoAdjuntoDTO;
+import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
+import gob.osinergmin.siguoweb.dto.PersonalModuloSeccionDTO;
 import gob.osinergmin.siguoweb.dto.TanqueAccesorioDTO;
 import gob.osinergmin.siguoweb.dto.TanqueEquipamientoDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpConfigDTO;
 import gob.osinergmin.siguoweb.dto.TanqueGlpUnidadTransporteDTO;
 import gob.osinergmin.siguoweb.exception.BusinessException;
 import gob.osinergmin.siguoweb.service.MaestroColumnaServiceNeg;
+import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
 import gob.osinergmin.siguoweb.service.TanqueGlpUnidadTransporteService;
 import gob.osinergmin.siguoweb.service.business.TanqueGlpUnidadTranConfigBusiness;
 import gob.osinergmin.siguoweb.util.Constantes;
@@ -61,8 +66,62 @@ public class AlmacenamientoTanquesGlpUnidadTranController extends GenericControl
     @Value("${ruta.archivos.temporales}")
     private String rutaArchivosTemporales;
     
+	@Inject
+	OrgaActiModuSeccService orgaActiModuSeccService;
+	
+    
 	@RequestMapping(value = "/abrirTanqueGlpUnidadTran", method = RequestMethod.GET)
 	public String abrirTanqueGlpUnidadTran(Long idUnidadSupervisada,Model model, HttpSession sesion) {
+		
+		try {
+			ActividadViewDTO actividad=(ActividadViewDTO) sesion.getAttribute(Constantes.SESION_ACTIVIDAD);
+
+
+			 List<PersonalModuloSeccionDTO> personalModuloList = null;
+			 
+			 Object obj = sesion.getAttribute("personalModuloList");
+			 if (obj instanceof List) {
+				 personalModuloList = (List<PersonalModuloSeccionDTO>) obj;
+			 }
+			 
+			 
+			if(actividad!=null && actividad.getCodigo()!=null){
+				model.addAttribute("codigoActividadSesion", actividad.getCodigo());
+			}			
+			
+			
+			OrgaActiModuSeccFilter orgaActiModuSeccFilter = new OrgaActiModuSeccFilter();
+			orgaActiModuSeccFilter.setIdActividad(actividad.getIdActividad());
+
+			
+		    List<OrgaActiModuSeccDTO> listaComponentes= orgaActiModuSeccService.listarModulosSeccion(orgaActiModuSeccFilter);
+			
+		    for (OrgaActiModuSeccDTO componente : listaComponentes) {
+		        Long idModuloComp = componente.getIdModulo().getIdModulo();
+		        Long idSeccionComp = componente.getIdSeccion().getIdSeccion();
+		        String nomModuCom = componente.getIdModulo().getDescripcion();
+		        String nomSeccCom = componente.getIdSeccion().getDescripcion();
+		        
+		        for (PersonalModuloSeccionDTO permiso : personalModuloList) {
+		            Long idModuloPerm = permiso.getIdModulo();
+		            Long idSeccionPerm = permiso.getIdSeccion();
+
+		            if (idModuloComp.equals(idModuloPerm) && idSeccionComp.equals(idSeccionPerm)) {
+		           
+			            if(nomModuCom.equalsIgnoreCase("Unidad de Carga") || nomModuCom.equalsIgnoreCase("Almacenamiento")) {
+			            	if(nomSeccCom.equalsIgnoreCase("Tanques GLP para Unidades de Transporte y Distribución")) {
+				             String tipoPermiso = permiso.getTipoPermiso(); // "R", "W", etc.
+				 			 model.addAttribute("tipoPermiso", tipoPermiso);
+
+			            	}
+			            }
+		            } 	
+		        }
+		    }
+			}
+			catch (Exception e) {
+				log.error("error en tiempo de ejecucion", e);
+			}
 		return ConstantesWeb.Navegacion.PAGE_ABRIR_TANQUE_GLP_UNIDAD_TRANSPORTE;
 	}
 	

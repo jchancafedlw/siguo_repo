@@ -64,15 +64,23 @@ var mainTanqueGlpPlantaEnv = {
                 $('#contextMenuTanqueGlpPlantaEnv li a[value="CO-ACCESORIO"]').html($('#divLinkTagAccesorioTanqueGlpPlantaEnv').html());
             },
             loadComplete: function(data){
+            	var tipoPermiso = document.getElementById("tipoPermiso").value;
+            	
                 $('#contextMenuTanqueGlpPlantaEnv').parent().css('opacity',1);
                 $('#contextMenuTanqueGlpPlantaEnv').parent().remove();
-                if($('#tipo').val()!='CO'){
-                    $('#divContextMenuTanqueGlpPlantaEnv').html("<ul id='contextMenuTanqueGlpPlantaEnv'>"
-                        +"<li> <a id='linkConsultarTanqueGlpPlantaEnv' value='CO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEditarTanqueGlpPlantaEnv' value='MO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEliminarTanqueGlpPlantaEnv' value='EL-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkAccesorioTanqueGlpPlantaEnv' value='CO-ACCESORIO'></a></li>"
-                        + "</ul>");
+                if ($('#tipo').val() != 'CO') {
+                    var html = "<ul id='contextMenuTanqueGlpPlantaEnv'>"
+                             + "<li><a id='linkConsultarTanqueGlpPlantaEnv' value='CO-ALMACENAMIENTO'></a></li>";
+
+                    if (tipoPermiso == "W") {
+                        html += "<li><a id='linkEditarTanqueGlpPlantaEnv' value='MO-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkEliminarTanqueGlpPlantaEnv' value='EL-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkAccesorioTanqueGlpPlantaEnv' value='CO-ACCESORIO'></a></li>";
+                    }
+
+                    html += "</ul>";
+
+                    $('#divContextMenuTanqueGlpPlantaEnv').html(html);
                 }else{
                     $('#divContextMenuTanqueGlpPlantaEnv').html("<ul id='contextMenuTanqueGlpPlantaEnv'>"
                         +"<li> <a id='linkConsultarTanqueGlpPlantaEnv' value='CO-ALMACENAMIENTO'></a></li>"

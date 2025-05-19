@@ -18,6 +18,7 @@ import java.net.Inet4Address;
 import java.net.UnknownHostException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -295,6 +296,16 @@ public class Constantes {
         Constantes.fecha=prefix;
         return Constantes.fecha;
     }
+    
+    public static String getFechaNew() {
+        Date today = new Date();
+        SimpleDateFormat sdf = new SimpleDateFormat("dd 'de' MMMM 'de' yyyy", new Locale("es", "PE"));
+        String fechaFormateada = sdf.format(today);
+
+        Constantes.fecha = "Lima, " + fechaFormateada;
+        return Constantes.fecha;
+    }
+    
     public static String getUsuario(HttpServletRequest request) {
         String usuario = ((String) request.getSession().getAttribute("j_username"));
         Constantes.usuario=usuario;

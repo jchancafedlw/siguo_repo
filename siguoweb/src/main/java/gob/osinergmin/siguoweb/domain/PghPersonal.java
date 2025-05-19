@@ -43,6 +43,7 @@ import gob.osinergmin.siguoweb.util.Constantes;
     @NamedQuery(name = "PghPersonal.findByIdLocador", query = "SELECT p FROM PghPersonal p where p.estado=1 and p.idLocador.idLocador=:idLocador and p.aplicacion = '"+ Constantes.APPLICACION +"' "),
     @NamedQuery(name = "PghPersonal.findByIdSupervisoraEmpresa", query = "SELECT p FROM PghPersonal p where p.estado=1 and p.idSupervisoraEmpresa.idSupervisoraEmpresa=:idSupervisoraEmpresa and p.aplicacion = '"+ Constantes.APPLICACION +"' "),
     @NamedQuery(name = "PghPersonal.findByIdPersonal", query = "SELECT p FROM PghPersonal p where p.estado=1 and p.idPersonal=:idPersonal and p.aplicacion = '"+ Constantes.APPLICACION +"'"),
+    @NamedQuery(name = "PghPersonal.findPersonalList", query = "SELECT p FROM PghPersonal p WHERE p.estado = 1 AND p.aplicacion = :aplicacion ORDER BY p.apellidoPaterno"),
     @NamedQuery(name = "PghPersonal.findByIdPersonalUnidOrgFlagDefault", 
     query = "SELECT new PghPersonal(p.idPersonal,p.idLocador.idLocador,p.idSupervisoraEmpresa.idSupervisoraEmpresa,p.idPersonalSiged,p.apellidoPaterno,"
             + "p.apellidoMaterno,p.nombre,p.nombreCompleto,p.nombreUsuarioSiged,puo.idPersonalUnidadOrganica,"

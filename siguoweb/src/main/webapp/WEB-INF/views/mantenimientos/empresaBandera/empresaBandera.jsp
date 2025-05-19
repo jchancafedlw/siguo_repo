@@ -26,9 +26,11 @@
 		<div class="contenedorEB">
 			<input type="hidden" id="tipoEmpresaBandera" name="tipoEmpresaBandera" value="${tipo}" />
 			<input type="hidden" id="idUnidadSupervisadaEmpresaBandera" name="idUnidadSupervisadaEmpresaBandera" value="${idUnidadSupervisada}" />			
+			<c:if test="${tipoPermiso=='W'}"> 
 			<div class="fila <c:if test="${tipo=='CO'}">display</c:if>" style="text-align:right;">
 				<seg:botonTag code="IN" value="Asociar" styleClass="btn_a btn_small" id="btnNuevoEmpresaBandera" title="Asociar" onclick=""/>
 			</div> 		
+			</c:if>	
 			<div class="fila" style="margin-top:10px;">
 				<div id='gridContenedorEmpresaBandera' style="width:90%;"></div>
 				<div id="divContextMenuEmpresaBandera"></div>			
@@ -38,6 +40,7 @@
 			            <seg:enlaceTag id="linkConsultarEmpresaBandera" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 			            <span>Consultar</span>
 					</div>
+					<c:if test="${tipoPermiso=='W'}"> 
 			       	<div id="divEnlaceTagEditarEmpresaBandera">
 			       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 			            <seg:enlaceTag id="linkEditarEmpresaBandera" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -48,6 +51,7 @@
 			            <seg:enlaceTag id="linkEliminarEmpresaBandera" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 			            <span>Eliminar</span>
 					</div>
+					</c:if>
 				</div>				
 			</div>
 			<div id="dialogMantenimientoEmpresaBandera" class="dialog" style="display:none;"></div>	

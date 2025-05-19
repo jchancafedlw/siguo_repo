@@ -28,14 +28,18 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import gob.osinergmin.mdicommon.domain.ui.OrgaActiModuSeccFilter;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.DireccionUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
+import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
+import gob.osinergmin.siguoweb.dto.PersonalModuloSeccionDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
 import gob.osinergmin.siguoweb.service.MaestroColumnaService;
+import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
 import gob.osinergmin.siguoweb.util.Constantes;
 import gob.osinergmin.siguoweb.util.ConstantesWeb;
@@ -50,6 +54,9 @@ public class DatosGeneralesController {
 	@Inject
 	private UnidadSupervisadaService unidadSupervisadaService;
 	
+	@Inject
+	OrgaActiModuSeccService orgaActiModuSeccService;
+	
 	@RequestMapping(value = "/abrirDatosGenerales", method = RequestMethod.GET)
 	public String abrirDatosGenerales(Long idUnidadSupervisada, Model model, HttpSession sesion) {				
 		log.info("procesando GET para RequestMapping /abrirDatosGenerales");
@@ -62,9 +69,51 @@ public class DatosGeneralesController {
 			model.addAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA));
 			model.addAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, sesion.getAttribute(Constantes.SESION_UNIDAD_SUPERVISADA));			
 			model.addAttribute(Constantes.SESION_TIPO_ACCION, sesion.getAttribute(Constantes.SESION_TIPO_ACCION));
+			model.addAttribute("personalModuloList", sesion.getAttribute("personalModuloList"));
+
+			 List<PersonalModuloSeccionDTO> personalModuloList = null;
+			 
+			 Object obj = sesion.getAttribute("personalModuloList");
+			 if (obj instanceof List) {
+				 personalModuloList = (List<PersonalModuloSeccionDTO>) obj;
+			 }
+			 
+			 
 			if(actividad!=null && actividad.getCodigo()!=null){
 				model.addAttribute("codigoActividadSesion", actividad.getCodigo());
 			}			
+			
+			
+			OrgaActiModuSeccFilter orgaActiModuSeccFilter = new OrgaActiModuSeccFilter();
+			orgaActiModuSeccFilter.setIdActividad(actividad.getIdActividad());
+
+			
+		    List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(orgaActiModuSeccFilter);
+
+
+		    for (OrgaActiModuSeccDTO componente : listaComponentes) {
+		        Long idModuloComp = componente.getIdModulo().getIdModulo();
+		        Long idSeccionComp = componente.getIdSeccion().getIdSeccion();
+		        String nomModuCom = componente.getIdModulo().getDescripcion();
+		        String nomSeccCom = componente.getIdSeccion().getDescripcion();
+		        
+		        for (PersonalModuloSeccionDTO permiso : personalModuloList) {
+		            Long idModuloPerm = permiso.getIdModulo();
+		            Long idSeccionPerm = permiso.getIdSeccion();
+
+		            if (idModuloComp.equals(idModuloPerm) && idSeccionComp.equals(idSeccionPerm)) {
+		           
+			            if(nomModuCom.equalsIgnoreCase("Datos de la Unidad Operativa")) {
+			            	if(nomSeccCom.equalsIgnoreCase("Datos Generales")) {
+				             String tipoPermiso = permiso.getTipoPermiso(); // "R", "W", etc.
+				 			 model.addAttribute("tipoPermiso", tipoPermiso);
+
+			            	}
+			            }
+		            } 	
+		        }
+		    }
+		    
 			model.addAttribute("codigoActividadEstacionServicio", Constantes.ACTIVIDAD_ESTACION_SERVICIO_GRIFO);
 			model.addAttribute("listaEstablecimiento", listaEstablecimiento);
 		} catch (Exception ex) {

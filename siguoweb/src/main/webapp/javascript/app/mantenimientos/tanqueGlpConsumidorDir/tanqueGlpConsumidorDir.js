@@ -64,15 +64,23 @@ var mainTanqueGlpConsumidorDir = {
                 $('#contextMenuTanqueGlpConsumidorDir li a[value="CO-ACCESORIO"]').html($('#divLinkTagAccesorioTanqueGlpConsumidorDir').html());
             },
             loadComplete: function(data){
+            	var tipoPermiso = document.getElementById("tipoPermiso").value;
+
                 $('#contextMenuTanqueGlpConsumidorDir').parent().css('opacity',1);
                 $('#contextMenuTanqueGlpConsumidorDir').parent().remove();
-                if($('#tipo').val()!='CO'){
-                    $('#divContextMenuTanqueGlpConsumidorDir').html("<ul id='contextMenuTanqueGlpConsumidorDir'>"
-                        +"<li> <a id='linkConsultarTanqueGlpConsumidorDir' value='CO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEditarTanqueGlpConsumidorDir' value='MO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEliminarTanqueGlpConsumidorDir' value='EL-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkAccesorioTanqueGlpConsumidorDir' value='CO-ACCESORIO'></a></li>"
-                        + "</ul>");
+                if ($('#tipo').val() != 'CO') {
+                    var html = "<ul id='contextMenuTanqueGlpConsumidorDir'>"
+                             + "<li><a id='linkConsultarTanqueGlpConsumidorDir' value='CO-ALMACENAMIENTO'></a></li>";
+
+                    if (tipoPermiso == "W") {
+                        html += "<li><a id='linkEditarTanqueGlpConsumidorDir' value='MO-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkEliminarTanqueGlpConsumidorDir' value='EL-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkAccesorioTanqueGlpConsumidorDir' value='CO-ACCESORIO'></a></li>";
+                    }
+
+                    html += "</ul>";
+
+                    $('#divContextMenuTanqueGlpConsumidorDir').html(html);
                 }else{
                     $('#divContextMenuTanqueGlpConsumidorDir').html("<ul id='contextMenuTanqueGlpConsumidorDir'>"
                         +"<li> <a id='linkConsultarTanqueGlpConsumidorDir' value='CO-ALMACENAMIENTO'></a></li>"

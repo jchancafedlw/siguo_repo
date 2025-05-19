@@ -19,7 +19,12 @@ import gob.osinergmin.mdicommon.domain.dto.PersonalUnidadOrganicaDTO;
 import gob.osinergmin.mdicommon.domain.dto.RolDTO;
 import gob.osinergmin.mdicommon.domain.dto.SupervisoraEmpresaDTO;
 import gob.osinergmin.mdicommon.domain.dto.UnidadOrganicaDTO;
+import gob.osinergmin.siguoweb.domain.PghModuloSeccionV;
 import gob.osinergmin.siguoweb.domain.PghPersonal;
+import gob.osinergmin.siguoweb.domain.PghPersonalModuloSeccion;
+import gob.osinergmin.siguoweb.domain.PghRol;
+import gob.osinergmin.siguoweb.dto.ModuloSeccionDTO;
+import gob.osinergmin.siguoweb.dto.PersonalModuloSeccionDTO;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +56,7 @@ public class PersonalBuilder {
         registroDTO.setNombreUsuarioSiged(registro.getNombreUsuarioSiged());
         if(registro.getIdRol()!=null){
             RolDTO rol = new RolDTO();
+            rol.setIdRol(registro.getIdRol().getIdRol());
             rol.setNombreRol(registro.getIdRol().getNombreRol());
             rol.setIdentificadorRol(registro.getIdRol().getIdentificadorRol());
             registroDTO.setRol(rol);
@@ -95,4 +101,80 @@ public class PersonalBuilder {
         }
         return registroDTO;
     }
+
+	public static List<RolDTO> toListRolDto(List<PghRol> lista) {
+		 LOG.info("Builder toListRolDto");
+	        RolDTO registroDTO;
+	        List<RolDTO> retorno = new ArrayList<RolDTO>();
+	        if (lista != null) {
+	            for (PghRol maestro : lista) {
+	                registroDTO = toRolDto(maestro);
+	                retorno.add(registroDTO);
+	            }
+	        }
+	        return retorno;
+	}
+	
+	 public static RolDTO toRolDto(PghRol registro) {
+	        LOG.info("Builder toRolDto");
+	        RolDTO registroDTO = new RolDTO();
+	       
+	        registroDTO.setIdRol(registro.getIdRol());
+	        registroDTO.setNombreRol(registro.getNombreRol());
+	        registroDTO.setIdentificadorRol(registro.getIdentificadorRol());
+
+	        return registroDTO;
+	    }
+
+
+	    public static List<ModuloSeccionDTO> toListRolPermisosDto(List<PghModuloSeccionV> resultList) {
+	        LOG.info("Builder toListRolPermisosDto");
+	        List<ModuloSeccionDTO> retorno = new ArrayList<ModuloSeccionDTO>();
+	        if (resultList != null) {
+	            long row = 1;
+	            for (PghModuloSeccionV entity : resultList) {
+	                ModuloSeccionDTO dto = toRolPermisoDto(entity);
+	                dto.setIdRow(row++); 
+	                retorno.add(dto);
+	            }
+	        }
+	        return retorno;
+	    }
+
+	    public static ModuloSeccionDTO toRolPermisoDto(PghModuloSeccionV entity) {
+	        LOG.info("Builder toRolPermisoDto");
+	        ModuloSeccionDTO dto = new ModuloSeccionDTO();
+	        dto.setIdModulo(entity.getIdModulo());
+	        dto.setIdSeccion(entity.getIdSeccion());
+	        dto.setDescripcionModulo(entity.getDescripcionModulo());
+	        dto.setDescripcionSeccion(entity.getDescripcionSeccion());
+	        return dto;
+	    }
+	    
+	    public static List<PersonalModuloSeccionDTO> toListPersonalModuloDto(List<PghPersonalModuloSeccion> entityList) {
+	        List<PersonalModuloSeccionDTO> dtoList = new ArrayList<PersonalModuloSeccionDTO>();
+	        if (entityList != null) {
+	            for (PghPersonalModuloSeccion entity : entityList) {
+	                dtoList.add(toPersonalModuloSeccionDto(entity));
+	            }
+	        }
+	        return dtoList;
+	    }
+
+	    public static PersonalModuloSeccionDTO toPersonalModuloSeccionDto(PghPersonalModuloSeccion entity) {
+	    	PersonalModuloSeccionDTO dto = new PersonalModuloSeccionDTO();
+	        if (entity != null) {
+	            dto.setIdPersonalModuloSeccion(entity.getIdPersonalModuloSeccion());
+	            dto.setIdPersonal(entity.getIdPersonal());
+	            dto.setIdModulo(entity.getIdModulo());
+	            dto.setIdSeccion(entity.getIdSeccion());
+	            dto.setTipoPermiso(entity.getTipoPermiso());
+	            dto.setIdRol(entity.getIdRol());
+
+	            
+	        }
+	        return dto;
+	    }
+
+
 }

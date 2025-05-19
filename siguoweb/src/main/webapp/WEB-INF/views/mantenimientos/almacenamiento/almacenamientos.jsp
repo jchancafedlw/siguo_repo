@@ -23,10 +23,13 @@
 		</style>	
     </head>
 	<body>
+		<input type="hidden" id="tipoPermiso" name="tipoPermiso" value="${tipoPermiso}" />
    		<div style="width: 635px;margin-left:1%;">
+   		   	<c:if test="${tipoPermiso=='W'}"> 
 			<div class="fila  <c:if test="${tipo=='CO'}">display</c:if>" id="botonesDerecha"  style="margin-bottom:10px;text-align:right;">
         		<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoAlmacenamiento" title="Nuevo" onclick=""/>
         	</div>
+        	</c:if>
 			<table id='gridContenedorAlmacenamiento' style="width:98%;"></table>
 			<table id='gridContenedorAlmacenamientoTemp' style="width:98%;margin-top:10px"></table>
 			
@@ -34,16 +37,18 @@
 			<div id="divContextMenuAlmacenamientoTemp"></div>
 			
 			<div id="divTagEnlacesAlmacenamiento" style="display:none;">
-				<div id="divEnlaceTagEditarAlmacenamiento">
-					<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
-		            <seg:enlaceTag id="linkEditarAlmacenamiento" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
-		            <span>Editar Tanque</span>
-		       	</div>
+			
 				<div id="divEnlaceTagConsultarAlmacenamiento">
 					<span class="pui-menuitem-icon ui-icon ui-icon-search"></span>
 		            <seg:enlaceTag id="linkConsultarAlmacenamiento" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Consultar Tanque</span>
 				</div>
+			<c:if test="${tipoPermiso=='W'}"> 
+				<div id="divEnlaceTagEditarAlmacenamiento">
+					<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
+		            <seg:enlaceTag id="linkEditarAlmacenamiento" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Editar Tanque</span>
+		       	</div>
 		       	<div id="divEnlaceTagEliminarAlmacenamiento">
 		       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
 		            <seg:enlaceTag id="linkEliminarAlmacenamiento" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -54,21 +59,24 @@
 		            <seg:enlaceTag id="linkAgregarCompartimiento" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Agregar Compartimiento</span>
 				</div>
+			</c:if>
 			</div>
 		
 		<!-- Division Temporales -->
 		
 		<div id="divTagEnlacesAlmacenamientoTemp" style="display:none;">
+							
+		       	<div id="divEnlaceTagConsultarAlmacenamientoTemp">
+					<span class="pui-menuitem-icon ui-icon ui-icon-search"></span>
+		            <seg:enlaceTag id="linkConsultarAlmacenamientoTemp" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
+		            <span>Consultar Tanque</span>
+				</div>
+		       	<c:if test="${tipoPermiso=='W'}"> 
 				<div id="divEnlaceTagEditarAlmacenamientoTemp">
 					<span class="pui-menuitem-icon ui-icon ui-icon-plus"></span>
 		            <seg:enlaceTag id="linkEditarAlmacenamientoTemp" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Migrar a SIGUO</span>
 		       	</div>
-				<div id="divEnlaceTagConsultarAlmacenamientoTemp">
-					<span class="pui-menuitem-icon ui-icon ui-icon-search"></span>
-		            <seg:enlaceTag id="linkConsultarAlmacenamientoTemp" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
-		            <span>Consultar Tanque</span>
-				</div>
 		       	<div id="divEnlaceTagEliminarAlmacenamientoTemp">
 		       		<span class="pui-menuitem-icon ui-icon ui-icon-trash"></span>
 		            <seg:enlaceTag id="linkEliminarAlmacenamientoTemp" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -79,6 +87,7 @@
 		            <seg:enlaceTag id="linkAgregarCompartimientoTemp" code="IN" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Agregar Compartimiento</span>
 				</div>
+				</c:if>
 			</div>
 		</div>
 		<br/>

@@ -10,10 +10,14 @@
 		</style>	
     </head>
 	<body>  	
+	
+		<input type="hidden" id="tipoPermiso" name="tipoPermiso" value="${tipoPermiso}" />
    		<div style="width: 610px;margin-left:1%;">
+   			<c:if test="${tipoPermiso=='W'}"> 
 			<div class="fila  <c:if test="${tipo=='CO'}">display</c:if>" id="botonesDerecha"  style="margin-bottom:10px;text-align:right;width: 690px">
         		<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoTanqueGlpPlantaEnv" title="Nuevo" onclick=""/>
         	</div>
+        	</c:if>
 			<table id='gridContenedorTanqueGlpPlantaEnv' style="width:98%;"></table>
 			<div id="divContextMenuTanqueGlpPlantaEnv"></div>
 			
@@ -23,6 +27,7 @@
 		            <seg:enlaceTag id="linkConsultarTanqueGlpPlantaEnv" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Consultar Tanque</span>
 				</div>
+				<c:if test="${tipoPermiso=='W'}"> 
 				<div id="divLinkTagEditarTanqueGlpPlantaEnv">
 					<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 		            <seg:enlaceTag id="linkEditarTanqueGlpPlantaEnv" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -38,6 +43,7 @@
 		            <seg:enlaceTag id="linkAccesorioTanqueGlpPlantaEnv" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Accesorios</span>
 				</div>
+				</c:if>
 			</div>
 		</div>
 		<br/>

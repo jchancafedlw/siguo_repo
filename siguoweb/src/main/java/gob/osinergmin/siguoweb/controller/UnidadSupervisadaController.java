@@ -27,6 +27,7 @@ import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.dto.MaestroColumnaViewDTO;
 import gob.osinergmin.siguoweb.dto.ModuloXActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.OrgaActiModuSeccDTO;
+import gob.osinergmin.siguoweb.dto.PersonalModuloSeccionDTO;
 import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.ProductoViewDTO;
@@ -291,6 +292,10 @@ public class UnidadSupervisadaController {
         
         List<PersonalDTO> listPersona=personalService.findPersonal(new PersonalFilter(username,null));
         
+        List<PersonalModuloSeccionDTO> personalModuloList = personalService.findPersonalModulo(listPersona.get(0).getIdPersonal(),listPersona.get(0).getRol().getIdRol());
+        //model.addAttribute("personalModuloList", personalModuloList);
+        request.getSession().setAttribute("personalModuloList", personalModuloList);
+
         if(listPersona.size()>0){
             personal=listPersona.get(0);
             log.info("listPersona: "+listPersona.size());
@@ -1323,7 +1328,78 @@ public class UnidadSupervisadaController {
 			}						
 			filtro.setFlagComponente(true);
 
-			List<OrgaActiModuSeccDTO> listaComponentes=orgaActiModuSeccService.listarModulosSeccion(filtro);
+			List<OrgaActiModuSeccDTO> listaComponentes = orgaActiModuSeccService.listarModulosSeccion(filtro);
+
+			// Usamos iterador para poder eliminar
+			Iterator<OrgaActiModuSeccDTO> iterModulos = listaComponentes.iterator();
+
+			while (iterModulos.hasNext()) {
+			    OrgaActiModuSeccDTO modulo = iterModulos.next();
+			    List<SeccionDTO> listaSeccion = new ArrayList<SeccionDTO>();
+			    List<OrgaActiModuSeccDTO> listado;
+
+			    // Reusamos el filtro
+			    filtro.setFlagComponente(false);
+			    filtro.setIdModulo(modulo.getIdModulo().getIdModulo());
+
+			    listado = orgaActiModuSeccService.listarModulosSeccion(filtro);
+
+			    if (listado == null || listado.isEmpty()) {
+			        iterModulos.remove(); // No hay secciones, eliminamos módulo
+			        continue;
+			    }
+
+			    // Verificar si es módulo con nombre especial
+			    String nombreModulo = listado.get(0).getIdModulo().getDescripcion();
+			    if ("Almacenamiento".equalsIgnoreCase(nombreModulo) ||
+			        "Datos de la Unidad Operativa".equalsIgnoreCase(nombreModulo)) {
+
+			        List<PersonalModuloSeccionDTO> personalModuloList = null;
+			        Object obj = sesion.getAttribute("personalModuloList");
+			        if (obj instanceof List) {
+			            personalModuloList = (List<PersonalModuloSeccionDTO>) obj;
+			        }
+
+			        // Filtramos listado por permisos
+			        Iterator<OrgaActiModuSeccDTO> iterSecciones = listado.iterator();
+			        while (iterSecciones.hasNext()) {
+			            OrgaActiModuSeccDTO componente = iterSecciones.next();
+			            Long idModuloComp = componente.getIdModulo().getIdModulo();
+			            Long idSeccionComp = componente.getIdSeccion().getIdSeccion();
+
+			            boolean tienePermiso = false;
+
+			            if (personalModuloList != null) {
+			                for (PersonalModuloSeccionDTO permiso : personalModuloList) {
+			                    if (idModuloComp.equals(permiso.getIdModulo()) &&
+			                        idSeccionComp.equals(permiso.getIdSeccion())) {
+
+			                        String tipoPermiso = permiso.getTipoPermiso();
+			                        if (tipoPermiso != null && !tipoPermiso.trim().isEmpty()) {
+			                            tienePermiso = true;
+			                            break;
+			                        }
+			                    }
+			                }
+			            }
+
+			            if (!tienePermiso) {
+			                iterSecciones.remove(); // Eliminar secciones sin permiso
+			            }
+			        }
+			    }
+
+			    // Al final del filtro, si no quedaron secciones, eliminamos el módulo
+			    if (listado.isEmpty()) {
+			        iterModulos.remove();
+			    } else {
+			        // opcional: llenar listaSeccion si la necesitas más adelante
+			        for (OrgaActiModuSeccDTO registro : listado) {
+			            listaSeccion.add(registro.getIdSeccion());
+			        }
+			        // podrías guardar listaSeccion en un Map por módulo si lo necesitas luego
+			    }
+			}
 					
 			model.addAttribute("listaComponenteSeccion", listaComponentes);		
 			model.addAttribute("actividad", actividad);
@@ -1403,27 +1479,81 @@ public class UnidadSupervisadaController {
 		return ConstantesWeb.SUCCESS;
 	}
 	
-	@RequestMapping ( value = "/seccion" , method = RequestMethod.POST )
-	public @ResponseBody Map<String, Object> seccion(Long idModulo, Model model, HttpSession session, HttpServletRequest request) throws UnidadSupervisadaException, OrgaActiModuSeccException{
+	@RequestMapping(value = "/seccion", method = RequestMethod.POST)
+	public @ResponseBody Map<String, Object> seccion(
+	        @RequestParam("idModulo") Long idModulo,
+	        Model model, HttpSession session, HttpServletRequest request)
+	        throws UnidadSupervisadaException, OrgaActiModuSeccException {
+
 		log.info("procesando POST para RequestMapping /seccion");
-		Map<String,Object> retorno=new HashMap<String,Object>();
-		List<SeccionDTO> listaSeccion=new ArrayList<SeccionDTO>();
-		OrgaActiModuSeccFilter filtro=new OrgaActiModuSeccFilter();	
-		List<OrgaActiModuSeccDTO> listado=null;
 	
-		filtro.setIdActividad((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD));
+	    Map<String, Object> retorno = new HashMap<String, Object>();
+	    List<SeccionDTO> listaSeccion = new ArrayList<SeccionDTO>();
+	    OrgaActiModuSeccFilter filtro = new OrgaActiModuSeccFilter();
+	    List<OrgaActiModuSeccDTO> listado;
 		//filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
+	    filtro.setIdActividad((Long) request.getSession().getAttribute(
+	            gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD));
 		filtro.setFlagComponente(false);
 		filtro.setIdModulo(idModulo);		
-		listado=orgaActiModuSeccService.listarModulosSeccion(filtro);
+	    listado = orgaActiModuSeccService.listarModulosSeccion(filtro);
+
+	    // Si la lista está vacía, salimos temprano
+	    if (listado == null || listado.isEmpty()) {
+	        retorno.put("claseModulosUnidad", "seccion");
+	        retorno.put("listaSeccion", listaSeccion);
+	        return retorno;
+	    }
+
+	    // Obtenemos el nombre del módulo (de la primera entrada, ya que todas deben ser del mismo módulo)
+	    String nombreModulo = listado.get(0).getIdModulo().getDescripcion();
+
+	    // Solo aplicar filtro si el nombre del módulo coincide
+	    if ("Almacenamiento".equalsIgnoreCase(nombreModulo) ||
+	        "Datos de la Unidad Operativa".equalsIgnoreCase(nombreModulo)) {
+
+	        List<PersonalModuloSeccionDTO> personalModuloList = null;
+	        Object obj = session.getAttribute("personalModuloList");
+	        if (obj instanceof List) {
+	            personalModuloList = (List<PersonalModuloSeccionDTO>) obj;
+	        }
+
+	        Iterator<OrgaActiModuSeccDTO> iter = listado.iterator();
+	        while (iter.hasNext()) {
+	            OrgaActiModuSeccDTO componente = iter.next();
+	            Long idModuloComp = componente.getIdModulo().getIdModulo();
+	            Long idSeccionComp = componente.getIdSeccion().getIdSeccion();
+
+	            boolean tienePermiso = false;
+
+	            for (PersonalModuloSeccionDTO permiso : personalModuloList) {
+	                Long idModuloPerm = permiso.getIdModulo();
+	                Long idSeccionPerm = permiso.getIdSeccion();
+
+	                if (idModuloComp.equals(idModuloPerm) && idSeccionComp.equals(idSeccionPerm)) {
+	                    String tipoPermiso = permiso.getTipoPermiso();
+	                    if (tipoPermiso != null && !tipoPermiso.trim().isEmpty()) {
+	                        model.addAttribute("tipoPermiso", tipoPermiso);
+	                        tienePermiso = true;
+	                        break;
+	                    }
+	                }
+	            }
 		
-		for(OrgaActiModuSeccDTO registro : listado){
+	            if (!tienePermiso) {
+	                iter.remove();
+	            }
+	        }
+	    }
+		
+	    // Cargar solo los registros que quedan después del filtro (o todos si no se filtró)
+	    for (OrgaActiModuSeccDTO registro : listado) {
 			listaSeccion.add(registro.getIdSeccion());
 		}		
 		
 		retorno.put("claseModulosUnidad", "seccion");			
 		retorno.put("listaSeccion", listaSeccion);
-		if(listaSeccion!=null && listaSeccion.size()!=0){
+	    if (!listaSeccion.isEmpty()) {
 			retorno.put("idPrimerSeccion", listaSeccion.get(0).getIdSeccion());
 		}
 		return retorno;

@@ -29,6 +29,7 @@
     	<input type="hidden" id="accion" value="${accion}">
     	<div style="width: 1240px;margin-left:1%;">			
 			<div style="width:772px;">
+			<c:if test="${tipoPermiso=='W'}"> 
 				<div id="botonesDerechaBomba" style="margin-bottom:10px;text-align:right;">
 					<table>
 		    			<tr class="horizontalTableSpacer"></tr>
@@ -37,6 +38,7 @@
 		        	<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoDatosContacto" title="Nuevo" onclick=""/>
 			</div>
 	        	</div>
+	        </c:if>
         	</div>        	
         	<table id='gridContenedorDatosContactos' style="width:98%;"></table>
     		<div id="divContextMenuDatosContactos"></div>    		
@@ -46,6 +48,7 @@
 		            <seg:enlaceTag id="linkVerDatosContacto" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Consultar</span>
 				</div>
+				<c:if test="${tipoPermiso=='W'}"> 
 		       	<div id="divEnlaceTagEditarDatosContacto">
 		       	   <span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 		            <seg:enlaceTag id="linkEditarDatosContacto" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -56,6 +59,7 @@
 		            <seg:enlaceTag id="linkEliminarDatosContacto" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Eliminar</span>
 				</div>
+				</c:if>
 			</div>
 		</div>
 	 	<div id="dialogMantenimientoDatosContacto" class="dialog" style="display:none;">  

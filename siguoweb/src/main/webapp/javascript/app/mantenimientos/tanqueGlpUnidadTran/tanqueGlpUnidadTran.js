@@ -64,15 +64,23 @@ var mainTanqueGlpUnidadTran = {
                 $('#contextMenuTanqueGlpUnidadTran li a[value="CO-ACCESORIO"]').html($('#divLinkTagAccesorioTanqueGlpUnidadTran').html());
             },
             loadComplete: function(data){
+            	var tipoPermiso = document.getElementById("tipoPermiso").value;
+
                 $('#contextMenuTanqueGlpUnidadTran').parent().css('opacity',1);
                 $('#contextMenuTanqueGlpUnidadTran').parent().remove();
-                if($('#tipo').val()!='CO'){
-                    $('#divContextMenuTanqueGlpUnidadTran').html("<ul id='contextMenuTanqueGlpUnidadTran'>"
-                        +"<li> <a id='linkConsultarTanqueGlpUnidadTran' value='CO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEditarTanqueGlpUnidadTran' value='MO-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkEliminarTanqueGlpUnidadTran' value='EL-ALMACENAMIENTO'></a></li>"
-                        +"<li> <a id='linkAccesorioTanqueGlpUnidadTran' value='CO-ACCESORIO'></a></li>"
-                        + "</ul>");
+                if ($('#tipo').val() != 'CO') {
+                    var html = "<ul id='contextMenuTanqueGlpUnidadTran'>"
+                             + "<li><a id='linkConsultarTanqueGlpUnidadTran' value='CO-ALMACENAMIENTO'></a></li>";
+
+                    if (tipoPermiso === 'W') {
+                        html += "<li><a id='linkEditarTanqueGlpUnidadTran' value='MO-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkEliminarTanqueGlpUnidadTran' value='EL-ALMACENAMIENTO'></a></li>"
+                             +  "<li><a id='linkAccesorioTanqueGlpUnidadTran' value='CO-ACCESORIO'></a></li>";
+                    }
+
+                    html += "</ul>";
+
+                    $('#divContextMenuTanqueGlpUnidadTran').html(html);
                 }else{
                     $('#divContextMenuTanqueGlpUnidadTran').html("<ul id='contextMenuTanqueGlpUnidadTran'>"
                         +"<li> <a id='linkConsultarTanqueGlpUnidadTran' value='CO-ALMACENAMIENTO'></a></li>"

@@ -338,6 +338,7 @@
 		            <seg:enlaceTag id="linkVerUnidadSupervisada" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Consultar</span>
 				</div>
+		       	<c:if test="${sessionScope.identificadorRol == 'ADMINISTRADOR SIGUO'}">
 		       	<div id="divEnlaceTagEditarUnidadSupervisada">
 		       		<span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 		            <seg:enlaceTag id="linkEditarUnidadSupervisada" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -348,6 +349,7 @@
 		            <seg:enlaceTag id="linkEliminarUnidadSupervisada" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Eliminar</span>
 		       	</div>
+				</c:if>
 			</div>		
 			<!--	
 			<table id="gridUnidadesSupervisadas" style="margin:0 auto;"></table>

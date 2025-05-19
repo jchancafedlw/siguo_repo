@@ -33,9 +33,11 @@
 					<table>
 		    			<tr class="horizontalTableSpacer"></tr>
 		    		</table>
+		    		<c:if test="${tipoPermiso=='W'}"> 
 		    		<div class="fila <c:if test="${tipo=='CO'}">display</c:if>" style="text-align: right;">
 		    			<seg:botonTag code="IN" value="Nuevo" styleClass="btn_a btn_small" id="btnNuevoRepresentantesLegales" title="Nuevo" onclick=""/>
 	        		</div>       
+	        		</c:if>      
 	        	</div>
 	        </div>
         	<table id='gridContenedorRepresentantesLegales' style="width:98%;"></table>
@@ -46,6 +48,7 @@
 		            <seg:enlaceTag id="linkVerRepresentantesLegales" code="CO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Consultar</span>
 				</div>
+				<c:if test="${tipoPermiso=='W'}"> 
 		       	<div id="divEnlaceTagEditarRepresentantesLegales">
 		       	    <span class="pui-menuitem-icon ui-icon ui-icon-pencil"></span>
 		            <seg:enlaceTag id="linkEditarRepresentantesLegales" code="MO" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
@@ -56,6 +59,7 @@
 		            <seg:enlaceTag id="linkEliminarRepresentantesLegales" code="EL" enlace="" value="" onclick="" styleClass="a-ipt"></seg:enlaceTag>
 		            <span>Eliminar</span>
 				</div>
+				</c:if>
 			</div>
 		</div>
 	 	<div id="dialogMantenimientoRepresentantesLegales" class="dialog" style="display:none;">

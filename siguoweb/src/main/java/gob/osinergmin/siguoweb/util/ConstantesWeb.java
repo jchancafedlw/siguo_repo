@@ -65,6 +65,9 @@ public class ConstantesWeb {
         public static final String PAGE_MANTENIMIENTO_MODULO_DETALLE = "mantenimientos/modulos/detalle";
         public static final String PAGE_PERMISO_RIC_MASIVO_BUSQUEDA ="permisoRicMasivo/mantenimiento/busqueda";
         
+        public static final String PAGE_MANTENIMIENTO_PERMISOS_ROLES ="permisosRoles/mantenimiento/busqueda";
+
+        
         /* OSINE_SFS-598 - RSIS 04 - Inicio */
         public static final String PAGE_CONTENIDO = "unidadSupervisada/mantenimiento/modulo";
         public static final String PAGE_MANTENIMIENTO_DATOS_GENERALES = "mantenimientos/datosGenerales/datosGenerales";

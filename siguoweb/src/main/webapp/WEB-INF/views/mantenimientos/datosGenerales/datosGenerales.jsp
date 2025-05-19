@@ -41,13 +41,15 @@
 			                 </div>
 			             </div>
 			             <div class="filaForm">
+			             	<c:if test="${tipoPermiso=='W'}"> 
 			             <div class="divIzqDG">
-			                 <div class="lbl-medium"><label>Registro de Hidrocarburos:</label></div>
+							</c:if>
+			                 <div class="lbl-medium"><label>Registro de Hidrocarburos :</label></div>
 			                 <div class="ipt-medium">
 			                     <input id="txtRegistroHidrocarburosUO" name="registroHidrocarburosUO" type="text" value="${RHO.numeroRegistroHidrocarburo}" disabled="disabled"/>
 			                 </div>
 			             </div>
-			             <c:if test="${tipo=='MO'}">
+			             <c:if test="${tipoPermiso=='W'}">
 			             <div class="divDerDG">
 			             	 <div class="lbl-small"><label></label></div>
 			                 <div class="ipt-small">
@@ -55,8 +57,9 @@
 
 			                 </div>
 			             </div>
+				             
+				             </div>
 			             </c:if>
-			             </div>
 			             <div class="filaForm">
 			             	<div class="lbl-medium"><label>R.U.C.(*):</label></div>
 			                 <div class="ipt-medium">
@@ -139,6 +142,7 @@
 			</form>			
 		</div>
 		<div class="txt-obligatorio" style="margin-left:5%;margin-top: 10px;">(*) Campos obligatorios</div>
+		<c:if test="${tipoPermiso=='W'}"> 
         <div class="divBottomGuardarDG <c:if test="${tipo=='CO'}">display</c:if>">
         	<c:if test="${tipo=='IN'}">
 				<seg:botonTag code="IN" value="Guardar" styleClass="btn_a btn_small" id="btnGuardarDatosGenerales" title="Guardar" onclick=""/>
@@ -147,5 +151,6 @@
 				<seg:botonTag code="MO" value="Guardar" styleClass="btn_a btn_small" id="btnGuardarDatosGenerales" title="Guardar" onclick=""/>
 			</c:if>			
 		</div> 		
+		</c:if>		
      </body>
 </html>
