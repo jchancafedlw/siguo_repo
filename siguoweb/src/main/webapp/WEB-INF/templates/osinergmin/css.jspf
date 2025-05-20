@@ -30,7 +30,7 @@
 <!--[if IE 7]>
 <link rel="stylesheet" type="text/css" href="//netdna.bootstrapcdn.com/font-awesome/3.2.1/css/font-awesome-ie7.min.css" />
 <![endif]-->
-<link rel="stylesheet" type="text/css" href="http://cdnjs.cloudflare.com/ajax/libs/qtip2/2.2.0/jquery.qtip.min.css" />
+<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/qtip2/2.2.0/jquery.qtip.min.css" />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/custom/dialogBusqueda.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/custom/dialogNuevo.css"  />
 <link rel="stylesheet" type="text/css" href="/siguoweb/stylesheets/osinergmin/v1/custom/dialogEditar.css"  />

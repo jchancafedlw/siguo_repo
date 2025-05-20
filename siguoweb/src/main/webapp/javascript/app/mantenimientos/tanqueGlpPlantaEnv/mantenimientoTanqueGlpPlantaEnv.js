@@ -319,6 +319,10 @@ var mantTanqueGlpPlantaEnv = {
     },
     
     descargarAdjuntoFormatter: function(cellvalue, options, rowObject){
+    	
+    	if( rowObject.documentoAdjunto == null){
+    		return '';
+    	}
     	if( rowObject.documentoAdjunto.idDocumentoAdjunto == null || rowObject.documentoAdjunto.idDocumentoAdjunto == '' ){
     		return '';
     	}
