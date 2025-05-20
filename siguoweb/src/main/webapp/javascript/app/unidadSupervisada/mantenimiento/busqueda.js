@@ -1525,7 +1525,7 @@ var busquedaUnidadSupervisada = ( function(){
             },
             onRightClickRow: function(rowid, iRow, iCol, e) {
             	fila = grid.getRowData(rowid);
-            	$("#linkGenerarDocumento").attr("href", baseURL + 'pages/unidadSupervisada/descargarDocumento?idUnidadSupervisada=' + fila.idUnidadSupervisada + '&tipo=MO');
+            	//$("#linkGenerarDocumento").attr("href", baseURL + 'pages/unidadSupervisada/descargarDocumento?idUnidadSupervisada=' + fila.idUnidadSupervisada + '&tipo=MO');
 				$("#linkVerUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.verUnidadSupervisada("+fila.idUnidadSupervisada+")");
 	        	$("#linkEditarUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.editarUnidadSupervisada("+fila.idUnidadSupervisada+")");
 	        	$("#linkEliminarUnidadSupervisada").attr('onClick', "busquedaUnidadSupervisada.eliminarUnidadSupervisada("+fila.idUnidadSupervisada+")");
@@ -1558,7 +1558,7 @@ var busquedaUnidadSupervisada = ( function(){
                 $('#divContextMenuUnidadSupervisada').html("<ul id='contextMenuUnidadSupervisada'>"
                 		+"<li><a id='linkVerUnidadSupervisada' value='CO-UNIDADOPERATIVA' data-icon='ui-icon-search' title='Consultar Unidad Operativa'>Consultar</a></li>"
             			+"<li><a id='linkEditarUnidadSupervisada' value='MO-UNIDADOPERATIVA' data-icon='ui-icon-pencil' title='Editar Unidad Operativa'>Editar</a></li>"
-            			+ "<li><a id='linkGenerarDocumento'  target='_blank' data-icon='ui-icon-search' title='Descargar'>Ficha T&eacutecnica</a></li>"
+            			//+ "<li><a id='linkGenerarDocumento'  target='_blank' data-icon='ui-icon-search' title='Descargar'>Ficha T&eacutecnica</a></li>"
             			+ "<li><a id='linkEliminarUnidadSupervisada' value='EL-UNIDADOPERATIVA' target='_blank' data-icon='ui-icon-trash' title='Eliminar'>Eliminar</a></li>"
                     + "</ul>");
                 $('#contextMenuUnidadSupervisada').puicontextmenu({
