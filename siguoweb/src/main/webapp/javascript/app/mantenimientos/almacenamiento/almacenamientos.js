@@ -1248,8 +1248,10 @@ var mantenimientoCompartimiento ={
         var protPintura = row.proteccionPintura;
         var protRevestimiento = row.proteccionRevestimiento;
         
-        if (mesActual < mesInstalacionFecha) {
-            edadTanque--;
+        if (mesActual > mesInstalacionFecha ||
+		  (mesActual === mesInstalacionFecha && actual.getDate() > fechaInstalacion.getDate())
+		) {
+		  edadTanque += 1;
         }
      // Calcular la edad en años
         var proximaPrueba = null;
