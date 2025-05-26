@@ -127,6 +127,10 @@ public class PghSolicitudPruebaRepruebaInspeccionPE{
 	@Column(name = "FECHA_INICIO")
     private Date fechaInicio;
 	
+	@Column(name = "FECHA_INSP_EXTERNA")
+    private Date fechaExterna;
+	
+	
 	@Column(name = "FECHA_FIN")
     private Date fechaFin;
 	
@@ -273,6 +277,15 @@ public class PghSolicitudPruebaRepruebaInspeccionPE{
 
 	public void setNumeroSerie(String numeroSerie) {
 		this.numeroSerie = numeroSerie;
+	}
+
+	
+	public Date getFechaExterna() {
+		return fechaExterna;
+	}
+
+	public void setFechaExterna(Date fechaExterna) {
+		this.fechaExterna = fechaExterna;
 	}
 
 	public String getEstado() {

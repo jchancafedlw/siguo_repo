@@ -24,6 +24,8 @@ var insp = "";
 var accionD = "";
 var fechaInspeccion = new Date(null);
 var fechaSigInspeccion = new Date(null);
+var fechaExterna = new Date(null);
+
 var vidaRemanente = 0.00;
 var velocidadCorrosion = 0.00;
 var fechaInterna = new Date(null);
@@ -50,10 +52,22 @@ $(function() {
 	$("#txtFechaInsPrev").datepicker();
 	$("#txtFechaIns579").datepicker();
 	$("#txtFechaIns579Sig").datepicker();
+	
+	$("#txtFechaInsExternaI").attr('disabled', 'disabled');
+	$("#txtFechaSigInps1I").attr('disabled', 'disabled');
+	$("#txtFechaInsInternaI").attr('disabled', 'disabled');
+	$("#txtFechaSigInps2I").attr('disabled', 'disabled');
+	$("#velocidadI").attr('disabled', 'disabled');
+	$("#vidaRemanente1I").attr('disabled', 'disabled');
+
+	
 	$("#txtFechaInsExterna").attr('disabled', 'disabled');
 	$("#txtFechaSigInps1").attr('disabled', 'disabled');
 	$("#txtFechaInsInterna").attr('disabled', 'disabled');
 	$("#txtFechaSigInps2").attr('disabled', 'disabled');
+	$("#txtFechaSigInps2").attr('disabled', 'disabled');
+
+	
 	$("#btnVersionarPGLP").hide();
 	$("#txtInsRea").attr('disabled', 'disabled');//afc
 	deshabilitarDiv("dInspTotal");
@@ -140,6 +154,32 @@ $(".check2").on('change', function() {
 		$("#txtFechaSigInps2").val("");
 		$("#txtFechaInsInterna").attr('disabled', 'disabled');
 		$("#txtFechaSigInps2").attr('disabled', 'disabled');
+	}
+});
+
+$(".check1I").on('change', function() {
+
+	if ($(this).is(':checked')) {
+		$("#txtFechaInsExternaI").attr('disabled', false);
+		$("#txtFechaSigInps1I").attr('disabled', false);
+	} else {
+		$("#txtFechaInsExternaI").val("");
+		$("#txtFechaSigInps1I").val("");
+		$("#txtFechaInsExternaI").attr('disabled', 'disabled');
+		$("#txtFechaSigInps1I").attr('disabled', 'disabled');
+	}
+});
+
+$(".check2I").on('change', function() {
+
+	if ($(this).is(':checked')) {
+		$("#txtFechaInsInternaI").attr('disabled', false);
+		$("#txtFechaSigInps2I").attr('disabled', false);
+	} else {
+		$("#txtFechaInsInternaI").val("");
+		$("#txtFechaSigInps2I").val("");
+		$("#txtFechaInsInternaI").attr('disabled', 'disabled');
+		$("#txtFechaSigInps2I").attr('disabled', 'disabled');
 	}
 });
 
@@ -718,6 +758,12 @@ function bloquearCampos() {
 	$("#txtFechaIns579Sig").attr('disabled', 'disabled');
 	$("#vidaRemanente2").attr('disabled', 'disabled');
 	$("#txtInsRea").attr('disabled', 'disabled');//afc
+	$("#txtFechaInsExternaI").attr('disabled', 'disabled');
+	$("#txtFechaSigInps1I").attr('disabled', 'disabled');
+	$("#velocidadI").attr('disabled', 'disabled');
+	$("#txtFechaInsInternaI").attr('disabled', 'disabled');
+	$("#txtFechaSigInps2I").attr('disabled', 'disabled');
+	$("#vidaRemanente1I").attr('disabled', 'disabled');
 }
 
 function convertirFecha(f) {
@@ -756,7 +802,6 @@ function convertirFecha(f) {
 function llenarDatosFrmResultado() {
 	//prueba reprueba  
 	var pruebaReprueba = tanqueDTO[0];
-	console.log(pruebaReprueba);
 	var resultado = pruebaReprueba.resultadoPrueba; 
 	var vidaRemanente2 = pruebaReprueba.vidaRemanente;
 	var vidaRemanente1 = pruebaReprueba.vidaRemanente;
@@ -768,7 +813,6 @@ function llenarDatosFrmResultado() {
 	
 	//solicitud prueba
 	var solicitudTanque = solicitudDTO[0];
-	console.log(solicitudTanque);
 	var insp = solicitudTanque.flagInspeccion; 
 	var txtFechaInsPrev = convertirFecha(solicitudTanque.fechaInicio);
 	var txtFechaIns579 = convertirFecha(solicitudTanque.fechaInicio);
@@ -777,6 +821,7 @@ function llenarDatosFrmResultado() {
 	var txtFechaInsExterna = convertirFecha(solicitudTanque.fechaInicio);
 	var txtFechaSigInps1 = convertirFecha(solicitudTanque.fechaFin);
 	var txtInsRea = (solicitudTanque.realizadoPor);//AFC
+	var fExterna = convertirFecha(solicitudTanque.fechaExterna)
 
 	
 	
@@ -804,11 +849,18 @@ function llenarDatosFrmResultado() {
 	} else if (insp == "INSA510I") {
 		$("#dInspPrev").show();
 		$("#dInspApi510").hide();
+		$("#dInspApi510I").show();
 		$("#dInsA579").hide();
 		$("#dInspPar").hide();
 		$("#dInspTotal").hide();
 		$("#nota2").text("Nota: La inspección API 510 durante la instalación está relacionada con aquella inspección efectuada al momento de la instalación del tanque.");
 		$('#txtFechaInsPrev').val(txtFechaInsPrev);
+		$('#txtFechaInsExternaI').val(fExterna);
+		$('#txtFechaSigInps1I').val(txtFechaSigInps1);
+		$('#txtFechaInsInternaI').val(txtFechaInsInterna);
+		$('#txtFechaSigInps2I').val(txtFechaSigInps2);
+		$('#velocidadI').val(velocidadCorrosion);
+		$('#vidaRemanente1I').val(vidaRemanente1);
 	}
 	else if (insp == "INSA510") {
 		$("#dInspPrev").hide();

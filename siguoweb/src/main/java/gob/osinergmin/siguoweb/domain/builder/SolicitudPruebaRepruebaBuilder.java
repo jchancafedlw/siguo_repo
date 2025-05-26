@@ -138,6 +138,7 @@ import gob.osinergmin.siguoweb.dto.SolicitudPruebaRepruebaDTO;
       registroDTO.setModulo(registro.getModulo());
       registroDTO.setCilindro(registro.getCilindro());
       registroDTO.setIdCilindroGNC(registro.getIdCilindroGNC());
+      registroDTO.setFechaExterna(registro.getFechaExterna());
       
       return registroDTO;
   }

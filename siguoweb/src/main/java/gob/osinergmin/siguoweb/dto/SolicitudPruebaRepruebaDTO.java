@@ -42,6 +42,8 @@ public class SolicitudPruebaRepruebaDTO {
 	private Date fechaSolicitud;
 	private Date fechaCreacion;
 	private Date fechaFin;
+	private Date fechaExterna;
+
 	private Long idResultadoPruebaReprueba;
 	private Date fechaInicio;
 	private String resultadoPrueba;
@@ -317,6 +319,12 @@ public class SolicitudPruebaRepruebaDTO {
 	}
 	
 	
+	public Date getFechaExterna() {
+		return fechaExterna;
+	}
+	public void setFechaExterna(Date fechaExterna) {
+		this.fechaExterna = fechaExterna;
+	}
 	public Long getIdCilindroGNC() {
 		return idCilindroGNC;
 	}

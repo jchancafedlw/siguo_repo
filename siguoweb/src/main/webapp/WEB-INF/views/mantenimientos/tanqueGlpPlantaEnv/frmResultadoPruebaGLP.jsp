@@ -8,6 +8,18 @@
 		<script type="text/javascript">
         	var tanqueDTO = ${tanqueDTOJson};
         	var solicitudDTO = ${solicitudDTOJson};
+        	$(function() {
+        		$('.four-digits').keyup(function() {
+        		    if ($(this).val().indexOf('.') != -1) {
+        		        if ($(this).val().split(".")[1].length > 4) { // ahora permite hasta 4 decimales
+        		            if (isNaN(parseFloat(this.value)))
+        		                return;
+        		            this.value = parseFloat(this.value).toFixed(4); // fija a 4 decimales
+        		        }
+        		    }
+        		    return this; // para encadenamiento
+        		});
+        	});
 
     	</script>
     	<script type="text/javascript" src="/siguoweb/javascript/app/mantenimientos/tanqueGlpPlantaEnv/frmResultadoPruebaGLP.js" charset="utf-8"></script>
@@ -191,6 +203,126 @@ legend.scheduler-border {
 			            </div>
 			        </div>
 			    </div>
+			    <div id="dInspApi510I" style="display: none">
+		
+				<fieldset class="scheduler-border">
+					<legend class="scheduler-border">Informaci&oacute;n Adicional</legend>
+					
+					<div class="row">
+					<div class="col-lg-1">
+						<label class="control-label col-sm-12"
+							style="padding-block-end: 4px;"></label>
+					</div>
+					<div class="col-lg-4">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Fecha
+							de inspecci&oacute;n externa: </label>
+					</div>
+					<div class="col-lg-4">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Fecha
+							de la siguiente inspecci&oacute;n:  </label>
+					</div>
+					<div class="col-lg-3">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Velocidad
+							de corrosi&oacute;n (mm/año):</label>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-1"
+						style="padding-top: 5px; position: relative; left: 38px;">
+						<input type="checkbox" class="check1I" name="check1I" id="check1I">
+					</div>
+					<div class="col-lg-4">
+						<div class="form-group">
+							<div class="col-sm-6">
+								<input type="text" class="form-control" id="txtFechaInsExternaI"
+									name="orden" maxlength="0" autocomplete="off"
+									style="text-align: center" />
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="form-group">
+							<div class="col-sm-6">
+								<input type="text" class="form-control" id="txtFechaSigInps1I"
+									name="orden" maxlength="0" autocomplete="off"
+									style="text-align: center" />
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3">
+						<div class="form-group">
+							<div class="col-sm-7">
+								<input type="number" id="velocidadI" name="velocidadI"
+									class="form-control four-digits" step="0.01"
+									style="text-align: center">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-1">
+						<label class="control-label col-sm-12"
+							style="padding-block-end: 4px; position: relative; left: 38px;"></label>
+					</div>
+					<div class="col-lg-4">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Fecha
+							de inspecci&oacute;n interna u on-stream:</label>
+					</div>
+					<div class="col-lg-4">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Fecha
+							de la siguiente inspecci&oacute;n:</label>
+					</div>
+					<div class="col-lg-3">
+						<label class="control-label col-sm-12"
+							style="text-align: start; padding-block-end: 4px; position: relative; left: -14px;">Vida
+							remanente (años):</label>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-lg-1"
+						style="padding-top: 5px; position: relative; left: 38px;">
+						<input type="checkbox" class="check2I" name="check2I" id="check2I">
+					</div>
+					<div class="col-lg-4">
+						<div class="form-group">
+							<div class="col-sm-6">
+								<input type="text" class="form-control" id="txtFechaInsInternaI"
+									name="orden" maxlength="0" autocomplete="off"
+									style="text-align: center" />
+							</div>
+						</div>
+					</div>
+
+					<div class="col-lg-4">
+						<div class="form-group">
+							<div class="col-sm-6">
+								<input type="text" class="form-control" id="txtFechaSigInps2I"
+									name="orden" maxlength="0" autocomplete="off"
+									style="text-align: center" />
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3">
+						<div class="form-group">
+							<div class="col-sm-7">
+								<input type="number" id="vidaRemanente1I" name="vidaRemanente1I"
+									class="form-control four-digits" step="0.01"
+									style="text-align: center">
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				</fieldset>
+
+			</div>
+			    
 			</div>
 
 			<div id="dInspRea" style="display:none">
