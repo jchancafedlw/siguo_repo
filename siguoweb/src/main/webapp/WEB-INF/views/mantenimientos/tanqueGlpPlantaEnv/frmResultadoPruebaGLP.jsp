@@ -206,7 +206,7 @@ legend.scheduler-border {
 			    <div id="dInspApi510I" style="display: none">
 		
 				<fieldset class="scheduler-border">
-					<legend class="scheduler-border">Informaci&oacute;n Adicional</legend>
+					<legend class="scheduler-border">Informaci&oacute;n Opcional</legend>
 					
 					<div class="row">
 					<div class="col-lg-1">

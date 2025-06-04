@@ -1351,8 +1351,8 @@ public class UnidadSupervisadaController {
 
 			    // Verificar si es módulo con nombre especial
 			    String nombreModulo = listado.get(0).getIdModulo().getDescripcion();
-			    if ("Almacenamiento".equalsIgnoreCase(nombreModulo) ||
-			        "Datos de la Unidad Operativa".equalsIgnoreCase(nombreModulo)) {
+			    if ("Almacenamiento".equalsIgnoreCase(nombreModulo) || "Prueba Hermeticidad".equalsIgnoreCase(nombreModulo) ||
+			        "Datos de la Unidad Operativa".equalsIgnoreCase(nombreModulo) || "Inspecciones de Tanques de GLP".equalsIgnoreCase(nombreModulo)) {
 
 			        List<PersonalModuloSeccionDTO> personalModuloList = null;
 			        Object obj = sesion.getAttribute("personalModuloList");
@@ -1491,7 +1491,7 @@ public class UnidadSupervisadaController {
 	    List<SeccionDTO> listaSeccion = new ArrayList<SeccionDTO>();
 	    OrgaActiModuSeccFilter filtro = new OrgaActiModuSeccFilter();
 	    List<OrgaActiModuSeccDTO> listado;
-		//filtro.setIdUnidadOrganica((Long) request.getSession().getAttribute(gob.osinergmin.siguoweb.util.Constantes.PERSONAL_UNIDAD_ORGANICA_DIVISION));
+
 	    filtro.setIdActividad((Long) request.getSession().getAttribute(
 	            gob.osinergmin.siguoweb.util.Constantes.SESION_ID_ACTIVIDAD));
 		filtro.setFlagComponente(false);

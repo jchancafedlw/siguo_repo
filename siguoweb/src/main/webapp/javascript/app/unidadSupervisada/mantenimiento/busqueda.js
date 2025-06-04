@@ -1569,6 +1569,9 @@ var busquedaUnidadSupervisada = ( function(){
              	   $("#gridUnidadesSupervisadas").setGridWidth($(window).width()-40);             	   
              	}).trigger('resize');
                 
+            	var rolName = document.getElementById("rolName").value;
+
+            	if(rolName === 'ADMINISTRADOR SIGUO'){
                 // REQF-007 - BITMINDS - Inicio
 				if ($('#jqGridButtonDiv').length === 0) {
                     $('.ui-jqgrid-title').after('<div id="jqGridButtonDiv"><button id="btnExportResExcel" type="button" class="titlebutton ui-button ui-widget ui-state-default ui-corner-all '+
@@ -1577,6 +1580,8 @@ var busquedaUnidadSupervisada = ( function(){
                         busquedaUnidadSupervisada.abrirDialogExportarExcel();
                     });
 				}
+            	}
+                
                 // REQF-007 - BITMINDS - Fin
             }
         });

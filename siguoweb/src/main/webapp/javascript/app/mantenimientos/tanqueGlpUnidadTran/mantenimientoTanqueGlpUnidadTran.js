@@ -233,7 +233,7 @@ var mantTanqueGlpUnidadTran = {
 
     gridConsultaAccesoriosTanqueGlpUnidadTran: function() {
         var nombres = [
-            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n',
+            'idTanqueEquipamiento', 'Accesorio', 'Marca', 'Modelo', /*'Nº Serie',*/ 'Mes - A\u00F1o de Fabricaci\u00F3n',' ',
         ];
         var columnas = [
             { name : "idTanqueEquipamiento", width : 50, sortable : false, hidden: true, align : "center" },
@@ -242,6 +242,8 @@ var mantTanqueGlpUnidadTran = {
             { name : "modelo", width : 120, sortable : false, hidden: false, align : "center" },
            // { name : "numeroSerie", width : 80, sortable : false, hidden: false, align : "center" },
             { name : "mesAnioFabricacion", width : 120, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpUnidadTran.mesAnioColumnFormatter},
+            { name : "descargar", width : 30, sortable : false, hidden: false, align : "center", formatter: mantTanqueGlpUnidadTran.descargarAdjuntoFormatter},
+
         ];
         
         $("#gridContenedorConsultaAccesoriosTanqueGlpUnidadTran").html("");
@@ -296,7 +298,18 @@ var mantTanqueGlpUnidadTran = {
     	}
     	return output;
     },
+    descargarAdjuntoFormatter: function(cellvalue, options, rowObject){
+    	if( rowObject.documentoAdjunto == null || rowObject.documentoAdjunto.idDocumentoAdjunto == null || rowObject.documentoAdjunto.idDocumentoAdjunto == '' ){
+    		return '';
+    	}
     
+		var href = baseURL + 'pages/tanqueGlpUnidadTran/descargarDocumentoAdjunto?idDocumentoAdjunto=' + rowObject.documentoAdjunto.idDocumentoAdjunto + '&nombreDocumento=' + rowObject.documentoAdjunto.nombreDocumento;
+		var output =
+			"<a href='" + href + "' class='options' title='Descargar'>" +
+			"	<span class='ui-icon ui-icon-circle-arrow-s icons'></span>" +
+			"</a>";
+    	return output;
+    } ,
     accesorioColumnFormatter: function(cellvalue, options, rowObject){
     	console.log(rowObject)
     	var output = '';

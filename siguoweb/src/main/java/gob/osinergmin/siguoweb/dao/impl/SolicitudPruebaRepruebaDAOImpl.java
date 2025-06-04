@@ -210,6 +210,11 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 		                    		        	   			//query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
 		                    		        				//query.setParameter("idUnidSupervTanque",filtro.getIdUnidSupervTanque());
 		                    		        			   	query.setParameter("idUnidadSupervisadaGLP",filtro.getIdUnidadSupervisadaGLP());
+		                    		    					if (filtro.getFlagInspeccion() != null && !filtro.getFlagInspeccion().equals("")) {
+		                    		    						query.setParameter("flagInspeccion", "%" + filtro.getFlagInspeccion().toUpperCase() + "%");
+		                    		    					} else {
+		                    		    						query.setParameter("flagInspeccion", null);
+		                    		    					}	
 	
 		                    		        	   			
 		                    		        	   		}

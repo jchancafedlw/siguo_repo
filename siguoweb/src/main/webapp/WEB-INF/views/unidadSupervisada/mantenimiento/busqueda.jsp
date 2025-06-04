@@ -43,7 +43,7 @@
 	
 	    <input id="ruta"    type="hidden" value="/findUnidadSupervisada"/>
 	    <input id="metodo"  type="hidden" value="POST"/>	
-	    
+	    <input id="rolName" type="hidden" value="${sessionScope.identificadorRol}"/>
 	    <input id="AlertFechaD" type="hidden" value="off"/>
 	    		    					 		
   		<fieldset id="busquedaSimpleUnidadSuperisada" class="busqueda">

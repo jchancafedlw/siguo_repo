@@ -1236,7 +1236,9 @@ public class AlmacenamientoTanquesController {
         	UsuarioDTO usuarioDTO = new UsuarioDTO();
             usuarioDTO.setCodigo(Constantes.getUsuario(request));
             usuarioDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress().toString());
+            if(capacidadAlmacenamiento != null) {
 	        compartimiento.getIdAlmacenamiento().setCapacidad(capacidadAlmacenamiento.subtract(compartimiento.getCapacidad()));
+            }
 	        
 	        // Verifica existencia de Producto.
 	        List<ProductoXCompartimientoTempDTO> listaProductoXCompartimiento = new ArrayList<ProductoXCompartimientoTempDTO>();
