@@ -2910,6 +2910,8 @@ public class ExportarExcel {
                 		row.getCell(counter).setCellValue("CON FUGA");
                 	if (obj.getFlagResultadoCompartimiento().toUpperCase().equals("S"))
                 		row.getCell(counter).setCellValue("SIN FUGA");
+                	if (obj.getFlagResultadoCompartimiento().toUpperCase().equals("N"))
+                		row.getCell(counter).setCellValue("NO APLICA");
                     counter++;
                 } else {
                     row.getCell(counter).setCellStyle(styles.get("cell"));
@@ -2922,6 +2924,8 @@ public class ExportarExcel {
                 		row.getCell(counter).setCellValue("CON FUGA");
                 	if (obj.getFlagResultadoTuberia().toUpperCase().equals("S"))
                 		row.getCell(counter).setCellValue("SIN FUGA");
+                	if (obj.getFlagResultadoTuberia().toUpperCase().equals("N"))
+                		row.getCell(counter).setCellValue("NO APLICA");
                     counter++;
                 } else {
                     row.getCell(counter).setCellStyle(styles.get("cell"));
