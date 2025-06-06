@@ -65,11 +65,19 @@ public class SolicitudPruebaRepruebaDTO {
     private String numeroSerieGLP;
     private Long idUnidadSupervisadaGLP;
     private Long idPersonalAutorizado;
+    private String estadoTanqueGLP;
 	/*private String estado2;
 	private String estado3;
 	private String estado4;*/
     private String realizadoPor;	//AFC
 		
+    
+	public String getEstadoTanqueGLP() {
+		return estadoTanqueGLP;
+	}
+	public void setEstadoTanqueGLP(String estadoTanqueGLP) {
+		this.estadoTanqueGLP = estadoTanqueGLP;
+	}
 	public Long getIdSolicitudPruebaReprueba() {
 		return idSolicitudPruebaReprueba;
 	}

@@ -94,6 +94,12 @@ import gob.osinergmin.siguoweb.dto.SolicitudPruebaRepruebaDTO;
       registroDTO.setIdCilindroGNC(registro.getIdCilindroGNC());
       registroDTO.setRealizadoPor(registro.getRealizadoPor());
       
+      if(registro.getEstadoTanqueGLP()!= null) {
+          registroDTO.setEstadoTanqueGLP(registro.getEstadoTanqueGLP());
+      }
+
+      
+      
       return registroDTO;
   }
     

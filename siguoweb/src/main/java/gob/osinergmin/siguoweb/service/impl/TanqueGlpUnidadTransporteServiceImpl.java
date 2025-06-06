@@ -139,7 +139,7 @@ public class TanqueGlpUnidadTransporteServiceImpl implements TanqueGlpUnidadTran
         crudService.update(domain);
         
 		Map<String, Object> parameters = new HashMap<String, Object>();
-		parameters.put("idTanqueGlpUnidadTran", idTanqueGlp);
+		parameters.put("idTanqueGlpUnidadTransporte", idTanqueGlp);
 		parameters.put("estadoRegistro", Constantes.ESTADO_ACTIVO);
 		
 		List<PghTanqueEquipamiento> domains = crudService.findByNamedQuery("PghTanqueEquipamiento.findByTanqueGlpUnidadTran", parameters);

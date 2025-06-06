@@ -3275,21 +3275,29 @@ function listarCompartimientoXResultado(flg_load) {
     		
     		if(RC == 'S'){	
 	    		
-	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> </select>";
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option>  <option value='N'> No aplica </option> </select>";
 	    		
-	    	}else{
+	    	}else if(RC == 'C'){
 	    		
-	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> </select>";
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option>  <option value='N'> No aplica </option> </select>";
+	    		
+	    	}else if(RC == 'N'){
+	    		
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'> Con Fuga </option>  <option value='N' selected> No aplica </option></select>";
 	    		
 	    	}
     		
     	}else{
     		
 	    	if(RC == 'S'){
-	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> </select>";
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option>  <option value='N'> No aplica </option> </select>";
 	    	
-	    	}else{
-	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> </select>";
+	    	}else if(RC == 'C'){
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option>  <option value='N'> No aplica </option></select>";
+	    		
+	    	}else if(RC == 'N'){
+	    	
+	    		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoC' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'> Con Fuga </option>  <option value='N' selected> No aplica </option></select>";
 	    		
 	    	}
     	}
@@ -3304,12 +3312,14 @@ function listarCompartimientoXResultado(flg_load) {
 			
 			if(RT == 'S'){	
         		
-        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> </select>";
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> <option value='N'> No aplica </option></select>";
         	
-        	}else{
+        	}else if(RC == 'C'){
         	
-        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> </select>";
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'selected> Con Fuga </option> <option value='N'> No aplica </option></select>";
         		
+        	}else {
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' > Con Fuga </option> <option value='N' selected> No aplica </option></select>";
         	}
 			
 		}else{	
@@ -3317,9 +3327,12 @@ function listarCompartimientoXResultado(flg_load) {
     		if(RT == 'S'){
         		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> </select>";
         	
-        	}else{
-        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> </select>";
+        	}else if(RC == 'C'){
+        	
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'> Con Fuga </option> <option value='N'> No aplica </option></select>";
         		
+        	}else {
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> <option value='N'> No aplica </option></select>";
         	}
 		}
 		

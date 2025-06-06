@@ -23,7 +23,9 @@ var mainTanqueGlpPlantaEnv = {
             { name: "consultar", width: 80, sortable: false, hidden: false, align: "center", formatter: "fmtEstadoOpciones"},
     	];
 
-    		
+        const spanTexto = document.getElementById("spanTituloGeneral").innerText;
+        const partes = spanTexto.split("-").map(parte => parte.trim());
+        const numero = partes[2];
         var url = "/siguoweb/pages/tanqueGlpPlantaEnv/buscarInspeccionTanquesGlpPlantaEnv";
         $("#gridContenedor" + gridId).html("");
         var grid = $("<table>", { "id": "grid" + gridId });
@@ -35,6 +37,7 @@ var mainTanqueGlpPlantaEnv = {
             datatype: "json",
             postData: {
             	idUnidadSupervisadaGLP: $('#IdUnidadSupervisada').val(),
+                codOsi: numero,
             },
             hidegrid: false,
             rowNum: 10,

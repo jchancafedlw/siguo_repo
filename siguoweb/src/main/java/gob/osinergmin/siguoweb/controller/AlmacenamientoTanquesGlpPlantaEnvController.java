@@ -179,7 +179,7 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
     //AFC
     @RequestMapping(value = "/buscarInspeccionTanquesGlpPlantaEnv", method = RequestMethod.GET)
     public @ResponseBody
-    Map<String, Object> listarSolicitudPruebaReprueba(SolicitudPruebaRepruebaFilter filtro, int rows, int page, HttpSession session, HttpServletRequest request) {
+    Map<String, Object> listarSolicitudPruebaReprueba(SolicitudPruebaRepruebaFilter filtro, String codOsi, int rows, int page, HttpSession session, HttpServletRequest request) {
 
         log.info("AlmacenamientoTanquesGlpPlantaEnvController - listarSolicitudPruebaReprueba - Inicio");
         List<SolicitudPruebaRepruebaDTO> listado = null;
@@ -206,6 +206,32 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
  	            }
 
         	}
+        	
+        	for (int i = listado.size() - 1; i >= 0; i--) {
+                SolicitudPruebaRepruebaDTO item = listado.get(i);
+                String cod = item.getNroSolicitudUnidadSupervisa();
+                String[] parts = cod.split("-");
+
+                if (parts.length > 1) {
+                    String numero = parts[1];
+                    if (!numero.equalsIgnoreCase(codOsi)) {
+                        listado.remove(i);
+                    }
+                }
+
+            }
+        	
+        	
+        	for (int i = listado.size() - 1; i >= 0; i--) {
+                SolicitudPruebaRepruebaDTO item = listado.get(i);
+
+                if(item.getEstadoTanqueGLP().equalsIgnoreCase("0")) {
+                    listado.remove(i);
+                }
+
+            }
+        	
+
         	
 //        	if(filtro.getIdUnidadSupervisadaGLP() == 168979) {
 //        		listado = solicitudPruebaRepruebaService.listarSolicitudPruebaRepruebaParaTanqueGLP2(filtro);
