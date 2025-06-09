@@ -33,7 +33,10 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "MdiRegistroHidrocarburo.findAll", query = "SELECT m FROM MdiRegistroHidrocarburo m"),
-	@NamedQuery(name = "MdiRegistroHidrocarburo.findById", query = "SELECT m FROM MdiRegistroHidrocarburo m where m.idRegistroHidrocarburo = :idRegistroHidrocarburo")})
+	@NamedQuery(name = "MdiRegistroHidrocarburo.findById", query = "SELECT m FROM MdiRegistroHidrocarburo m where m.idRegistroHidrocarburo = :idRegistroHidrocarburo"),
+	@NamedQuery(name = "MdiRegistroHidrocarburo.findByIdSuper", query = "SELECT m FROM MdiRegistroHidrocarburo m where m.idUniSupervisada = :idUniSupervisada"),
+
+	})
 public class MdiRegistroHidrocarburo extends Auditoria {
     /**
 	 * 

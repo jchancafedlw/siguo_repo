@@ -220,6 +220,8 @@ public class UnidadSupervisadaController {
 	        Long idUniSupe = unidadSupervisadaService.obtenerIdUniSupervisada(codOsi);
 	        for (UnidadSupervisadaActividadViewDTO unidad : lista) {
 	        	
+	        	if(unidad.getNroRegistro()== null || unidad.getNroRegistro()== "" || idUniSupe == null ) {
+	        		
 	        	if (idUniSupe != null) {
 	            	componenteElimnar(idUniSupe, "EL", model, sesion, request);
 
@@ -231,14 +233,18 @@ public class UnidadSupervisadaController {
 	            
 	        }
 
+	        	
+	            
+	        }
+
 	        if (algunRegistroNuevo) {
 	            resultado.put("exito", true);
 	            resultado.put("mensaje", "La unidad operativa se ha guardado correctamente.");
 	        } 
-//	        else {
-//	            resultado.put("exito", false);
-//	            resultado.put("mensaje", "La unidad operativa ingresada ya existe.");
-//	        }
+	        else {
+	            resultado.put("exito", true);
+	            resultado.put("mensaje", "El Código de OSINERGMIN ingresado ya existe.");
+	        }
 
 	    } catch (Exception e) {
 	        e.printStackTrace();

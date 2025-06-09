@@ -46,6 +46,7 @@ import gob.osinergmin.siguoweb.domain.builder.DocuUnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.PlacaBuilder;
 import gob.osinergmin.siguoweb.domain.builder.TanqueGlpPlantaEnvasadoraBuilder;
 import gob.osinergmin.siguoweb.domain.builder.TanqueGlpUnidadTransporteBuilder;
+import gob.osinergmin.siguoweb.domain.builder.UnidadSupervisadaBuilder;
 import gob.osinergmin.siguoweb.dto.ActividadConfiguracionDTO;
 import gob.osinergmin.siguoweb.dto.ActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.BusquedaUnidadSupervisadaViewDTO;
@@ -72,6 +73,7 @@ import gob.osinergmin.siguoweb.dto.PlacaViewDTO;
 import gob.osinergmin.siguoweb.dto.PolizaViewDTO;
 import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.SeccionDTO;
+import gob.osinergmin.siguoweb.dto.TanqueGlpUnidadTransporteDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaActividadViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.UsuarioViewDTO;
@@ -943,6 +945,26 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
     	}
      }
 	 
+     
+     @Override
+     @Transactional(readOnly = true)
+     public List<RegistroHidrocarburoViewDTO> buscarRegistroHidrocarburo(Long idUnisupervisada) {
+    	 List<RegistroHidrocarburoViewDTO> result = new ArrayList<RegistroHidrocarburoViewDTO>();
+
+ 		
+             Map<String, Object> parameters = new HashMap<String, Object>();
+             parameters.put("idUniSupervisada", idUnisupervisada);
+
+             List<MdiRegistroHidrocarburo> domains =  crud.findByNamedQuery("MdiRegistroHidrocarburo.findByIdSuper", parameters);
+             result = UnidadSupervisadaBuilder.getMdiRegistroHidrocarburoToDTO(domains);
+             
+          
+      		return result;
+        
+     }
+
+     
+	 
     @Override
     public UnidadSupervisadaViewDTO actualizarUnidadSupervisada(UnidadSupervisadaViewDTO unidadSupervisada, UsuarioViewDTO usuario) {
 		LOG.info("-- actualizarUnidadSupervisada --");
@@ -1079,7 +1101,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 
 			   for (MdiRegistroHidrocarburo peticion : peticiones) {
 				    peticion.setEstado(rHO.getEstado());
+				    if(rHO.getNumeroRegistroHidrocarburo()!=null) {
 				    peticion.setNumeroRegistroHidrocarburo(rHO.getNumeroRegistroHidrocarburo());
+				    }
 					peticion.setFechaActualizacion(new Date());
 					peticion.setUsuarioActualizacion(usuarioWS.getCodigo());
 					peticion.setTerminalActualizacion(usuarioWS.getTerminal());

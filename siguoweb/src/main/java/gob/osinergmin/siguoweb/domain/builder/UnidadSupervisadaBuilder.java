@@ -3,8 +3,10 @@ package gob.osinergmin.siguoweb.domain.builder;
 import java.util.ArrayList;
 import java.util.List;
 
+import gob.osinergmin.siguoweb.domain.MdiRegistroHidrocarburo;
 import gob.osinergmin.siguoweb.domain.MdiUnidadSupervisadaV;
 import gob.osinergmin.siguoweb.domain.Mdi_Unidad_Supervisada;
+import gob.osinergmin.siguoweb.dto.RegistroHidrocarburoViewDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaDTO;
 import gob.osinergmin.siguoweb.dto.UnidadSupervisadaVDTO;
 
@@ -63,6 +65,32 @@ public class UnidadSupervisadaBuilder {
 		    registroDTO.setCodigoOsinergminUnidadSupervisada(registro.getCodigoOsinergmin());
 		   
 	        return registroDTO;
+	}
+
+	public static List<RegistroHidrocarburoViewDTO> getMdiRegistroHidrocarburoToDTO(List<MdiRegistroHidrocarburo> domain) {
+		RegistroHidrocarburoViewDTO registroDTO;
+        List<RegistroHidrocarburoViewDTO> retorno = new ArrayList<RegistroHidrocarburoViewDTO>();
+        
+        if (domain != null) {
+            for (MdiRegistroHidrocarburo registro : domain) {
+                registroDTO = toMdiRegistroHidrocarburoDto(registro);
+                retorno.add(registroDTO);
+            }
+        }
+        return retorno;
+	}
+
+	private static RegistroHidrocarburoViewDTO toMdiRegistroHidrocarburoDto(MdiRegistroHidrocarburo registro) {
+		
+		RegistroHidrocarburoViewDTO registroDTO = new RegistroHidrocarburoViewDTO();
+
+	    registroDTO.setIdUnidadSupervisada(registro.getIdUniSupervisada());
+	    registroDTO.setEstado(registro.getEstado());
+	    if(registro.getEstadoProceso()!=null) {
+		    registroDTO.setEstadoProcesoDescripcion(registro.getEstadoProceso().getCodigo());
+	    }
+	    registroDTO.setIdRegistroHidrocarburo(registro.getIdRegistroHidrocarburo());
+		return registroDTO;
 	}
 
 }

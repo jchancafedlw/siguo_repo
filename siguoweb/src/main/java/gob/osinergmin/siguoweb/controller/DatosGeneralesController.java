@@ -20,6 +20,8 @@ import java.util.Map;
 import javax.inject.Inject;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
+
+import org.codehaus.jackson.node.LongNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Controller;
@@ -198,6 +200,8 @@ public class DatosGeneralesController {
 	        usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress());
 
 	        List<UnidadSupervisadaActividadViewDTO> lista = unidadSupervisadaService.buscarUnidadSupervisadaActividad(codOsi);
+	        List<RegistroHidrocarburoViewDTO> listaRegistroHidrocarburo = unidadSupervisadaService.buscarRegistroHidrocarburo(Long.parseLong(uniSupervisada));
+
         	Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(Long.valueOf(uniSupervisada));
 			@SuppressWarnings("unchecked")
 			List<RegistroHidrocarburoViewDTO> listaRHO=(List<RegistroHidrocarburoViewDTO>) datosUnidad.get("RHO");
@@ -206,18 +210,24 @@ public class DatosGeneralesController {
 			    boolean encontrado = false;
 					RHO=listaRHO.get(0);
 
-			    for (RegistroHidrocarburoViewDTO item : listaRHO) {
-			    	 if (!encontrado && "1".equals(item.getEstado())) {
-			             encontrado = true;
-			         } else {
-			             item.setEstado("0");
+				for(RegistroHidrocarburoViewDTO item :listaRegistroHidrocarburo) {
+					item.setEstado(Constantes.CONSTANTE_ESTADO_INACTIVO);
+					item=unidadSupervisadaService.actualizarRegistroHidrocarburo(item, usuarioViewDTO);
+				}
+					
 			         }
 			        
-	            	//Actualizar RH
-			        RHO.setEstado(item.getEstado());
+	        for (UnidadSupervisadaActividadViewDTO unidad : lista) {
 	            	RHO.setNumeroRegistroHidrocarburo(lista.get(0).getNroRegistro());
-	            	RHO=unidadSupervisadaService.actualizarRegistroHidrocarburo(RHO, usuarioViewDTO);
+	          if(lista.get(0).getEstado().equalsIgnoreCase("RV")) {
+	        	  RHO.setEstadoProcesoDescripcion("REGISTRO VIGENTE");  
+	          }else if(lista.get(0).getEstado().equalsIgnoreCase("SU")){
+	        	  RHO.setEstadoProcesoDescripcion("SUSPENDIDO");  
 			    }
+	          
+	          
+	          unidadSupervisadaService.guardarRegistroHidrocarburo(unidad, usuarioViewDTO);
+	                
 			}
 			
 

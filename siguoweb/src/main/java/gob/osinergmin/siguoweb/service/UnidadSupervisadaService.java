@@ -73,4 +73,6 @@ public interface UnidadSupervisadaService {
 	Long obtenerIdUniSupervisada(String codigo);
 	public void eliminarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO, UsuarioViewDTO usuarioViewDTO);
 	public RegistroHidrocarburoViewDTO actualizarRegistroHidrocarburo(RegistroHidrocarburoViewDTO rHO,	UsuarioViewDTO usuarioViewDTO);
+	public List<RegistroHidrocarburoViewDTO>buscarRegistroHidrocarburo(Long idUnisupervisada);
+
 }
