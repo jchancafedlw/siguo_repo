@@ -207,6 +207,10 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
 
         	}
         	
+        	for (UnidadSupervisadaVDTO unidad : listadoSu) {
+        		
+        		if (!unidad.getCodigo().equals("070") ) { 
+        			
         	for (int i = listado.size() - 1; i >= 0; i--) {
                 SolicitudPruebaRepruebaDTO item = listado.get(i);
                 String cod = item.getNroSolicitudUnidadSupervisa();
@@ -230,7 +234,8 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
                 }
 
             }
-        	
+	            }
+            }
 
         	
 //        	if(filtro.getIdUnidadSupervisadaGLP() == 168979) {
