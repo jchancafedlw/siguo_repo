@@ -3314,7 +3314,7 @@ function listarCompartimientoXResultado(flg_load) {
         		
         		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> <option value='N'> No realizado </option></select>";
         	
-        	}else if(RC == 'C'){
+        	}else if(RT == 'C'){
         	
         		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'selected> Con Fuga </option> <option value='N'> No realizado </option></select>";
         		
@@ -3327,12 +3327,12 @@ function listarCompartimientoXResultado(flg_load) {
     		if(RT == 'S'){
         		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' style='width:117px'><option value='S' selected> Sin Fuga </option> <option value='C'> Con Fuga </option> </select>";
         	
-        	}else if(RC == 'C'){
+        	}else if(RT == 'C'){
         	
-        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'> Con Fuga </option> <option value='N'> No realizado </option></select>";
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> <option value='N'> No realizado </option></select>";
         		
         	}else {
-        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C' selected> Con Fuga </option> <option value='N'> No realizado </option></select>";
+        		return "<select id='"+ rowdata.idCompartimiento +"' class='estadoResultadoT' disabled='disabled' style='width:117px'><option value='S'> Sin Fuga </option> <option value='C'> Con Fuga </option> <option value='N' selected> No realizado </option></select>";
         	}
 		}
 		
