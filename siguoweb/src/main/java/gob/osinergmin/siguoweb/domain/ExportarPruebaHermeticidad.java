@@ -26,7 +26,7 @@ import javax.xml.bind.annotation.XmlRootElement;
 																		 + "e.numeroTanque LIKE :numeroTanque and "
 																		 + "e.producto LIKE :producto and " 
 																		 + "e.razonSocial LIKE :razonSocial and e.tipoPrueba LIKE :tipoPrueba and "
-																		 + "e.estado LIKE :estado and TO_DATE(e.fechaProgramada,'DD/MM/YY') < :fechaProgramada")
+																		 + "e.estado LIKE :estado")
 })
 public class ExportarPruebaHermeticidad{
     /**
