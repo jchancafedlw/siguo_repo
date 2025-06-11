@@ -150,6 +150,11 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
     public @ResponseBody Map<String, Object> buscarTanquesGlpPlantaEnv(Long idUnidadSupervisada, int rows, int page, HttpSession sesion, HttpServletRequest request) {
     	Map<String, Object> result = new HashMap<String, Object>();
     	try {
+    		
+			if(idUnidadSupervisada == null) {
+				idUnidadSupervisada= (Long) sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+			}
+			
     		assertNotNull(idUnidadSupervisada, "La Unidad Supervisada no es valida");
 
     		TanqueGlpPlantaEnvasadoraDTO criteria = new TanqueGlpPlantaEnvasadoraDTO();
@@ -228,10 +233,11 @@ public class AlmacenamientoTanquesGlpPlantaEnvController extends GenericControll
         	
         	for (int i = listado.size() - 1; i >= 0; i--) {
                 SolicitudPruebaRepruebaDTO item = listado.get(i);
-
+		                if(item.getEstadoTanqueGLP()!= null) {
                 if(item.getEstadoTanqueGLP().equalsIgnoreCase("0")) {
                     listado.remove(i);
                 }
+		                }
 
             }
 	            }

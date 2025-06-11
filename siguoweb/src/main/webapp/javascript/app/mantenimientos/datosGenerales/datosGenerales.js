@@ -68,7 +68,7 @@ var general = (function(){
 	            	$('#tabsSecciones li a').removeClass("estiloSeccionBloqueada");
         		    
 	            	$('#tipo').val('MO');
-	            	$('#IdUnidadSupervisada').val(data.idUnidadSupervisada);
+	            	$('#IdUnidadSupervisada').val(data.unidadOperativa.idUnidadSupervisada);
 	            	
 	            	var titulo='DATOS DE LA UNIDAD OPERATIVA ';
 	            	if(data.unidadOperativa!=null && data.unidadOperativa.nombreUnidad!=null){
@@ -136,8 +136,8 @@ function actualizarUO(codOsi,idUniSupervisada){
             	$('#tabsSecciones li a').removeClass("estiloSeccionBloqueada");
     		    
             	$('#tipo').val('MO');
-            	$('#IdUnidadSupervisada').val(data.idUnidadSupervisada);
-            	
+            	$('#IdUnidadSupervisada').val(data.unidadOperativa.idUnidadSupervisada);
+            	$('#txtActividadUO').val(data.actividad.codigo+' - '+ data.actividad.nombre);
             	var titulo='DATOS DE LA UNIDAD OPERATIVA ';
             	if(data.unidadOperativa!=null && data.unidadOperativa.nombreUnidad!=null){
             		titulo+=' - ' + data.unidadOperativa.nombreUnidad;

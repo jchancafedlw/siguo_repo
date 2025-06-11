@@ -20,14 +20,18 @@ import javax.xml.bind.annotation.XmlRootElement;
 @XmlRootElement
 @NamedQueries({
     @NamedQuery(name = "ExportarTanquesCL.findAll", query = "SELECT t FROM ExportarTanquesCL t"),
-    @NamedQuery(name = "ExportarTanquesCL.findByFiltro", query = "SELECT e FROM ExportarTanquesCL e WHERE e.codigoOsinergmin like :codigoOsinergmin and "
-			 + "e.numeroRegistroHidrocarburo LIKE :numeroRegistroHidrocarburo and "
-			 + "e.direccionCompleta LIKE :direccionCompleta and "
-			 + "e.numeroSerie LIKE :numeroSerie and "
-			 + "e.departamento LIKE :departamento and " 
-			 + "e.provincia LIKE :provincia and e.distrito LIKE :distrito and " 
-			 + "e.razonSocial LIKE :razonSocial and "
-			 + "e.estadoTanque LIKE :estadoTanque")
+    @NamedQuery(name = "ExportarTanquesCL.findByFiltro",   query = "SELECT e FROM ExportarTanquesCL e WHERE "
+											          + "(:codigoOsinergmin IS NULL OR e.codigoOsinergmin = :codigoOsinergmin) AND "
+											          + "(:numeroRegistroHidrocarburo IS NULL OR e.numeroRegistroHidrocarburo = :numeroRegistroHidrocarburo) AND "
+											          + "(:direccionCompleta IS NULL OR e.direccionCompleta LIKE :direccionCompleta) AND "
+											          + "(:numeroSerie IS NULL OR e.numeroSerie = :numeroSerie) AND "
+											          + "(:departamento IS NULL OR e.departamento LIKE :departamento) AND "
+											          + "(:provincia IS NULL OR e.provincia LIKE :provincia) AND "
+											          + "(:distrito IS NULL OR e.distrito LIKE :distrito) AND "
+											          + "(:razonSocial IS NULL OR e.razonSocial LIKE :razonSocial) AND "
+											          + "(:estadoTanque IS NULL OR e.estadoTanque = :estadoTanque)")
+
+
 })
 public class ExportarTanquesCL{
     /**

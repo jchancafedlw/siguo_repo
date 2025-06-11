@@ -142,6 +142,11 @@ public class AlmacenamientoTanquesGlpConsumidorDirController extends GenericCont
     public @ResponseBody Map<String, Object> buscarTanquesGlpConsumidorDir(Long idUnidadSupervisada, int rows, int page, HttpSession sesion, HttpServletRequest request) {
     	Map<String, Object> result = new HashMap<String, Object>();
     	try {
+    		
+			if(idUnidadSupervisada == null) {
+				idUnidadSupervisada= (Long) sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+			}
+			
     		assertNotNull(idUnidadSupervisada, "La Unidad Supervisada no es valida");
 
     		TanqueGlpConsumidorDirectoDTO criteria = new TanqueGlpConsumidorDirectoDTO();

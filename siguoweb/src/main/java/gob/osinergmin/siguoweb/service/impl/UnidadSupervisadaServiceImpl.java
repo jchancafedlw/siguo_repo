@@ -571,7 +571,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        		}
 		        	}
 		        	if(value.equals("FichaTecnicaCL")) {
-		        		exportarExcelTanquesCl = exportarTanqueClService.ListarTanqueCl(filtroUnidadAux); 
+		        		exportarExcelTanquesCl = exportarTanqueClService.ListarTanqueCl(filtroUnidad); 
 		        	}	
 		        	if(value.equals("PruebaGLP")) {
 		        		exportarGlp = pruebaGlpService.ListarPruebaGlp(filtroUnidadAux); 

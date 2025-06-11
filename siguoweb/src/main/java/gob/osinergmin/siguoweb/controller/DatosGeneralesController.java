@@ -238,13 +238,18 @@ public class DatosGeneralesController {
             	UnidadOperativa=unidadSupervisadaService.actualizarUnidadSupervisada(unidadSup, usuarioViewDTO);
             	
 
+            	actividad.setCodigo(lista.get(0).getCodActividad());
+            	actividad.setNombre(lista.get(0).getActividad());
+            	actividad.setIdActividad(lista.get(0).getIdActividad());
+
+            	
 				sesion.setAttribute(Constantes.SESION_ESTADO_RHO, RHO); 
             	sesion.setAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA, UnidadOperativa.getIdUnidadSupervisada());
             	sesion.setAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, UnidadOperativa);
             	model.addAttribute(Constantes.SESION_ID_ACTIVIDAD, sesion.getAttribute(Constantes.SESION_ID_ACTIVIDAD));
-				model.addAttribute(Constantes.SESION_ACTIVIDAD, sesion.getAttribute(Constantes.SESION_ACTIVIDAD));
-				retorno.put("actividad", sesion.getAttribute(Constantes.SESION_ACTIVIDAD));
+            	model.addAttribute(Constantes.SESION_ACTIVIDAD, lista.get(0).getIdActividad());
                       
+			retorno.put("actividad", actividad);
             retorno.put("codigoOsinergmin", UnidadOperativa.getCodigoOsinergmin());
             retorno.put("unidadOperativa", UnidadOperativa);
             retorno.put("RHO", RHO);

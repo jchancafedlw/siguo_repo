@@ -103,6 +103,10 @@ public class AlmacenamientoTanquesController {
 		log.info("procesando GET para RequestMapping /abrirAlmacenamiento");
 		try {
 			ActividadViewDTO actividad=(ActividadViewDTO) sesion.getAttribute(Constantes.SESION_ACTIVIDAD);
+			if(idUnidadSupervisada == null) {
+				idUnidadSupervisada= (Long) sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+	
+			}
 
 
 			 List<PersonalModuloSeccionDTO> personalModuloList = null;
@@ -338,6 +342,10 @@ public class AlmacenamientoTanquesController {
 		try {
 			log.info("procesando GET para RequestMapping de /findAlmacenamientos");
 			
+			if(idUnidadSupervisada == null) {
+				idUnidadSupervisada= (Long) sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA);
+			}
+			
 			List<AlmacenamientoDTO> listaAlmacenamiento = new ArrayList<AlmacenamientoDTO>();
 			
             if (idUnidadSupervisada != null) {
@@ -400,10 +408,13 @@ public class AlmacenamientoTanquesController {
 
     @RequestMapping(value = "/findAlmacenamientosTemporales", method = RequestMethod.GET)
     public @ResponseBody String findAlmacenamientosTemporales(
-            Long idUnidadSupervisadaTemp, int rows, int page, HttpServletResponse response) {
+            Long idUnidadSupervisadaTemp, int rows, int page, HttpServletResponse response, HttpSession sesion) {
         
         log.info("-- findAlmacenamientosTemp --");
+		if(idUnidadSupervisadaTemp == null) {
+			idUnidadSupervisadaTemp= (Long) sesion.getAttribute(Constantes.SESION_ID_UNIDAD_SUPERVISADA);
         
+		}
         List<AlmacenamientoHerTempDTO> listaAlmacenamientoTemp  = null;
         Map<String, Object> mapTemp = new HashMap<String, Object>();
         AlmacenamientoHerTempDTO almacenamientoTempDTO = new AlmacenamientoHerTempDTO();
