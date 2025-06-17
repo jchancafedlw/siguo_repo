@@ -883,7 +883,7 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	    mdiRegistroHidrocarburo.setTerminalCreacion(usuario.getTerminal());
 	    mdiRegistroHidrocarburo.setEstadoProceso(new MdiMaestroColumna(unidadSupervisada.getIdEstado()));
 	    mdiRegistroHidrocarburo.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-	    crud.merge(mdiRegistroHidrocarburo);
+ 	    crud.create(mdiRegistroHidrocarburo);
 		LOG.info("-- guardarRegistroHidrocarburo -- ");
 
 	    return mdiRegistroHidrocarburo;
@@ -914,15 +914,21 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		    String idProvincia = ubigeo.substring(2, 4);
 		    String idDistrito = ubigeo.substring(4, 6);
 		    
+		    String direccionCompleta = unidadSupervisada.getDireccion();
+		    String direccionCortada = direccionCompleta.length() > 60 ? direccionCompleta.substring(0, 60) : direccionCompleta;
+		        
 	    MdiUnidadSupervisadaDireccion mdiUnidadSupervisadaDireccion = new MdiUnidadSupervisadaDireccion();
 	    mdiUnidadSupervisadaDireccion.setUnidadSupervisada(obtenerIdUniSupervisada(unidadSupervisada.getCodOsinergmin()));
 	    mdiUnidadSupervisadaDireccion.setIdTipoDireccion(listaMaestroColumna.get(0).getIdMaestroColumna());
-	    mdiUnidadSupervisadaDireccion.setDireccionCompleta(unidadSupervisada.getDireccion());
+	    mdiUnidadSupervisadaDireccion.setDireccionCompleta(direccionCortada);
+	    if (direccionCompleta.length() > 60) {
+	    	mdiUnidadSupervisadaDireccion.setReferencia(direccionCompleta); 
+	    }
 	    mdiUnidadSupervisadaDireccion.setFechaCreacion(new Date());
 	    mdiUnidadSupervisadaDireccion.setUsuarioCreacion(usuario.getCodigo());
 	    mdiUnidadSupervisadaDireccion.setTerminalCreacion(usuario.getTerminal());
 	    mdiUnidadSupervisadaDireccion.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-	    mdiUnidadSupervisadaDireccion.setDescripcionVia(unidadSupervisada.getDireccion());
+	    mdiUnidadSupervisadaDireccion.setDescripcionVia(" ");
 	    mdiUnidadSupervisadaDireccion.setIdDepartamento(idDepartamento);
 	    mdiUnidadSupervisadaDireccion.setIdProvincia(idProvincia);
 	    mdiUnidadSupervisadaDireccion.setIdDistrito(idDistrito);	 
