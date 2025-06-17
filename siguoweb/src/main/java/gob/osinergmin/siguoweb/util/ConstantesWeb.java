@@ -26,6 +26,8 @@ public class ConstantesWeb {
     public static final String ERROR = "ERROR";
     public static final String RESTRICT="RESTRICT";
     public static final String ASSOCIATED="ASSOCIATED";
+    public static final String ERROR_ACTIVIDAD="ERROR ACTIVIDAD";
+
     /* OSINE_SFS-598 - RSIS 18 - Fin */
     public static final Integer MAX_RESULT_AUTOCOMPLETE_DIRECCIONES_UNIDAD = 5;
     public static final Integer MAX_RESULT_RAZON_SOCIAL_PROPIETARIO = 5;
