@@ -194,12 +194,15 @@ public class DatosGeneralesController {
 		ActividadViewDTO actividad=new ActividadViewDTO();
 		RegistroHidrocarburoViewDTO RHO= new RegistroHidrocarburoViewDTO();
     	UnidadSupervisadaViewDTO UnidadOperativa = null;
-
+    	String rpta="";
 	    try{
 	        usuarioViewDTO.setCodigo(gob.osinergmin.siguoweb.util.Constantes.getUsuario(request));
 	        usuarioViewDTO.setTerminal(Inet4Address.getLocalHost().getHostAddress());
 
 	        List<UnidadSupervisadaActividadViewDTO> lista = unidadSupervisadaService.buscarUnidadSupervisadaActividad(codOsi);
+	        if(lista.isEmpty()) {
+	        	rpta = ConstantesWeb.ERROR_ACTIVIDAD;
+	        }else {
 	        List<RegistroHidrocarburoViewDTO> listaRegistroHidrocarburo = unidadSupervisadaService.buscarRegistroHidrocarburo(Long.parseLong(uniSupervisada));
 
         	Map<String, Object> datosUnidad=unidadSupervisadaService.getDatosUnidad(Long.valueOf(uniSupervisada));
@@ -248,13 +251,20 @@ public class DatosGeneralesController {
             	sesion.setAttribute(Constantes.SESION_UNIDAD_SUPERVISADA, UnidadOperativa);
             	model.addAttribute(Constantes.SESION_ID_ACTIVIDAD, sesion.getAttribute(Constantes.SESION_ID_ACTIVIDAD));
             	model.addAttribute(Constantes.SESION_ACTIVIDAD, lista.get(0).getIdActividad());
-                      
+		        	rpta = ConstantesWeb.SUCCESS;
 			retorno.put("actividad", actividad);
             retorno.put("codigoOsinergmin", UnidadOperativa.getCodigoOsinergmin());
             retorno.put("unidadOperativa", UnidadOperativa);
             retorno.put("RHO", RHO);
             retorno.put(Constantes.SESION_TIPO_ACCION, sesion.getAttribute(Constantes.SESION_TIPO_ACCION));
-            retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.SUCCESS);
+
+
+	        }
+	        
+				
+
+            retorno.put(ConstantesWeb.VV_RESULTADO, rpta);
+            
 	    }catch(Exception e){
 	    	log.error("error guardarUnidadOperativa", e);
 			retorno.put(ConstantesWeb.VV_RESULTADO, ConstantesWeb.ERROR);

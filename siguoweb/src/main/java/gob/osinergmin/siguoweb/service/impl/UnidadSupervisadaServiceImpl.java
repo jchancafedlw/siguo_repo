@@ -928,7 +928,8 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	    mdiUnidadSupervisadaDireccion.setUsuarioCreacion(usuario.getCodigo());
 	    mdiUnidadSupervisadaDireccion.setTerminalCreacion(usuario.getTerminal());
 	    mdiUnidadSupervisadaDireccion.setEstado(Constantes.CONSTANTE_ESTADO_ACTIVO);
-	    mdiUnidadSupervisadaDireccion.setDescripcionVia(" ");
+	    mdiUnidadSupervisadaDireccion.setDescripcionVia(direccionCortada);
+	    mdiUnidadSupervisadaDireccion.setIdTipoVia(Long.valueOf(1141));
 	    mdiUnidadSupervisadaDireccion.setIdDepartamento(idDepartamento);
 	    mdiUnidadSupervisadaDireccion.setIdProvincia(idProvincia);
 	    mdiUnidadSupervisadaDireccion.setIdDistrito(idDistrito);	 

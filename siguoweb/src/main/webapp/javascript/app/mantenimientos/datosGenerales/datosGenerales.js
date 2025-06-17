@@ -155,7 +155,10 @@ function actualizarUO(codOsi,idUniSupervisada){
             	}	            	
             	
             	$('#spanTituloGeneral').html(titulo);
-            } else {
+            } else if(data.resultado=="ERROR ACTIVIDAD"){
+                mensajeGrowl("error", "No se pudo obtener informacion de SFH. Validar Actividad.", "");
+
+            }else {
                 mensajeGrowl("error", data.mensaje, "");
             }            	
         },
