@@ -298,7 +298,6 @@
 			                           </div>
 			                           <br>
 					             			<div class="form" style="width:auto;">
-							             	  <fieldset class='tac' style="height: 173px;">
 							             	  	<legend style="text-align:left;font-size:14px;color:#24249d;">Documentos</legend>
 							             	  		<div class="filaForm" style="margin-top: 10px;position: relative;float:left; margin: 0px 0px 0px 10px;padding:0px 10px 0px 0px;text-align: left;">
 									             	  		<div class="lble" style="width:200px;margin: 7px 0px 7px 0px;"><label for="txtNumeroCertificado">N&deg; Certificado:</label></div>
@@ -329,7 +328,6 @@
 				                                    
 				                                </div>
 				                                
-							                   </fieldset>
 							               </div>
 		                            </div>    
 		                            <div class="form" style="width:auto; float:left; margin-left: 10px;">
