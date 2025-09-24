@@ -169,17 +169,16 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 			                    				            
 		            		        			   		}else{
 		                    		        			   	query.setParameter("idUnidadSupervisadaGLP",filtro.getIdUnidadSupervisadaGLP());
-		            		        			   			
+
 //		            		        			   			query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
 //		                    		        				query.setParameter("idUnidSupervModulo",filtro.getIdUnidSupervModulo());
-		            		        			   			
+//		            		        			   			
+//		            		        			   		}
+//			                    				            	if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
+//				                    				            	
+//				                    				                query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
+//				                    				            }
 		            		        			   		}
-	                    				            	/*if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
-		                    				            	
-		                    				                query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
-		                    				            }else{
-		                    				                query.setParameter("resultadoPrueba","%");
-		                    				            }*/
 		                    				            	                    				            
 		                    		        	   } else { 
 		                    			        	   if(filtro.getIdUnidSupervTanque()!=null && (filtro.getResultadoPrueba()==null || filtro.getResultadoPrueba().equals(""))){
@@ -214,15 +213,15 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 //		                    		    						query.setParameter("flagInspeccion", "%" + filtro.getFlagInspeccion().toUpperCase() + "%");
 //		                    		    					} else {
 //		                    		    						query.setParameter("flagInspeccion", null);
-	
-		                    		        	   			
+//		                    		    					}	
+		                    		        	   		
+//		                    				            	if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
+//			                    				            	
+//			                    				                query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
+//			                    				            }else{
+//			                    				                query.setParameter("resultadoPrueba","%");
+//			                    				            }
 		                    		        	   		}
-	                    				            	/*if(filtro.getResultadoPrueba()!=null && !filtro.getResultadoPrueba().equals("")){
-		                    				            	
-		                    				                query.setParameter("resultadoPrueba",filtro.getResultadoPrueba());
-		                    				            }else{
-		                    				                query.setParameter("resultadoPrueba","%");
-		                    				            }*/
 		                    		        	   	}
 		                		        	   } else { 
 		                		        		   query.setParameter("fechaProxPrueba",filtro.getFechaProxPrueba());
@@ -323,7 +322,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 				LOG.info("Existe idUnidadSupervisadaGLP");
 
 				query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaInspeccionPE.findByAllTanqueGLP");
-				query.setParameter("estado", "%" + "F" + "%");
+			     query.setParameter("estado","%");
 				query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
 			}
              
@@ -352,7 +351,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 				} else {
 					query.setParameter("flagInspeccion", null);
 				}
-				query.setParameter("estado", "%" + "F" + "%");
+				//query.setParameter("estado", "%" + "F" + "%");
 				
 				query.setParameter("idUnidadSupervisadaGLP", filtro.getIdUnidadSupervisadaGLP());
 			}
@@ -479,7 +478,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 					
 					
 					query = crud.getEm().createNamedQuery("PghSolicitudPruebaRepruebaUTV.findByAllTanqueGLPByEstate");
-    
+					
 					if (filtro.getFlagInspeccion() != null && !filtro.getFlagInspeccion().equals("")) {
 						query.setParameter("flagInspeccion", "%" + filtro.getFlagInspeccion().toUpperCase() + "%");
 					} else {
@@ -493,7 +492,7 @@ public class SolicitudPruebaRepruebaDAOImpl implements SolicitudPruebaRepruebaDA
 	            LOG.info("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLPUT - Fin");
 	            }catch(Exception e){
 	                LOG.error("SolicitudPruebaRepruebaDAOImpl - getFindQueryPruebaTanqueGLPUT - Ocurrio un error ",e);
-	
+	                
 	            }
 	            return query;
 	        }
