@@ -58,6 +58,8 @@ import gob.osinergmin.siguoweb.dto.DocuUnidadSupervisadaViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaContactoViewDTO;
 import gob.osinergmin.siguoweb.dto.EmpresaSupViewDTO;
 import gob.osinergmin.siguoweb.dto.ExportarExcelTanquesClDTO;
+import gob.osinergmin.siguoweb.dto.ExportarFichaTecnicaAccesorioTanqueGlpDTO;
+import gob.osinergmin.siguoweb.dto.ExportarFichaTecnicaTanqueGlpDTO;
 import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
 import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
@@ -89,6 +91,7 @@ import gob.osinergmin.siguoweb.service.ExportarPruebaHermeticidadService;
 import gob.osinergmin.siguoweb.service.ExportarRepruebaGncService;
 import gob.osinergmin.siguoweb.service.ExportarRepruebaGnvService;
 import gob.osinergmin.siguoweb.service.ExportarTanqueClService;
+import gob.osinergmin.siguoweb.service.FichaTecnicaTanqueGlpService;
 import gob.osinergmin.siguoweb.service.OrgaActiModuSeccService;
 import gob.osinergmin.siguoweb.service.UbigeoService;
 import gob.osinergmin.siguoweb.service.UnidadSupervisadaService;
@@ -183,6 +186,9 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 	
 	@Inject
 	private ExportarTanqueClService exportarTanqueClService;
+	
+	@Inject
+	private FichaTecnicaTanqueGlpService fichaTecnicaTanqueGlpService;
 	
     @Override
     public List<BusquedaUnidadSupervisadaViewDTO> buscarUnidadSupervisada(FiltroUnidadSupervisada filtroUnidad, int[] cuenta, HttpServletRequest request) {
@@ -445,6 +451,8 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
         List<ExportarPruebaGlpDTO> exportarGlp = null;
         List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl = null;
         List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl = null;
+        List<ExportarFichaTecnicaTanqueGlpDTO> exportarFichaTecnicaTanqueGlp = null;
+        List<ExportarFichaTecnicaAccesorioTanqueGlpDTO> exportarFichaTecnicaAccesorioTanqueGlp = null;
         
 		try {
 			ObtenerUnidadSupervisadaInRO peticion = new ObtenerUnidadSupervisadaInRO();
@@ -580,10 +588,27 @@ public class UnidadSupervisadaServiceImpl implements UnidadSupervisadaService {
 		        	if (value.equals("InspeccionTanqueGnl")){
 		        		exportarInspeccionTanqueGnl = inspeccionTanqueGnlService.listarInspecciones(filtroUnidad);
 		        	}
+		        	if (value.equals(Constantes.TIPO_EXPORTACION_FICHA_TECNICA_TANQUE_GLP)) {
+		        		exportarFichaTecnicaTanqueGlp = fichaTecnicaTanqueGlpService.exportarFichaTecnicaTanqueGlpDTO(filtroUnidad);
+		        		exportarFichaTecnicaAccesorioTanqueGlp = fichaTecnicaTanqueGlpService.exportarFichaTecnicaAccesorioTanqueGlpDTO(filtroUnidad);
+		        	}
 		        }
 	        }
 			
-			ExportarExcel exportarExcelAgentePbaHermeticidad = new ExportarExcel(exportarExcelTanquesCl,exportarPruebaHermeticidad,exportarPHequipos,exportarPHInspectores,exportarRpbaGnv,exportarRpbaGnc,exportarProgramaIML,exportarIMLInsp,exportarGlp, exportarInspeccionTanqueGnl);
+			ExportarExcel exportarExcelAgentePbaHermeticidad = new ExportarExcel(
+					exportarExcelTanquesCl,
+					exportarPruebaHermeticidad,
+					exportarPHequipos,
+					exportarPHInspectores,
+					exportarRpbaGnv,
+					exportarRpbaGnc,
+					exportarProgramaIML,
+					exportarIMLInsp,
+					exportarGlp, 
+					exportarInspeccionTanqueGnl, 
+					exportarFichaTecnicaTanqueGlp,
+					exportarFichaTecnicaAccesorioTanqueGlp
+					);
 			exportarExcelDto = exportarExcelAgentePbaHermeticidad.generateExcel(ListaExportaciones);
 			LOG.info("FIN EXPORTACION O AL MENOS EN PROCESO");
 			

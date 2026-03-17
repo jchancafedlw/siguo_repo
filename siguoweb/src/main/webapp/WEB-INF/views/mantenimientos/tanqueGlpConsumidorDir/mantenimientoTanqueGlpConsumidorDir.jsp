@@ -662,7 +662,7 @@
     	    var vidaRemanenteCI = $("#vidaRemaneteCI").val();
     	    var fechaExternaCI = $("#fechaInspeccionExternaCI").val();
     	    var fechaInternaCI = $("#fechaInspeccionInternaCI").val();
-			debugger
+			//debugger
     	    // Sección Certificado de Conformidad
     	    if(certificadoConformidad !== "" || empresaCertificacion !== "" || fechaCertificacion !== "") {
     	        seccionCertificadoConformidad.css('display', 'block');

@@ -2,6 +2,8 @@ package gob.osinergmin.common.util;
 
 import gob.osinergmin.mdicommon.domain.dto.ExportarExcelDTO;
 import gob.osinergmin.siguoweb.dto.ExportarExcelTanquesClDTO;
+import gob.osinergmin.siguoweb.dto.ExportarFichaTecnicaAccesorioTanqueGlpDTO;
+import gob.osinergmin.siguoweb.dto.ExportarFichaTecnicaTanqueGlpDTO;
 import gob.osinergmin.siguoweb.dto.ExportarIMLInspectoresDTO;
 import gob.osinergmin.siguoweb.dto.ExportarInspeccionTanqueGnlDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPHEquiposDTO;
@@ -11,7 +13,9 @@ import gob.osinergmin.siguoweb.dto.ExportarPruebaGlpDTO;
 import gob.osinergmin.siguoweb.dto.ExportarPruebaHermeticidadDTO;
 import gob.osinergmin.siguoweb.dto.ExportarRepruebaGncDTO;
 import gob.osinergmin.siguoweb.dto.ExportarRepruebaGnvDTO;
+import gob.osinergmin.siguoweb.util.Constantes;
 
+import org.apache.poi.hssf.util.CellReference;
 import org.apache.poi.ss.usermodel.*;
 import org.apache.poi.ss.util.CellRangeAddress;
 import org.apache.poi.xssf.usermodel.*;
@@ -45,7 +49,8 @@ public class ExportarExcel {
     private static final String INSP_MANT_LIMPIEZA_INSPECTOR_SHEET = "I - M - L - INSPECTORES";
     private static final String PRUEBA_TANQUE_GLP_SHEET = "PRUEBA TANQUE GLP";
     private static final String INSPECCIONES_TANQUES_GNL_SHEET = "INSPEC. TANQUES GNL";
-    
+    private static final String FICHA_TECNICA_TANQUE_GLP_SHEET = "FICHA TÉCNICA DE TANQUES DE GLP";
+    private static final String FICHA_TECNICA_ACCESORIO_TANQUE_GLP_SHEET = "ACCESORIOS";
 
     private static final String HEADING_CODIGO_OSINERGMIN = "C\u00d3DIGO OSINERGMIN";
     private static final String HEADING_REGISTRO_HIDRO = "REGISTRO DE HIDROCARBURO";
@@ -167,8 +172,61 @@ public class ExportarExcel {
     private static final String HEADING_DIRECCION_COMPLETA = "DIRECCI\u00D3N COMPLETA";
     private static final String HEADING_ESTADO_TANQUE = "ESTADO TANQUE";
 
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_FABRICACION = "FABRICACI\u00d3N";
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CUERPO = "CUERPO";
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CABEZALES = "CABEZALES";
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CERTIFICADO_CONFORMIDAD = "CERTIFICADO DE CONFORMIDAD";
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_REPORTE_DATOS = "REPORTE DE DATOS U-1 \u00d3 U-1A";
+    private static final String HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CERTIFICADO_INSPECCION = "CERTIFICADO DE INSPECCI\u00d3N";
 
-
+    private static final String HEADING_FICHA_TECNICA_TANQUE_CODIGO_OSINERGMIN = "C\u00f3digo Osinergmin";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_REGISTRO_HIDROCARBURO = "Registro de Hidrocarburo";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ESTADO_R_H_O = "Estado de R.H.O";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_RAZON_SOCIAL = "Raz\u00f3n Social";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_AGENTE_ACTIVIDAD = "Agente y/o Actividad";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NUMERO_TANQUE = "N\u00b0 de Tanque";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NUMERO_SERIE = "N\u00b0 de Serie";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ESTADO_TANQUE = "Estado";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MES_FABRICACION = "Mes de Fabricaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ANIO_FABRICACION = "A\u00f1o de Fabricaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NOMBRE_FABRICANTE = "Nombre de Fabricante";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_INSTALACION = "Fecha de Instalaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_CUENTA_SISTEMA = "\u00bfCuenta con Sistema Redundante Previsto para Reducci\u00f3n de Distancia de Seguridad?";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FORMA_MONTAJE = "Forma de Montaje";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_PROPIETARIO_TANQUE = "Propietario del Tanque";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_CODIGO_ASME = "C\u00f3digo ASME Secci\u00f3n VIII Divisi\u00f3n 1 - Edici\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_CAPACIDAD_TANQUE = "Capacidad del Tanque (GL)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_TIPO_TANQUE = "Tipo de Tanque";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MAWP = "MAWP (M\u00e1xima Presi\u00f3n de Trabajo Admisible)(PSI)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_PRESION_PRUEBA = "Presi\u00f3n de Prueba Hidrost\u00e1tica (PSI)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MATERIAL_CUERO = "Material";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ESPESOR_NOMINAL = "Espesor Nominal (mm)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_LONGITUD_TOTAL = "Longitud Total (m)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_DIAMETRO_INTERIOR = "Di\u00e1metro Interior (m)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MATERIAL_CABEZALES = "Material";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ESPESOR_CABEZALES = "Espesor M\u00ednimo (mm)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NUMERO_CERTIFICADO = "N\u00famero de Certificado";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ORGANISMO_CERTIFICADO = "Organismo de Certificaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_CERTIFICADO = "Fecha de Certificaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NUMERO_CERTIFICADO_AUTORIZACION = "N\u00b0 del Certificado de Autorizaci\u00f3n del Fabricante";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_AGENCIA_AUTORIZADA = "Agencia Autorizada de la National Board";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_INSPECTOR_AUTORIZADO = "Inspector Autorizado";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_INSPECCION = "Fecha de Inspecci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_NRO_CERTIFICADO = "N\u00b0 de Certificado";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ORGANISMO_INSPECCION = "Organismo de Inspecci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_CODIGO_INSPECCION = "C\u00f3digo de Inspecci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_CERTIFICACION = "Fecha de Certificaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_VIDA_REMANTENTE = "Vida Remanente del Recipiente (A\u00f1os)";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_PROXIMA_INSPECCION_EXTERNA = "Fecha Pr\u00f3xima Inspecci\u00f3n Externa";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_FECHA_PROXIMA_INSPECCION_INTERNA = "Fecha Pr\u00f3xima Inspecci\u00f3n Interna";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_INFORMACION_ENVIADA = "Informaci\u00f3n Enviada (SI / NO)";
+    
+    private static final String HEADING_FICHA_TECNICA_TANQUE_SERVICIO = "Servicio";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ACCESORIO = "Accesorio";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MARCA = "Marca";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_MODELO = "Modelo";
+    private static final String HEADING_MES_ANIO_FABRICACION = "Mes - A\u00f1o de Fabricaci\u00f3n";
+    private static final String HEADING_FICHA_TECNICA_TANQUE_ARCHIVO_ADJUNTO = "Archivo Adjunto (SI/NO)";
     
     private static final String TITLE_ROW_LISTADO_AGENTE = "LISTADO DE AGENTES Y/O INSTALACIONES";
     private static final String TITLE_ROW_FECHA_REPORTE = "Fecha de reporte:";
@@ -386,6 +444,75 @@ public class ExportarExcel {
     	    HEADING_ESTADO_TANQUE
     	};
 
+    private static final String[] fichaTecnicaTanqueGlpHeader = {
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_FABRICACION,
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CUERPO,
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CABEZALES,
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CERTIFICADO_CONFORMIDAD,
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_REPORTE_DATOS,
+    	    HEADING_FICHA_TENICA_TANQUE_PRINCIPAL_CERTIFICADO_INSPECCION
+    };
+    
+    private static final String[] fichaTecnicaTanqueGlpSubHeader = {
+    		HEADING_FICHA_TECNICA_TANQUE_CODIGO_OSINERGMIN,
+    		HEADING_FICHA_TECNICA_TANQUE_REGISTRO_HIDROCARBURO,
+    		HEADING_FICHA_TECNICA_TANQUE_ESTADO_R_H_O,
+    		HEADING_FICHA_TECNICA_TANQUE_RAZON_SOCIAL,
+    		HEADING_FICHA_TECNICA_TANQUE_AGENTE_ACTIVIDAD,
+    		HEADING_FICHA_TECNICA_TANQUE_NUMERO_TANQUE,
+    		HEADING_FICHA_TECNICA_TANQUE_NUMERO_SERIE,
+    		HEADING_FICHA_TECNICA_TANQUE_ESTADO_TANQUE,
+    		HEADING_FICHA_TECNICA_TANQUE_MES_FABRICACION,
+    		HEADING_FICHA_TECNICA_TANQUE_ANIO_FABRICACION,
+    		HEADING_FICHA_TECNICA_TANQUE_NOMBRE_FABRICANTE,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_INSTALACION,
+    		HEADING_FICHA_TECNICA_TANQUE_CUENTA_SISTEMA,
+    		HEADING_FICHA_TECNICA_TANQUE_FORMA_MONTAJE,
+    		HEADING_FICHA_TECNICA_TANQUE_PROPIETARIO_TANQUE,
+    		HEADING_FICHA_TECNICA_TANQUE_CODIGO_ASME,
+    		HEADING_FICHA_TECNICA_TANQUE_CAPACIDAD_TANQUE,
+    		HEADING_FICHA_TECNICA_TANQUE_TIPO_TANQUE,
+    		HEADING_FICHA_TECNICA_TANQUE_MAWP,
+    		HEADING_FICHA_TECNICA_TANQUE_PRESION_PRUEBA,
+    		HEADING_FICHA_TECNICA_TANQUE_MATERIAL_CUERO,
+    		HEADING_FICHA_TECNICA_TANQUE_ESPESOR_NOMINAL,
+    		HEADING_FICHA_TECNICA_TANQUE_LONGITUD_TOTAL,
+    		HEADING_FICHA_TECNICA_TANQUE_DIAMETRO_INTERIOR,
+    		HEADING_FICHA_TECNICA_TANQUE_MATERIAL_CABEZALES,
+    		HEADING_FICHA_TECNICA_TANQUE_ESPESOR_CABEZALES,
+    		HEADING_FICHA_TECNICA_TANQUE_NUMERO_CERTIFICADO,
+    		HEADING_FICHA_TECNICA_TANQUE_ORGANISMO_CERTIFICADO,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_CERTIFICADO,
+    		HEADING_FICHA_TECNICA_TANQUE_NUMERO_CERTIFICADO_AUTORIZACION,
+    		HEADING_FICHA_TECNICA_TANQUE_AGENCIA_AUTORIZADA,
+    		HEADING_FICHA_TECNICA_TANQUE_INSPECTOR_AUTORIZADO,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_INSPECCION,
+    		HEADING_FICHA_TECNICA_TANQUE_NRO_CERTIFICADO,
+    		HEADING_FICHA_TECNICA_TANQUE_ORGANISMO_INSPECCION,
+    		HEADING_FICHA_TECNICA_TANQUE_CODIGO_INSPECCION,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_CERTIFICACION,
+    		HEADING_FICHA_TECNICA_TANQUE_VIDA_REMANTENTE,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_PROXIMA_INSPECCION_EXTERNA,
+    		HEADING_FICHA_TECNICA_TANQUE_FECHA_PROXIMA_INSPECCION_INTERNA,
+    		HEADING_FICHA_TECNICA_TANQUE_INFORMACION_ENVIADA
+    };
+    
+    private static final String[] fichaTecnicaAccesorioTanqueGlpSubHeader = {
+    		HEADING_FICHA_TECNICA_TANQUE_CODIGO_OSINERGMIN,
+    		HEADING_FICHA_TECNICA_TANQUE_REGISTRO_HIDROCARBURO,
+    		HEADING_FICHA_TECNICA_TANQUE_ESTADO_R_H_O,
+    		HEADING_FICHA_TECNICA_TANQUE_RAZON_SOCIAL,
+    		HEADING_FICHA_TECNICA_TANQUE_AGENTE_ACTIVIDAD,
+    		HEADING_FICHA_TECNICA_TANQUE_NUMERO_TANQUE,
+    	    HEADING_FICHA_TECNICA_TANQUE_SERVICIO,
+    	    HEADING_FICHA_TECNICA_TANQUE_ACCESORIO,
+    	    HEADING_FICHA_TECNICA_TANQUE_MARCA,
+    	    HEADING_FICHA_TECNICA_TANQUE_MODELO,
+    	    HEADING_MES_ANIO_FABRICACION,
+    	    HEADING_FICHA_TECNICA_TANQUE_ARCHIVO_ADJUNTO,
+    		HEADING_FICHA_TECNICA_TANQUE_INFORMACION_ENVIADA
+    };
+    
     private static final String[] InspMantLimpInspectoresHeader = {
     		HEADING_TIPO_ACCION,
             HEADING_NRO_ACCION,
@@ -629,9 +756,9 @@ public class ExportarExcel {
     private List<ExportarPruebaGlpDTO> exportarPruebaGlp;
     private List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl;
     private List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl;
+    private List<ExportarFichaTecnicaTanqueGlpDTO> exportarFichaTecnicaTanqueGlp;
+    private List<ExportarFichaTecnicaAccesorioTanqueGlpDTO> exportarFichaTecnicaAccesorioTanqueGlp;
 
-    
-   
     private XSSFWorkbook wb;
     private Map<String, XSSFCellStyle> styles;
     private int typeExcel;
@@ -639,9 +766,13 @@ public class ExportarExcel {
     public ExportarExcel(List<ExportarExcelTanquesClDTO> exportarExcelTanquesCl, List<ExportarPruebaHermeticidadDTO> exportarPruebaHermeticidad,List<ExportarPHEquiposDTO> exportarPHEquipos, 
     					 List<ExportarPHInspectoresDTO> exportarPHInspectores,List<ExportarRepruebaGnvDTO> exportarRepruebaGnv,
     					 List<ExportarRepruebaGncDTO> exportarRepruebaGnc,
-    					 List<ExportarProgramaIMLDTO> exportarProgramaIML,List<ExportarIMLInspectoresDTO> exportarIMLInsp,
+    					 List<ExportarProgramaIMLDTO> exportarProgramaIML,
+    					 List<ExportarIMLInspectoresDTO> exportarIMLInsp,
     					 List<ExportarPruebaGlpDTO> exportarPruebaGlp,
-    					 List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl) {
+    					 List<ExportarInspeccionTanqueGnlDTO> exportarInspeccionTanqueGnl,
+    					 List<ExportarFichaTecnicaTanqueGlpDTO> exportarFichaTecnicaTanqueGlp,
+    					 List<ExportarFichaTecnicaAccesorioTanqueGlpDTO> exportarFichaTecnicaAccesorioTanqueGlp
+    					 ) {
     	
     	if (exportarPruebaHermeticidad != null) {
         	Log.info("datos exportarPruebaHerm : " + exportarPruebaHermeticidad.size());
@@ -674,6 +805,12 @@ public class ExportarExcel {
         	Log.info("datos exportarInspeccionTanqueGnl : " + exportarInspeccionTanqueGnl.size());
             this.exportarInspeccionTanqueGnl = exportarInspeccionTanqueGnl;
         }
+        if (exportarFichaTecnicaTanqueGlp != null) {
+        	Log.info("datos exportarFichaTecnicaTanqueGlp : " + exportarFichaTecnicaTanqueGlp.size());
+            this.exportarFichaTecnicaTanqueGlp = exportarFichaTecnicaTanqueGlp;
+            Log.info("datos exportarFichaTecnicaAccesorioTanqueGlp : " + exportarFichaTecnicaAccesorioTanqueGlp.size());
+            this.exportarFichaTecnicaAccesorioTanqueGlp = exportarFichaTecnicaAccesorioTanqueGlp;
+        }
         
         this.wb = new XSSFWorkbook();
         this.styles = createStyles(wb);
@@ -689,7 +826,7 @@ public class ExportarExcel {
         Boolean resultIMLInsp;
         Boolean resulPruebaGlp;
         Boolean resulTanquesCL;
-
+        Boolean resultFichaTecnicaTanqueGlp;
 
         ExportarExcelDTO exportarExcelDTO;
         
@@ -718,6 +855,10 @@ public class ExportarExcel {
 	        	}
 	        	if (value.equals("InspeccionTanqueGnl")){
 	        		generateInspeccionTanqueGnlSheets();   		
+	        	}
+	        	if (value.equals(Constantes.TIPO_EXPORTACION_FICHA_TECNICA_TANQUE_GLP)) {
+	        		generateFichaTecnicaTanqueGlpSheets();
+	        		generateFichaTecnicaAccesorioTanqueGlpSheets();
 	        	}
 	        }
 	        exportarExcelDTO = outputExcel();
@@ -4747,7 +4888,6 @@ public class ExportarExcel {
         }
     }
 
-    
     private void generateRepruebasCilindroGncSheet(List<ExportarExcelDTO> exportarExcelDtoLst){
         // Sheet
         XSSFSheet repruebasCilindroGncSheet = wb.createSheet(CILINDRO_GNC_SHEET);
@@ -5228,7 +5368,441 @@ public class ExportarExcel {
         }
 		return true;
     }
+    ////////////////////
+    private boolean generateFichaTecnicaTanqueGlpSheets() {
+        XSSFSheet sheet = wb.createSheet(FICHA_TECNICA_TANQUE_GLP_SHEET);
+        
+        if (styles == null) {
+            styles = new HashMap<String, XSSFCellStyle>();
+        }
+        
+        XSSFRow titulosRow = sheet.createRow(0);
+        titulosRow.setHeightInPoints(30);
+        
+        // Crear estilo para títulos fusionados - FONDO NEGRO, LETRAS BLANCAS
+        XSSFCellStyle tituloStyleNegro = wb.createCellStyle();
+        tituloStyleNegro.setAlignment(CellStyle.ALIGN_CENTER);
+        tituloStyleNegro.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+        tituloStyleNegro.setFillForegroundColor(IndexedColors.BLACK.getIndex());
+        tituloStyleNegro.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        tituloStyleNegro.setBorderTop(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderBottom(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderLeft(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderRight(CellStyle.BORDER_THIN);
+        
+        XSSFFont tituloFont = wb.createFont();
+        tituloFont.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        tituloFont.setFontHeightInPoints((short)12);
+        tituloFont.setColor(IndexedColors.WHITE.getIndex()); // Letras blancas
+        tituloStyleNegro.setFont(tituloFont);
+        
+        // Guardar estilo en el map
+        styles.put("titulo_negro", tituloStyleNegro);
+        
+        // Crear estilo con color personalizado
+        XSSFCellStyle azulStyle = wb.createCellStyle();
+        azulStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        azulStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+        azulStyle.setBorderTop(CellStyle.BORDER_THIN);
+        azulStyle.setBorderBottom(CellStyle.BORDER_THIN);
+        azulStyle.setBorderLeft(CellStyle.BORDER_THIN);
+        azulStyle.setBorderRight(CellStyle.BORDER_THIN);
 
+        // Configurar color de fondo personalizado #0070C0
+        // Los valores RGB son: R=0, G=112, B=192
+        XSSFColor azulPersonalizado = new XSSFColor(new java.awt.Color(0, 112, 192));
+        azulStyle.setFillForegroundColor(azulPersonalizado);
+        azulStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+
+        // Fuente blanca en negrita
+        XSSFFont azulFont = wb.createFont();
+        azulFont.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        azulFont.setFontHeightInPoints((short)11);
+        azulFont.setColor(IndexedColors.WHITE.getIndex()); // Texto blanco
+        azulStyle.setFont(azulFont);
+        
+        // Guardar estilo en el map
+        styles.put("titulo_negro", tituloStyleNegro);
+        
+        // Fusionar secciones (títulos principales) - desde columna P en adelante
+        fusionarSeccion(sheet, titulosRow, tituloStyleNegro, "P", "T", fichaTecnicaTanqueGlpHeader[0]); // TANQUE MÓVIL
+        fusionarSeccion(sheet, titulosRow, azulStyle, "U", "X", fichaTecnicaTanqueGlpHeader[1]); // CUERPO
+        fusionarSeccion(sheet, titulosRow, tituloStyleNegro, "Y", "Z", fichaTecnicaTanqueGlpHeader[2]); // CABEZALES
+        fusionarSeccion(sheet, titulosRow, azulStyle, "AA", "AC", fichaTecnicaTanqueGlpHeader[3]); // CERTIFICADO DE CONFORMIDAD
+        fusionarSeccion(sheet, titulosRow, tituloStyleNegro, "AD", "AG", fichaTecnicaTanqueGlpHeader[4]); // REPORTE DE DATOS U-1 ó U-1A
+        fusionarSeccion(sheet, titulosRow, azulStyle, "AH", "AN", fichaTecnicaTanqueGlpHeader[5]); // CERTIFICADO DE INSPECCIÓN
+        
+        XSSFRow subHeaderRow = sheet.createRow(1);
+        subHeaderRow.setHeightInPoints(25);
+        
+        // Crear estilo para subtítulos
+        XSSFCellStyle subTituloStyle = wb.createCellStyle();
+        subTituloStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        subTituloStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+        subTituloStyle.setBorderTop(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderBottom(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderLeft(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderRight(CellStyle.BORDER_THIN);
+        subTituloStyle.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        subTituloStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        
+        XSSFFont subTituloFont = wb.createFont();
+        subTituloFont.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        subTituloFont.setFontHeightInPoints((short)11);
+        subTituloFont.setColor(IndexedColors.BLACK.getIndex()); // Letras negras
+        subTituloStyle.setFont(subTituloFont);
+        
+        // Guardar estilo en el map
+        styles.put("subtitulo_gris", subTituloStyle);
+        
+        // Subtítulos desde columna 0 (A) hasta el final
+        for (int i = 0; i < fichaTecnicaTanqueGlpSubHeader.length; i++) {
+            XSSFCell subHeaderCell = subHeaderRow.createCell(i);
+            subHeaderCell.setCellValue(fichaTecnicaTanqueGlpSubHeader[i]);
+            subHeaderCell.setCellStyle(subTituloStyle);
+            
+            // Ajustar ancho de columna
+            ajustarAnchoColumna(sheet, i, fichaTecnicaTanqueGlpSubHeader[i]);
+        }
+        
+        // Estilo para texto alineado a la izquierda
+        if (!styles.containsKey("cell_left")) {
+            XSSFCellStyle leftStyle = wb.createCellStyle();
+            leftStyle.setAlignment(CellStyle.ALIGN_LEFT);
+            leftStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            leftStyle.setBorderTop(CellStyle.BORDER_THIN);
+            leftStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            leftStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            leftStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_left", leftStyle);
+        }
+        
+        // Estilo para fechas alineadas al centro
+        if (!styles.containsKey("cell_center")) {
+            XSSFCellStyle centerStyle = wb.createCellStyle();
+            centerStyle.setAlignment(CellStyle.ALIGN_CENTER);
+            centerStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            centerStyle.setBorderTop(CellStyle.BORDER_THIN);
+            centerStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            centerStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            centerStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_center", centerStyle);
+        }
+        
+        // Estilo para números alineados a la derecha
+        if (!styles.containsKey("cell_right")) {
+            XSSFCellStyle rightStyle = wb.createCellStyle();
+            rightStyle.setAlignment(CellStyle.ALIGN_RIGHT);
+            rightStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            rightStyle.setBorderTop(CellStyle.BORDER_THIN);
+            rightStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            rightStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            rightStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_right", rightStyle);
+        }
+        
+        // =====================================================
+        // FILAS DE DATOS (desde fila 2)
+        // =====================================================
+        int dataStartRow = 2;
+        int rowIndex = dataStartRow;
+        
+        for (ExportarFichaTecnicaTanqueGlpDTO obj : exportarFichaTecnicaTanqueGlp) {
+            XSSFRow row = sheet.createRow(rowIndex);
+            
+            // Mapear valores a columnas (desde columna 0)
+            mapearValoresAFila(obj, row);
+            
+            rowIndex++;
+        }
+        
+        // Congelar paneles para facilitar visualización
+        sheet.createFreezePane(0, 2); // Congelar desde fila 2, columna 0
+        
+        return true;
+    }
+    
+    private boolean generateFichaTecnicaAccesorioTanqueGlpSheets() {
+        XSSFSheet sheet = wb.createSheet(FICHA_TECNICA_ACCESORIO_TANQUE_GLP_SHEET);
+        
+        if (styles == null) {
+            styles = new HashMap<String, XSSFCellStyle>();
+        }
+        
+        XSSFRow titulosRow = sheet.createRow(0);
+        titulosRow.setHeightInPoints(30);
+        
+        // Crear estilo para títulos fusionados - FONDO NEGRO, LETRAS BLANCAS
+        XSSFCellStyle tituloStyleNegro = wb.createCellStyle();
+        tituloStyleNegro.setAlignment(CellStyle.ALIGN_CENTER);
+        tituloStyleNegro.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+        tituloStyleNegro.setFillForegroundColor(IndexedColors.BLACK.getIndex());
+        tituloStyleNegro.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        tituloStyleNegro.setBorderTop(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderBottom(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderLeft(CellStyle.BORDER_THIN);
+        tituloStyleNegro.setBorderRight(CellStyle.BORDER_THIN);
+        
+        XSSFFont tituloFont = wb.createFont();
+        tituloFont.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        tituloFont.setFontHeightInPoints((short)12);
+        tituloFont.setColor(IndexedColors.WHITE.getIndex()); // Letras blancas
+        tituloStyleNegro.setFont(tituloFont);
+        
+        // Guardar estilo en el map
+        styles.put("titulo_negro", tituloStyleNegro);
+        
+        // Fusionar secciones (títulos principales) - desde columna P en adelante
+        fusionarSeccion(sheet, titulosRow, tituloStyleNegro, "G", "L", "ACCESORIOS"); // ACCESORIO
+        
+        XSSFRow subHeaderRow = sheet.createRow(1);
+        subHeaderRow.setHeightInPoints(25);
+        
+        // Crear estilo para subtítulos
+        XSSFCellStyle subTituloStyle = wb.createCellStyle();
+        subTituloStyle.setAlignment(CellStyle.ALIGN_CENTER);
+        subTituloStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+        subTituloStyle.setBorderTop(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderBottom(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderLeft(CellStyle.BORDER_THIN);
+        subTituloStyle.setBorderRight(CellStyle.BORDER_THIN);
+        subTituloStyle.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
+        subTituloStyle.setFillPattern(CellStyle.SOLID_FOREGROUND);
+        
+        XSSFFont subTituloFont = wb.createFont();
+        subTituloFont.setBoldweight(Font.BOLDWEIGHT_BOLD);
+        subTituloFont.setFontHeightInPoints((short)11);
+        subTituloFont.setColor(IndexedColors.BLACK.getIndex()); // Letras negras
+        subTituloStyle.setFont(subTituloFont);
+        
+        // Guardar estilo en el map
+        styles.put("subtitulo_gris", subTituloStyle);
+        
+        // Subtítulos desde columna 0 (A) hasta el final
+        for (int i = 0; i < fichaTecnicaAccesorioTanqueGlpSubHeader.length; i++) {
+            XSSFCell subHeaderCell = subHeaderRow.createCell(i);
+            subHeaderCell.setCellValue(fichaTecnicaAccesorioTanqueGlpSubHeader[i]);
+            subHeaderCell.setCellStyle(subTituloStyle);
+            
+            // Ajustar ancho de columna
+            ajustarAnchoColumna(sheet, i, fichaTecnicaAccesorioTanqueGlpSubHeader[i]);
+        }
+        
+        // Estilo para texto alineado a la izquierda
+        if (!styles.containsKey("cell_left")) {
+            XSSFCellStyle leftStyle = wb.createCellStyle();
+            leftStyle.setAlignment(CellStyle.ALIGN_LEFT);
+            leftStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            leftStyle.setBorderTop(CellStyle.BORDER_THIN);
+            leftStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            leftStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            leftStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_left", leftStyle);
+        }
+        
+        // Estilo para fechas alineadas al centro
+        if (!styles.containsKey("cell_center")) {
+            XSSFCellStyle centerStyle = wb.createCellStyle();
+            centerStyle.setAlignment(CellStyle.ALIGN_CENTER);
+            centerStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            centerStyle.setBorderTop(CellStyle.BORDER_THIN);
+            centerStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            centerStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            centerStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_center", centerStyle);
+        }
+        
+        // Estilo para números alineados a la derecha
+        if (!styles.containsKey("cell_right")) {
+            XSSFCellStyle rightStyle = wb.createCellStyle();
+            rightStyle.setAlignment(CellStyle.ALIGN_RIGHT);
+            rightStyle.setVerticalAlignment(CellStyle.VERTICAL_CENTER);
+            rightStyle.setBorderTop(CellStyle.BORDER_THIN);
+            rightStyle.setBorderBottom(CellStyle.BORDER_THIN);
+            rightStyle.setBorderLeft(CellStyle.BORDER_THIN);
+            rightStyle.setBorderRight(CellStyle.BORDER_THIN);
+            styles.put("cell_right", rightStyle);
+        }
+        
+        // =====================================================
+        // FILAS DE DATOS (desde fila 2)
+        // =====================================================
+        int dataStartRow = 2;
+        int rowIndex = dataStartRow;
+        
+        for (ExportarFichaTecnicaAccesorioTanqueGlpDTO obj : exportarFichaTecnicaAccesorioTanqueGlp) {
+            XSSFRow row = sheet.createRow(rowIndex);
+            
+            // Mapear valores a columnas (desde columna 0)
+            mapearValoresAFila(obj, row);
+            
+            rowIndex++;
+        }
+        
+        // Congelar paneles para facilitar visualización
+        sheet.createFreezePane(0, 2); // Congelar desde fila 2, columna 0
+        
+        return true;
+    }
+
+    private void mapearValoresAFila(ExportarFichaTecnicaTanqueGlpDTO obj, XSSFRow row) {
+        int colIndex = 0; // Comenzar desde columna A
+        
+        // TEXTOS - Alineación izquierda (códigos, nombres, descripciones)
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCodigoOsinergmin());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getRegistroHidrocarburo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getEstadoRHO());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getRazonSocial());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDescripcionAgenteActividad());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroSerieTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getEstadoTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getMesFabricacionTanque());
+        
+        // Año fabricación (número convertido a string para alineación izquierda)
+        String anioFabricacion = obj.getAnioFabricacionTanque() != null ? obj.getAnioFabricacionTanque().toString() : null;
+        colIndex = crearCeldaStringCenter(row, colIndex, anioFabricacion);
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNombreFabricanteTanque());        
+
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaInstalacionTanque());
+
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCuentaSistemaRedundanteTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getFormaMontajeTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getPropietarioTanque());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCodigoAsmeSeccionDivisionEdicion());
+        
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCapacidadTanqueFabricacion());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getTipoTanqueFabricacion()); // Texto
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getMaximoPresionTrabajoAdmisible());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getPresionPruebaHidrostatica());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getMaterialCuerpo()); // Texto
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getEspesorNominalCuerpo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getLongitudTotalCuerpo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDiametroInteriorCuerpo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getMaterialCabezal()); // Texto
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getEspesorNominalCabezal());
+        
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroCertificadoCertConformidad());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getOrganismoCertConformidad());
+        
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaCertConformidad());
+        
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroCertificadoAutorizacionFabricanteReporteDato());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getAgenciaAutorizadaNationaBoardReporteDato());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getInspeccionAutorizadoReporteDato());
+        
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaInspeccionReporteDato());
+        
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroCertificadoInspeccion());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getOrganismoInspeccionCertificadoInspeccion());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCodigoInspeccionCertificadoInspeccion());
+        
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaCertificacionCertificadoInspeccion());
+        
+        String vidaRemanente = obj.getVidaRemanenteCertificadoInspeccion() != null ? obj.getVidaRemanenteCertificadoInspeccion().toString() : null;
+        colIndex = crearCeldaStringCenter(row, colIndex, vidaRemanente);
+        
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaProximaInspeccionExternaCertificadoInspeccion());
+        colIndex = crearCeldaFechaCenter(row, colIndex, obj.getFechaProximaInspeccionInternaCertificadoInspeccion());
+        
+        crearCeldaStringCenter(row, colIndex, obj.getInformacionEnviada());
+    }
+    
+    private void mapearValoresAFila(ExportarFichaTecnicaAccesorioTanqueGlpDTO obj, XSSFRow row) {
+        int colIndex = 0; // Comenzar desde columna A
+        
+        // TEXTOS - Alineación izquierda (códigos, nombres, descripciones)
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getCodigoOsinergmin());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getRegistroHidrocarburo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getEstadoRHO());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getRazonSocial());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDescripcionAgenteActividad());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getNumeroTanque());
+        //
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDescripcionServicio());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDescripcionAccesorio());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getMarca());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getModelo());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDatosFabricacion());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getDescripcionArchivoAdjunto());
+        colIndex = crearCeldaStringCenter(row, colIndex, obj.getInformacionEnviada());
+    }
+
+    /**
+     * Fusiona una sección y agrega el título con estilo
+     */
+    private void fusionarSeccion(XSSFSheet sheet, XSSFRow row, XSSFCellStyle style, String colInicio, String colFin, String titulo) {
+        int startCol = CellReference.convertColStringToIndex(colInicio);
+        int endCol = CellReference.convertColStringToIndex(colFin);
+        
+        // Fusionar celdas
+        sheet.addMergedRegion(new CellRangeAddress(0, 0, startCol, endCol));
+        
+        // Crear celda con título
+        XSSFCell cell = row.createCell(startCol);
+        cell.setCellValue(titulo);
+        cell.setCellStyle(style);
+    }
+
+    /**
+     * Ajusta el ancho de columna basado en el contenido
+     */
+    private void ajustarAnchoColumna(XSSFSheet sheet, int colIndex, String texto) {
+        sheet.autoSizeColumn(colIndex);
+        int currentWidth = sheet.getColumnWidth(colIndex);
+        int minWidth = 6000;
+        
+        // Ajustes específicos por índice de columna
+        if (colIndex == 2 || colIndex == 8) { // Columnas C e I
+            sheet.setColumnWidth(colIndex, 9000);
+        } else if (colIndex == 3) { // Columna D
+            sheet.setColumnWidth(colIndex, 15000);
+        } else if (colIndex == 9) { // Columna J
+            sheet.setColumnWidth(colIndex, 20000);
+        } else if (currentWidth < minWidth) {
+            sheet.setColumnWidth(colIndex, minWidth);
+        }
+    }
+
+    /**
+     * Crea una celda de texto con alineación center
+     */
+    private int crearCeldaStringCenter(XSSFRow row, int colIndex, String valor) {
+        XSSFCell cell = row.createCell(colIndex);
+        cell.setCellStyle(styles.get("cell_center"));
+        if (valor != null && !valor.isEmpty()) {
+            cell.setCellValue(valor);
+        }
+        return colIndex + 1;
+    }
+
+    /**
+     * Crea una celda de número con alineación derecha
+     */
+    private int crearCeldaStringCenter(XSSFRow row, int colIndex, Number valor) {
+        XSSFCell cell = row.createCell(colIndex);
+        cell.setCellStyle(styles.get("cell_center"));
+        if (valor != null) {
+            cell.setCellValue(valor.doubleValue());
+        }
+        return colIndex + 1;
+    }
+
+    /**
+     * Crea una celda de fecha con alineación centrada
+     */
+    private int crearCeldaFechaCenter(XSSFRow row, int colIndex, Date valor) {
+        XSSFCell cell = row.createCell(colIndex);
+        cell.setCellStyle(styles.get("cell_center"));
+        if (valor != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+            String date = sdf.format(valor);
+            cell.setCellValue(date);
+        }
+        return colIndex + 1;
+    }
+    
+    /////////////////
     private static Map<String, XSSFCellStyle> createStyles(XSSFWorkbook wb) {
         Map<String, XSSFCellStyle> styles = new HashMap<String, XSSFCellStyle>();
         XSSFCellStyle style;

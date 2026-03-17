@@ -192,6 +192,20 @@
                     Inspecciones de Tanques de GLP.
                 </label>
             </div>
+            <!-- ENE 147 -->
+            <div class="form-check">
+                <label class="form-check-label">
+                    <input
+                            type="checkbox"
+                            id="fichaTecnicaTanqueGlp"
+                            name="fichaTecnicaTanqueGlp"
+                            class="form-check-input"
+                            value="fichaTecnicaTanqueGlp"
+                    >
+                    Ficha Técnica de Tanques de GLP.
+                </label>
+            </div>
+            <!-- FIN ENE 147 -->
         </div>
         <div class="extra-padding-top extra-padding-bottom">
             <input

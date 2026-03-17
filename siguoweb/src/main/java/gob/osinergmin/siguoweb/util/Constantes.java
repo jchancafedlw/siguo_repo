@@ -819,4 +819,7 @@ public class Constantes {
   	public static final Integer NUMERO_EQUIPAMIENTO_DEFAULT = 1;
 	public static final String DOMINIO_TIPO_PROPIETARIO_TANQUE_GLP_CONSUMIDOR_DIR = "PROP_TANQUE_GLP_CD";
 	public static final String DOMINIO_ACCESORIO_TANQUE_GLP_GASOCENTRO = "ACCES_TANQUE_GLP_GC";
+	
+	//para exportacion
+	public static final String TIPO_EXPORTACION_FICHA_TECNICA_TANQUE_GLP = "fichaTecnicaTanqueGlp";
 }

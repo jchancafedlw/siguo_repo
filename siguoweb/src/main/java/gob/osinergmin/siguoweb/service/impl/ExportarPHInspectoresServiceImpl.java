@@ -8,14 +8,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import gob.osinergmin.mdicommon.domain.ui.UnidadSupervisadaFilter;
 import gob.osinergmin.siguoweb.dao.ExportarPHInspectoresDAO;
-import gob.osinergmin.siguoweb.dao.ExportarRepruebaGnvDAO;
 import gob.osinergmin.siguoweb.dto.ExportarPHInspectoresDTO;
-import gob.osinergmin.siguoweb.dto.ExportarRepruebaGnvDTO;
 import gob.osinergmin.siguoweb.dto.FiltroUnidadSupervisada;
 import gob.osinergmin.siguoweb.service.ExportarPHInspectoresService;
-import gob.osinergmin.siguoweb.service.ExportarRepruebaGnvService;
 
 @Service("ExportarPHInspectoresService")
 public class ExportarPHInspectoresServiceImpl implements ExportarPHInspectoresService{

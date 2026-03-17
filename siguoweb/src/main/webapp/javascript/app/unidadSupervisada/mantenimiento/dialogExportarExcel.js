@@ -96,12 +96,12 @@ var exportarExcel = {
 
 $(function(){
 
-    $("#datosGenerales,#componentesAlmacenamiento,#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#FichaTecnicaCL,#PruebaGLP,#InspeccionTanqueGnl").change(function () {
+    $("#datosGenerales,#componentesAlmacenamiento,#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#FichaTecnicaCL,#PruebaGLP,#InspeccionTanqueGnl,#fichaTecnicaTanqueGlp").change(function () {
         if ($('#datosGenerales').is(":checked") || $('#componentesAlmacenamiento').is(":checked") || 
             $('#InspMantLimp').is(":checked") || $('#PruebaHermeticidad').is(":checked") || 
             $('#RepruebaGNV').is(":checked")  || $('#PruebaGLP').is(":checked")||
 			$('#RepruebaGNC').is(":checked")  || $('#InspeccionTanqueGnl').is(":checked") ||
-			$('#FichaTecnicaCL').is(":checked")) {
+			$('#FichaTecnicaCL').is(":checked") || $('#fichaTecnicaTanqueGlp').is(":checked")) {
 
             $("#btnExportarExcel").prop("disabled", false);
             $("#btnExportarExcel").removeClass("btn_disable");
@@ -112,7 +112,7 @@ $(function(){
         }
     });
 
-    $('body').on('click', '#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP,#FichaTecnicaCL,#InspeccionTanqueGnl',function(){
+    $('body').on('click', '#InspMantLimp,#PruebaHermeticidad,#RepruebaGNV,#RepruebaGNC,#PruebaGLP,#FichaTecnicaCL,#InspeccionTanqueGnl,#fichaTecnicaTanqueGlp',function(){
         
         var cadena= $(this).attr("value");
         if(this.checked == true){       
