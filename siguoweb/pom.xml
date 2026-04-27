@@ -5,7 +5,7 @@
 	<artifactId>siguoweb</artifactId>
 	<version>1.0.0-SNAPSHOT</version>
 	<name>${artifactId} ${version}</name>
-	<url>http://www.osinerg.gob.pe</url>
+	<url>http://www.osinergmin.gob.pe</url>
 	<packaging>war</packaging>
 	
 	<properties>
@@ -17,9 +17,15 @@
 		<cxf.version>2.6.10</cxf.version>
 		<mdi.common.version>1.1.34</mdi.common.version>
         <security-utils.version>1.0.0</security-utils.version>	
+        <maven.wagon.http.ssl.allowall>true</maven.wagon.http.ssl.allowall>
+		<maven.wagon.http.ssl.insecure>true</maven.wagon.http.ssl.insecure>
 	</properties>
 	
     <repositories>
+    	<repository>
+			<id>central</id>
+			<url>http://repo.maven.apache.org/maven2</url>
+		</repository>
 		<repository>
 			<id>osinergmin</id>
 			<url>${nexus.url}</url>
@@ -105,23 +111,13 @@
               <artifactId>jsr311-api</artifactId>
               <version>0.11</version>
         </dependency>
-		<!--<dependency> 
- 			<groupId>gob.osinergmin.siged</groupId> 
- 			<artifactId>siged-rest-int</artifactId> 
-			<version>1.1.1-SNAPSHOT</version>
-			<exclusions>
-	            <exclusion>
-	                <artifactId>slf4j-log4j12</artifactId>
-	            	<groupId>org.slf4j</groupId>
-	            </exclusion>
-        	</exclusions>
- 		</dependency>-->		
+	
         <!-- Spring framework -->
 		<dependency>
 			<!-- Agregar en el pom -->
 		    <groupId>com.fasterxml.jackson.core</groupId>
 		    <artifactId>jackson-databind</artifactId>
-		    <version>2.8.11</version> <!-- Usa la última versión disponible -->
+		    <version>2.8.11</version> <!-- Usa la ï¿½ltima versiï¿½n disponible -->
 		</dependency>
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -898,6 +894,13 @@
 		</dependency>
     </dependencies>    
     <build>
+    	<extensions>
+			<extension>
+			<groupId>org.apache.maven.wagon</groupId>
+			<artifactId>wagon-http</artifactId>
+			<version>3.5.3</version>
+			</extension>
+		</extensions>
 		<finalName>${artifactId}</finalName>
 		<plugins>
 			<plugin>
@@ -909,6 +912,16 @@
 					<target>${java.source.version}</target>
 					<encoding>${project.build.sourceEncoding}</encoding>
 				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-install-plugin</artifactId>
+				<version>2.5.2</version>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>2.21.0</version>
 			</plugin>
 		</plugins>
 		<resources>
