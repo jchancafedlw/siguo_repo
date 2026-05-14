@@ -38,11 +38,25 @@ public class ExportarExcelReportesHermeticidad {
     // -------------------------------------------------------------------------
     // RF-03
     // -------------------------------------------------------------------------
+<<<<<<< HEAD
     private static final String TITLE_RF03 = "STE PREEXISTENTES ANTERIORES AL 12/01/2022 - TANQUES SIN PRUEBA";
     private static final String[] HEADERS_RF03 = {
         "DEPARTAMENTO", "CÓD. OSINERGMIN", "RAZÓN SOCIAL",
         "N° REGISTRO HIDROCARBURO", "FECHA EMISIÓN RH",
         "TIPO EQUIPO", "ID EQUIPO", "N° EQUIPO", "N° SERIE"
+=======
+    private static final String TITLE_RF03 = "STE PREEXISTENTES - PRUEBAS DE HERMETICIDAD PENDIENTES";
+    private static final String[] HEADERS_RF03 = {
+        "DEPARTAMENTO", "C\u00d3D. OSINERGMIN", "NOMBRE UNIDAD",
+        "ID ALMACENAMIENTO", "ID COMPARTIMIENTO",
+        "N\u00daMERO SERIE", "N\u00daMERO TANQUE", "FECHA INSTALACI\u00d3N", "NOMBRE FABRICANTE",
+        "N\u00daMERO COMPARTIMIENTO", "CAPACIDAD COMPARTIMIENTO",
+        "A\u00d1O FABRICACI\u00d3N", "MES FABRICACI\u00d3N",
+        "FECHA SOLICITUD",
+        "\u00daTIMA EJECUCI\u00d3N HERMETICIDAD",
+        "PR\u00d3XIMA PRUEBA HERMETICIDAD",
+        "ESTADO CUMPLIMIENTO"
+>>>>>>> ac5e893 (siguo-93)
     };
 
     public static byte[] generarExcelRf03(List<ReporteRf03DTO> data) {
@@ -51,7 +65,11 @@ public class ExportarExcelReportesHermeticidad {
             Map<String, XSSFCellStyle> styles = createStyles(wb);
             XSSFSheet sheet = wb.createSheet("STE PREEXISTENTES");
 
+<<<<<<< HEAD
             // Título (fila 0)
+=======
+            // T\u00edtulo (fila 0)
+>>>>>>> ac5e893 (siguo-93)
             XSSFRow titleRow = sheet.createRow(0);
             titleRow.setHeightInPoints(30);
             XSSFCell titleCell = titleRow.createCell(0);
@@ -59,7 +77,11 @@ public class ExportarExcelReportesHermeticidad {
             titleCell.setCellStyle(styles.get("title"));
             sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, HEADERS_RF03.length - 1));
 
+<<<<<<< HEAD
             // Subtítulo fecha reporte (fila 1)
+=======
+            // Subt\u00edtulo fecha reporte (fila 1)
+>>>>>>> ac5e893 (siguo-93)
             XSSFRow subRow = sheet.createRow(1);
             XSSFCell subCell = subRow.createCell(0);
             subCell.setCellValue("Fecha de reporte: " + FMT_FECHA.format(new Date()));
@@ -80,6 +102,7 @@ public class ExportarExcelReportesHermeticidad {
             int rowNum = 3;
             for (ReporteRf03DTO dto : data) {
                 XSSFRow row = sheet.createRow(rowNum++);
+<<<<<<< HEAD
                 setCell(row, 0, dto.getDepartamento(), styles.get("cell"));
                 setCell(row, 1, dto.getCodigoOsinergmin(), styles.get("cell"));
                 setCell(row, 2, dto.getRazonSocial(), styles.get("cell"));
@@ -89,6 +112,35 @@ public class ExportarExcelReportesHermeticidad {
                 setCell(row, 6, dto.getIdEquipo(), styles.get("cell"));
                 setCell(row, 7, dto.getNumeroEquipo(), styles.get("cell"));
                 setCell(row, 8, dto.getNumeroSerie(), styles.get("cell"));
+=======
+                // Coloreado por estado de cumplimiento:
+                //   NO CUMPLE   → rojo   (cellVencido)
+                //   SIN PRUEBAS → naranja (cellProximo)
+                //   vac\u00edo       → normal  (cell)
+                XSSFCellStyle cellStyle = "NO CUMPLE".equals(dto.getEstadoCumplimiento())
+                        ? styles.get("cellVencido")
+                        : "SIN PRUEBAS".equals(dto.getEstadoCumplimiento())
+                            ? styles.get("cellProximo")
+                            : styles.get("cell");
+
+                setCell(row, 0,  dto.getDepartamento(),              cellStyle);
+                setCell(row, 1,  dto.getCodigoOsinergmin(),          cellStyle);
+                setCell(row, 2,  dto.getNombreUnidad(),              cellStyle);
+                setCell(row, 3,  dto.getIdAlmacenamiento(),          cellStyle);
+                setCell(row, 4,  dto.getIdCompartimiento(),          cellStyle);
+                setCell(row, 5,  dto.getNumeroSerie(),               cellStyle);
+                setCell(row, 6,  dto.getNumeroTanque(),              cellStyle);
+                setCell(row, 7,  fmtFecha(dto.getFechaInstalacion()),cellStyle);
+                setCell(row, 8,  dto.getNombreFabricante(),          cellStyle);
+                setCell(row, 9,  dto.getNumeroCompartimiento(),      cellStyle);
+                setCell(row, 10, dto.getCapacidadCompartimiento(),   cellStyle);
+                setCell(row, 11, dto.getAnioFabricacion(),           cellStyle);
+                setCell(row, 12, dto.getMesFabricacion(),            cellStyle);
+                setCell(row, 13, fmtFecha(dto.getFechaSolicitud()),  cellStyle);
+                setCell(row, 14, fmtFecha(dto.getUltimaEjecucionHermeticidad()), cellStyle);
+                setCell(row, 15, fmtFecha(dto.getProximaPruebaHermeticidad()),   cellStyle);
+                setCell(row, 16, dto.getEstadoCumplimiento(),        cellStyle);
+>>>>>>> ac5e893 (siguo-93)
             }
 
             return toBytes(wb);
@@ -103,6 +155,7 @@ public class ExportarExcelReportesHermeticidad {
     // -------------------------------------------------------------------------
     // RF-04
     // -------------------------------------------------------------------------
+<<<<<<< HEAD
     private static final String TITLE_RF04 = "STE POSTERIORES AL 12/01/2022 - PRÓXIMOS A VENCER";
     private static final String[] HEADERS_RF04 = {
         "DEPARTAMENTO", "CÓD. OSINERGMIN", "RAZÓN SOCIAL",
@@ -110,15 +163,34 @@ public class ExportarExcelReportesHermeticidad {
         "N° EQUIPO", "N° SERIE",
         "FECHA ÚLTIMA PRUEBA", "FECHA PRÓXIMA PRUEBA",
         "RESULTADO PRUEBA", "ESTADO VENCIMIENTO", "FECHA PRUEBA"
+=======
+    private static final String TITLE_RF04 = "STE NUEVOS POSTERIORES AL 12/01/2022 - PRUEBAS DE HERMETICIDAD";
+    private static final String[] HEADERS_RF04 = {
+        "DEPARTAMENTO", "C\u00d3D. OSINERGMIN", "NOMBRE UNIDAD",
+        "ID ALMACENAMIENTO", "ID COMPARTIMIENTO",
+        "N\u00daMERO SERIE", "N\u00daMERO TANQUE", "FECHA INSTALACI\u00d3N", "NOMBRE FABRICANTE",
+        "N\u00daMERO COMPARTIMIENTO", "CAPACIDAD COMPARTIMIENTO",
+        "A\u00d1O FABRICACI\u00d3N", "MES FABRICACI\u00d3N",
+        "FECHA SOLICITUD",
+        "\u00daLTIMA EJECUCI\u00d3N HERMETICIDAD",
+        "PR\u00d3XIMA PRUEBA HERMETICIDAD",
+        "ESTADO CUMPLIMIENTO"
+>>>>>>> ac5e893 (siguo-93)
     };
 
     public static byte[] generarExcelRf04(List<ReporteRf04DTO> data) {
         XSSFWorkbook wb = new XSSFWorkbook();
         try {
             Map<String, XSSFCellStyle> styles = createStyles(wb);
+<<<<<<< HEAD
             XSSFSheet sheet = wb.createSheet("STE POSTERIORES");
 
             // Título (fila 0)
+=======
+            XSSFSheet sheet = wb.createSheet("STE NUEVOS");
+
+            // T\u00edtulo (fila 0)
+>>>>>>> ac5e893 (siguo-93)
             XSSFRow titleRow = sheet.createRow(0);
             titleRow.setHeightInPoints(30);
             XSSFCell titleCell = titleRow.createCell(0);
@@ -126,7 +198,11 @@ public class ExportarExcelReportesHermeticidad {
             titleCell.setCellStyle(styles.get("title"));
             sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, HEADERS_RF04.length - 1));
 
+<<<<<<< HEAD
             // Subtítulo (fila 1)
+=======
+            // Subt\u00edtulo (fila 1)
+>>>>>>> ac5e893 (siguo-93)
             XSSFRow subRow = sheet.createRow(1);
             XSSFCell subCell = subRow.createCell(0);
             subCell.setCellValue("Fecha de reporte: " + FMT_FECHA.format(new Date()));
@@ -143,6 +219,7 @@ public class ExportarExcelReportesHermeticidad {
                 sheet.setColumnWidth(i, i == 2 ? 20000 : 8000);
             }
 
+<<<<<<< HEAD
             // Datos (desde fila 3) - con coloreado según estado vencimiento
             int rowNum = 3;
             for (ReporteRf04DTO dto : data) {
@@ -166,6 +243,39 @@ public class ExportarExcelReportesHermeticidad {
                 setCell(row, 10, dto.getResultadoPrueba(), cellStyle);
                 setCell(row, 11, dto.getEstadoVencimiento(), cellStyle);
                 setCell(row, 12, fmtFecha(dto.getFechaPrueba()), cellStyle);
+=======
+            // Datos (desde fila 3)
+            int rowNum = 3;
+            for (ReporteRf04DTO dto : data) {
+                XSSFRow row = sheet.createRow(rowNum++);
+                // Coloreado por estado de cumplimiento:
+                //   NO CUMPLE   → rojo   (cellVencido)
+                //   SIN PRUEBAS → naranja (cellProximo)
+                //   vac\u00edo       → normal  (cell)
+                XSSFCellStyle cellStyle = "NO CUMPLE".equals(dto.getEstadoCumplimiento())
+                        ? styles.get("cellVencido")
+                        : "SIN PRUEBAS".equals(dto.getEstadoCumplimiento())
+                            ? styles.get("cellProximo")
+                            : styles.get("cell");
+
+                setCell(row, 0,  dto.getDepartamento(),              cellStyle);
+                setCell(row, 1,  dto.getCodigoOsinergmin(),          cellStyle);
+                setCell(row, 2,  dto.getNombreUnidad(),              cellStyle);
+                setCell(row, 3,  dto.getIdAlmacenamiento(),          cellStyle);
+                setCell(row, 4,  dto.getIdCompartimiento(),          cellStyle);
+                setCell(row, 5,  dto.getNumeroSerie(),               cellStyle);
+                setCell(row, 6,  dto.getNumeroTanque(),              cellStyle);
+                setCell(row, 7,  fmtFecha(dto.getFechaInstalacion()),cellStyle);
+                setCell(row, 8,  dto.getNombreFabricante(),          cellStyle);
+                setCell(row, 9,  dto.getNumeroCompartimiento(),      cellStyle);
+                setCell(row, 10, dto.getCapacidadCompartimiento(),   cellStyle);
+                setCell(row, 11, dto.getAnioFabricacion(),           cellStyle);
+                setCell(row, 12, dto.getMesFabricacion(),            cellStyle);
+                setCell(row, 13, fmtFecha(dto.getFechaSolicitud()),  cellStyle);
+                setCell(row, 14, fmtFecha(dto.getUltimaEjecucionHermeticidad()), cellStyle);
+                setCell(row, 15, fmtFecha(dto.getProximaPruebaHermeticidad()),   cellStyle);
+                setCell(row, 16, dto.getEstadoCumplimiento(),        cellStyle);
+>>>>>>> ac5e893 (siguo-93)
             }
 
             return toBytes(wb);
@@ -249,7 +359,11 @@ public class ExportarExcelReportesHermeticidad {
         addBorders(style);
         styles.put("cellVencido", style);
 
+<<<<<<< HEAD
         // cell próximo a vencer (naranja claro)
+=======
+        // cell pr\u00f3ximo a vencer (naranja claro)
+>>>>>>> ac5e893 (siguo-93)
         style = wb.createCellStyle();
         style.setAlignment(HorizontalAlignment.CENTER);
         style.setFillForegroundColor(IndexedColors.LIGHT_ORANGE.getIndex());

@@ -25,11 +25,12 @@
     </listener>
     <context-param>
         <param-name>log4jConfigLocation</param-name>
-        <!-- LOCAL 
+        <!-- LOCAL -->
         <param-value>classpath:log4j_siguoweb.properties</param-value>
-        -->
-        <!-- PRODUCCION -->
+        
+        <!-- PRODUCCION 
         <param-value>file:/data/siguo/properties/log4j_siguoweb.properties</param-value>
+        -->
         
     </context-param>
     <listener>

@@ -18,12 +18,15 @@ import gob.osinergmin.siguoweb.dto.ReporteRf04DTO;
 
 /**
  * Implementación DAO para los reportes RF-03 y RF-04.
+<<<<<<< HEAD
  *
  * NOTA IMPORTANTE SOBRE COLUMNAS DE CILINDROS:
  *   La tabla PGH_SOLICITUD_PRUEBA_REPRUEBA puede contener la columna
  *   ID_CILINDRO_GNV o ID_CILINDRO_GNC según el esquema de BD destino.
  *   Ajustar el nombre de la columna en las queries nativas según corresponda.
  *   En el SQL tentativo se usa ID_CILINDRO_GNV; cambiar a ID_CILINDRO_GNC si aplica.
+=======
+>>>>>>> ac5e893 (siguo-93)
  */
 @Repository("ReporteHermeticidadDAO")
 @Transactional
@@ -35,6 +38,7 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
     private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
 
     /* =====================================================================
+<<<<<<< HEAD
      * RF-03
      * =====================================================================
      *
@@ -101,11 +105,32 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
      *            AND pr.ESTADO = '1'
      *   )
      * ORDER BY DEPARTAMENTO, FECHA_EMISION DESC;
+=======
+     * RF-03 (REQ-03): STE Preexistentes — Pruebas de hermeticidad pendientes
+     *
+     * Query base con los JOINs del query global validado.
+     * Solo se agregan condiciones dinámicas al WHERE según los filtros.
+     *
+     * Filtros disponibles:
+     *   - idDepartamento       → AND ub.ID_DEPARTAMENTO = :idDepto
+     *   - soloSinEjecucion     → AND rpr.FECHA_FIN IS NULL
+     *   - fechaUltEjecInicio   → AND rpr.FECHA_FIN >= TO_DATE(:ultEjecIni,'DD/MM/YYYY')
+     *   - fechaUltEjecFin      → AND rpr.FECHA_FIN <= TO_DATE(:ultEjecFin,'DD/MM/YYYY')
+     *   - soloSinProxima       → AND rpr.FECHA_PROXIMA_PRUEBA IS NULL
+     *   - fechaProxInicio      → AND rpr.FECHA_PROXIMA_PRUEBA >= TO_DATE(:proxIni,'DD/MM/YYYY')
+     *   - fechaProxFin         → AND rpr.FECHA_PROXIMA_PRUEBA <= TO_DATE(:proxFin,'DD/MM/YYYY')
+     *
+     * Exclusión mutua:
+     *   soloSinEjecucion=true  → no se aplica rango de última ejecución
+     *   soloSinProxima=true    → no se aplica rango de próxima prueba
+     * =====================================================================
+>>>>>>> ac5e893 (siguo-93)
      */
     @Override
     public List<ReporteRf03DTO> findRf03(FiltroReporteHermeticidadDTO filtro) {
         List<ReporteRf03DTO> resultado = new ArrayList<ReporteRf03DTO>();
         try {
+<<<<<<< HEAD
             // ------------------------------------------------------------------
             // Parte 1: Compartimientos sin prueba
             // ------------------------------------------------------------------
@@ -134,6 +159,133 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
 
             Query q = getEm().createNativeQuery(sqlFinal);
             applyQueryParams(q, filtro);
+=======
+            StringBuilder sql = new StringBuilder();
+
+            // ------------------------------------------------------------------
+            // SELECT — columnas del query global validado
+            // ------------------------------------------------------------------
+            sql.append(
+                "SELECT " +
+                "    ub.NOMBRE                       AS DEPARTAMENTO, " +
+                "    us.CODIGO_OSINERGMIN, " +
+                "    us.NOMBRE_UNIDAD, " +
+                "    al.ID_ALMACENAMIENTO, " +
+                "    co.ID_COMPARTIMIENTO, " +
+                "    spr.FECHA_SOLICITUD, " +
+                "    al.ANIO_FABRICACION, " +
+                "    spr.ID_SOLICITUD_PRUEBA_REPRUEBA, " +
+                "    RPR.FECHA_PROXIMA_PRUEBA        AS PROXIMA_PRUEBA_HERMETICIDAD, " +
+                "    rpr.FECHA_FIN                   AS ULTIMA_EJECUCION_HERMETICIDAD, " +
+                "    (SELECT " +
+                "        CASE mc.CODIGO " +
+                "            WHEN 'ENE' THEN 1  WHEN 'FEB' THEN 2  WHEN 'MAR' THEN 3 " +
+                "            WHEN 'ABR' THEN 4  WHEN 'MAY' THEN 5  WHEN 'JUN' THEN 6 " +
+                "            WHEN 'JUL' THEN 7  WHEN 'AGO' THEN 8  WHEN 'SEP' THEN 9 " +
+                "            WHEN 'OCT' THEN 10 WHEN 'NOV' THEN 11 WHEN 'DIC' THEN 12 " +
+                "        END " +
+                "     FROM MDI_MAESTRO_COLUMNA mc " +
+                "     WHERE mc.ID_MAESTRO_COLUMNA = al.id_mes_fabricacion " +
+                "    )                               AS MES_FABRICACION, " +
+                "    CASE " +
+                "      WHEN rpr.FECHA_FIN IS NULL AND SYSDATE < TO_DATE('01/09/2026','DD/MM/YYYY') " +
+                "        THEN 'SIN PRUEBAS' " +
+                "      WHEN rpr.FECHA_FIN IS NULL AND SYSDATE >= TO_DATE('01/09/2026','DD/MM/YYYY') " +
+                "        THEN 'NO CUMPLE' " +
+                "      WHEN SYSDATE > RPR.FECHA_PROXIMA_PRUEBA " +
+                "        THEN 'NO CUMPLE' " +
+                "      ELSE '' " +
+                "    END                               AS ESTADO_CUMPLIMIENTO, " +
+                "    al.NUMERO_SERIE, " +
+                "    al.NUMERO                       AS NUMERO_TANQUE, " +
+                "    al.FECHA_INSTALACION, " +
+                "    al.NOMBRE_FABRICANTE, " +
+                "    co.NUMERO                       AS NUMERO_COMPARTIMIENTO, " +
+                "    co.CAPACIDAD                    AS CAPACIDAD_COMPARTIMIENTO "
+            );
+
+            // ------------------------------------------------------------------
+            // FROM + JOINs — exactamente los del query global validado
+            // ------------------------------------------------------------------
+            sql.append(
+                "FROM PGH_ALMACENAMIENTO al " +
+                "INNER JOIN PGH_COMPARTIMIENTO co " +
+                "        ON al.ID_ALMACENAMIENTO = co.ID_ALMACENAMIENTO " +
+                "INNER JOIN MDI_UNIDAD_SUPERVISADA us " +
+                "        ON us.ID_UNIDAD_SUPERVISADA = al.ID_UNIDAD_SUPERVISADA " +
+                "INNER JOIN MDI_DIRCCION_UNIDAD_SUPRVISADA dir " +
+                "        ON dir.ID_UNIDAD_SUPERVISADA = us.ID_UNIDAD_SUPERVISADA " +
+                "INNER JOIN MDI_ACTIVIDAD act " +
+                "        ON act.ID_ACTIVIDAD = us.ID_ACTIVIDAD " +
+                "INNER JOIN MDI_UBIGEO ub " +
+                "        ON ub.ID_DEPARTAMENTO = dir.ID_DEPARTAMENTO " +
+                "       AND ub.ID_PROVINCIA = '00' AND ub.ID_DISTRITO = '00' " +
+                "INNER JOIN PGH_SOLICITUD_PRUEBA_REPRUEBA spr " +
+                "        ON spr.ID_COMPARTIMIENTO = co.ID_COMPARTIMIENTO " +
+                "       AND spr.FECHA_SOLICITUD = ( " +
+                "               SELECT MAX(spr2.FECHA_SOLICITUD) " +
+                "               FROM PGH_SOLICITUD_PRUEBA_REPRUEBA spr2 " +
+                "               WHERE spr2.ID_COMPARTIMIENTO = co.ID_COMPARTIMIENTO " +
+                "           ) " +
+                "LEFT JOIN PGH_RESULTADO_PRUEBA_REPRUEBA rpr " +
+                "       ON rpr.ID_SOLICITUD_PRUEBA_REPRUEBA = spr.ID_SOLICITUD_PRUEBA_REPRUEBA "
+            );
+
+            // ------------------------------------------------------------------
+            // WHERE base — condiciones fijas del query global validado
+            // ------------------------------------------------------------------
+            sql.append(
+                "WHERE co.ESTADO = '1' " +
+                "  AND dir.ID_TIPO_DIRECCION IN ( " +
+                "        SELECT ID_MAESTRO_COLUMNA FROM ( " +
+                "            SELECT mc.ID_MAESTRO_COLUMNA FROM MDI_MAESTRO_COLUMNA mc " +
+                "            WHERE mc.CODIGO = 'TDIR02' AND mc.DOMINIO = 'TIPO_DIRECCION' " +
+                "        ) WHERE ROWNUM = 1 " +
+                "      ) " +
+                "  AND act.CODIGO IN ('050','056','071','106','107') " +
+                // STE Preexistentes: año+mes de fabricación ANTERIOR a enero 2022 (202201)
+                // Si el último día del mes de fabricación es < 12/01/2022 => preexistente
+                // Comparamos ANIO*100 + MES_NUM < 202201  (p.ej. dic-2021 = 202112 < 202201)
+                "  AND ( " +
+                "    al.ANIO_FABRICACION IS NULL " +
+                "    OR ( " +
+                "      al.ANIO_FABRICACION * 100 + " +
+                "      NVL( " +
+                "        (SELECT CASE mc2.CODIGO " +
+                "                    WHEN 'ENE' THEN 1  WHEN 'FEB' THEN 2  WHEN 'MAR' THEN 3 " +
+                "                    WHEN 'ABR' THEN 4  WHEN 'MAY' THEN 5  WHEN 'JUN' THEN 6 " +
+                "                    WHEN 'JUL' THEN 7  WHEN 'AGO' THEN 8  WHEN 'SEP' THEN 9 " +
+                "                    WHEN 'OCT' THEN 10 WHEN 'NOV' THEN 11 WHEN 'DIC' THEN 12 " +
+                "                END " +
+                "         FROM MDI_MAESTRO_COLUMNA mc2 " +
+                "         WHERE mc2.ID_MAESTRO_COLUMNA = al.id_mes_fabricacion), 0) " +
+                "      < 202201 " +
+                "    ) " +
+                "  ) " +
+                // Excluir compartimientos reclasificados como STE nuevos por el área usuaria
+                "  AND co.ID_COMPARTIMIENTO NOT IN ( " +
+                "        SELECT tt.ID_COMPARTIMIENTO " +
+                "        FROM SIGUO_TT_REP_HERMETICIDAD tt " +
+                "        WHERE tt.ID_COMPARTIMIENTO IS NOT NULL " +
+                "  ) "
+            );
+
+            // ------------------------------------------------------------------
+            // WHERE dinámico — filtros del REQ-03
+            // ------------------------------------------------------------------
+            aplicarFiltrosRf03(sql, filtro);
+
+            // ------------------------------------------------------------------
+            // ORDER BY
+            // ------------------------------------------------------------------
+            sql.append("ORDER BY ub.NOMBRE ASC, al.ID_ALMACENAMIENTO, co.ID_COMPARTIMIENTO DESC ");
+
+            String sqlFinal = sql.toString();
+            LOG.info("RF-03 SQL: " + sqlFinal);
+
+            Query q = getEm().createNativeQuery(sqlFinal);
+            applyQueryParamsRf03(q, filtro);
+>>>>>>> ac5e893 (siguo-93)
 
             @SuppressWarnings("unchecked")
             List<Object[]> rows = q.getResultList();
@@ -141,6 +293,7 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
                 ReporteRf03DTO dto = new ReporteRf03DTO();
                 dto.setDepartamento(toString(row[0]));
                 dto.setCodigoOsinergmin(toString(row[1]));
+<<<<<<< HEAD
                 dto.setRazonSocial(toString(row[2]));
                 dto.setNumeroRegistroHidrocarburo(toString(row[3]));
                 dto.setFechaEmisionRh(toDate(row[4]));
@@ -148,6 +301,24 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
                 dto.setIdEquipo(toString(row[6]));
                 dto.setNumeroEquipo(toString(row[7]));
                 dto.setNumeroSerie(toString(row[8]));
+=======
+                dto.setNombreUnidad(toString(row[2]));
+                dto.setIdAlmacenamiento(toString(row[3]));
+                dto.setIdCompartimiento(toString(row[4]));
+                dto.setFechaSolicitud(toDate(row[5]));
+                dto.setAnioFabricacion(toString(row[6]));
+                dto.setIdSolicitudPruebaReprueba(toString(row[7]));
+                dto.setProximaPruebaHermeticidad(toDate(row[8]));
+                dto.setUltimaEjecucionHermeticidad(toDate(row[9]));
+                dto.setMesFabricacion(toString(row[10]));
+                dto.setEstadoCumplimiento(toString(row[11]));
+                dto.setNumeroSerie(toString(row[12]));
+                dto.setNumeroTanque(toString(row[13]));
+                dto.setFechaInstalacion(toDate(row[14]));
+                dto.setNombreFabricante(toString(row[15]));
+                dto.setNumeroCompartimiento(toString(row[16]));
+                dto.setCapacidadCompartimiento(toString(row[17]));
+>>>>>>> ac5e893 (siguo-93)
                 resultado.add(dto);
             }
         } catch (Exception e) {
@@ -156,10 +327,22 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
         return resultado;
     }
 
+<<<<<<< HEAD
+=======
+    /* =====================================================================
+     * RF-04 (REQ-04): STE Nuevos — Posteriores al 12/01/2022.
+     *
+     * Usa el mismo query global validado que RF-03.
+     * Mismo SELECT, mismos JOINs, mismo ESTADO_CUMPLIMIENTO.
+     * Los mismos 5 filtros dinámicos del REQ-03 aplican aquí.
+     * =====================================================================
+     */
+>>>>>>> ac5e893 (siguo-93)
     @Override
     public List<ReporteRf04DTO> findRf04(FiltroReporteHermeticidadDTO filtro) {
         List<ReporteRf04DTO> resultado = new ArrayList<ReporteRf04DTO>();
         try {
+<<<<<<< HEAD
             StringBuilder sqlTanque = new StringBuilder();
             sqlTanque.append(
                 "SELECT DISTINCT ub.NOMBRE AS DEPARTAMENTO, us.CODIGO_OSINERGMIN, us.NOMBRE_UNIDAD, " +
@@ -200,6 +383,134 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
 
             Query q = getEm().createNativeQuery(sqlFinal);
             applyQueryParams(q, filtro);
+=======
+            StringBuilder sql = new StringBuilder();
+
+            // ------------------------------------------------------------------
+            // SELECT — igual al query global validado (mismo que RF-03)
+            // ------------------------------------------------------------------
+            sql.append(
+                "SELECT " +
+                "    ub.NOMBRE                       AS DEPARTAMENTO, " +
+                "    us.CODIGO_OSINERGMIN, " +
+                "    us.NOMBRE_UNIDAD, " +
+                "    al.ID_ALMACENAMIENTO, " +
+                "    co.ID_COMPARTIMIENTO, " +
+                "    spr.FECHA_SOLICITUD, " +
+                "    al.ANIO_FABRICACION, " +
+                "    spr.ID_SOLICITUD_PRUEBA_REPRUEBA, " +
+                "    RPR.FECHA_PROXIMA_PRUEBA        AS PROXIMA_PRUEBA_HERMETICIDAD, " +
+                "    rpr.FECHA_FIN                   AS ULTIMA_EJECUCION_HERMETICIDAD, " +
+                "    (SELECT " +
+                "        CASE mc.CODIGO " +
+                "            WHEN 'ENE' THEN 1  WHEN 'FEB' THEN 2  WHEN 'MAR' THEN 3 " +
+                "            WHEN 'ABR' THEN 4  WHEN 'MAY' THEN 5  WHEN 'JUN' THEN 6 " +
+                "            WHEN 'JUL' THEN 7  WHEN 'AGO' THEN 8  WHEN 'SEP' THEN 9 " +
+                "            WHEN 'OCT' THEN 10 WHEN 'NOV' THEN 11 WHEN 'DIC' THEN 12 " +
+                "        END " +
+                "     FROM MDI_MAESTRO_COLUMNA mc " +
+                "     WHERE mc.ID_MAESTRO_COLUMNA = al.id_mes_fabricacion " +
+                "    )                               AS MES_FABRICACION, " +
+                "    CASE " +
+                "      WHEN rpr.FECHA_FIN IS NULL AND SYSDATE < TO_DATE('01/09/2026','DD/MM/YYYY') " +
+                "        THEN 'SIN PRUEBAS' " +
+                "      WHEN rpr.FECHA_FIN IS NULL AND SYSDATE >= TO_DATE('01/09/2026','DD/MM/YYYY') " +
+                "        THEN 'NO CUMPLE' " +
+                "      WHEN SYSDATE > RPR.FECHA_PROXIMA_PRUEBA " +
+                "        THEN 'NO CUMPLE' " +
+                "      ELSE '' " +
+                "    END                               AS ESTADO_CUMPLIMIENTO, " +
+                "    al.NUMERO_SERIE, " +
+                "    al.NUMERO                       AS NUMERO_TANQUE, " +
+                "    al.FECHA_INSTALACION, " +
+                "    al.NOMBRE_FABRICANTE, " +
+                "    co.NUMERO                       AS NUMERO_COMPARTIMIENTO, " +
+                "    co.CAPACIDAD                    AS CAPACIDAD_COMPARTIMIENTO "
+            );
+
+            // ------------------------------------------------------------------
+            // FROM + JOINs — exactamente los del query global validado
+            // ------------------------------------------------------------------
+            sql.append(
+                "FROM PGH_ALMACENAMIENTO al " +
+                "INNER JOIN PGH_COMPARTIMIENTO co " +
+                "        ON al.ID_ALMACENAMIENTO = co.ID_ALMACENAMIENTO " +
+                "INNER JOIN MDI_UNIDAD_SUPERVISADA us " +
+                "        ON us.ID_UNIDAD_SUPERVISADA = al.ID_UNIDAD_SUPERVISADA " +
+                "INNER JOIN MDI_DIRCCION_UNIDAD_SUPRVISADA dir " +
+                "        ON dir.ID_UNIDAD_SUPERVISADA = us.ID_UNIDAD_SUPERVISADA " +
+                "INNER JOIN MDI_ACTIVIDAD act " +
+                "        ON act.ID_ACTIVIDAD = us.ID_ACTIVIDAD " +
+                "INNER JOIN MDI_UBIGEO ub " +
+                "        ON ub.ID_DEPARTAMENTO = dir.ID_DEPARTAMENTO " +
+                "       AND ub.ID_PROVINCIA = '00' AND ub.ID_DISTRITO = '00' " +
+                "INNER JOIN PGH_SOLICITUD_PRUEBA_REPRUEBA spr " +
+                "        ON spr.ID_COMPARTIMIENTO = co.ID_COMPARTIMIENTO " +
+                "       AND spr.FECHA_SOLICITUD = ( " +
+                "               SELECT MAX(spr2.FECHA_SOLICITUD) " +
+                "               FROM PGH_SOLICITUD_PRUEBA_REPRUEBA spr2 " +
+                "               WHERE spr2.ID_COMPARTIMIENTO = co.ID_COMPARTIMIENTO " +
+                "           ) " +
+                "LEFT JOIN PGH_RESULTADO_PRUEBA_REPRUEBA rpr " +
+                "       ON rpr.ID_SOLICITUD_PRUEBA_REPRUEBA = spr.ID_SOLICITUD_PRUEBA_REPRUEBA "
+            );
+
+            // ------------------------------------------------------------------
+            // WHERE base — condiciones fijas del query global validado
+            // ------------------------------------------------------------------
+            sql.append(
+                "WHERE co.ESTADO = '1' " +
+                "  AND dir.ID_TIPO_DIRECCION IN ( " +
+                "        SELECT ID_MAESTRO_COLUMNA FROM ( " +
+                "            SELECT mc.ID_MAESTRO_COLUMNA FROM MDI_MAESTRO_COLUMNA mc " +
+                "            WHERE mc.CODIGO = 'TDIR02' AND mc.DOMINIO = 'TIPO_DIRECCION' " +
+                "        ) WHERE ROWNUM = 1 " +
+                "      ) " +
+                "  AND act.CODIGO IN ('050','056','071','106','107') " +
+                // STE Nuevos: año+mes de fabricación en enero 2022 o posterior (202201)
+                // Cualquier mes de 2022 tiene su último día > 12/01/2022 => es NUEVO
+                // O bien: reclasificados por el área usuaria via SIGUO_TT_REP_HERMETICIDAD
+                "  AND ( " +
+                "    ( " +
+                "      al.ANIO_FABRICACION IS NOT NULL " +
+                "      AND ( " +
+                "        al.ANIO_FABRICACION * 100 + " +
+                "        NVL( " +
+                "          (SELECT CASE mc2.CODIGO " +
+                "                      WHEN 'ENE' THEN 1  WHEN 'FEB' THEN 2  WHEN 'MAR' THEN 3 " +
+                "                      WHEN 'ABR' THEN 4  WHEN 'MAY' THEN 5  WHEN 'JUN' THEN 6 " +
+                "                      WHEN 'JUL' THEN 7  WHEN 'AGO' THEN 8  WHEN 'SEP' THEN 9 " +
+                "                      WHEN 'OCT' THEN 10 WHEN 'NOV' THEN 11 WHEN 'DIC' THEN 12 " +
+                "                  END " +
+                "           FROM MDI_MAESTRO_COLUMNA mc2 " +
+                "           WHERE mc2.ID_MAESTRO_COLUMNA = al.id_mes_fabricacion), 0) " +
+                "        >= 202201 " +
+                "      ) " +
+                "    ) " +
+                "    OR co.ID_COMPARTIMIENTO IN ( " +
+                "        SELECT tt.ID_COMPARTIMIENTO " +
+                "        FROM SIGUO_TT_REP_HERMETICIDAD tt " +
+                "        WHERE tt.ID_COMPARTIMIENTO IS NOT NULL " +
+                "    ) " +
+                "  ) "
+            );
+
+            // ------------------------------------------------------------------
+            // WHERE dinámico — mismos filtros que RF-03
+            // ------------------------------------------------------------------
+            aplicarFiltrosRf03(sql, filtro);
+
+            // ------------------------------------------------------------------
+            // ORDER BY
+            // ------------------------------------------------------------------
+            sql.append("ORDER BY ub.NOMBRE ASC, al.ID_ALMACENAMIENTO, co.ID_COMPARTIMIENTO DESC ");
+
+            String sqlFinal = sql.toString();
+            LOG.info("RF-04 SQL: " + sqlFinal);
+
+            Query q = getEm().createNativeQuery(sqlFinal);
+            applyQueryParamsRf03(q, filtro);
+>>>>>>> ac5e893 (siguo-93)
 
             @SuppressWarnings("unchecked")
             List<Object[]> rows = q.getResultList();
@@ -207,6 +518,7 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
                 ReporteRf04DTO dto = new ReporteRf04DTO();
                 dto.setDepartamento(toString(row[0]));
                 dto.setCodigoOsinergmin(toString(row[1]));
+<<<<<<< HEAD
                 dto.setRazonSocial(toString(row[2]));
                 dto.setNumeroRegistroHidrocarburo(toString(row[3]));
                 dto.setTipoEquipo(toString(row[4]));
@@ -218,6 +530,24 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
                 dto.setResultadoPrueba(toString(row[10]));
                 dto.setEstadoVencimiento(toString(row[11]));
                 dto.setFechaPrueba(toDate(row[12]));
+=======
+                dto.setNombreUnidad(toString(row[2]));
+                dto.setIdAlmacenamiento(toString(row[3]));
+                dto.setIdCompartimiento(toString(row[4]));
+                dto.setFechaSolicitud(toDate(row[5]));
+                dto.setAnioFabricacion(toString(row[6]));
+                dto.setIdSolicitudPruebaReprueba(toString(row[7]));
+                dto.setProximaPruebaHermeticidad(toDate(row[8]));
+                dto.setUltimaEjecucionHermeticidad(toDate(row[9]));
+                dto.setMesFabricacion(toString(row[10]));
+                dto.setEstadoCumplimiento(toString(row[11]));
+                dto.setNumeroSerie(toString(row[12]));
+                dto.setNumeroTanque(toString(row[13]));
+                dto.setFechaInstalacion(toDate(row[14]));
+                dto.setNombreFabricante(toString(row[15]));
+                dto.setNumeroCompartimiento(toString(row[16]));
+                dto.setCapacidadCompartimiento(toString(row[17]));
+>>>>>>> ac5e893 (siguo-93)
                 resultado.add(dto);
             }
         } catch (Exception e) {
@@ -227,6 +557,7 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
     }
 
     // -----------------------------------------------------------------------
+<<<<<<< HEAD
     // Helpers privados
     // -----------------------------------------------------------------------
 
@@ -262,6 +593,82 @@ public class ReporteHermeticidadDAOImpl extends BaseDAOImpl implements ReporteHe
         }
     }
 
+=======
+    // Helpers privados — RF-03 (REQ-03)
+    // -----------------------------------------------------------------------
+
+    /**
+     * Agrega condiciones dinámicas al WHERE para los filtros del REQ-03.
+     * Los JOINs del query base NO se modifican.
+     *
+     * Reglas de exclusión mutua:
+     *  - soloSinEjecucion=true  → AND rpr.FECHA_FIN IS NULL (ignora rango ejecución)
+     *  - soloSinProxima=true    → AND rpr.FECHA_PROXIMA_PRUEBA IS NULL (ignora rango próxima)
+     */
+    private void aplicarFiltrosRf03(StringBuilder sql, FiltroReporteHermeticidadDTO filtro) {
+        // Filtro 1: Departamento
+        if (filtro.getIdDepartamento() != null && !filtro.getIdDepartamento().isEmpty()) {
+            sql.append("  AND ub.ID_DEPARTAMENTO = :idDepto ");
+        }
+
+        // Filtro 2/3: Última ejecución hermeticidad (rpr.FECHA_FIN)
+        if (filtro.isSoloSinEjecucion()) {
+            sql.append("  AND rpr.FECHA_FIN IS NULL ");
+        } else {
+            if (filtro.getFechaUltEjecInicio() != null) {
+                sql.append("  AND rpr.FECHA_FIN >= TO_DATE(:ultEjecIni,'DD/MM/YYYY') ");
+            }
+            if (filtro.getFechaUltEjecFin() != null) {
+                sql.append("  AND rpr.FECHA_FIN <= TO_DATE(:ultEjecFin,'DD/MM/YYYY') ");
+            }
+        }
+
+        // Filtro 4/5: Próxima prueba hermeticidad (rpr.FECHA_PROXIMA_PRUEBA)
+        if (filtro.isSoloSinProxima()) {
+            sql.append("  AND rpr.FECHA_PROXIMA_PRUEBA IS NULL ");
+        } else {
+            if (filtro.getFechaProxInicio() != null) {
+                sql.append("  AND rpr.FECHA_PROXIMA_PRUEBA >= TO_DATE(:proxIni,'DD/MM/YYYY') ");
+            }
+            if (filtro.getFechaProxFin() != null) {
+                sql.append("  AND rpr.FECHA_PROXIMA_PRUEBA <= TO_DATE(:proxFin,'DD/MM/YYYY') ");
+            }
+        }
+    }
+
+    /**
+     * Enlaza los parámetros nombrados generados por aplicarFiltrosRf03().
+     */
+    private void applyQueryParamsRf03(Query q, FiltroReporteHermeticidadDTO filtro) {
+        if (filtro.getIdDepartamento() != null && !filtro.getIdDepartamento().isEmpty()) {
+            q.setParameter("idDepto", filtro.getIdDepartamento());
+        }
+        if (!filtro.isSoloSinEjecucion()) {
+            if (filtro.getFechaUltEjecInicio() != null) {
+                q.setParameter("ultEjecIni", sdf.format(filtro.getFechaUltEjecInicio()));
+            }
+            if (filtro.getFechaUltEjecFin() != null) {
+                q.setParameter("ultEjecFin", sdf.format(filtro.getFechaUltEjecFin()));
+            }
+        }
+        if (!filtro.isSoloSinProxima()) {
+            if (filtro.getFechaProxInicio() != null) {
+                q.setParameter("proxIni", sdf.format(filtro.getFechaProxInicio()));
+            }
+            if (filtro.getFechaProxFin() != null) {
+                q.setParameter("proxFin", sdf.format(filtro.getFechaProxFin()));
+            }
+        }
+    }
+
+    // Helpers obsoletos del RF-04 original eliminados.
+    // RF-04 ahora reutiliza aplicarFiltrosRf03() y applyQueryParamsRf03().
+
+    // -----------------------------------------------------------------------
+    // Utilidades
+    // -----------------------------------------------------------------------
+
+>>>>>>> ac5e893 (siguo-93)
     private String toString(Object o) {
         return o != null ? o.toString() : null;
     }

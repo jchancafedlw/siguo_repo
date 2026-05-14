@@ -61,19 +61,19 @@ public class AutoLoginFilter implements Filter {
         /* INICIO FILTRO DE SEGURIDAD */
         HttpServletRequest objRequest = (HttpServletRequest) request;
         HttpSession session = objRequest.getSession();
-        /*//INICIO - SIN SEGURIDAD  [DESCOMENTAR PARA PROBAR LOCALMENTE]
-        //FRAGMENTO DE CÓDIGO TEMPORAL!!!
-        //El siguiente fragmento de código sólo se utiliza para dejar de usar el Módulo de Seguridad de Osinergmin
-        //Debe ser comentado cuando se hagan despliegues a los ambientes de Osinergmin, cuando se haga esto también se debe descomentar los filter mappings del SecurityFilter en el web.xml
-        //Usar la variable j_username según el usuario con el que se quiera realizar las pruebas (no es necesario el password)
+        // INICIO - SIN SEGURIDAD [MODO LOCAL ACTIVADO]
         String j_username = "KSILVAP";
         session.setAttribute(SecurityConstants.PARAM_USERNAME, j_username);
         session.setAttribute(SecurityConstants.URL_PARAM_PERMISOS, "IN/MO/EL/CO");
         session.setAttribute("listarParametros", "true");
         session.setAttribute("modificarParametros", "true");
         session.setAttribute("subirArchivos", "true");
+        
+        System.out.println("--- MODO LOCAL: Acceso concedido a " + j_username + " para " + objRequest.getRequestURI());
+        
         chain.doFilter(request, response);
-        /* //FIN - SIN SEGURIDAD  */
+        if (true) return;
+        // FIN - SIN SEGURIDAD
 
         //INICIO FILTRO DE SEGURIDAD DESCOMENTAR EN PRODUCCION [COMENTAR PARA PROBAR LOCALMENTE]
         logger.info("Inicio Filtro de Seguridad");
@@ -132,7 +132,7 @@ public class AutoLoginFilter implements Filter {
                                     logger.info("counterVerificarPassword:" + counterVerificarPassword);
                                     counterVerificarPassword = new Long(1);
                                     if (counterVerificarPassword.longValue() == 1) {
-                                        logger.info("Supero el filtro de seguridad con éxito");
+                                        logger.info("Supero el filtro de seguridad con �xito");
                                         session.setAttribute(SecurityConstants.PARAM_USERNAME, username);
                                         session.setAttribute(SecurityConstants.PARAM_PASSWORD, password);
                                         session.setAttribute(SecurityConstants.URL_PARAM_PERMISOS, permiso);
@@ -157,17 +157,17 @@ public class AutoLoginFilter implements Filter {
                         request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
                     }
                 } catch (Exception e) {
-                    logger.error("Ocurrió un error al autenticar", e);
+                    logger.error("Ocurri� un error al autenticar", e);
                     request.getRequestDispatcher(rutaInvalidAutoLogin).forward(request, response);
                 }
             }
             String login = (String) session.getAttribute(SecurityConstants.PARAM_USERNAME);
             logger.info("login:" + login);
             if (login != null && !login.equals("")) {
-                logger.info("Supero el filtro de seguridad por la sesión con éxito");
+                logger.info("Supero el filtro de seguridad por la sesi�n con �xito");
                 chain.doFilter(request, response);
             } else {
-                logger.info("No puede acceder directamente a esta página");
+                logger.info("No puede acceder directamente a esta p�gina");
                 String ruta = "/common/expired.jsp";
                 request.getRequestDispatcher(ruta).forward(request, response);
             }

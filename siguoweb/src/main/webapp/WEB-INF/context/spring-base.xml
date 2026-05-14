@@ -51,13 +51,14 @@
     <bean class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer" lazy-init="false">
         <property name="locations">
             <list>
-                <!-- LOCAL 
+                <!-- LOCAL -->
                 <value>classpath:siguoweb.properties</value>
                 <value>classpath:nps_parametros.properties</value>  
-                -->
-                <!-- PRODUCCION -->
+                
+                <!-- PRODUCCION 
                 <value>file:/data/siguo/properties/siguoweb.properties</value>
                 <value>file:/data/properties/nps_parametros.properties</value>    
+                -->
                 
             </list>
         </property>

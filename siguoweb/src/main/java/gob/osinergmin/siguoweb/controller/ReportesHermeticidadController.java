@@ -86,25 +86,48 @@ public class ReportesHermeticidadController {
     // -----------------------------------------------------------------------
     @RequestMapping(value = "/descargarRf03", method = RequestMethod.GET)
     public void descargarRf03(
+<<<<<<< HEAD
             @RequestParam(value = "idDepartamento", required = false) String idDepartamento,
             @RequestParam(value = "fechaInicio", required = false)    String fechaInicioStr,
             @RequestParam(value = "fechaFin",    required = false)    String fechaFinStr,
+=======
+            @RequestParam(value = "idDepartamento",    required = false) String idDepartamento,
+            @RequestParam(value = "fechaUltEjecInicio",required = false) String fechaUltEjecInicioStr,
+            @RequestParam(value = "fechaUltEjecFin",   required = false) String fechaUltEjecFinStr,
+            @RequestParam(value = "soloSinEjecucion",  required = false) String soloSinEjecucion,
+            @RequestParam(value = "fechaProxInicio",   required = false) String fechaProxInicioStr,
+            @RequestParam(value = "fechaProxFin",      required = false) String fechaProxFinStr,
+            @RequestParam(value = "soloSinProxima",    required = false) String soloSinProxima,
+>>>>>>> ac5e893 (siguo-93)
             HttpServletResponse response) {
 
         log.info("ReportesHermeticidadController - descargarRf03 - Inicio");
 
+<<<<<<< HEAD
         FiltroReporteHermeticidadDTO filtro = armarFiltro(idDepartamento, fechaInicioStr, fechaFinStr);
+=======
+        FiltroReporteHermeticidadDTO filtro = armarFiltroRf03(
+                idDepartamento,
+                fechaUltEjecInicioStr, fechaUltEjecFinStr, "true".equalsIgnoreCase(soloSinEjecucion),
+                fechaProxInicioStr,    fechaProxFinStr,    "true".equalsIgnoreCase(soloSinProxima)
+        );
+>>>>>>> ac5e893 (siguo-93)
         List<ReporteRf03DTO> datos = reporteHermeticidadService.generarRf03(filtro);
 
         byte[] bytes = ExportarExcelReportesHermeticidad.generarExcelRf03(datos);
 
+<<<<<<< HEAD
         String fileName = "STE_Preexistentes_" + new SimpleDateFormat("ddMMyyyyHHmm").format(new Date()) + ".xlsx";
+=======
+        String fileName = "STE_Preexistentes_R3_" + new SimpleDateFormat("ddMMyyyyHHmm").format(new Date()) + ".xlsx";
+>>>>>>> ac5e893 (siguo-93)
         enviarExcel(response, bytes, fileName);
 
         log.info("ReportesHermeticidadController - descargarRf03 - Fin. Registros: " + datos.size());
     }
 
     // -----------------------------------------------------------------------
+<<<<<<< HEAD
     // RF-04: Descargar Excel de tanques CON prueba posterior al 12/01/2022,
     //        próximos a vencer.
     //   GET /reportesHermeticidad/descargarRf04?idDepartamento=XX&fechaInicio=YYYY-MM-DD&fechaFin=YYYY-MM-DD
@@ -114,16 +137,42 @@ public class ReportesHermeticidadController {
             @RequestParam(value = "idDepartamento", required = false) String idDepartamento,
             @RequestParam(value = "fechaInicio", required = false)    String fechaInicioStr,
             @RequestParam(value = "fechaFin",    required = false)    String fechaFinStr,
+=======
+    // RF-04: STE Nuevos — Posteriores al 12/01/2022 con pruebas pendientes.
+    //   Mismo query y filtros que RF-03.
+    // -----------------------------------------------------------------------
+    @RequestMapping(value = "/descargarRf04", method = RequestMethod.GET)
+    public void descargarRf04(
+            @RequestParam(value = "idDepartamento",    required = false) String idDepartamento,
+            @RequestParam(value = "fechaUltEjecInicio",required = false) String fechaUltEjecInicioStr,
+            @RequestParam(value = "fechaUltEjecFin",   required = false) String fechaUltEjecFinStr,
+            @RequestParam(value = "soloSinEjecucion",  required = false) String soloSinEjecucion,
+            @RequestParam(value = "fechaProxInicio",   required = false) String fechaProxInicioStr,
+            @RequestParam(value = "fechaProxFin",      required = false) String fechaProxFinStr,
+            @RequestParam(value = "soloSinProxima",    required = false) String soloSinProxima,
+>>>>>>> ac5e893 (siguo-93)
             HttpServletResponse response) {
 
         log.info("ReportesHermeticidadController - descargarRf04 - Inicio");
 
+<<<<<<< HEAD
         FiltroReporteHermeticidadDTO filtro = armarFiltro(idDepartamento, fechaInicioStr, fechaFinStr);
+=======
+        FiltroReporteHermeticidadDTO filtro = armarFiltroRf03(
+                idDepartamento,
+                fechaUltEjecInicioStr, fechaUltEjecFinStr, "true".equalsIgnoreCase(soloSinEjecucion),
+                fechaProxInicioStr,    fechaProxFinStr,    "true".equalsIgnoreCase(soloSinProxima)
+        );
+>>>>>>> ac5e893 (siguo-93)
         List<ReporteRf04DTO> datos = reporteHermeticidadService.generarRf04(filtro);
 
         byte[] bytes = ExportarExcelReportesHermeticidad.generarExcelRf04(datos);
 
+<<<<<<< HEAD
         String fileName = "STE_Posteriores_" + new SimpleDateFormat("ddMMyyyyHHmm").format(new Date()) + ".xlsx";
+=======
+        String fileName = "STE_Nuevos_R4_" + new SimpleDateFormat("ddMMyyyyHHmm").format(new Date()) + ".xlsx";
+>>>>>>> ac5e893 (siguo-93)
         enviarExcel(response, bytes, fileName);
 
         log.info("ReportesHermeticidadController - descargarRf04 - Fin. Registros: " + datos.size());
@@ -133,6 +182,10 @@ public class ReportesHermeticidadController {
     // Helpers privados
     // -----------------------------------------------------------------------
 
+<<<<<<< HEAD
+=======
+    /** Arma filtro para RF-04 (usa fechaInicio/fechaFin genéricos). */
+>>>>>>> ac5e893 (siguo-93)
     private FiltroReporteHermeticidadDTO armarFiltro(String idDepartamento, String fechaInicioStr, String fechaFinStr) {
         FiltroReporteHermeticidadDTO filtro = new FiltroReporteHermeticidadDTO();
         if (idDepartamento != null && !idDepartamento.isEmpty()) {
@@ -151,6 +204,44 @@ public class ReportesHermeticidadController {
         return filtro;
     }
 
+<<<<<<< HEAD
+=======
+    /** Arma filtro para RF-03 / REQ-03 con los 5 filtros específicos. */
+    private FiltroReporteHermeticidadDTO armarFiltroRf03(
+            String idDepartamento,
+            String fechaUltEjecInicioStr, String fechaUltEjecFinStr, boolean soloSinEjecucion,
+            String fechaProxInicioStr,    String fechaProxFinStr,    boolean soloSinProxima) {
+
+        FiltroReporteHermeticidadDTO filtro = new FiltroReporteHermeticidadDTO();
+        if (idDepartamento != null && !idDepartamento.isEmpty()) {
+            filtro.setIdDepartamento(idDepartamento);
+        }
+        filtro.setSoloSinEjecucion(soloSinEjecucion);
+        filtro.setSoloSinProxima(soloSinProxima);
+        try {
+            if (!soloSinEjecucion) {
+                if (fechaUltEjecInicioStr != null && !fechaUltEjecInicioStr.isEmpty()) {
+                    filtro.setFechaUltEjecInicio(SDF_INPUT.parse(fechaUltEjecInicioStr));
+                }
+                if (fechaUltEjecFinStr != null && !fechaUltEjecFinStr.isEmpty()) {
+                    filtro.setFechaUltEjecFin(SDF_INPUT.parse(fechaUltEjecFinStr));
+                }
+            }
+            if (!soloSinProxima) {
+                if (fechaProxInicioStr != null && !fechaProxInicioStr.isEmpty()) {
+                    filtro.setFechaProxInicio(SDF_INPUT.parse(fechaProxInicioStr));
+                }
+                if (fechaProxFinStr != null && !fechaProxFinStr.isEmpty()) {
+                    filtro.setFechaProxFin(SDF_INPUT.parse(fechaProxFinStr));
+                }
+            }
+        } catch (Exception e) {
+            log.error("Error parseando fechas RF-03: " + e.getMessage());
+        }
+        return filtro;
+    }
+
+>>>>>>> ac5e893 (siguo-93)
     private void enviarExcel(HttpServletResponse response, byte[] bytes, String fileName) {
         try {
             response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
